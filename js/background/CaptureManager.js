@@ -65,7 +65,8 @@ export class CaptureManager {
     captureDownload(downloadItem, suggest) {
         const config = this.configService.get();
 
-        suggest({ filename: downloadItem.filename });
+        // Browser will auto-invoke this after sync return; omit to preserve last save dir and let cancel precede
+        // suggest();
 
         // Use finalUrl if available before rule evaluation
         if (downloadItem.finalUrl && downloadItem.finalUrl !== "about:blank") {
