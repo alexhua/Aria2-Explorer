@@ -2,15 +2,16 @@
  * CaptureManager - Handles download capture logic
  */
 import Utils from "../utils.js";
-import Logger from "../logger.js";
 import { IconManager } from "../IconUtils/IconManager.js";
 import { ConfigService } from "../services/ConfigService.js";
+
+const ALT_KEY_TIMEOUT = 8000;
 
 export class CaptureManager {
     constructor(downloadManager) {
         this.configService = ConfigService.getInstance();
         this.downloadManager = downloadManager;
-        this.altKeyPressed = false;
+        this.altKeyPressedAt = 0;
         this.currentTabUrl = "about:blank";
 
         // Bind captureDownload to preserve 'this' context
@@ -49,7 +50,7 @@ export class CaptureManager {
      * Set Alt key pressed state
      */
     setAltKeyPressed(pressed) {
-        this.altKeyPressed = pressed;
+        this.altKeyPressedAt = pressed ? Date.now() : 0;
     }
 
     /**
@@ -144,10 +145,11 @@ export class CaptureManager {
     #shouldCapture(downloadItem) {
         const config = this.configService.get();
 
-        // Check Alt key
-        if (this.altKeyPressed) {
-            this.altKeyPressed = false;
-            return false;
+        // Check Alt key (valid within timeout window to prevent stale state leak)
+        if (this.altKeyPressedAt) {
+            const isRecent = Date.now() - this.altKeyPressedAt < ALT_KEY_TIMEOUT;
+            this.altKeyPressedAt = 0;
+            if (isRecent) return false;
         }
 
         // Check download state

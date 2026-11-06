@@ -7,6 +7,8 @@
 
     let captureMagnet = false;
     let checkClick = false;
+    let lastAltKeyPressed = false;
+    let altKeyReleased = false;
 
     function updateConfig(config) {
         captureMagnet = Boolean(config?.captureMagnet);
@@ -35,6 +37,9 @@
             if (anchor) {
                 const href = (anchor.getAttribute('href') || anchor.href || '').trim();
                 if (/^magnet:/i.test(href)) {
+                    if (checkClick && event.altKey) {
+                        return;
+                    }
                     event.preventDefault();
                     event.stopPropagation();
                     event.stopImmediatePropagation();
@@ -49,10 +54,29 @@
         }
 
         if (checkClick) {
-            chrome.runtime.sendMessage({
-                type: "CLICK_EVENT",
-                data: { altKeyPressed: event.altKey }
-            });
+            syncAltKey(event.altKey);
         }
     }, true);
+
+    window.addEventListener('keyup', (event) => {
+        if (lastAltKeyPressed && event.key === 'Alt') {
+            altKeyReleased = true;
+        }
+    }, true);
+
+    window.addEventListener('blur', () => {
+        if (lastAltKeyPressed && altKeyReleased) {
+            syncAltKey(false);
+        }
+    });
+
+    function syncAltKey(pressed) {
+        if (!pressed && !lastAltKeyPressed) return;
+        lastAltKeyPressed = pressed;
+        altKeyReleased = false;
+        chrome.runtime.sendMessage({
+            type: "CLICK_EVENT",
+            data: { altKeyPressed: pressed }
+        });
+    }
 })();

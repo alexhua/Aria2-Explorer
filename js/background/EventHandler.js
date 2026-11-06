@@ -5,6 +5,8 @@ import { NID_TASK_NEW, NID_TASK_STOPPED, NID_CAPTURED_OTHERS } from "./Notificat
 import { ConfigService } from "../services/ConfigService.js";
 
 export class EventHandler {
+    #isUpdatingClickChecker = false;
+
     constructor(managers) {
         this.managers = managers;
         this.configService = ConfigService.getInstance();
@@ -181,21 +183,28 @@ export class EventHandler {
      * Initialize click checker (supports Alt+Click state reporting and magnet link interception)
      */
     async initClickChecker() {
-        const config = this.configService.get();
-        const CS_ID = 'ALT_CLICK_CHECKER';
-        const scripts = await chrome.scripting.getRegisteredContentScripts({ ids: [CS_ID] });
-        const shouldRegister = Boolean(config.captureMagnet || (config.integration && config.checkClick));
+        if (this.#isUpdatingClickChecker) return;
+        this.#isUpdatingClickChecker = true;
 
-        if (shouldRegister && scripts.length === 0) {
-            await chrome.scripting.registerContentScripts([{
-                id: CS_ID,
-                matches: ['<all_urls>'],
-                js: ['js/content/clickChecker.js'],
-                runAt: 'document_end',
-                allFrames: true
-            }]);
-        } else if (!shouldRegister && scripts.length !== 0) {
-            await chrome.scripting.unregisterContentScripts({ ids: [CS_ID] });
+        try {
+            const CS_ID = 'ALT_CLICK_CHECKER';
+            const scripts = await chrome.scripting.getRegisteredContentScripts({ ids: [CS_ID] });
+            const config = this.configService.get();
+            const shouldRegister = Boolean(config.captureMagnet || (config.integration && config.checkClick));
+
+            if (shouldRegister && scripts.length === 0) {
+                await chrome.scripting.registerContentScripts([{
+                    id: CS_ID,
+                    matches: ['<all_urls>'],
+                    js: ['js/content/clickChecker.js'],
+                    runAt: 'document_end',
+                    allFrames: true
+                }]);
+            } else if (!shouldRegister && scripts.length !== 0) {
+                await chrome.scripting.unregisterContentScripts({ ids: [CS_ID] });
+            }
+        } finally {
+            this.#isUpdatingClickChecker = false;
         }
     }
 }
