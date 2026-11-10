@@ -5,7 +5,7 @@ import { NID_TASK_NEW, NID_TASK_STOPPED, NID_CAPTURED_OTHERS } from "./Notificat
 import { ConfigService } from "../services/ConfigService.js";
 
 export class EventHandler {
-    #isUpdatingClickChecker = false;
+    #clickCheckerTask = Promise.resolve();
 
     constructor(managers) {
         this.managers = managers;
@@ -104,6 +104,9 @@ export class EventHandler {
     #registerCommandListeners() {
         chrome.commands.onCommand.addListener(async (command) => {
             if (command === "toggle-capture") {
+                if (!this.configService.isReady()) {
+                    await this.configService.init();
+                }
                 const current = this.configService.get('integration');
                 await this.configService.set({ integration: !current });
             } else if (command === "launch-aria2") {
@@ -118,7 +121,10 @@ export class EventHandler {
      */
     #registerRuntimeListeners() {
         // External message listener
-        chrome.runtime.onMessageExternal.addListener((downloadItem) => {
+        chrome.runtime.onMessageExternal.addListener(async (downloadItem) => {
+            if (!this.configService.isReady()) {
+                await this.configService.init();
+            }
             const config = this.configService.get();
             if (config.allowExternalRequest) {
                 this.managers.downloadManager.download(downloadItem);
@@ -182,29 +188,29 @@ export class EventHandler {
     /**
      * Initialize click checker (supports Alt+Click state reporting and magnet link interception)
      */
-    async initClickChecker() {
-        if (this.#isUpdatingClickChecker) return;
-        this.#isUpdatingClickChecker = true;
+    initClickChecker() {
+        // Serialize calls so that the latest config is always applied (never drop a call)
+        const run = this.#clickCheckerTask.then(() => this.#applyClickChecker());
+        this.#clickCheckerTask = run.catch(() => { });
+        return run;
+    }
 
-        try {
-            const CS_ID = 'ALT_CLICK_CHECKER';
-            const scripts = await chrome.scripting.getRegisteredContentScripts({ ids: [CS_ID] });
-            const config = this.configService.get();
-            const shouldRegister = Boolean(config.captureMagnet || (config.integration && config.checkClick));
+    async #applyClickChecker() {
+        const CS_ID = 'ALT_CLICK_CHECKER';
+        const scripts = await chrome.scripting.getRegisteredContentScripts({ ids: [CS_ID] });
+        const config = this.configService.get();
+        const shouldRegister = Boolean(config.captureMagnet || (config.integration && config.checkClick));
 
-            if (shouldRegister && scripts.length === 0) {
-                await chrome.scripting.registerContentScripts([{
-                    id: CS_ID,
-                    matches: ['<all_urls>'],
-                    js: ['js/content/clickChecker.js'],
-                    runAt: 'document_end',
-                    allFrames: true
-                }]);
-            } else if (!shouldRegister && scripts.length !== 0) {
-                await chrome.scripting.unregisterContentScripts({ ids: [CS_ID] });
-            }
-        } finally {
-            this.#isUpdatingClickChecker = false;
+        if (shouldRegister && scripts.length === 0) {
+            await chrome.scripting.registerContentScripts([{
+                id: CS_ID,
+                matches: ['<all_urls>'],
+                js: ['js/content/clickChecker.js'],
+                runAt: 'document_end',
+                allFrames: true
+            }]);
+        } else if (!shouldRegister && scripts.length !== 0) {
+            await chrome.scripting.unregisterContentScripts({ ids: [CS_ID] });
         }
     }
 }

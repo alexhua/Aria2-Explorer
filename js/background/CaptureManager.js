@@ -16,6 +16,9 @@ export class CaptureManager {
 
         // Bind captureDownload to preserve 'this' context
         this.captureDownload = this.captureDownload.bind(this);
+
+        // Register listener in Turn 0 so wake-up download events are never missed
+        chrome.downloads.onDeterminingFilename.addListener(this.captureDownload);
     }
 
     /**
@@ -64,6 +67,11 @@ export class CaptureManager {
      * Capture download listener (synchronous entry to conform to Chrome event dispatch)
      */
     captureDownload(downloadItem, suggest) {
+        if (!this.configService.isReady()) {
+            this.configService.init().then(() => this.captureDownload(downloadItem, suggest));
+            return;
+        }
+
         const config = this.configService.get();
 
         // Browser will auto-invoke this after sync return; omit to preserve last save dir and let cancel precede

@@ -30,14 +30,13 @@ class ContextMenu {
         }
 
         const id = createProperties.id;
+        this.menuIds.add(id);
 
         chrome.contextMenus.create(createProperties, () => {
             if (chrome.runtime.lastError) {
                 // Do nothing, maybe already existed.
                 // console.error(chrome.runtime.lastError.message);
             }
-            // Add the id anyway
-            this.menuIds.add(id);
             if (callback) callback();
         });
 

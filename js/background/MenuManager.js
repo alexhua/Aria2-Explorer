@@ -233,6 +233,10 @@ export class MenuManager {
      * @param {boolean} [force=false] - Force update even if hostname hasn't changed
      */
     updateOptionMenu(tab, force = false) {
+        if (!this.configService.isReady()) {
+            return;
+        }
+
         if (!tab?.active) {
             if (!tab) {
                 Logger.warn("Could not get active tab, update option menu failed.");
@@ -275,6 +279,10 @@ export class MenuManager {
      * Handle menu click
      */
     async handleMenuClick(info, tab) {
+        if (!this.configService.isReady()) {
+            await this.configService.init();
+        }
+
         switch (true) {
             case info.menuItemId === "MENU_OPEN_WEB_UI":
                 await this.uiManager.launchUI(tab);

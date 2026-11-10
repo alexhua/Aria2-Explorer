@@ -24,7 +24,7 @@ export class UIManager {
 
     constructor() {
         this.configService = ConfigService.getInstance();
-        this.#initWindowListeners();
+        this.#registerWindowListener();
         this.#restoreUIWindowState();
     }
 
@@ -75,6 +75,10 @@ export class UIManager {
     async handleWindowFocusChange(windowId) {
         this.setCurrentWindowId(windowId);
 
+        if (!this.configService.isReady()) {
+            await this.configService.init();
+        }
+
         const config = this.configService.get();
         if (config.webUIOpenStyle !== "window" || !config.windowBlurClose) {
             return;
@@ -116,6 +120,10 @@ export class UIManager {
      * @param {Object|string} info - Tab info, download item or notification ID
      */
     async launchUI(info) {
+        if (!this.configService.isReady()) {
+            await this.configService.init();
+        }
+
         const config = this.configService.get();
         const index = config.webUIOpenStyle === "popup" ? POPUP_UI_INDEX : DEFAULT_UI_INDEX;
         const indexUrl = chrome.runtime.getURL(index);
@@ -366,21 +374,21 @@ export class UIManager {
     }
 
     /**
-     * Initialize window listeners based on current config,
-     * then subscribe to webUIOpenStyle changes.
+     * Reconcile WebUI open style (Window listener, Popup & SidePanel)
      */
-    #initWindowListeners() {
-        if (this.configService.get('webUIOpenStyle') === 'window') {
+    async syncOpenStyle(style) {
+        if (style === "window") {
             this.#registerWindowListener();
+        } else {
+            this.#unregisterWindowListener();
         }
 
-        // Dynamically register/unregister on style change
-        this.configService.subscribe('webUIOpenStyle', (value) => {
-            if (value === 'window') {
-                this.#registerWindowListener();
-            } else {
-                this.#unregisterWindowListener();
-            }
+        const popupUrl = style === "popup"
+            ? chrome.runtime.getURL(POPUP_UI_INDEX)
+            : '';
+        await chrome.action.setPopup({ popup: popupUrl });
+        await chrome.sidePanel.setPanelBehavior({
+            openPanelOnActionClick: style === "sidePanel"
         });
     }
 

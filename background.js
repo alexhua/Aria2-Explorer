@@ -62,12 +62,7 @@ class Application {
         this.#setupInstallListener();
         eventHandler.registerAll();
 
-        // 5. Synchronously enable download capture if enabled in config snapshot
-        if (configService.get('integration')) {
-            captureManager.enable();
-        }
-
-        // 6. Setup reactive configuration listeners
+        // 5. Setup reactive configuration listeners
         this.#setupConfigListeners();
     }
 
@@ -77,23 +72,14 @@ class Application {
     async init() {
         if (this.initialized) return;
 
-        // Ensure configuration is fully hydrated from storage before UI and RPC initialization
-        await this.managers.configService.init();
+        // 1. Ensure configuration is fully hydrated from storage
+        const config = await this.managers.configService.init();
 
-        const config = this.managers.configService.get();
-
-        // Initialize remote Aria2 list
+        // 2. Reconcile baseline states in topological order
+        this.#syncCaptureState(config.integration);
         this.managers.monitorManager.initRemoteAria2List();
-
-        // Initialize UI states (popup, sidepanel, context menus)
-        await this.#setupInitialUIState();
-
-        // Enable monitoring if configured
-        if (config.monitorAria2) {
-            this.managers.monitorManager.enable();
-        }
-
-        // Initialize dynamic click checker content script
+        this.#syncMonitorState(config.monitorAria2);
+        await this.#setupInitialUIState(config);
         await this.managers.eventHandler.initClickChecker();
 
         this.initialized = true;
@@ -122,24 +108,15 @@ class Application {
         const configService = this.managers.configService;
 
         // Listen for integration (download capture) changes
-        configService.subscribe('integration', async (value) => {
+        configService.subscribe('integration', (value) => {
             Logger.log('[App] Integration changed to:', value);
-            if (value) {
-                this.managers.captureManager.enable();
-            } else {
-                this.managers.captureManager.disable();
-            }
-            await this.managers.eventHandler.initClickChecker();
+            this.#syncCaptureState(value);
         });
 
         // Listen for monitorAria2 changes
         configService.subscribe('monitorAria2', (value) => {
             Logger.log('[App] MonitorAria2 changed to:', value);
-            if (value) {
-                this.managers.monitorManager.enable();
-            } else {
-                this.managers.monitorManager.disable();
-            }
+            this.#syncMonitorState(value);
         });
 
         // Listen for allowNotification changes
@@ -151,14 +128,7 @@ class Application {
         // Listen for webUIOpenStyle changes
         configService.subscribe('webUIOpenStyle', async (value) => {
             Logger.log('[App] WebUIOpenStyle changed to:', value);
-            const popupUrl = value === "popup"
-                ? chrome.runtime.getURL('ui/ariang/popup.html')
-                : '';
-            await chrome.action.setPopup({ popup: popupUrl });
-
-            await chrome.sidePanel.setPanelBehavior({
-                openPanelOnActionClick: value === "sidePanel"
-            });
+            await this.managers.uiManager.syncOpenStyle(value);
         });
 
         // Listen for iconOffStyle changes
@@ -169,16 +139,12 @@ class Application {
             }
         });
 
-        // Listen for captureMagnet changes
-        configService.subscribe('captureMagnet', async (value) => {
-            Logger.log('[App] CaptureMagnet changed to:', value);
-            await this.managers.eventHandler.initClickChecker();
-        });
-
-        // Listen for checkClick changes
-        configService.subscribe('checkClick', async (value) => {
-            Logger.log('[App] CheckClick changed to:', value);
-            await this.managers.eventHandler.initClickChecker();
+        // Listen for click checker related config changes
+        configService.subscribe(async (changes) => {
+            if ('integration' in changes || 'captureMagnet' in changes || 'checkClick' in changes) {
+                Logger.log('[App] ClickChecker config changed');
+                await this.managers.eventHandler.initClickChecker();
+            }
         });
 
         // Listen for RPC list changes to refresh monitor (Aria2 connection pool).
@@ -190,23 +156,41 @@ class Application {
     }
 
     /**
+     * Reconcile download capture state
+     */
+    #syncCaptureState(integration) {
+        if (integration) {
+            this.managers.captureManager.enable();
+        } else {
+            this.managers.captureManager.disable();
+        }
+    }
+
+    /**
+     * Reconcile Aria2 monitor state
+     */
+    #syncMonitorState(monitorAria2) {
+        if (monitorAria2) {
+            this.managers.monitorManager.enable();
+        } else {
+            this.managers.monitorManager.disable();
+        }
+    }
+
+    /**
      * Setup initial UI state
      */
-    async #setupInitialUIState() {
-        const config = this.managers.configService.get();
+    async #setupInitialUIState(config) {
+        // Sync active tab context before building menus
+        const [activeTab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+        if (activeTab) {
+            const url = activeTab.url || "about:blank";
+            this.managers.uiManager.setCurrentTabId(activeTab.id);
+            this.managers.captureManager.setCurrentTabUrl(url);
+            this.managers.menuManager.setCurrentTabUrl(url);
+        }
 
-        // Setup popup style
-        const popupUrl = config.webUIOpenStyle === "popup"
-            ? chrome.runtime.getURL('ui/ariang/popup.html')
-            : '';
-        await chrome.action.setPopup({ popup: popupUrl });
-
-        // Set side panel behavior
-        await chrome.sidePanel.setPanelBehavior({
-            openPanelOnActionClick: config.webUIOpenStyle === "sidePanel"
-        });
-
-        // Create menus
+        await this.managers.uiManager.syncOpenStyle(config.webUIOpenStyle);
         await this.managers.menuManager.createAllMenus();
     }
 }

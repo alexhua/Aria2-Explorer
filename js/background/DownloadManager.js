@@ -26,6 +26,10 @@ export class DownloadManager {
             return false;
         }
 
+        if (!this.configService.isReady()) {
+            await this.configService.init();
+        }
+
         downloadItem.multiTask = downloadItem.multiTask ?? downloadItem.url.includes('\n');
 
         if (downloadItem.type === "DOWNLOAD_VIA_BROWSER") {
