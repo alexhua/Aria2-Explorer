@@ -186,6 +186,7 @@ class Application {
         if (activeTab) {
             const url = activeTab.url || "about:blank";
             this.managers.uiManager.setCurrentTabId(activeTab.id);
+            this.managers.uiManager.setCurrentWindowId(activeTab.windowId);
             this.managers.captureManager.setCurrentTabUrl(url);
             this.managers.menuManager.setCurrentTabUrl(url);
         }

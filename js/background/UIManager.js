@@ -24,7 +24,6 @@ export class UIManager {
 
     constructor() {
         this.configService = ConfigService.getInstance();
-        this.#registerWindowListener();
         this.#restoreUIWindowState();
     }
 

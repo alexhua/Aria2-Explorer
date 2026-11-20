@@ -26,14 +26,14 @@ export class DownloadManager {
             return false;
         }
 
-        if (!this.configService.isReady()) {
-            await this.configService.init();
-        }
-
         downloadItem.multiTask = downloadItem.multiTask ?? downloadItem.url.includes('\n');
 
         if (downloadItem.type === "DOWNLOAD_VIA_BROWSER") {
             return await this.#downloadViaBrowser(downloadItem);
+        }
+
+        if (!this.configService.isReady()) {
+            await this.configService.init();
         }
 
         rpcItem = rpcItem || this.getRpcServer(downloadItem.url + downloadItem.filename);

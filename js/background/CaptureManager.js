@@ -12,7 +12,7 @@ export class CaptureManager {
         this.configService = ConfigService.getInstance();
         this.downloadManager = downloadManager;
         this.altKeyPressedAt = 0;
-        this.currentTabUrl = "about:blank";
+        this.currentTabUrl = null;
 
         // Bind captureDownload to preserve 'this' context
         this.captureDownload = this.captureDownload.bind(this);
@@ -60,22 +60,55 @@ export class CaptureManager {
      * Set current tab URL
      */
     setCurrentTabUrl(url) {
-        this.currentTabUrl = url;
+        this.currentTabUrl = url || "about:blank";
     }
 
     /**
      * Capture download listener (synchronous entry to conform to Chrome event dispatch)
      */
     captureDownload(downloadItem, suggest) {
-        if (!this.configService.isReady()) {
-            this.configService.init().then(() => this.captureDownload(downloadItem, suggest));
-            return;
+        if (!this.configService.isReady() || this.currentTabUrl === null) {
+            this.#handleColdStartCapture(downloadItem, suggest);
+            return true;
         }
 
-        const config = this.configService.get();
+        // Browser will auto-invoke suggest() after sync return; omit to preserve last save dir and let cancel precede
+        this.#processCapture(downloadItem);
+    }
 
-        // Browser will auto-invoke this after sync return; omit to preserve last save dir and let cancel precede
-        // suggest();
+    /**
+     * Handle cold-start download capture while keeping filename determination open
+     */
+    async #handleColdStartCapture(downloadItem, suggest) {
+        try {
+            await Promise.all([
+                this.configService.init(),
+                this.currentTabUrl === null && chrome.tabs.query({ active: true, lastFocusedWindow: true })
+                    .then(([tab]) => {
+                        if (this.currentTabUrl === null) {
+                            this.setCurrentTabUrl(tab?.url);
+                        }
+                    })
+                    .catch(() => {
+                        if (this.currentTabUrl === null) {
+                            this.setCurrentTabUrl(null);
+                        }
+                    })
+            ]);
+            // Trigger cancel() synchronously inside #processCapture before releasing suggest()
+            this.#processCapture(downloadItem);
+        } catch {
+            // Fall back to browser download on hydration or evaluation error
+        } finally {
+            suggest();
+        }
+    }
+
+    /**
+     * Evaluate rules and intercept download if needed
+     */
+    #processCapture(downloadItem) {
+        const config = this.configService.get();
 
         // Use finalUrl if available before rule evaluation
         if (downloadItem.finalUrl && downloadItem.finalUrl !== "about:blank") {
@@ -180,7 +213,7 @@ export class CaptureManager {
             return false;
         }
 
-        const currentTabUrl = new URL(this.currentTabUrl);
+        const currentTabUrl = new URL(this.currentTabUrl || "about:blank");
         const url = new URL(downloadItem.referrer || downloadItem.url);
 
         // Check whitelist

@@ -180,6 +180,10 @@ export class ConfigService {
      */
     async reset() {
         try {
+            if (!this.initialized) {
+                await this.init();
+            }
+
             // Update memory immediately
             this.config = { ...DefaultConfigs };
 
