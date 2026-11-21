@@ -1,36 +1,36 @@
 /**
  * ConfigService - Unified configuration management service
  * Singleton pattern with event-driven architecture
- * 
- * Features:
- * - Single source of truth for all configuration
- * - Automatic synchronization across contexts
- * - Event-driven updates
- * - Configuration validation
- * - Type safety
  */
 
 import Logger from "../logger.js";
 import DefaultConfigs from "../config.js";
 
+// Custom value constraints beyond DefaultConfigs type checks
+const VALUE_VALIDATORS = {
+    fileSize: (v) => Number.isFinite(v) && v >= 0 && v <= 10000,
+    colorModeId: (v) => Number.isInteger(v) && v >= 0 && v <= 2,
+    webUIOpenStyle: (v) => ['tab', 'window', 'popup', 'sidePanel'].includes(v),
+    iconOffStyle: (v) => ['Grey', 'Dark', 'Dusk'].includes(v),
+    rpcList: (v) => Array.isArray(v) && v.every(rpc => rpc && typeof rpc === 'object' && rpc.url && rpc.name)
+};
+
 export class ConfigService {
     static #instance = null;
+    #pendingChanges = null;
+    #hadBootChanges = false;
 
     constructor() {
-        // Enforce singleton
         if (ConfigService.#instance) {
             return ConfigService.#instance;
         }
 
-        this.config = { ...DefaultConfigs };
+        this.config = structuredClone(DefaultConfigs);
         this.listeners = new Map(); // key -> Set<listener>
         this.globalListeners = new Set();
         this.initialized = false;
 
-        // Setup storage listener
         this.#setupStorageListener();
-
-        // Self-hydrate from storage in the background without blocking callers
         this.readyPromise = this.#hydrate();
 
         ConfigService.#instance = this;
@@ -50,17 +50,28 @@ export class ConfigService {
      * Internal hydration from storage
      */
     async #hydrate() {
-        if (this.initialized) {
-            return this.config;
-        }
-
         try {
-            const data = await chrome.storage.local.get();
-            this.config = { ...DefaultConfigs, ...data };
+            const data = await chrome.storage.local.get(Object.keys(DefaultConfigs));
+            this.config = { ...structuredClone(DefaultConfigs), ...data };
+
+            // Merge any storage changes that arrived while hydration was in flight
+            const pending = this.#pendingChanges;
+            this.#pendingChanges = null;
+
+            if (pending) {
+                for (const [key, newValue] of Object.entries(pending)) {
+                    if (!(key in DefaultConfigs)) continue;
+                    this.#hadBootChanges = true;
+                    this.config[key] = newValue === undefined
+                        ? structuredClone(DefaultConfigs[key])
+                        : newValue;
+                }
+            }
+
             this.initialized = true;
             Logger.log('[ConfigService] Hydrated config from storage:', this.config);
 
-            return this.config;
+            return { ...this.config };
         } catch (error) {
             Logger.error('[ConfigService] Hydration error:', error);
             throw error;
@@ -69,9 +80,8 @@ export class ConfigService {
 
     /**
      * Wait for configuration to be fully initialized from storage
-     * Backward-compatible with existing callers like options.js
      */
-    async init() {
+    init() {
         return this.readyPromise;
     }
 
@@ -84,27 +94,31 @@ export class ConfigService {
     }
 
     /**
+     * Check whether storage changes arrived before initial hydration finished
+     * @returns {boolean}
+     */
+    hadBootChanges() {
+        return this.#hadBootChanges;
+    }
+
+    /**
      * Get configuration value(s)
      * @param {string} [key] - Optional key to get specific value
-     * @returns {any} Configuration value or entire config object
+     * @returns {any} Configuration value or shallow copy of entire config object
      */
     get(key) {
         if (key !== undefined) {
             return this.config[key];
         }
-        // Return a shallow copy to prevent replacing the entire config object
-        // but allow modification of nested objects/arrays for performance
         return { ...this.config };
     }
 
     /**
      * Set configuration value(s)
-     * This is the ONLY method that should modify configuration
      * @param {Object} updates - Configuration updates
-     * @param {Object} options - Optional settings
      * @returns {Promise<boolean>} Success status
      */
-    async set(updates, options = {}) {
+    async set(updates) {
         if (!updates || typeof updates !== 'object') {
             Logger.error('[ConfigService] Invalid updates:', updates);
             return false;
@@ -115,9 +129,7 @@ export class ConfigService {
                 await this.init();
             }
 
-            // Validate updates
             const validated = this.#validate(updates);
-
             if (Object.keys(validated).length === 0) {
                 Logger.warn('[ConfigService] No valid updates to apply');
                 return false;
@@ -126,7 +138,7 @@ export class ConfigService {
             // Update memory immediately for synchronous access
             Object.assign(this.config, validated);
 
-            // Save to storage (this will trigger storage.onChanged listener which handles notifications)
+            // Persist to storage (triggers storage.onChanged for all contexts)
             await chrome.storage.local.set(validated);
 
             Logger.log('[ConfigService] Config updated:', validated);
@@ -144,7 +156,6 @@ export class ConfigService {
      * @returns {Function} Unsubscribe function
      */
     subscribe(keyOrListener, listener) {
-        // subscribe(listener) - global listener
         if (typeof keyOrListener === 'function') {
             this.globalListeners.add(keyOrListener);
             return () => {
@@ -152,7 +163,6 @@ export class ConfigService {
             };
         }
 
-        // subscribe(key, listener) - key-specific listener
         if (typeof keyOrListener === 'string' && typeof listener === 'function') {
             const key = keyOrListener;
             if (!this.listeners.has(key)) {
@@ -184,12 +194,9 @@ export class ConfigService {
                 await this.init();
             }
 
-            // Update memory immediately
-            this.config = { ...DefaultConfigs };
-
-            // Clear all and set defaults
-            await chrome.storage.local.clear();
-            await chrome.storage.local.set(DefaultConfigs);
+            const defaults = structuredClone(DefaultConfigs);
+            this.config = defaults;
+            await chrome.storage.local.set(defaults);
 
             Logger.log('[ConfigService] Config reset to defaults');
             return true;
@@ -204,75 +211,43 @@ export class ConfigService {
      */
     export() {
         const exportData = {};
-
-        // Copy all non-function properties
         for (const key in this.config) {
             if (typeof this.config[key] !== 'function') {
                 exportData[key] = this.config[key];
             }
         }
-
         return JSON.stringify(exportData, null, 2);
     }
 
     /**
-     * Import configuration from JSON string or object
-     */
-    async import(data) {
-        try {
-            const parsed = typeof data === 'string' ? JSON.parse(data) : data;
-
-            if (!parsed || typeof parsed !== 'object') {
-                throw new Error('Invalid import data');
-            }
-
-            // Handle AriaNG options (similar to downloadConfig)
-            // Note: localStorage is only available in HTML pages (options.html), not in service worker
-            if ('ariaNgOptions' in parsed && typeof localStorage !== 'undefined') {
-                try {
-                    const ariaNgOptionsValue = typeof parsed.ariaNgOptions === 'string'
-                        ? parsed.ariaNgOptions
-                        : JSON.stringify(parsed.ariaNgOptions);
-                    localStorage.setItem('AriaNg.Options', ariaNgOptionsValue);
-                    Logger.log('[ConfigService] AriaNG options imported to localStorage');
-                } catch (error) {
-                    Logger.warn('[ConfigService] Failed to import AriaNG options:', error);
-                }
-            } else if ('ariaNgOptions' in parsed) {
-                Logger.warn('[ConfigService] localStorage not available (service worker context), skipping AriaNG options');
-            }
-
-            delete parsed.ariaNgOptions;
-
-            await this.set(parsed);
-            Logger.log('[ConfigService] Config imported successfully');
-            return true;
-        } catch (error) {
-            Logger.error('[ConfigService] Import error:', error);
-            return false;
-        }
-    }
-
-    /**
      * Setup storage change listener
-     * Handles changes from other contexts (e.g., options page -> background)
      */
     #setupStorageListener() {
         chrome.storage.onChanged.addListener((changes, area) => {
             if (area !== 'local') return;
 
+            // Buffer changes arriving before initial hydration completes
+            if (!this.initialized) {
+                this.#pendingChanges = this.#pendingChanges || {};
+                for (const [key, { newValue }] of Object.entries(changes)) {
+                    this.#pendingChanges[key] = newValue;
+                }
+                return;
+            }
+
             const updates = {};
             const oldValues = {};
 
             for (const [key, { newValue, oldValue }] of Object.entries(changes)) {
-                // Skip removed keys (newValue is undefined)
+                if (!(key in DefaultConfigs)) continue;
+
                 if (newValue === undefined) {
-                    delete this.config[key];
+                    this.config[key] = structuredClone(DefaultConfigs[key]);
+                    updates[key] = this.config[key];
+                    oldValues[key] = oldValue;
                     continue;
                 }
 
-                // Update memory (for external changes, this is the only update)
-                // For local changes, this is redundant but harmless
                 this.config[key] = newValue;
                 updates[key] = newValue;
                 oldValues[key] = oldValue;
@@ -282,33 +257,31 @@ export class ConfigService {
                 return;
             }
 
-            // Notify all listeners for storage updates (external changes and local persistence)
             this.#notifyListeners(updates, oldValues);
-
             Logger.log('[ConfigService] Storage changed, notifying listeners:', updates);
         });
     }
 
     /**
-     * Notify all relevant listeners
+     * Notify all relevant listeners (handles both sync and async errors)
      */
     #notifyListeners(changes, oldValues = {}) {
-        // Notify global listeners
         for (const listener of this.globalListeners) {
             try {
-                listener(changes, this.config, oldValues);
+                Promise.resolve(listener(changes, this.config, oldValues))
+                    .catch(error => Logger.error('[ConfigService] Global listener error:', error));
             } catch (error) {
                 Logger.error('[ConfigService] Global listener error:', error);
             }
         }
 
-        // Notify key-specific listeners
         for (const [key, value] of Object.entries(changes)) {
             const keyListeners = this.listeners.get(key);
             if (keyListeners) {
                 for (const listener of keyListeners) {
                     try {
-                        listener(value, key, this.config, oldValues[key]);
+                        Promise.resolve(listener(value, key, this.config, oldValues[key]))
+                            .catch(error => Logger.error(`[ConfigService] Listener error for key "${key}":`, error));
                     } catch (error) {
                         Logger.error(`[ConfigService] Listener error for key "${key}":`, error);
                     }
@@ -318,27 +291,30 @@ export class ConfigService {
     }
 
     /**
-     * Validate configuration updates
+     * Validate and normalize configuration updates against DefaultConfigs and custom rules
      */
     #validate(updates) {
         const validated = {};
 
-        for (const [key, value] of Object.entries(updates)) {
-            // Skip if not in default config (unknown key)
+        for (const [key, rawValue] of Object.entries(updates)) {
             if (!(key in DefaultConfigs)) {
                 Logger.warn(`[ConfigService] Unknown config key: ${key}`);
                 continue;
             }
 
-            // Type validation
+            // Coerce numeric strings (e.g. from legacy exported JSON or HTML inputs)
+            const value = (typeof DefaultConfigs[key] === 'number' && typeof rawValue === 'string' && rawValue.trim() !== '')
+                ? Number(rawValue)
+                : rawValue;
+
             if (!this.#isValidType(key, value)) {
-                Logger.warn(`[ConfigService] Invalid type for ${key}:`, value);
+                Logger.warn(`[ConfigService] Invalid type for ${key}:`, rawValue);
                 continue;
             }
 
-            // Custom validation
-            if (!this.#isValidValue(key, value)) {
-                Logger.warn(`[ConfigService] Invalid value for ${key}:`, value);
+            const validator = VALUE_VALIDATORS[key];
+            if (validator && !validator(value)) {
+                Logger.warn(`[ConfigService] Invalid value for ${key}:`, rawValue);
                 continue;
             }
 
@@ -349,89 +325,20 @@ export class ConfigService {
     }
 
     /**
-     * Check if value type matches expected type
+     * Check if value type matches DefaultConfigs
      */
     #isValidType(key, value) {
-        // Allow null to pass for any key (null is a valid "clear" value)
-        if (value === null) return true;
-
         const expected = DefaultConfigs[key];
+        // Only keys whose default is null (e.g. uiWindowBounds) accept null or plain object
+        if (expected === null) {
+            return value === null || (typeof value === 'object' && !Array.isArray(value));
+        }
+        if (value === null) return false;
+
         const expectedType = Array.isArray(expected) ? 'array' : typeof expected;
         const actualType = Array.isArray(value) ? 'array' : typeof value;
-
-        // Allow string for number type (will be converted later)
-        if (expectedType === 'number' && actualType === 'string') {
-            return true;
-        }
-
         return expectedType === actualType;
-    }
-
-    /**
-     * Custom validation rules for specific keys
-     */
-    #isValidValue(key, value) {
-        const schema = ConfigService.getSchema();
-        const rule = schema[key];
-
-        if (!rule) return true;
-
-        // Validate Number (min/max) with type coercion
-        if (rule.type === 'number') {
-            const numValue = Number(value);
-            // Check if conversion is valid (not NaN)
-            if (isNaN(numValue)) return false;
-            if (rule.min !== undefined && numValue < rule.min) return false;
-            if (rule.max !== undefined && numValue > rule.max) return false;
-        }
-
-        // Validate Enum
-        if (rule.enum && !rule.enum.includes(value)) {
-            return false;
-        }
-
-        // Special validation for rpcList structure
-        if (key === 'rpcList') {
-            return Array.isArray(value) && value.every(rpc =>
-                rpc && typeof rpc === 'object' && rpc.url && rpc.name
-            );
-        }
-
-        return true;
-    }
-
-    /**
-     * Get configuration schema (for documentation/validation)
-     */
-    static getSchema() {
-        return {
-            integration: { type: 'boolean', description: 'Enable download capture' },
-            monitorAria2: { type: 'boolean', description: 'Enable Aria2 monitoring' },
-            contextMenus: { type: 'boolean', description: 'Show context menus' },
-            askBeforeExport: { type: 'boolean', description: 'Ask before exporting' },
-            exportAll: { type: 'boolean', description: 'Enable export all links' },
-            checkClick: { type: 'boolean', description: 'Check Alt+Click' },
-            allowNotification: { type: 'boolean', description: 'Allow notifications' },
-            keepSilent: { type: 'boolean', description: 'Keep silent mode' },
-            keepAwake: { type: 'boolean', description: 'Keep system awake' },
-            monitorAll: { type: 'boolean', description: 'Monitor all RPC servers' },
-            captureMagnet: { type: 'boolean', description: 'Capture magnet links' },
-            allowExternalRequest: { type: 'boolean', description: 'Allow external requests' },
-            remindCaptureTip: { type: 'boolean', description: 'Show capture reminder' },
-            badgeText: { type: 'boolean', description: 'Show badge text' },
-            fileSize: { type: 'number', min: 0, max: 10000, description: 'Minimum file size (MB)' },
-            colorModeId: { type: 'number', min: 0, max: 2, description: 'Color mode (0=light, 1=dark, 2=system)' },
-            webUIOpenStyle: { type: 'string', enum: ['tab', 'window', 'popup', 'sidePanel'], description: 'WebUI open style' },
-            uiWindowBounds: { type: 'object', description: 'Persisted popup window geometry (left/top/width/height), null if unset' },
-            iconOffStyle: { type: 'string', enum: ['Grey', 'Dark', 'Dusk'], description: 'Icon off style' },
-            rpcList: { type: 'array', description: 'RPC server list' },
-            allowedSites: { type: 'array', description: 'Allowed sites whitelist' },
-            blockedSites: { type: 'array', description: 'Blocked sites blacklist' },
-            allowedExts: { type: 'array', description: 'Allowed file extensions' },
-            blockedExts: { type: 'array', description: 'Blocked file extensions' }
-        };
     }
 }
 
-// Export singleton instance for convenience
 export const configService = ConfigService.getInstance();

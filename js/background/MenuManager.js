@@ -1,242 +1,346 @@
 /**
- * MenuManager - Handles context menu logic
+ * MenuManager - Manages context menus via a permanent static skeleton,
+ * parent-cascaded dynamic subtrees, and probe-based self-healing.
  */
 import exportAllLinks from "../content/exportAll.js";
 import Logger from "../logger.js";
 import Utils from "../utils.js";
 import { ConfigService } from "../services/ConfigService.js";
 
+const LEGACY_MENU_IDS = ["MENU_START_ARIA2", "MENU_OPEN_WEB_UI"];
+
 export class MenuManager {
-    constructor(contextMenus, downloadManager, uiManager, monitorManager) {
+    #task = Promise.resolve();
+
+    constructor(tabContext, downloadManager, uiManager) {
         this.configService = ConfigService.getInstance();
-        this.contextMenus = contextMenus;
+        this.tabContext = tabContext;
         this.downloadManager = downloadManager;
         this.uiManager = uiManager;
-        this.monitorManager = monitorManager;
-        this.currentTabUrl = "about:blank";
         this.lastHostname = "";
-
-        // Setup reactive subscriptions to configuration changes
-        this.#setupConfigSubscriptions();
     }
 
     /**
-     * Setup subscriptions to automatically update menus when config changes
+     * Serialize structural menu operations to avoid concurrent interleaving
      */
-    #setupConfigSubscriptions() {
-        // 1. Reactive checkbox updates
-        this.configService.subscribe('integration', (value) => {
-            this.contextMenus.update("MENU_CAPTURE_DOWNLOAD", { checked: Boolean(value) })
-                .catch(error => Logger.warn("Menu item MENU_CAPTURE_DOWNLOAD not found:", error));
+    #enqueue(fn) {
+        const run = this.#task.then(fn);
+        this.#task = run.catch(() => { });
+        return run;
+    }
+
+    /**
+     * Remove deprecated menu IDs from previous extension versions without calling global removeAll()
+     * (global removeAll() in Chrome also wipes active incognito menus in split mode)
+     */
+    cleanLegacyMenus() {
+        return this.#enqueue(async () => {
+            await Promise.all(LEGACY_MENU_IDS.map(id => this.#removeSilent(id)));
         });
+    }
 
-        this.configService.subscribe('monitorAria2', (value) => {
-            this.contextMenus.update("MENU_MONITOR_ARIA2", { checked: Boolean(value) })
-                .catch(error => Logger.warn("Menu item MENU_MONITOR_ARIA2 not found:", error));
-        });
-
-        // 2. Reactive menu tree rebuild on structural config changes
-        this.configService.subscribe((changes) => {
-            const needRebuildMenu = 'rpcList' in changes ||
-                'contextMenus' in changes ||
-                'askBeforeExport' in changes ||
-                'exportAll' in changes;
-
-            if (needRebuildMenu) {
-                Logger.log('[MenuManager] Rebuilding menus due to config changes');
-                this.createAllMenus().catch(error => Logger.error('[MenuManager] Failed to rebuild menus:', error));
+    /**
+     * Verify menus exist via a callback-based static probe (works across all Chrome versions);
+     * rebuild only if absent (e.g. incognito window launch, install/update, or extension re-enable).
+     * @returns {Promise<boolean>} true if menus were freshly created
+     */
+    ensureMenus() {
+        return this.#enqueue(async () => {
+            const config = this.configService.get();
+            try {
+                await this.#updateMenu("MENU_CAPTURE_DOWNLOAD", {
+                    checked: Boolean(config.integration)
+                });
+                this.#syncWebsiteFilterTitles(this.tabContext.asTab(), true);
+                return false;
+            } catch {
+                await this.#createAllMenus();
+                return true;
             }
         });
     }
 
     /**
-     * Set current tab URL
+     * Reconcile static action menu properties in place and sync dynamic subtrees/export menus.
+     * Falls back to full creation if static items are missing.
      */
-    setCurrentTabUrl(url) {
-        this.currentTabUrl = url;
+    syncMenus() {
+        return this.#enqueue(async () => {
+            const config = this.configService.get();
+            try {
+                await Promise.all([
+                    this.#updateMenu("MENU_CAPTURE_DOWNLOAD", { checked: Boolean(config.integration) }),
+                    this.#updateMenu("MENU_MONITOR_ARIA2", { checked: Boolean(config.monitorAria2) }),
+                    this.#updateMenu("MENU_LAUNCH_ARIA2", { title: this.#getLaunchMenuTitle(config) })
+                ]);
+            } catch {
+                await this.#createAllMenus();
+                return;
+            }
+
+            await this.#syncRpcListMenu(config);
+            await this.#syncExportAllMenu(config);
+            await this.#syncExportMenus(config);
+            this.#syncWebsiteFilterTitles(this.tabContext.asTab(), true);
+        });
     }
 
     /**
-     * Create all menus
+     * Sync page "Export all links" menu item based on exportAll config
      */
-    async createAllMenus() {
-        await this.contextMenus.removeAll();
-        this.#createOptionMenu();
-        this.#createContextMenu();
-        this.updateOptionMenu({ url: this.currentTabUrl, active: true }, true);
+    syncExportAll() {
+        return this.#enqueue(() => this.#syncExportAllMenu(this.configService.get()));
     }
 
     /**
-     * Create option menu
+     * Update a checkbox menu item's checked state
      */
-    #createOptionMenu() {
+    updateChecked(menuId, checked) {
+        return this.#updateMenu(menuId, { checked: Boolean(checked) })
+            .catch(error => Logger.warn(`Menu item ${menuId} not found:`, error));
+    }
+
+    /**
+     * Update website filter menu titles based on active tab
+     * @param {Object} tab - Active tab object
+     * @param {boolean} [force=false] - Force update even if hostname hasn't changed
+     */
+    updateOptionMenu(tab, force = false) {
+        this.#syncWebsiteFilterTitles(tab, force);
+    }
+
+    /**
+     * Create full static action skeleton and dynamic menus idempotently
+     */
+    async #createAllMenus() {
         const config = this.configService.get();
+        const hostname = this.#getHostname(this.tabContext.url);
+        this.lastHostname = hostname;
+        const { allowTitle, blockTitle } = this.#getWebsiteFilterTitles(config, hostname);
 
-        // Download capture
-        this.contextMenus.create({
-            type: "checkbox",
-            checked: config.integration,
-            id: "MENU_CAPTURE_DOWNLOAD",
-            title: '📥 ' + chrome.i18n.getMessage("downloadCaptureStr"),
-            contexts: ["action"]
-        });
-
-        // Monitor Aria2
-        this.contextMenus.create({
-            type: "checkbox",
-            checked: config.monitorAria2,
-            id: "MENU_MONITOR_ARIA2",
-            title: '🩺 ' + chrome.i18n.getMessage("monitorAria2Str"),
-            contexts: ["action"]
-        });
-
-        // Separator
-        this.contextMenus.create({
-            type: "separator",
-            id: "MENU_SEPARATOR",
-            contexts: ["action"]
-        });
-
-        // Start Aria2 or open WebUI
-        const remoteAria2List = this.monitorManager.getRemoteAria2List();
-        if (Utils.getPlatform() === "Windows" && remoteAria2List[0]?.isLocalhost) {
-            this.contextMenus.create({
-                type: "normal",
-                id: "MENU_START_ARIA2",
-                title: '⚡️ ' + chrome.i18n.getMessage("startAria2Str"),
+        const staticItems = [
+            {
+                type: "checkbox",
+                checked: Boolean(config.integration),
+                id: "MENU_CAPTURE_DOWNLOAD",
+                title: '📥 ' + chrome.i18n.getMessage("downloadCaptureStr"),
                 contexts: ["action"]
-            });
-        } else {
-            this.contextMenus.create({
-                type: "normal",
-                id: "MENU_OPEN_WEB_UI",
-                title: '🪟 ' + chrome.i18n.getMessage("openWebUIStr"),
+            },
+            {
+                type: "checkbox",
+                checked: Boolean(config.monitorAria2),
+                id: "MENU_MONITOR_ARIA2",
+                title: '🩺 ' + chrome.i18n.getMessage("monitorAria2Str"),
                 contexts: ["action"]
-            });
+            },
+            {
+                type: "separator",
+                id: "MENU_SEPARATOR",
+                contexts: ["action"]
+            },
+            {
+                type: "normal",
+                id: "MENU_LAUNCH_ARIA2",
+                title: this.#getLaunchMenuTitle(config),
+                contexts: ["action"]
+            },
+            {
+                type: "normal",
+                id: "MENU_WEBSITE_FILTER",
+                title: '🔛 ' + chrome.i18n.getMessage("websiteFilterStr"),
+                contexts: ["action"]
+            },
+            {
+                type: "normal",
+                id: "MENU_UPDATE_ALLOW_SITE",
+                parentId: "MENU_WEBSITE_FILTER",
+                title: allowTitle,
+                contexts: ["action"]
+            },
+            {
+                type: "normal",
+                id: "MENU_UPDATE_BLOCK_SITE",
+                parentId: "MENU_WEBSITE_FILTER",
+                title: blockTitle,
+                contexts: ["action"]
+            }
+        ];
+
+        for (const props of staticItems) {
+            await this.#createOrUpdate(props);
         }
 
-        // Website filter
-        this.#createWebsiteFilterMenu();
-
-        // RPC options
-        this.#createRpcOptionsMenu();
+        await this.#syncRpcListMenu(config);
+        await this.#syncExportAllMenu(config);
+        await this.#syncExportMenus(config);
     }
 
     /**
-     * Create website filter menu
+     * Rebuild the trailing RPC selector submenu via parent-cascaded removal
      */
-    #createWebsiteFilterMenu() {
-        this.contextMenus.create({
-            type: "normal",
-            id: "MENU_WEBSITE_FILTER",
-            title: '🔛 ' + chrome.i18n.getMessage("websiteFilterStr"),
-            contexts: ["action"]
-        });
+    async #syncRpcListMenu(config) {
+        await this.#removeSilent("MENU_RPC_LIST");
 
-        this.contextMenus.create({
-            type: "normal",
-            id: "MENU_UPDATE_ALLOW_SITE",
-            parentId: "MENU_WEBSITE_FILTER",
-            title: '✅ ' + chrome.i18n.getMessage("addToWhiteListStr"),
-            contexts: ["action"]
-        });
-
-        this.contextMenus.create({
-            type: "normal",
-            id: "MENU_UPDATE_BLOCK_SITE",
-            parentId: "MENU_WEBSITE_FILTER",
-            title: '🚫 ' + chrome.i18n.getMessage("addToBlackListStr"),
-            contexts: ["action"]
-        });
-    }
-
-    /**
-     * Create RPC options menu
-     */
-    #createRpcOptionsMenu() {
-        const config = this.configService.get();
-        const rpcOptionsList = [];
-
-        for (const i in config.rpcList) {
-            if (!config.rpcList[i].pattern || config.rpcList[i].pattern === '*') {
-                rpcOptionsList.push({ id: i, name: config.rpcList[i].name });
+        const rpcOptions = [];
+        for (let i = 0; i < config.rpcList.length; i++) {
+            const rpc = config.rpcList[i];
+            if (!rpc.pattern || rpc.pattern === '*') {
+                rpcOptions.push({ id: i, name: rpc.name, checked: rpc.pattern === '*' });
             }
         }
+        if (rpcOptions.length === 0) return;
 
-        if (rpcOptionsList.length < 1) return;
-
-        this.contextMenus.create({
+        await this.#createOrUpdate({
             type: "normal",
             id: "MENU_RPC_LIST",
             title: '🔘 ' + chrome.i18n.getMessage("selectDefaultRpcStr"),
             contexts: ["action"]
         });
 
-        for (const menuItem of rpcOptionsList) {
-            const checked = config.rpcList[menuItem.id].pattern === '*';
-            this.contextMenus.create({
+        for (const item of rpcOptions) {
+            await this.#createOrUpdate({
                 type: "radio",
-                checked: checked,
-                id: "MENU_RPC_LIST-" + menuItem.id,
+                checked: item.checked,
+                id: "MENU_RPC_LIST-" + item.id,
                 parentId: "MENU_RPC_LIST",
-                title: menuItem.name,
+                title: item.name,
                 contexts: ["action"]
             });
         }
     }
 
     /**
-     * Create context menu
+     * Create or remove the page "Export all links" item
      */
-    #createContextMenu() {
-        const config = this.configService.get();
-        const strExport = chrome.i18n.getMessage("contextmenuTitle");
-        const strExportAllDes = chrome.i18n.getMessage("exportAllDes");
-
-        if (config.exportAll) {
-            this.contextMenus.create({
-                id: "MENU_EXPORT_ALL",
-                title: strExportAllDes,
-                contexts: ['page']
-            });
+    async #syncExportAllMenu(config) {
+        if (!config.exportAll) {
+            await this.#removeSilent("MENU_EXPORT_ALL");
+            return;
         }
+        await this.#createOrUpdate({
+            id: "MENU_EXPORT_ALL",
+            title: chrome.i18n.getMessage("exportAllDes"),
+            contexts: ['page']
+        });
+    }
+
+    /**
+     * Rebuild link/selection export menu with a single mutually-exclusive top-level item:
+     * flat MENU_EXPORT_TO for single target, or active 2-level MENU_EXPORT_GROUP for multiple RPCs.
+     */
+    async #syncExportMenus(config) {
+        await this.#removeSilent("MENU_EXPORT_TO");
+        await this.#removeSilent("MENU_EXPORT_GROUP");
 
         if (!config.contextMenus) return;
 
-        if (config.askBeforeExport) {
-            this.contextMenus.create({
+        const strExport = chrome.i18n.getMessage("contextmenuTitle");
+        if (config.askBeforeExport || config.rpcList.length === 1) {
+            const title = config.askBeforeExport
+                ? strExport + chrome.i18n.getMessage("mainUI")
+                : strExport + config.rpcList[0].name + '  📥';
+
+            await this.#createOrUpdate({
                 id: "MENU_EXPORT_TO",
-                title: strExport + chrome.i18n.getMessage("mainUI"),
+                title,
                 contexts: ['link', 'selection']
             });
-        } else {
-            for (const i in config.rpcList) {
-                let title = '';
-                if (config.rpcList.length === 1) {
-                    title = strExport + config.rpcList[i].name + '  📥';
-                } else {
-                    title = '📥 ' + strExport + config.rpcList[i].name;
-                }
+            return;
+        }
 
-                this.contextMenus.create({
-                    id: "MENU_EXPORT_TO-" + i,
-                    title: title,
-                    contexts: ['link', 'selection']
-                });
-            }
+        if (config.rpcList.length === 0) return;
+
+        await this.#createOrUpdate({
+            id: "MENU_EXPORT_GROUP",
+            title: chrome.i18n.getMessage("appName"),
+            contexts: ['link', 'selection']
+        });
+
+        for (let i = 0; i < config.rpcList.length; i++) {
+            await this.#createOrUpdate({
+                id: "MENU_EXPORT_TO-" + i,
+                parentId: "MENU_EXPORT_GROUP",
+                title: '📥 ' + strExport + config.rpcList[i].name,
+                contexts: ['link', 'selection']
+            });
         }
     }
 
     /**
-     * Update option menu based on active tab
-     * @param {Object} tab - Active tab object
-     * @param {boolean} [force=false] - Force update even if hostname hasn't changed
+     * Promise wrapper over callback-based chrome.contextMenus.update (reliable on all Chrome 116+ versions)
      */
-    updateOptionMenu(tab, force = false) {
-        if (!this.configService.isReady()) {
-            return;
-        }
+    #updateMenu(menuId, updateProperties) {
+        return new Promise((resolve, reject) => {
+            chrome.contextMenus.update(menuId, updateProperties, () => {
+                if (chrome.runtime.lastError) {
+                    reject(new Error(chrome.runtime.lastError.message));
+                } else {
+                    resolve();
+                }
+            });
+        });
+    }
 
+    /**
+     * Create menu item, falling back to update if it already exists
+     */
+    #createOrUpdate(createProperties) {
+        return new Promise((resolve) => {
+            chrome.contextMenus.create(createProperties, () => {
+                if (chrome.runtime.lastError) {
+                    const { id, ...updateProps } = createProperties;
+                    this.#updateMenu(id, updateProps)
+                        .catch(() => { })
+                        .finally(resolve);
+                    return;
+                }
+                resolve();
+            });
+        });
+    }
+
+    /**
+     * Remove a menu item (and any descendants) silently
+     */
+    #removeSilent(menuId) {
+        return new Promise((resolve) => {
+            chrome.contextMenus.remove(menuId, () => {
+                // Read lastError to suppress unchecked runtime warning when item does not exist
+                void chrome.runtime.lastError;
+                resolve();
+            });
+        });
+    }
+
+    #isLocalWindowsRpc(rpcList) {
+        const defaultRpc = Utils.compactRpcList(rpcList)[0];
+        return Utils.getPlatform() === "Windows" && Boolean(defaultRpc && Utils.isLocalhost(defaultRpc.url));
+    }
+
+    #getLaunchMenuTitle(config) {
+        return this.#isLocalWindowsRpc(config.rpcList)
+            ? '⚡️ ' + chrome.i18n.getMessage("startAria2Str")
+            : '🪟 ' + chrome.i18n.getMessage("openWebUIStr");
+    }
+
+    #getHostname(rawUrl) {
+        try {
+            return new URL(rawUrl || "about:blank").hostname;
+        } catch {
+            return "";
+        }
+    }
+
+    #getWebsiteFilterTitles(config, hostname) {
+        const allowed = new Set(config.allowedSites).has(hostname);
+        const blocked = new Set(config.blockedSites).has(hostname);
+        return {
+            allowTitle: '✅ ' + chrome.i18n.getMessage(allowed ? "removeFromWhiteListStr" : "addToWhiteListStr"),
+            blockTitle: '🚫 ' + chrome.i18n.getMessage(blocked ? "removeFromBlackListStr" : "addToBlackListStr")
+        };
+    }
+
+    #syncWebsiteFilterTitles(tab, force = false) {
         if (!tab?.active) {
             if (!tab) {
                 Logger.warn("Could not get active tab, update option menu failed.");
@@ -244,52 +348,28 @@ export class MenuManager {
             return;
         }
 
-        const url = new URL(tab.url || "about:blank");
-        if (!force && url.hostname === this.lastHostname) {
+        const hostname = this.#getHostname(tab.url);
+        if (!force && hostname === this.lastHostname) {
             return;
         }
-        this.lastHostname = url.hostname;
+        this.lastHostname = hostname;
 
-        const config = this.configService.get();
-        const blockedSitesSet = new Set(config.blockedSites);
-        const allowedSitesSet = new Set(config.allowedSites);
-
-        // Update whitelist menu
-        let title = '✅ ';
-        title += allowedSitesSet.has(url.hostname)
-            ? chrome.i18n.getMessage("removeFromWhiteListStr")
-            : chrome.i18n.getMessage("addToWhiteListStr");
-        this.contextMenus.update("MENU_UPDATE_ALLOW_SITE", { title })
-            .catch(() => {
-                // Menu item might not exist yet
-            });
-
-        // Update blacklist menu
-        title = '🚫 ';
-        title += blockedSitesSet.has(url.hostname)
-            ? chrome.i18n.getMessage("removeFromBlackListStr")
-            : chrome.i18n.getMessage("addToBlackListStr");
-        this.contextMenus.update("MENU_UPDATE_BLOCK_SITE", { title })
-            .catch(() => {
-                // Menu item might not exist yet
-            });
+        const { allowTitle, blockTitle } = this.#getWebsiteFilterTitles(this.configService.get(), hostname);
+        this.#updateMenu("MENU_UPDATE_ALLOW_SITE", { title: allowTitle }).catch(() => { });
+        this.#updateMenu("MENU_UPDATE_BLOCK_SITE", { title: blockTitle }).catch(() => { });
     }
 
     /**
      * Handle menu click
      */
     async handleMenuClick(info, tab) {
-        if (!this.configService.isReady()) {
-            await this.configService.init();
-        }
-
         switch (true) {
-            case info.menuItemId === "MENU_OPEN_WEB_UI":
-                await this.uiManager.launchUI(tab);
-                break;
-
-            case info.menuItemId === "MENU_START_ARIA2":
-                await chrome.tabs.create({ url: chrome.runtime.getURL('aria2.html') });
+            case info.menuItemId === "MENU_LAUNCH_ARIA2":
+                if (this.#isLocalWindowsRpc(this.configService.get('rpcList'))) {
+                    await chrome.tabs.create({ url: chrome.runtime.getURL('aria2.html') });
+                } else {
+                    await this.uiManager.launchUI(tab);
+                }
                 break;
 
             case info.menuItemId === "MENU_CAPTURE_DOWNLOAD":
@@ -301,17 +381,15 @@ export class MenuManager {
                 break;
 
             case info.menuItemId === "MENU_UPDATE_BLOCK_SITE":
-                this.#updateBlockedSites(tab);
-                this.updateOptionMenu(tab, true);
+                await this.#toggleSiteFilter(tab, 'blockedSites');
                 break;
 
             case info.menuItemId === "MENU_UPDATE_ALLOW_SITE":
-                this.#updateAllowedSites(tab);
-                this.updateOptionMenu(tab, true);
+                await this.#toggleSiteFilter(tab, 'allowedSites');
                 break;
 
             case info.menuItemId.startsWith("MENU_RPC_LIST-"):
-                this.#handleRpcListClick(info.menuItemId);
+                await this.#handleRpcListClick(info.menuItemId);
                 break;
 
             case info.menuItemId.startsWith("MENU_EXPORT_TO"):
@@ -325,59 +403,38 @@ export class MenuManager {
     }
 
     /**
-     * Update allowed sites
+     * Toggle active tab's hostname in allowedSites or blockedSites
      */
-    async #updateAllowedSites(tab) {
+    async #toggleSiteFilter(tab, configKey) {
         if (!tab?.active || !tab.url || tab.url.startsWith("chrome")) return;
 
-        const config = this.configService.get();
-        const allowedSitesSet = new Set(config.allowedSites);
-        const url = new URL(tab.url);
+        const hostname = this.#getHostname(tab.url);
+        if (!hostname) return;
 
-        if (allowedSitesSet.has(url.hostname)) {
-            allowedSitesSet.delete(url.hostname);
+        const sitesSet = new Set(this.configService.get(configKey));
+        if (sitesSet.has(hostname)) {
+            sitesSet.delete(hostname);
         } else {
-            allowedSitesSet.add(url.hostname);
+            sitesSet.add(hostname);
         }
 
-        await this.configService.set({ allowedSites: Array.from(allowedSitesSet) });
-    }
-
-    /**
-     * Update blocked sites
-     */
-    async #updateBlockedSites(tab) {
-        if (!tab?.active || !tab.url || tab.url.startsWith("chrome")) return;
-
-        const config = this.configService.get();
-        const blockedSitesSet = new Set(config.blockedSites);
-        const url = new URL(tab.url);
-
-        if (blockedSitesSet.has(url.hostname)) {
-            blockedSitesSet.delete(url.hostname);
-        } else {
-            blockedSitesSet.add(url.hostname);
-        }
-
-        await this.configService.set({ blockedSites: Array.from(blockedSitesSet) });
+        await this.configService.set({ [configKey]: Array.from(sitesSet) });
     }
 
     /**
      * Handle RPC list click
      */
     async #handleRpcListClick(menuItemId) {
-        const config = this.configService.get();
-        const id = menuItemId.split('-')[1];
+        const rpcList = structuredClone(this.configService.get('rpcList'));
+        const id = Number(menuItemId.split('-')[1]);
+        if (!rpcList[id]) return;
 
-        // Clear current default
-        const currentDefault = config.rpcList.find(rpc => rpc.pattern === '*');
-        if (currentDefault) {
-            currentDefault.pattern = '';
+        for (const rpc of rpcList) {
+            if (rpc.pattern === '*') rpc.pattern = '';
         }
 
-        // Set new default
-        config.rpcList[id].pattern = '*';
-        await this.configService.set({ rpcList: config.rpcList });
+        rpcList[id].pattern = '*';
+        await this.configService.set({ rpcList });
     }
 
     /**
@@ -400,8 +457,9 @@ export class MenuManager {
             downloadItem.id = tab.id;
             await this.uiManager.launchUI(downloadItem);
         } else {
-            const id = info.menuItemId.split('-')[1];
-            const rpcItem = config.rpcList[id];
+            const id = info.menuItemId.includes('-') ? Number(info.menuItemId.split('-')[1]) : 0;
+            const rpcItem = config.rpcList[id] || config.rpcList[0];
+            if (!rpcItem) return;
             downloadItem.dir = rpcItem.location;
             await this.downloadManager.send2Aria(downloadItem, rpcItem);
         }
@@ -411,7 +469,7 @@ export class MenuManager {
      * Handle export all
      */
     async #handleExportAll(info, tab) {
-        if (tab.url.startsWith("chrome")) return;
+        if (!tab?.url || tab.url.startsWith("chrome")) return;
 
         const config = this.configService.get();
         await chrome.scripting.executeScript({

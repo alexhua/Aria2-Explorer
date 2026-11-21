@@ -10,42 +10,18 @@ const POPUP_UI_INDEX = "ui/ariang/popup.html";
 const DEFAULT_UI_INDEX = "ui/ariang/index.html";
 
 export class UIManager {
-    #currentTabId = 0;
-    #currentWindowId = 0;
     #uiWindowId = 0;    // track the popup window opened by openInWindow
     #uiWindowBounds = null; // cache last known bounds before window close
     #isOpeningWindow = false; // flag to prevent race conditions during window creation
     #uiWindowFocused = false; // whether the UI window has been focused at least once
     #isClosingWindow = false; // flag to prevent duplicate close calls
+    #restorePromise = null;
+    #boundsSaveTimer = null;
 
-    // Hold listener references so they can be removed later
-    #boundsChangedListener = null;
-    #windowRemovedListener = null;
-
-    constructor() {
+    constructor(tabContext) {
         this.configService = ConfigService.getInstance();
-        this.#restoreUIWindowState();
-    }
-
-    /**
-     * Set current tab ID
-     */
-    setCurrentTabId(tabId) {
-        this.#currentTabId = tabId;
-    }
-
-    /**
-     * Set current window ID
-     */
-    setCurrentWindowId(windowId) {
-        this.#currentWindowId = windowId;
-    }
-
-    /**
-     * Get current window ID
-     */
-    getCurrentWindowId() {
-        return this.#currentWindowId;
+        this.tabContext = tabContext;
+        this.#restorePromise = this.#restoreUIWindowState();
     }
 
     /**
@@ -72,12 +48,6 @@ export class UIManager {
      * @param {number} windowId - Newly focused window ID or WINDOW_ID_NONE
      */
     async handleWindowFocusChange(windowId) {
-        this.setCurrentWindowId(windowId);
-
-        if (!this.configService.isReady()) {
-            await this.configService.init();
-        }
-
         const config = this.configService.get();
         if (config.webUIOpenStyle !== "window" || !config.windowBlurClose) {
             return;
@@ -119,15 +89,11 @@ export class UIManager {
      * @param {Object|string} info - Tab info, download item or notification ID
      */
     async launchUI(info) {
-        if (!this.configService.isReady()) {
-            await this.configService.init();
-        }
-
         const config = this.configService.get();
         const index = config.webUIOpenStyle === "popup" ? POPUP_UI_INDEX : DEFAULT_UI_INDEX;
         const indexUrl = chrome.runtime.getURL(index);
         const tabId = (info && typeof info === "object" && "id" in info && !('fileSize' in info)) ?
-            info.id : this.#currentTabId;
+            info.id : this.tabContext.tabId;
 
         let webUiUrl = indexUrl + '#!';
 
@@ -171,7 +137,7 @@ export class UIManager {
             if (tabId) {
                 await chrome.sidePanel.open({ tabId });
             } else {
-                await chrome.sidePanel.open({ windowId: this.#currentWindowId });
+                await chrome.sidePanel.open({ windowId: this.tabContext.windowId });
             }
             return true;
         } catch (error) {
@@ -188,7 +154,7 @@ export class UIManager {
         try {
             const contexts = await chrome.runtime.getContexts({
                 contextTypes: ['SIDE_PANEL'],
-                windowIds: [this.#currentWindowId]
+                windowIds: [this.tabContext.windowId]
             });
             return contexts.length > 0;
         } catch {
@@ -373,15 +339,9 @@ export class UIManager {
     }
 
     /**
-     * Reconcile WebUI open style (Window listener, Popup & SidePanel)
+     * Reconcile browser-persisted action behaviors (Popup & SidePanel)
      */
-    async syncOpenStyle(style) {
-        if (style === "window") {
-            this.#registerWindowListener();
-        } else {
-            this.#unregisterWindowListener();
-        }
-
+    async syncActionBehavior(style) {
         const popupUrl = style === "popup"
             ? chrome.runtime.getURL(POPUP_UI_INDEX)
             : '';
@@ -392,46 +352,46 @@ export class UIManager {
     }
 
     /**
-     * Register bounds tracking listeners for the popup window.
-     * Safe to call multiple times - skips if already registered.
+     * Cache popup window bounds in memory on move/resize and debounce-persist across SW sleep
      */
-    #registerWindowListener() {
-        if (this.#boundsChangedListener) return; // Already registered
+    async handleWindowBoundsChanged(win) {
+        if (win.type !== 'popup') return;
+        if (!this.#uiWindowId) {
+            await this.#restorePromise;
+        }
+        if (win.id !== this.#uiWindowId) return;
 
-        /* Cache popup window bounds to memory on move/resize (no storage IO) */
-        this.#boundsChangedListener = (win) => {
-            if (win.id === this.#uiWindowId) {
-                this.#uiWindowBounds = { left: win.left, top: win.top, width: win.width, height: win.height };
-            }
-        };
-        chrome.windows.onBoundsChanged.addListener(this.#boundsChangedListener);
-
-        /* Persist bounds via ConfigService when popup window closes */
-        this.#windowRemovedListener = (windowId) => {
-            if (windowId !== this.#uiWindowId) return;
+        this.#uiWindowBounds = { left: win.left, top: win.top, width: win.width, height: win.height };
+        clearTimeout(this.#boundsSaveTimer);
+        this.#boundsSaveTimer = setTimeout(() => {
+            this.#boundsSaveTimer = null;
             if (this.#uiWindowBounds) {
-                this.configService.set({ uiWindowBounds: this.#uiWindowBounds });
+                const bounds = this.#uiWindowBounds;
+                this.#uiWindowBounds = null;
+                this.configService.set({ uiWindowBounds: bounds });
             }
-            this.#uiWindowId = 0;
-            this.#uiWindowBounds = null;
-            this.#uiWindowFocused = false;
-            this.#isOpeningWindow = false;
-            this.#isClosingWindow = false;
-        };
-        chrome.windows.onRemoved.addListener(this.#windowRemovedListener);
+        }, 500);
     }
 
     /**
-     * Unregister bounds tracking listeners.
+     * Persist cached bounds and reset popup window state on close (invoked by Turn 0 listener)
      */
-    #unregisterWindowListener() {
-        if (this.#boundsChangedListener) {
-            chrome.windows.onBoundsChanged.removeListener(this.#boundsChangedListener);
-            this.#boundsChangedListener = null;
+    async handleWindowRemoved(windowId) {
+        if (!this.#uiWindowId) {
+            await this.#restorePromise;
         }
-        if (this.#windowRemovedListener) {
-            chrome.windows.onRemoved.removeListener(this.#windowRemovedListener);
-            this.#windowRemovedListener = null;
+        if (windowId !== this.#uiWindowId) return;
+
+        clearTimeout(this.#boundsSaveTimer);
+        this.#boundsSaveTimer = null;
+        if (this.#uiWindowBounds) {
+            const bounds = this.#uiWindowBounds;
+            this.#uiWindowBounds = null;
+            this.configService.set({ uiWindowBounds: bounds });
         }
+        this.#uiWindowId = 0;
+        this.#uiWindowFocused = false;
+        this.#isOpeningWindow = false;
+        this.#isClosingWindow = false;
     }
 }

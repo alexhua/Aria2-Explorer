@@ -32,10 +32,6 @@ export class DownloadManager {
             return await this.#downloadViaBrowser(downloadItem);
         }
 
-        if (!this.configService.isReady()) {
-            await this.configService.init();
-        }
-
         rpcItem = rpcItem || this.getRpcServer(downloadItem.url + downloadItem.filename);
         downloadItem.dir = rpcItem.location;
         downloadItem.filename = downloadItem.filename || '';

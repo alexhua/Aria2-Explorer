@@ -1,9 +1,9 @@
 /**
- * Background Service Worker - Main entry point
+ * Background Service Worker - Main entry point and orchestrator
  */
 import Logger from "./js/logger.js";
-import ContextMenu from "./js/contextMenu.js";
 import { ConfigService } from "./js/services/ConfigService.js";
+import { TabContext } from "./js/background/TabContext.js";
 import { DownloadManager } from "./js/background/DownloadManager.js";
 import { CaptureManager } from "./js/background/CaptureManager.js";
 import { MonitorManager } from "./js/background/MonitorManager.js";
@@ -13,125 +13,166 @@ import { UIManager } from "./js/background/UIManager.js";
 import { EventHandler } from "./js/background/EventHandler.js";
 import { IconManager } from "./js/IconUtils/IconManager.js";
 
+const SESSION_INIT_KEY = 'appSessionReady';
+
 /**
- * Application class - Manages all modules
+ * Application class - Wires modules, Turn 0 listeners, and unified lifecycle reconciliation
  */
 class Application {
+    #needsMenuSync = false;
+
     constructor() {
-        this.managers = {};
         this.initialized = false;
 
-        // 1. Synchronously create context menu and config instances
-        const contextMenus = new ContextMenu();
+        // 1. Synchronously create infrastructure layer (parallel hydration starts here)
         const configService = ConfigService.getInstance();
+        const tabContext = new TabContext();
+        const ready = Promise.all([configService.init(), tabContext.init()]);
+        // Suppress unhandled rejection on the shared barrier; callers handle failures explicitly
+        ready.catch(() => { });
+        this.runtime = {
+            isReady: () => configService.isReady() && tabContext.isReady(),
+            ready
+        };
 
-        // 2. Synchronously create all managers
+        // 2. Synchronously create business managers
         const notificationManager = new NotificationManager();
         const monitorManager = new MonitorManager(notificationManager);
-        const uiManager = new UIManager();
+        const uiManager = new UIManager(tabContext);
         const downloadManager = new DownloadManager(uiManager, notificationManager);
-        const captureManager = new CaptureManager(downloadManager);
-        const menuManager = new MenuManager(contextMenus, downloadManager, uiManager, monitorManager);
+        const captureManager = new CaptureManager(downloadManager, tabContext, this.runtime);
+        const menuManager = new MenuManager(tabContext, downloadManager, uiManager);
 
-        // 3. Create event handler
-        const eventHandler = new EventHandler({
+        this.managers = {
             configService,
-            contextMenus,
+            tabContext,
             downloadManager,
             captureManager,
             monitorManager,
             notificationManager,
             menuManager,
             uiManager
-        });
-
-        // Save manager references
-        this.managers = {
-            configService,
-            contextMenus,
-            downloadManager,
-            captureManager,
-            monitorManager,
-            notificationManager,
-            menuManager,
-            uiManager,
-            eventHandler
         };
 
-        // 4. Synchronously register all core event listeners in Turn 0 (MV3 requirement)
+        // 3. Register all native Chrome event listeners synchronously in Turn 0 (MV3 requirement)
+        const eventHandler = new EventHandler(this.managers, this.runtime);
+        this.managers.eventHandler = eventHandler;
         this.#setupInstallListener();
         eventHandler.registerAll();
-
-        // 5. Setup reactive configuration listeners
-        this.#setupConfigListeners();
     }
 
     /**
-     * Initialize asynchronous states (UI, monitoring, dynamic scripts)
+     * Single reconciliation path after parallel hydration completes
      */
     async init() {
         if (this.initialized) return;
 
-        // 1. Ensure configuration is fully hydrated from storage
-        const config = await this.managers.configService.init();
+        // 1. Wait for config and active tab context together
+        await this.runtime.ready;
+        const config = this.managers.configService.get();
+        const hadBootChanges = this.managers.configService.hadBootChanges();
 
-        // 2. Reconcile baseline states in topological order
+        // 2. Attach in-memory config subscriptions after baseline hydration to avoid startup races
+        this.#setupConfigListeners();
+
+        // 3. Reconcile ephemeral SW runtime states
         this.#syncCaptureState(config.integration);
-        this.managers.monitorManager.initRemoteAria2List();
-        this.#syncMonitorState(config.monitorAria2);
-        await this.#setupInitialUIState(config);
-        await this.managers.eventHandler.initClickChecker();
+        if (config.monitorAria2) {
+            this.#syncMonitorState(true);
+        } else if (hadBootChanges) {
+            // Clear stale badge/title/keepAwake if monitor was disabled while SW was asleep
+            this.managers.monitorManager.disable();
+        }
+
+        // 4. Reconcile browser-persisted states.
+        // Note: In Chrome, chrome.storage.session is shared across normal & split-incognito profiles,
+        // so incognito always probes its own menu existence directly instead of reading SESSION_INIT_KEY.
+        if (chrome.extension.inIncognitoContext) {
+            if (hadBootChanges) {
+                await Promise.all([
+                    this.managers.uiManager.syncActionBehavior(config.webUIOpenStyle),
+                    this.managers.menuManager.syncMenus()
+                ]);
+            } else {
+                const created = await this.managers.menuManager.ensureMenus();
+                if (created) {
+                    await this.managers.uiManager.syncActionBehavior(config.webUIOpenStyle);
+                }
+            }
+        } else {
+            const { [SESSION_INIT_KEY]: sessionReady } = await chrome.storage.session.get(SESSION_INIT_KEY);
+            const needSync = hadBootChanges || this.#needsMenuSync;
+            if (!sessionReady || needSync) {
+                await Promise.all([
+                    this.managers.uiManager.syncActionBehavior(config.webUIOpenStyle),
+                    this.managers.captureManager.syncClickChecker(),
+                    needSync
+                        ? this.managers.menuManager.syncMenus()
+                        : this.managers.menuManager.ensureMenus()
+                ]);
+                await chrome.storage.session.set({ [SESSION_INIT_KEY]: true });
+            } else {
+                this.managers.menuManager.updateOptionMenu(this.managers.tabContext.asTab(), true);
+            }
+        }
 
         this.initialized = true;
         Logger.log("Aria2 Explorer initialized successfully");
     }
 
     /**
-     * Handle installed event
+     * Handle install/update lifecycle events
      */
     #setupInstallListener() {
         chrome.runtime.onInstalled.addListener((details) => {
+            if (chrome.extension.inIncognitoContext) return;
+
             if (details.reason === "install") {
                 const url = chrome.runtime.getURL("options.html?welcome");
                 chrome.tabs.create({ url });
-            } else if (details.reason === "update") {
-                // Can add update notification here
+            }
+
+            if (details.reason === "install" || details.reason === "update") {
+                // Clean deprecated menu IDs without calling global removeAll() (which wipes incognito menus)
+                this.#needsMenuSync = true;
+                chrome.storage.session.remove(SESSION_INIT_KEY).catch(() => { });
+                const task = this.managers.menuManager.cleanLegacyMenus();
+                const finalTask = this.initialized
+                    ? task.then(() => this.managers.menuManager.syncMenus())
+                    : task;
+                finalTask.catch(error => Logger.error('[App] Failed to reconcile menus on install:', error));
             }
         });
     }
 
     /**
-     * Setup configuration change listeners
-     * Handles service-level side effects (menu-specific effects are handled inside MenuManager)
+     * Centralized configuration side-effect orchestration
      */
     #setupConfigListeners() {
         const configService = this.managers.configService;
 
-        // Listen for integration (download capture) changes
         configService.subscribe('integration', (value) => {
             Logger.log('[App] Integration changed to:', value);
             this.#syncCaptureState(value);
+            this.managers.menuManager.updateChecked("MENU_CAPTURE_DOWNLOAD", value);
         });
 
-        // Listen for monitorAria2 changes
         configService.subscribe('monitorAria2', (value) => {
             Logger.log('[App] MonitorAria2 changed to:', value);
             this.#syncMonitorState(value);
+            this.managers.menuManager.updateChecked("MENU_MONITOR_ARIA2", value);
         });
 
-        // Listen for allowNotification changes
         configService.subscribe('allowNotification', (value) => {
             Logger.log('[App] AllowNotification changed to:', value);
             this.managers.monitorManager.processMessageHandlers(value);
         });
 
-        // Listen for webUIOpenStyle changes
         configService.subscribe('webUIOpenStyle', async (value) => {
             Logger.log('[App] WebUIOpenStyle changed to:', value);
-            await this.managers.uiManager.syncOpenStyle(value);
+            await this.managers.uiManager.syncActionBehavior(value);
         });
 
-        // Listen for iconOffStyle changes
         configService.subscribe('iconOffStyle', (value) => {
             Logger.log('[App] IconOffStyle changed to:', value);
             if (!configService.get('integration')) {
@@ -139,25 +180,31 @@ class Application {
             }
         });
 
-        // Listen for click checker related config changes
-        configService.subscribe(async (changes) => {
-            if ('integration' in changes || 'captureMagnet' in changes || 'checkClick' in changes) {
-                Logger.log('[App] ClickChecker config changed');
-                await this.managers.eventHandler.initClickChecker();
-            }
+        configService.subscribe('exportAll', async (value) => {
+            Logger.log('[App] ExportAll changed to:', value);
+            await this.managers.menuManager.syncExportAll();
         });
 
-        // Listen for RPC list changes to refresh monitor (Aria2 connection pool).
-        // Note: MenuManager also subscribes to rpcList independently for rebuilding UI context menus.
-        configService.subscribe('rpcList', () => {
-            Logger.log('[App] Refreshing remote Aria2 list due to rpcList change');
-            this.managers.monitorManager.initRemoteAria2List();
+        configService.subscribe(async (changes) => {
+            if ('rpcList' in changes && configService.get('monitorAria2')) {
+                Logger.log('[App] Refreshing remote Aria2 list due to rpcList change');
+                this.managers.monitorManager.initRemoteAria2List();
+            }
+
+            if ('rpcList' in changes || 'contextMenus' in changes || 'askBeforeExport' in changes) {
+                Logger.log('[App] Syncing menus due to config changes');
+                await this.managers.menuManager.syncMenus();
+            } else if ('allowedSites' in changes || 'blockedSites' in changes) {
+                this.managers.menuManager.updateOptionMenu(this.managers.tabContext.asTab(), true);
+            }
+
+            if ('integration' in changes || 'captureMagnet' in changes || 'checkClick' in changes) {
+                Logger.log('[App] ClickChecker config changed');
+                await this.managers.captureManager.syncClickChecker();
+            }
         });
     }
 
-    /**
-     * Reconcile download capture state
-     */
     #syncCaptureState(integration) {
         if (integration) {
             this.managers.captureManager.enable();
@@ -166,33 +213,13 @@ class Application {
         }
     }
 
-    /**
-     * Reconcile Aria2 monitor state
-     */
     #syncMonitorState(monitorAria2) {
         if (monitorAria2) {
+            this.managers.monitorManager.initRemoteAria2List();
             this.managers.monitorManager.enable();
         } else {
             this.managers.monitorManager.disable();
         }
-    }
-
-    /**
-     * Setup initial UI state
-     */
-    async #setupInitialUIState(config) {
-        // Sync active tab context before building menus
-        const [activeTab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
-        if (activeTab) {
-            const url = activeTab.url || "about:blank";
-            this.managers.uiManager.setCurrentTabId(activeTab.id);
-            this.managers.uiManager.setCurrentWindowId(activeTab.windowId);
-            this.managers.captureManager.setCurrentTabUrl(url);
-            this.managers.menuManager.setCurrentTabUrl(url);
-        }
-
-        await this.managers.uiManager.syncOpenStyle(config.webUIOpenStyle);
-        await this.managers.menuManager.createAllMenus();
     }
 }
 

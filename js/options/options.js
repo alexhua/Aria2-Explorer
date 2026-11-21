@@ -144,7 +144,12 @@ class OptionsApp {
                     return;
                 }
 
-                const success = await this.configService.import(text);
+                const parsed = JSON.parse(text);
+                if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                    throw new TypeError("Invalid config format");
+                }
+                this.#applyAriaNgOptions(parsed);
+                const success = await this.configService.set(parsed);
 
                 this.uiController.showResult(
                     "import-export-result",
@@ -152,8 +157,6 @@ class OptionsApp {
                     success,
                     success ? 2000 : 5000
                 );
-
-                if (success) await this.init();
 
             } catch (error) {
                 Logger.error("Import error:", error);
@@ -223,17 +226,7 @@ class OptionsApp {
             }
 
             // Handle AriaNG options
-            if (configs.ariaNgOptions) {
-                try {
-                    const ariaNgOptionsValue = typeof configs.ariaNgOptions === 'string'
-                        ? configs.ariaNgOptions
-                        : JSON.stringify(configs.ariaNgOptions);
-                    localStorage.setItem('AriaNg.Options', ariaNgOptionsValue);
-                } catch {
-                    Logger.warn("Download: AriaNG options is invalid");
-                }
-                delete configs.ariaNgOptions;
-            }
+            this.#applyAriaNgOptions(configs);
 
             await this.configService.set(configs);
 
@@ -246,6 +239,32 @@ class OptionsApp {
                 success: false,
                 message: chrome.i18n.getMessage("downloadConfigFailed")
             };
+        }
+    }
+
+    /**
+     * Sync AriaNG options to localStorage and keep normalized object for chrome.storage.local
+     */
+    #applyAriaNgOptions(configs) {
+        if (!configs || typeof configs !== 'object') {
+            return;
+        }
+        if (configs.ariaNgOptions == null) {
+            delete configs.ariaNgOptions;
+            return;
+        }
+        try {
+            const obj = typeof configs.ariaNgOptions === 'string'
+                ? JSON.parse(configs.ariaNgOptions)
+                : configs.ariaNgOptions;
+            if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+                throw new TypeError("Invalid AriaNG options object");
+            }
+            localStorage.setItem('AriaNg.Options', JSON.stringify(obj));
+            configs.ariaNgOptions = obj;
+        } catch {
+            Logger.warn("Options: AriaNG options is invalid");
+            delete configs.ariaNgOptions;
         }
     }
 

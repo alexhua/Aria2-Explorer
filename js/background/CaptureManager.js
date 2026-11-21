@@ -1,18 +1,22 @@
 /**
- * CaptureManager - Handles download capture logic
+ * CaptureManager - Handles download capture and click checker script registration
  */
 import Utils from "../utils.js";
 import { IconManager } from "../IconUtils/IconManager.js";
 import { ConfigService } from "../services/ConfigService.js";
 
 const ALT_KEY_TIMEOUT = 8000;
+const CLICK_CHECKER_CS_ID = 'ALT_CLICK_CHECKER';
 
 export class CaptureManager {
-    constructor(downloadManager) {
+    #clickCheckerTask = Promise.resolve();
+
+    constructor(downloadManager, tabContext, runtime) {
         this.configService = ConfigService.getInstance();
         this.downloadManager = downloadManager;
+        this.tabContext = tabContext;
+        this.runtime = runtime;
         this.altKeyPressedAt = 0;
-        this.currentTabUrl = null;
 
         // Bind captureDownload to preserve 'this' context
         this.captureDownload = this.captureDownload.bind(this);
@@ -57,51 +61,46 @@ export class CaptureManager {
     }
 
     /**
-     * Set current tab URL
+     * Sync click checker content script registration (Alt+Click bypass and magnet capture)
      */
-    setCurrentTabUrl(url) {
-        this.currentTabUrl = url || "about:blank";
+    syncClickChecker() {
+        const run = this.#clickCheckerTask.then(() => this.#applyClickChecker());
+        this.#clickCheckerTask = run.catch(() => { });
+        return run;
+    }
+
+    async #applyClickChecker() {
+        const scripts = await chrome.scripting.getRegisteredContentScripts({ ids: [CLICK_CHECKER_CS_ID] });
+        const config = this.configService.get();
+        const shouldRegister = Boolean(config.captureMagnet || (config.integration && config.checkClick));
+
+        if (shouldRegister && scripts.length === 0) {
+            await chrome.scripting.registerContentScripts([{
+                id: CLICK_CHECKER_CS_ID,
+                matches: ['<all_urls>'],
+                js: ['js/content/clickChecker.js'],
+                runAt: 'document_end',
+                allFrames: true
+            }]);
+        } else if (!shouldRegister && scripts.length !== 0) {
+            await chrome.scripting.unregisterContentScripts({ ids: [CLICK_CHECKER_CS_ID] });
+        }
     }
 
     /**
      * Capture download listener (synchronous entry to conform to Chrome event dispatch)
      */
     captureDownload(downloadItem, suggest) {
-        if (!this.configService.isReady() || this.currentTabUrl === null) {
-            this.#handleColdStartCapture(downloadItem, suggest);
+        if (!this.runtime.isReady()) {
+            this.runtime.ready
+                .then(() => this.#processCapture(downloadItem))
+                .catch(() => { })
+                .finally(() => suggest());
             return true;
         }
 
         // Browser will auto-invoke suggest() after sync return; omit to preserve last save dir and let cancel precede
         this.#processCapture(downloadItem);
-    }
-
-    /**
-     * Handle cold-start download capture while keeping filename determination open
-     */
-    async #handleColdStartCapture(downloadItem, suggest) {
-        try {
-            await Promise.all([
-                this.configService.init(),
-                this.currentTabUrl === null && chrome.tabs.query({ active: true, lastFocusedWindow: true })
-                    .then(([tab]) => {
-                        if (this.currentTabUrl === null) {
-                            this.setCurrentTabUrl(tab?.url);
-                        }
-                    })
-                    .catch(() => {
-                        if (this.currentTabUrl === null) {
-                            this.setCurrentTabUrl(null);
-                        }
-                    })
-            ]);
-            // Trigger cancel() synchronously inside #processCapture before releasing suggest()
-            this.#processCapture(downloadItem);
-        } catch {
-            // Fall back to browser download on hydration or evaluation error
-        } finally {
-            suggest();
-        }
     }
 
     /**
@@ -213,7 +212,7 @@ export class CaptureManager {
             return false;
         }
 
-        const currentTabUrl = new URL(this.currentTabUrl || "about:blank");
+        const currentTabUrl = new URL(this.tabContext.url);
         const url = new URL(downloadItem.referrer || downloadItem.url);
 
         // Check whitelist
