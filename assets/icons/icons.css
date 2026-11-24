@@ -58,6 +58,9 @@
 .fa-folder-open:before { content: "\f07c"; }
 .fa-sync-alt:before { content: "\f2f1"; }
 .fa-network-wired:before { content: "\f6ff"; }
+.fa-bolt:before { content: "\f0e7"; }
+.fa-film:before { content: "\f008"; }
+.fa-shield-halved:before { content: "\f3ed"; }
 
 /* Fallback for when fonts fail to load - using simple text symbols */
 .fas:not([class*="fa-"]):before,
@@ -88,3 +91,6 @@
 .fa-folder-open.fallback:before { content: "📁"; }
 .fa-sync-alt.fallback:before { content: "🔄"; }
 .fa-network-wired.fallback:before { content: "🔗"; }
+.fa-bolt.fallback:before { content: "⚡"; }
+.fa-film.fallback:before { content: "▶"; }
+.fa-shield-halved.fallback:before { content: "◈"; }

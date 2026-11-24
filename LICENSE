@@ -1,0 +1,57 @@
+Copyright and License Notice
+============================
+
+Copyright (c) 2023 Alex Hua. All rights reserved.
+
+This repository branch ("pages") hosts the official website, documentation, 
+and web delivery infrastructure for the Aria2 Explorer and DownHub ecosystem 
+at aria2e.com.
+
+The assets across this repository are subject to the following distinct licensing terms:
+
+1. Aria2 Explorer Browser Extension (Open-Source Core)
+------------------------------------------------------
+The core open-source browser extension codebase for Aria2 Explorer (available 
+on the primary project branches, such as "master") is licensed under the 
+BSD 3-Clause License:
+
+    Redistribution and use in source and binary forms, with or without modification, 
+    are permitted provided that the following conditions are met:
+
+    1. Redistributions of source code must retain the above copyright notice, 
+       this list of conditions and the following disclaimer.
+    2. Redistributions in binary form must reproduce the above copyright notice, 
+       this list of conditions and the following disclaimer in the documentation 
+       and/or other materials provided with the distribution.
+    3. Neither the name of the copyright holder nor the names of its contributors 
+       may be used to endorse or promote products derived from this software 
+       without specific prior written permission.
+
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" 
+    AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE 
+    IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE 
+    ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE 
+    LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR 
+    CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE 
+    GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) 
+    HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT 
+    LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT 
+    OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+2. Proprietary Website Assets, Trademarks & Commercial Content
+--------------------------------------------------------------
+The following assets contained in this branch and on aria2e.com are proprietary 
+works of Alex Hua with ALL RIGHTS RESERVED:
+
+    * Website visual design, layouts, typography, and styling (CSS/HTML).
+    * DownHub desktop application trademarks, branding, logos, and proprietary icons.
+    * Marketing copy, product catalog definitions, documentation text, and legal policies 
+      (including the Terms of Service, Privacy Policy, and Refund Policy).
+    * Web client integration scripts for license verification and commercial checkout.
+
+    NO PERMISSION IS GRANTED to mirror, redistribute, scrape, rebrand, or reuse 
+    these proprietary web assets or trademarks for commercial purposes, misleading 
+    phishing websites, or unauthorized software redistribution without express prior 
+    written authorization from Alex Hua.
+
+For inquiries or permissions, please contact: support@aria2e.com
