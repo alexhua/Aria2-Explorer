@@ -19,9 +19,3 @@ Allow: /
 
 User-agent: DuckDuckBot
 Allow: /
-
-# Block unnecessary crawling of assets
-Disallow: /assets/
-Disallow: /css/
-Disallow: /js/
-Disallow: /*.mp4$
