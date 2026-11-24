@@ -2,6 +2,7 @@ import LanguageManager from './language-manager.js';
 import ThemeManager from './theme-manager.js';
 import UIComponents from './ui-components.js';
 import NoticeManager from './notice-manager.js';
+import { resolveSiteEnv } from './site-config.js';
 
 const NOTICE_DATA_URL = 'https://rec.aria2e.com/notice.json';
 
@@ -71,6 +72,11 @@ class Aria2SuiteApp {
                 }
             });
 
+            // Sync cross-site links with active theme & language
+            this.syncLicenseLinks();
+            document.addEventListener('aria2suite:themechange', () => this.syncLicenseLinks());
+            document.addEventListener('aria2suite:languagechange', () => this.syncLicenseLinks());
+
             // Mark as initialized
             this.isInitialized = true;
 
@@ -79,6 +85,36 @@ class Aria2SuiteApp {
         } catch (error) {
             console.error('Failed to initialize components:', error);
         }
+    }
+
+    /**
+     * Keep cross-site license portal links synchronized with current environment, theme, and language
+     */
+    syncLicenseLinks() {
+        const theme = this.themeManager ? this.themeManager.getCurrentTheme() : 'auto';
+        const lang = this.languageManager ? this.languageManager.getCurrentLanguage() : 'en';
+        const { portalUrl } = resolveSiteEnv();
+        document.querySelectorAll('a[data-license-link]').forEach((anchor) => {
+            try {
+                const rawHref = anchor.getAttribute('href') || '';
+                const base = new URL(portalUrl);
+                let targetPath = base.pathname;
+                try {
+                    const parsedRaw = new URL(rawHref, window.location.origin);
+                    if (parsedRaw.pathname && parsedRaw.pathname !== '/') {
+                        targetPath = parsedRaw.pathname;
+                    }
+                } catch {
+                    // Fall back to base portal path when original href cannot be parsed.
+                }
+                const url = new URL(targetPath, base.origin);
+                url.searchParams.set('theme', theme);
+                url.searchParams.set('lang', lang);
+                anchor.setAttribute('href', url.toString());
+            } catch {
+                // Skip invalid link targets.
+            }
+        });
     }
 
     /**

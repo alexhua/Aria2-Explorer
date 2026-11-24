@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 36" fill="none">
+  <defs>
+    <clipPath id="cws-bag">
+      <rect x="0" y="0" width="40" height="36" rx="4"/>
+    </clipPath>
+    <clipPath id="cws-chrome-circle">
+      <circle cx="20" cy="28" r="14"/>
+    </clipPath>
+    <linearGradient id="cws-bg" x1="20" y1="0" x2="20" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#cws-bag)">
+    <rect x="0" y="0" width="40" height="36" fill="url(#cws-bg)"/>
+    <rect x="0" y="15" width="40" height="21" fill="#ffffff" fill-opacity="0.55"/>
+    <!-- Handle cutout -->
+    <rect x="13.5" y="4.5" width="13" height="4.5" rx="2.25" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <!-- Standard Chrome logo with tangent sector dividers, clipped to r=14 circle -->
+    <g clip-path="url(#cws-chrome-circle)">
+      <rect x="4" y="12" width="32" height="32" fill="#34A853"/>
+      <path d="M4 12H36V21.8H20L14.63 31.1L6.5 17L4 12Z" fill="#EA4335"/>
+      <path d="M20 21.8H36V44H18.1L25.37 31.1L20 21.8Z" fill="#FBBC05"/>
+      <circle cx="20" cy="28" r="6.2" fill="#ffffff"/>
+      <circle cx="20" cy="28" r="4.8" fill="#4285F4"/>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="39" height="35" rx="3.5" stroke="#94a3b8" stroke-opacity="0.35"/>
+</svg>

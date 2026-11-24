@@ -13,9 +13,26 @@ class LanguageManager {
     }
 
     /**
-     * Detect saved language or default to English
+     * Detect saved language or URL override, defaulting to English
      */
     detectLanguage() {
+        try {
+            const url = new URL(window.location.href);
+            const rawQuery = (url.searchParams.get('lang') || '').trim().toLowerCase();
+            const fromQuery = rawQuery === 'zh-cn' || rawQuery === 'zh'
+                ? 'zh'
+                : rawQuery === 'en'
+                    ? 'en'
+                    : null;
+            if (fromQuery) {
+                localStorage.setItem('language', fromQuery);
+                url.searchParams.delete('lang');
+                window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+                return fromQuery;
+            }
+        } catch {
+            // Ignore URL parsing issues and fall back to storage.
+        }
         const saved = localStorage.getItem('language');
         if (saved && ['en', 'zh'].includes(saved)) {
             return saved;
@@ -80,6 +97,9 @@ class LanguageManager {
         localStorage.setItem('language', this.currentLanguage);
         this.applyLanguage();
         this.updateToggleButton();
+        document.dispatchEvent(new CustomEvent('aria2suite:languagechange', {
+            detail: { language: this.currentLanguage }
+        }));
     }
 
     /**
@@ -136,26 +156,45 @@ class LanguageManager {
     }
 
     /**
-     * Handle special list structures with items array
+     * Handle dynamic list elements backed by translation arrays
      */
     handleSpecialLists() {
-        // Handle user responsibilities list
+        document.querySelectorAll('[data-i18n-list]').forEach((listEl) => {
+            const keyPath = listEl.getAttribute('data-i18n-list');
+            const items = keyPath ? this.getTranslationObject(keyPath) : null;
+            if (Array.isArray(items)) {
+                this.renderListItems(listEl, items);
+            }
+        });
+
+        // Fallback for legacy list containers without data-i18n-list
         const userRespList = document.getElementById('user-responsibilities-list');
-        if (userRespList) {
+        if (userRespList && !userRespList.hasAttribute('data-i18n-list')) {
             const items = this.getTranslationObject('terms.user_responsibilities.items');
-            if (items && Array.isArray(items)) {
-                userRespList.innerHTML = items.map(item => `<li>${item}</li>`).join('');
+            if (Array.isArray(items)) {
+                this.renderListItems(userRespList, items);
             }
         }
 
-        // Handle prohibited uses list
         const prohibitedList = document.getElementById('prohibited-uses-list');
-        if (prohibitedList) {
+        if (prohibitedList && !prohibitedList.hasAttribute('data-i18n-list')) {
             const items = this.getTranslationObject('terms.prohibited_uses.items');
-            if (items && Array.isArray(items)) {
-                prohibitedList.innerHTML = items.map(item => `<li>${item}</li>`).join('');
+            if (Array.isArray(items)) {
+                this.renderListItems(prohibitedList, items);
             }
         }
+    }
+
+    /**
+     * Render list items safely without HTML string interpolation
+     */
+    renderListItems(listEl, items) {
+        const nodes = items.map((item) => {
+            const li = document.createElement('li');
+            li.textContent = String(item);
+            return li;
+        });
+        listEl.replaceChildren(...nodes);
     }
 
     /**
