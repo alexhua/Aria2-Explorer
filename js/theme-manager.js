@@ -10,14 +10,26 @@ class ThemeManager {
     }
 
     /**
-     * Detect saved theme or default to auto
+     * Detect saved theme or URL override, defaulting to auto
      */
     detectTheme() {
+        try {
+            const url = new URL(window.location.href);
+            const fromQuery = (url.searchParams.get('theme') || '').trim().toLowerCase();
+            if (this.themes.includes(fromQuery)) {
+                localStorage.setItem('theme', fromQuery);
+                url.searchParams.delete('theme');
+                window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+                return fromQuery;
+            }
+        } catch {
+            // Ignore URL parsing issues and fall back to storage.
+        }
         const saved = localStorage.getItem('theme');
         if (saved && this.themes.includes(saved)) {
             return saved;
         }
-        return 'dark';
+        return 'auto';
     }
 
     /**
@@ -51,6 +63,9 @@ class ThemeManager {
         localStorage.setItem('theme', this.currentTheme);
         this.applyTheme();
         this.updateToggleButton();
+        document.dispatchEvent(new CustomEvent('aria2suite:themechange', {
+            detail: { theme: this.currentTheme }
+        }));
     }
 
     /**

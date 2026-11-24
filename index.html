@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" id="html-root">
+<html lang="en" id="html-root" data-theme="auto">
 
 <head>
     <meta charset="UTF-8">
@@ -7,64 +7,63 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
     <!-- SEO Meta Tags -->
-    <title>Download Suite — Aria2 Explorer + DownCenter + Aria2 Manager</title>
+    <title data-i18n="meta.title">Download Suite — Aria2 Explorer + DownHub + DownCenter</title>
     <meta name="description"
-        content="Complete Download Solution: Aria2 Explorer browser extension, DownCenter download manager, and Aria2 Manager desktop app. Replace Chrome's download page with direct downloaded file deletion, category filtering, clean modern UI redesign, and high-speed BT/magnet downloads.">
-    <meta name="keywords" content="bt download, torrent download, magnet links, aria2 explorer, aria2 manager, downcenter, chrome download manager, chrome delete downloaded file, chrome downloads category, chrome downloads redesign, delete downloaded files, chrome下载管理, chrome删除下载文件, chrome下载分类, chrome下载美化, 种子下载, 磁力链接, 下载管理器">
+        content="Complete Download Solution: Aria2 Explorer browser extension, DownHub dual-engine desktop downloader (Aria2 & StreamD), and DownCenter Chrome download manager. Supports auto-capture, HTTP/BT/Magnet & high-resolution media streams, and modern Chrome download management with direct file deletion.">
+    <meta name="keywords" content="aria2 explorer, downhub, streamd, media stream download, bt download, torrent download, magnet links, downcenter, chrome download manager, chrome delete downloaded file, chrome downloads category, chrome downloads redesign, delete downloaded files, chrome下载管理, chrome删除下载文件, chrome下载分类, chrome下载美化, 媒体流下载, 种子下载, 磁力链接, 下载管理器">
     <meta name="author" content="Download Suite">
 
+    <link rel="icon" href="favicon.ico">
+    <link rel="canonical" href="https://aria2e.com/">
+
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Aria2 Complete Download Suite — Aria2 Explorer, DownCenter & Aria2 Manager">
-    <meta property="og:description" content="Complete download solution with browser extensions and desktop app. Features Chrome download page redesign, direct file deletion, category filtering, and professional BT/torrent downloading.">
+    <meta property="og:title" content="Download Suite — Aria2 Explorer, DownHub & DownCenter">
+    <meta property="og:description" content="Complete download solution with browser extensions and lightweight dual-engine desktop app. Features browser auto-capture, Aria2 & StreamD multi-protocol/BT/media stream downloads, and Chrome download page redesign with direct file deletion.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aria2e.com/">
+    <meta property="og:image" content="https://aria2e.com/image/ui.png">
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Aria2 Complete Download Suite — Aria2 Explorer, DownCenter & Aria2 Manager">
-    <meta name="twitter:description" content="Complete download solution: Chrome download manager redesign with direct file deletion and category filtering + professional BT/torrent app.">
+    <meta name="twitter:title" content="Download Suite — Aria2 Explorer, DownHub & DownCenter">
+    <meta name="twitter:description" content="Complete download solution: Aria2 Explorer auto-capture, DownHub dual-engine HTTP/BT/media stream desktop app, and DownCenter Chrome download manager.">
+    <meta name="twitter:image" content="https://aria2e.com/image/ui.png">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "Aria2 Complete Download Suite",
-        "applicationCategory": "BitTorrentClient",
+        "name": "Download Suite",
+        "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Windows, macOS, Linux",
-        "description": "Professional download suite combining Aria2 Explorer, DownCenter Chrome download manager, and Aria2 Manager desktop application",
+        "description": "Complete download suite combining Aria2 Explorer browser extension, DownHub dual-engine desktop application, and DownCenter Chrome download manager",
         "hasPart": [
             {
                 "@type": "SoftwareApplication",
                 "name": "Aria2 Explorer",
                 "applicationCategory": "BrowserExtension",
-                "description": "Free browser extension for auto-capturing downloads and integrating with Aria2",
-                "offers": {
-                    "@type": "Offer",
-                    "price": "0",
-                    "priceCurrency": "USD"
-                }
+                "description": "Browser extension for auto-capturing downloads and integrating with Aria2 and DownHub, with optional paid features"
             },
             {
-                "@type": "SoftwareApplication", 
-                "name": "Aria2 Manager",
+                "@type": "SoftwareApplication",
+                "name": "DownHub",
                 "applicationCategory": "DesktopApplication",
-                "description": "Professional BT torrent download manager with trial and premium versions",
+                "operatingSystem": "Windows",
+                "description": "Next-generation dual-engine desktop downloader with a lightweight decoupled architecture, combining Aria2 and StreamD (Aria2 JSON-RPC compatible) for HTTP, BT/Magnet, and high-resolution media streams",
                 "offers": [
                     {
                         "@type": "Offer",
-                        "name": "Trial Version",
+                        "name": "Basic Edition",
                         "price": "0",
                         "priceCurrency": "USD",
-                        "description": "Complete Aria2-based download experience"
+                        "description": "Free dual-engine core download experience with Aria2 and StreamD"
                     },
                     {
                         "@type": "Offer",
-                        "name": "Premium Version",
-                        "priceSpecification": {
-                            "@type": "PriceSpecification",
-                            "priceCurrency": "USD"
-                        },
-                        "description": "Enhanced features including file management, auto tracker updates, UPnP mapping"
+                        "name": "Premium Edition (One-Time Purchase)",
+                        "url": "https://aria2e.com/purchase.html?product=downhub",
+                        "description": "One-time purchase license unlocking 4K media stream downloads, TLS fingerprint profiles, optional browser cookie forwarding, multi-task parallel downloading, direct file open/delete, auto tracker updates, and UPnP port mapping"
                     }
                 ]
             },
@@ -84,15 +83,16 @@
             "Chrome downloads page redesign with clean UI",
             "Direct downloaded file deletion from disk",
             "Smart download file category filtering",
-            "Professional BT/BitTorrent downloads",
-            "Magnet link support",
-            "Multi-protocol support (HTTP/HTTPS/FTP/BT)",
-            "Browser extension integration",
-            "Auto-capture downloads",
-            "Enhanced file management (Premium)",
+            "Dual-engine desktop downloading (Aria2 + StreamD)",
+            "High-resolution 4K media stream downloads (Premium)",
+            "TLS fingerprint profiles & optional cookie forwarding (Premium)",
+            "Multi-task parallel downloading & direct file open/delete (Premium)",
+            "BT/BitTorrent & magnet link downloads",
+            "Multi-protocol support (HTTP/HTTPS/FTP/BT/Media Streams)",
+            "Browser extension integration & auto-capture",
             "Auto BT tracker updates (Premium)",
             "UPnP port mapping (Premium)",
-            "Download notifications (Premium)"
+            "Smart notifications (Premium)"
         ],
         "author": {
             "@type": "Person",
@@ -128,7 +128,8 @@
                 <a href="#features" class="nav-link" data-i18n="nav.features">Features</a>
                 <a href="#products" class="nav-link" data-i18n="nav.products">Products</a>
                 <a href="#download" class="nav-link" data-i18n="nav.download">Download</a>
-                <a href="#footer" class="nav-link" data-i18n="nav.support">Support</a>
+                <a href="purchase.html" class="nav-link" data-i18n="nav.purchase">Purchase</a>
+                <a href="https://license.aria2e.com/" class="nav-link" data-i18n="nav.licenses" data-license-link>Licenses</a>
             </div>
 
             <div class="nav-actions">
@@ -137,7 +138,7 @@
                     <i class="fab fa-github"></i>
                 </a>
                 <button class="theme-toggle" id="themeToggle" aria-label="Switch Theme">
-                    <i class="fas fa-sun theme-icon"></i>
+                    <i class="fas fa-circle-half-stroke theme-icon"></i>
                 </button>
                 <button class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch Language">
                     <span class="lang-text">EN | 中文</span>
@@ -169,7 +170,7 @@
                             Complete Download Solution
                         </h1>
                         <p class="hero-subtitle" data-i18n="hero.description">
-                            All-in-one download suite featuring Aria2 Explorer, DownCenter, and Aria2 Manager. Seamlessly combine browser auto-capture, modern Chrome downloads management with direct file deletion, and powerful BT/HTTP torrent downloading.
+                            All-in-one download suite featuring Aria2 Explorer, DownHub, and DownCenter. Seamlessly combine browser auto-capture, next-gen dual-engine desktop downloading (Aria2 + StreamD for HTTP, BT/Magnet, and high-resolution media streams), and modern Chrome downloads management with refined UI and direct file deletion.
                         </p>
                         <div class="hero-stats">
                             <div class="stat-item">
@@ -190,15 +191,15 @@
                             </div>
                         </div>
                         <div class="hero-actions">
-                            <a href="#download" class="btn btn-primary btn-lg" data-i18n="hero.cta_primary">
-                                <i class="fas fa-download"></i> Download Now
+                            <a href="#download" class="btn btn-primary btn-lg">
+                                <i class="fas fa-download"></i> <span data-i18n="hero.cta_primary">Download Now</span>
                             </a>
                             <a href="https://ui.aria2e.com" class="btn btn-primary btn-lg" target="_blank"
-                                rel="noopener" data-i18n="hero.cta_online">
-                                <i class="fas fa-globe"></i> Online Manager
+                                rel="noopener">
+                                <i class="fas fa-globe"></i> <span data-i18n="hero.cta_online">Online Manager</span>
                             </a>
-                            <a href="#products" class="btn btn-secondary btn-lg" data-i18n="hero.cta_secondary">
-                                <i class="fas fa-info-circle"></i> View Products
+                            <a href="#products" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-info-circle"></i> <span data-i18n="hero.cta_secondary">View Products</span>
                             </a>
                         </div>
                     </div>
@@ -215,21 +216,65 @@
             <div class="container">
                 <h2 class="section-title" data-i18n="features.title">Comprehensive Features</h2>
                 <p class="section-subtitle" data-i18n="features.subtitle">
-                    Complete download solution with advanced BT management and file organization
+                    Complete download solution with browser capture, high-speed multi-protocol &amp; media stream downloads, and file organization
                 </p>
 
                 <div class="features-grid">
                     <div class="feature-card github-style">
                         <div class="feature-icon">
-                            <i class="fas fa-magic"></i>
+                            <i class="fas fa-bolt"></i>
                         </div>
-                        <h3 class="feature-title" data-i18n="features.auto_capture.title">Auto Capture</h3>
-                        <p class="feature-description" data-i18n="features.auto_capture.description">
-                            Automatically capture browser download tasks with notification support and magnet links
+                        <h3 class="feature-title" data-i18n="features.dual_engine.title">Dual-Engine Architecture</h3>
+                        <p class="feature-description" data-i18n="features.dual_engine.description">
+                            Aria2 and StreamD dual engines handle web files, torrents, magnets, and videos in one app
                         </p>
                         <div class="feature-tags">
-                            <span class="tag" data-i18n="features.auto_capture.tag1">Smart Detection</span>
-                            <span class="tag" data-i18n="features.auto_capture.tag2">Magnet Support</span>
+                            <span class="tag" data-i18n="features.dual_engine.tag1">Aria2 + StreamD</span>
+                            <span class="tag" data-i18n="features.dual_engine.tag2">Multi-Protocol</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-card github-style">
+                        <div class="feature-icon">
+                            <i class="fas fa-film"></i>
+                        </div>
+                        <h3 class="feature-title" data-i18n="features.media_streams.title">Media Stream Sniffing &amp; Parallel</h3>
+                        <p class="feature-description" data-i18n="features.media_streams.description">
+                            Auto-detect webpage video streams and run multiple downloads at once to finish faster
+                        </p>
+                        <div class="feature-tags">
+                            <span class="tag">StreamD</span>
+                            <span class="tag" data-i18n="features.media_streams.tag1">Sniffing</span>
+                            <span class="tag" data-i18n="features.media_streams.tag2">Parallel</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-card github-style">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <h3 class="feature-title" data-i18n="features.tls_cookies.title">TLS Profiles &amp; Cookie Forwarding</h3>
+                        <p class="feature-description" data-i18n="features.tls_cookies.description">
+                            StreamD built-in standard TLS profiles with optional browser cookies for reliable HTTP and media downloads
+                        </p>
+                        <div class="feature-tags">
+                            <span class="tag">StreamD</span>
+                            <span class="tag" data-i18n="features.tls_cookies.tag1">TLS Profiles</span>
+                            <span class="tag" data-i18n="features.tls_cookies.tag2">Cookies</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-card github-style">
+                        <div class="feature-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3 class="feature-title" data-i18n="features.auto_capture.title">Browser Auto-Capture &amp; Export</h3>
+                        <p class="feature-description" data-i18n="features.auto_capture.description">
+                            Auto-catch browser downloads and magnet links, batch-export page files, or toggle with Alt+A
+                        </p>
+                        <div class="feature-tags">
+                            <span class="tag" data-i18n="features.auto_capture.tag1">Auto Capture</span>
+                            <span class="tag" data-i18n="features.auto_capture.tag2">Batch Export</span>
                         </div>
                     </div>
 
@@ -237,27 +282,13 @@
                         <div class="feature-icon">
                             <i class="fas fa-filter"></i>
                         </div>
-                        <h3 class="feature-title" data-i18n="features.filtering.title">Smart Filtering</h3>
-                        <p class="feature-description" data-i18n="features.filtering.description">
-                            Filter tasks by domain, file extensions or file sizes with priority-based rules
+                        <h3 class="feature-title" data-i18n="features.rules_rpc.title">Smart Filtering &amp; Multi-RPC</h3>
+                        <p class="feature-description" data-i18n="features.rules_rpc.description">
+                            Route small files to browser and large downloads to your PC or home NAS by site and size
                         </p>
                         <div class="feature-tags">
-                            <span class="tag" data-i18n="features.filtering.tag1">Domain Filter</span>
-                            <span class="tag" data-i18n="features.filtering.tag2">Size Filter</span>
-                        </div>
-                    </div>
-
-                    <div class="feature-card github-style">
-                        <div class="feature-icon">
-                            <i class="fas fa-server"></i>
-                        </div>
-                        <h3 class="feature-title" data-i18n="features.rpc.title">Multi-RPC Support</h3>
-                        <p class="feature-description" data-i18n="features.rpc.description">
-                            Auto-select Aria2 RPC server by matching preset download URL patterns
-                        </p>
-                        <div class="feature-tags">
-                            <span class="tag" data-i18n="features.rpc.tag1">Auto Select</span>
-                            <span class="tag" data-i18n="features.rpc.tag2">Pattern Match</span>
+                            <span class="tag" data-i18n="features.rules_rpc.tag1">Smart Rules</span>
+                            <span class="tag" data-i18n="features.rules_rpc.tag2">Multi-RPC Routing</span>
                         </div>
                     </div>
 
@@ -265,69 +296,13 @@
                         <div class="feature-icon">
                             <i class="fas fa-tachometer-alt"></i>
                         </div>
-                        <h3 class="feature-title" data-i18n="features.frontend.title">Built-in Frontend</h3>
-                        <p class="feature-description" data-i18n="features.frontend.description">
-                            AriaNG enhanced version with multiple presentation modes: popup, tab, window, sidebar, PWA
+                        <h3 class="feature-title" data-i18n="features.frontend_sync.title">Rich Task Manager &amp; Cloud Sync</h3>
+                        <p class="feature-description" data-i18n="features.frontend_sync.description">
+                            Track tasks in a popup, sidebar, or window, with settings synced across all your devices
                         </p>
                         <div class="feature-tags">
-                            <span class="tag" data-i18n="features.frontend.tag1">AriaNG Enhanced</span>
-                            <span class="tag" data-i18n="features.frontend.tag2">Multi-Mode</span>
-                        </div>
-                    </div>
-
-                    <div class="feature-card github-style">
-                        <div class="feature-icon">
-                            <i class="fas fa-cloud"></i>
-                        </div>
-                        <h3 class="feature-title" data-i18n="features.sync.title">Cloud Sync</h3>
-                        <p class="feature-description" data-i18n="features.sync.description">
-                            Synchronize and store all settings on the cloud across devices
-                        </p>
-                        <div class="feature-tags">
-                            <span class="tag" data-i18n="features.sync.tag1">Cross Device</span>
-                            <span class="tag" data-i18n="features.sync.tag2">Auto Backup</span>
-                        </div>
-                    </div>
-
-                    <div class="feature-card github-style">
-                        <div class="feature-icon">
-                            <i class="fas fa-globe"></i>
-                        </div>
-                        <h3 class="feature-title" data-i18n="features.i18n.title">Multi-Language</h3>
-                        <p class="feature-description" data-i18n="features.i18n.description">
-                            Support for 10+ languages including Chinese, English, Japanese, Korean, and more
-                        </p>
-                        <div class="feature-tags">
-                            <span class="tag" data-i18n="features.i18n.tag1">10+ Languages</span>
-                            <span class="tag" data-i18n="features.i18n.tag2">Global Ready</span>
-                        </div>
-                    </div>
-
-                    <div class="feature-card github-style">
-                        <div class="feature-icon">
-                            <i class="fas fa-folder-open"></i>
-                        </div>
-                        <h3 class="feature-title" data-i18n="features.file_management.title">Complete File Management</h3>
-                        <p class="feature-description" data-i18n="features.file_management.description">
-                            Organize downloads with category-based folder settings, direct file access, and integrated file operations
-                        </p>
-                        <div class="feature-tags">
-                            <span class="tag" data-i18n="features.file_management.tag1">Category Folders</span>
-                            <span class="tag" data-i18n="features.file_management.tag2">Direct Access</span>
-                        </div>
-                    </div>
-
-                    <div class="feature-card github-style">
-                        <div class="feature-icon">
-                            <i class="fas fa-sync-alt"></i>
-                        </div>
-                        <h3 class="feature-title" data-i18n="features.tracker_update.title">Auto BT Tracker Updates</h3>
-                        <p class="feature-description" data-i18n="features.tracker_update.description">
-                            Automatically refresh and update BT trackers to maintain optimal peer connections and download speeds
-                        </p>
-                        <div class="feature-tags">
-                            <span class="tag" data-i18n="features.tracker_update.tag1">Auto Refresh</span>
-                            <span class="tag" data-i18n="features.tracker_update.tag2">Better Peers</span>
+                            <span class="tag" data-i18n="features.frontend_sync.tag1">Multi-Mode UI</span>
+                            <span class="tag" data-i18n="features.frontend_sync.tag2">Cloud Sync</span>
                         </div>
                     </div>
 
@@ -335,13 +310,42 @@
                         <div class="feature-icon">
                             <i class="fas fa-network-wired"></i>
                         </div>
-                        <h3 class="feature-title" data-i18n="features.upnp_mapping.title">UPnP Auto Port Mapping</h3>
-                        <p class="feature-description" data-i18n="features.upnp_mapping.description">
-                            Intelligent UPnP-based automatic port mapping for optimal BT connectivity and NAT traversal
+                        <h3 class="feature-title" data-i18n="features.bt_acceleration.title">BT &amp; P2P Connectivity</h3>
+                        <p class="feature-description" data-i18n="features.bt_acceleration.description">
+                            Auto-update BT trackers and configure router ports to find peers faster and avoid stalls
                         </p>
                         <div class="feature-tags">
-                            <span class="tag" data-i18n="features.upnp_mapping.tag1">Auto Config</span>
-                            <span class="tag" data-i18n="features.upnp_mapping.tag2">NAT Bypass</span>
+                            <span class="tag">Aria2</span>
+                            <span class="tag" data-i18n="features.bt_acceleration.tag1">Auto Trackers</span>
+                            <span class="tag" data-i18n="features.bt_acceleration.tag2">UPnP</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-card github-style">
+                        <div class="feature-icon">
+                            <i class="fas fa-folder-open"></i>
+                        </div>
+                        <h3 class="feature-title" data-i18n="features.file_management.title">File Organization &amp; Direct Actions</h3>
+                        <p class="feature-description" data-i18n="features.file_management.description">
+                            Auto-sort downloads by file type, open or delete files from disk, and refresh Chrome downloads
+                        </p>
+                        <div class="feature-tags">
+                            <span class="tag" data-i18n="features.file_management.tag1">Smart Categories</span>
+                            <span class="tag" data-i18n="features.file_management.tag2">Direct Delete</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-card github-style">
+                        <div class="feature-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <h3 class="feature-title" data-i18n="features.native_experience.title">Lightweight Decoupled Architecture</h3>
+                        <p class="feature-description" data-i18n="features.native_experience.description">
+                            Light decoupled design that starts fast with low memory, taskbar progress, alerts, and 10+ languages
+                        </p>
+                        <div class="feature-tags">
+                            <span class="tag" data-i18n="features.native_experience.tag1">Decoupled &amp; Light</span>
+                            <span class="tag" data-i18n="features.native_experience.tag2">Low Memory</span>
                         </div>
                     </div>
                 </div>
@@ -360,10 +364,9 @@
                     <div class="step-card">
                         <div class="step-number">1</div>
                         <div class="step-shine">
-                            <h3 class="step-title" data-i18n="howto.step1.title">Install Aria2</h3>
+                            <h3 class="step-title" data-i18n="howto.step1.title">Install DownHub or Aria2</h3>
                             <p class="step-description" data-i18n="howto.step1.description">
-                                For Windows users, install Aria2 Manager from Microsoft Store. Other platforms, download
-                                Aria2 utility.
+                                For Windows users, install DownHub (built-in Aria2 &amp; StreamD dual engines). For other platforms, install the Aria2 utility.
                             </p>
                         </div>
                     </div>
@@ -371,9 +374,9 @@
                     <div class="step-card">
                         <div class="step-number">2</div>
                         <div class="step-shine">
-                            <h3 class="step-title" data-i18n="howto.step2.title">Run Aria2</h3>
+                            <h3 class="step-title" data-i18n="howto.step2.title">Run the Engine</h3>
                             <p class="step-description" data-i18n="howto.step2.description">
-                                For Windows, run Aria2 Manager. Other platforms, run aria2c --enable-rpc in Terminal.
+                                On Windows, launch DownHub to get started. On other platforms, run aria2c --enable-rpc in Terminal.
                             </p>
                         </div>
                     </div>
@@ -422,6 +425,7 @@
                                 <h4 data-i18n="products.extension.features_title">✨ Core Features - Browser Integration</h4>
                                 <ul class="product-features">
                                     <li data-i18n="products.extension.features.capture">Auto capture browser download tasks</li>
+                                    <li data-i18n="products.extension.features.hls">Sniff HLS / m3u8 media stream URLs</li>
                                     <li data-i18n="products.extension.features.integration">Support magnet links and
                                         notifications</li>
                                     <li data-i18n="products.extension.features.management">Toggle auto-capture by shortcut
@@ -441,39 +445,45 @@
                         </div>
                     </div>
                 </div>
-                <!-- Desktop Software -->
+                <!-- DownHub Desktop Application -->
                 <div class="product-showcase reverse">
                     <div class="product-visual">
                         <div class="product-image">
-                            <img src="image/ui.png" alt="Aria2 Manager Desktop" class="product-screenshot">
+                            <img src="image/ui.png" alt="DownHub Desktop" class="product-screenshot">
                         </div>
                     </div>
                     <div class="product-info">
-                        <div class="product-badge" data-i18n="products.desktop.badge">Professional Aria2 Manager</div>
-                        <h3 class="product-name" data-i18n="products.desktop.name">Aria2 Manager</h3>
-                        <p class="product-description" data-i18n="products.desktop.description">
-                            Professional BT torrent download manager based on Aria2. Trial version provides complete download experience, Premium version unlocks enhanced features for power users.
+                        <div class="product-badge" data-i18n="products.downhub.badge">Dual-Engine Desktop Downloader</div>
+                        <h3 class="product-name" data-i18n="products.downhub.name">DownHub</h3>
+                        <p class="product-description" data-i18n="products.downhub.description">
+                            A lightweight desktop download hub rebuilt with a frontend-backend decoupled architecture as the next-generation successor to Aria2 Manager. Powered by Aria2 and StreamD (a media stream engine compatible with Aria2 JSON-RPC). Free Basic edition covers core downloads, with an optional one-time purchase license for Premium.
                         </p>
                         <div class="product-versions">
                             <div class="version-section">
-                                <h4 data-i18n="products.desktop.trial.title">🆓 Trial Version - Complete Aria2 Experience</h4>
+                                <h4 data-i18n="products.downhub.basic.title">🆓 Basic Edition - Free Dual-Engine Core</h4>
                                 <ul class="product-features">
-                                    <li data-i18n="products.desktop.trial.bt">Full BT/BitTorrent download support</li>
-                                    <li data-i18n="products.desktop.trial.protocols">HTTP/HTTPS/FTP/Magnet protocol support</li>
-                                    <li data-i18n="products.desktop.trial.ui">Built-in AriaNG management interface</li>
-                                    <li data-i18n="products.desktop.trial.basic">Basic torrent and magnet link handling</li>
+                                    <li data-i18n="products.downhub.basic.dual_engine">Aria2 + StreamD Dual Engines: Full HTTP/HTTPS/FTP, BT/Magnet, and media stream protocol support with Aria2 JSON-RPC compatibility</li>
+                                    <li data-i18n="products.downhub.basic.streamd_video">StreamD Download Engine: One-click Full HD video downloading from popular websites</li>
+                                    <li data-i18n="products.downhub.basic.architecture">Lightweight Decoupled Architecture: Frontend-backend separation with fast startup, lower memory footprint, and built-in enhanced visual task management UI</li>
+                                    <li data-i18n="products.downhub.basic.integration">Seamless Ecosystem Integration: Works out-of-the-box with Aria2 Explorer and supports .torrent, magnet:, and aria2:// associations</li>
+                                    <li data-i18n="products.downhub.basic.session">Complete Core Experience: Persistent download sessions and reliable everyday high-speed downloads</li>
                                 </ul>
                             </div>
                             <div class="version-section version-section-premium">
-                                <h4 data-i18n="products.desktop.premium.title">⭐ Premium Version - Enhanced Features</h4>
+                                <h4 data-i18n="products.downhub.premium.title">⭐ Premium Edition - One-Time Purchase</h4>
                                 <ul class="product-features">
-                                    <li data-i18n="products.desktop.premium.management"><strong>Advanced File Management:</strong> Organize and manage downloads efficiently</li>
-                                    <li data-i18n="products.desktop.premium.tracker"><strong>Auto BT Tracker Updates:</strong> Keep trackers fresh for optimal peer discovery</li>
-                                    <li data-i18n="products.desktop.premium.upnp"><strong>UPnP Port Mapping:</strong> Automatic network configuration for better connectivity</li>
-                                    <li data-i18n="products.desktop.premium.notifications"><strong>Smart Notifications:</strong> Real-time download status and completion alerts</li>
-                                    <li data-i18n="products.desktop.premium.startup">Auto-startup and system integration</li>
-                                    <li data-i18n="products.desktop.premium.tray">Enhanced system tray with detailed status</li>
+                                    <li data-i18n="products.downhub.premium.streaming">4K Media Streams &amp; Parallel Downloads: Unlock 4K high-resolution media stream downloads and multi-task parallel downloading</li>
+                                    <li data-i18n="products.downhub.premium.stealth">TLS Profiles &amp; One-Click Cookie Sync: StreamD built-in standard TLS profiles with one-click browser cookie sync for stable HTTP and authenticated media stream downloads</li>
+                                    <li data-i18n="products.downhub.premium.files">Direct File Actions &amp; Management: Organize files by category, and directly open or delete downloaded files from disk</li>
+                                    <li data-i18n="products.downhub.premium.tracker">Auto BT Tracker Updates: Automatically refresh trackers to boost peer discovery and download speed</li>
+                                    <li data-i18n="products.downhub.premium.upnp">UPnP Auto Port Mapping: Automatic NAT traversal and port configuration for better BT connectivity</li>
+                                    <li data-i18n="products.downhub.premium.system">Deep System Integration: Real-time smart notifications, Windows taskbar progress, auto-startup, and enhanced system tray</li>
                                 </ul>
+                                <div class="version-cta">
+                                    <a href="purchase.html?product=downhub" class="btn btn-primary" data-i18n="products.downhub.premium_cta">
+                                        View Pricing &amp; Purchase (One-Time License)
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -517,28 +527,33 @@
                 
                 <div class="faq-grid">
                     <div class="faq-item">
-                        <h3 data-i18n="faq.q1.question">What's the difference between Aria2 Explorer and Aria2 Manager?</h3>
-                        <p data-i18n="faq.q1.answer">Aria2 Explorer is a browser extension that captures downloads and sends them to Aria2. Aria2 Manager is a desktop application that runs the Aria2 engine with BT/torrent support and management UI.</p>
+                        <h3 data-i18n="faq.q1.question">What's included in this Complete Download Solution?</h3>
+                        <p data-i18n="faq.q1.answer">Our suite includes Aria2 Explorer (browser extension) for auto-capturing downloads, DownHub (next-gen dual-engine desktop downloader with free Basic edition and one-time purchase Premium edition), and DownCenter (modern Chrome download manager extension).</p>
                     </div>
                     
                     <div class="faq-item">
-                        <h3 data-i18n="faq.q2.question">Does Aria2 Manager support BT/torrent downloads?</h3>
-                        <p data-i18n="faq.q2.answer">Yes! Aria2 Manager has full BT/BitTorrent support including magnet links, .torrent files, DHT, peer exchange, UPnP port mapping, and automatic tracker updates.</p>
+                        <h3 data-i18n="faq.q2.question">What's the difference between DownHub Basic and Premium editions?</h3>
+                        <p data-i18n="faq.q2.answer">Basic edition is free and delivers full Aria2 + StreamD dual-engine downloading. Premium edition is available as a one-time license purchase and unlocks 4K media stream downloads, TLS fingerprint profiles, optional browser cookie forwarding, multi-task parallel downloading, direct file open/delete, auto BT tracker updates, UPnP port mapping, and smart notifications.</p>
                     </div>
                     
                     <div class="faq-item">
-                        <h3 data-i18n="faq.q3.question">Can I use them together?</h3>
-                        <p data-i18n="faq.q3.answer">Absolutely! They work perfectly together. Install Aria2 Manager for the download engine, then add Aria2 Explorer extension to capture browser downloads automatically.</p>
+                        <h3 data-i18n="faq.q3.question">What protocols and media streams does DownHub support?</h3>
+                        <p data-i18n="faq.q3.answer">Its built-in Aria2 engine handles HTTP/HTTPS/FTP, .torrent files, magnet links, DHT, and peer exchange. Meanwhile, StreamD—our media stream engine compatible with Aria2 JSON-RPC—powers high-resolution HTTP and streaming media downloads.</p>
                     </div>
                     
                     <div class="faq-item">
-                        <h3 data-i18n="faq.q4.question">Is it free and safe to use?</h3>
-                        <p data-i18n="faq.q4.answer">Yes, both Aria2 Explorer and Aria2 Manager are completely free and open-source. They're safe, lightweight, and don't contain ads or malware.</p>
+                        <h3 data-i18n="faq.q4.question">How do the browser extension and DownHub work together?</h3>
+                        <p data-i18n="faq.q4.answer">Aria2 Explorer captures downloads from your browser and dispatches them to DownHub over the compatible Aria2 JSON-RPC protocol—whether handled by Aria2 or StreamD—creating a seamless workflow from browsing to download management.</p>
                     </div>
                     
                     <div class="faq-item">
                         <h3 data-i18n="faq.q5.question">How does DownCenter improve Chrome's default downloads page?</h3>
                         <p data-i18n="faq.q5.answer">DownCenter gives Chrome's download manager a modern UI redesign with light/dark themes and adds crucial missing features: a real 'Delete downloaded file' button to delete actual files from your disk (not just clearing history records), smart category filtering by file types (documents, archives, installers, media), and a compact modern-style popup with Alt+J shortcut.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h3 data-i18n="faq.q6.question">Does a DownHub permanent license include future updates, and what if I switch computers?</h3>
+                        <p data-i18n="faq.q6.answer">A permanent license never expires and has no recurring subscription. Included free updates follow the version range shown under "Version updates" on the purchase page and in the License Portal (for example, all 1.x versions). Future major versions typically introduce significant architectural upgrades or new feature modules; they will not be forced upon you or automatically overwrite your existing installation, so you can keep using all versions covered by your license permanently. If you replace or reinstall a device, simply unbind the old device in the License Portal and activate the new one.</p>
                     </div>
                 </div>
             </div>
@@ -580,27 +595,31 @@
                             </a>
                         </div>
                     </div>
-                    <!-- Desktop Software Download -->
+                    <!-- DownHub Desktop Download -->
                     <div class="download-section">
                         <div class="download-icon">
                             <i class="fas fa-desktop"></i>
                         </div>
-                        <h3 class="download-title">Aria2 Manager</h3>
-                        <p class="download-description" data-i18n="download.desktop.description">
-                            Not Available for Windows, macOS, and Linux
+                        <h3 class="download-title">DownHub</h3>
+                        <p class="download-description" data-i18n="download.downhub.description">
+                            Available for Windows, macOS coming soon
                         </p>
                         <div class="download-buttons">
-                            <button class="btn btn-disabled btn-lg" data-i18n-title="download.desktop.delisted_title"
-                                disabled>
-                                <i class="fab fa-windows"></i> Windows
+                            <a href="https://apps.microsoft.com/detail/9P8VW3MJK45H?cid=aria2e&launch=true"
+                                class="btn btn-primary btn-lg"
+                                data-i18n-title="download.downhub.windows_title"
+                                target="_blank" rel="noopener">
+                                <i class="fab fa-windows"></i> <span data-i18n="download.downhub.windows">Windows</span>
+                            </a>
+                            <button class="btn btn-disabled btn-lg" data-i18n-title="download.downhub.unavailable" disabled>
+                                <i class="fab fa-apple"></i> <span data-i18n="download.downhub.macos">macOS</span>
                             </button>
-                            <button class="btn btn-disabled btn-lg" data-i18n-title="download.desktop.unavailable"
-                                disabled>
-                                <i class="fab fa-apple"></i> macOS
-                            </button>
-                        </div>
-                        <div class="tombstone-badge" data-i18n="download.desktop.tombstone">
-                            🪦 R.I.P. Delisted from Microsoft Store due to upstream SweetAlert2 supply-chain poisoning.
+                            <a href="purchase.html?product=downhub"
+                                class="btn btn-secondary btn-lg"
+                                title="View pricing and purchase a one-time DownHub Premium license"
+                                data-i18n-title="download.downhub.purchase_title">
+                                <span data-i18n="download.downhub.purchase">Buy Premium</span>
+                            </a>
                         </div>
                     </div>
                     <!-- DownCenter Extension Download -->
@@ -625,6 +644,29 @@
                             </a>
                         </div>
                     </div>
+                    <!-- Aria2 Manager Memorial Card -->
+                    <div class="download-section download-section-memorial">
+                        <div class="download-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <h3 class="download-title">Aria2 Manager</h3>
+                        <p class="download-description" data-i18n="download.desktop.description">
+                            Discontinued &amp; Delisted
+                        </p>
+                        <div class="download-buttons">
+                            <button class="btn btn-disabled btn-lg" data-i18n-title="download.desktop.delisted_title"
+                                disabled>
+                                <i class="fab fa-windows"></i> <span data-i18n="download.desktop.windows">Windows</span>
+                            </button>
+                            <button class="btn btn-disabled btn-lg" data-i18n-title="download.desktop.unavailable"
+                                disabled>
+                                <i class="fab fa-apple"></i> <span data-i18n="download.desktop.macos">macOS</span>
+                            </button>
+                        </div>
+                        <div class="tombstone-badge" data-i18n="download.desktop.tombstone">
+                            🪦 R.I.P. Delisted from Microsoft Store due to upstream SweetAlert2 supply-chain poisoning.
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -638,6 +680,7 @@
                     <h4 class="footer-title" data-i18n="footer.product.title">Product</h4>
                     <div class="footer-links">
                         <a href="#features" data-i18n="footer.product.features">Features</a>
+                        <a href="purchase.html" data-i18n="footer.product.purchase">Purchase</a>
                         <a href="https://github.com/alexhua/Aria2-Explorer/releases"
                             data-i18n="footer.product.changelog" target="_blank" rel="noopener">Changelog</a>
                     </div>
@@ -650,11 +693,12 @@
                             data-i18n="footer.support.faq" target="_blank" rel="noopener">FAQ</a>
                         <a href="https://github.com/alexhua/aria2-explorer/discussions"
                             data-i18n="footer.support.community" target="_blank" rel="noopener">Community</a>
+                        <a href="mailto:support@aria2e.com" data-i18n="footer.support.email">Email Support</a>
                     </div>
                 </div>
 
                 <div class="footer-section">
-                    <h4 class="footer-title" data-i18n="footer.company.title">Company</h4>
+                    <h4 class="footer-title" data-i18n="footer.company.title">Team</h4>
                     <div class="footer-links">
                         <a href="https://github.com/alexhua" data-i18n="footer.company.about" target="_blank"
                             rel="noopener">About</a>
@@ -667,12 +711,18 @@
                     <div class="footer-links">
                         <a href="privacy.html" data-i18n="footer.legal.privacy">Privacy Policy</a>
                         <a href="terms.html" data-i18n="footer.legal.terms">Terms of Service</a>
+                        <a href="refund.html" data-i18n="footer.legal.refund">Refund Policy</a>
                     </div>
                 </div>
             </div>
 
             <div class="footer-bottom">
+                <a href="index.html" class="footer-bottom-brand">aria2e.com</a>
                 <p data-i18n="footer.copyright">© 2023 Alex Hua. All rights reserved.</p>
+                <a href="mailto:support@aria2e.com" class="footer-bottom-email">
+                    <svg class="footer-email-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                    <span>support@aria2e.com</span>
+                </a>
             </div>
         </div>
     </footer>

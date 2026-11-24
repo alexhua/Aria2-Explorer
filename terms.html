@@ -1,34 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="auto">
+<html lang="en" id="html-root" data-theme="auto">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="terms.title">Terms of Service - Download Suite</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>Terms of Service - Download Suite</title>
     <meta name="description"
-        content="Terms of Service for Aria2 Explorer browser extension and Aria2 Manager desktop application">
+        content="Terms of Service for Aria2 Explorer, DownHub, DownCenter, and paid licensing services on aria2e.com.">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- CSS Files -->
+    <link rel="icon" href="favicon.ico">
+    <link rel="canonical" href="https://aria2e.com/terms.html">
+    <link rel="stylesheet" href="assets/icons/icons.css">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/themes.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/themes.css">
 </head>
 
 <body>
@@ -42,24 +32,27 @@
                 </a>
             </div>
 
-            <div class="nav-menu" id="navMenu">
+            <div class="nav-menu" id="navMenu" aria-hidden="true">
                 <a href="index.html#features" class="nav-link" data-i18n="nav.features">Features</a>
                 <a href="index.html#products" class="nav-link" data-i18n="nav.products">Products</a>
                 <a href="index.html#download" class="nav-link" data-i18n="nav.download">Download</a>
-                <a href="index.html#support" class="nav-link" data-i18n="nav.support">Support</a>
+                <a href="purchase.html" class="nav-link" data-i18n="nav.purchase">Purchase</a>
+                <a href="https://license.aria2e.com/" class="nav-link" data-i18n="nav.licenses" data-license-link>Licenses</a>
             </div>
 
             <div class="nav-actions">
-                <a href="https://github.com/alexhua/Aria2-Explorer" class="github-link" target="_blank" rel="noopener" aria-label="View on GitHub">
+                <a href="https://github.com/alexhua/Aria2-Explorer" class="github-link" target="_blank" rel="noopener"
+                    aria-label="View on GitHub">
                     <i class="fab fa-github"></i>
                 </a>
                 <button class="theme-toggle" id="themeToggle" aria-label="Switch Theme">
-                    <i class="fas fa-sun theme-icon"></i>
+                    <i class="fas fa-circle-half-stroke theme-icon"></i>
                 </button>
                 <button class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch Language">
                     <span class="lang-text">EN | 中文</span>
                 </button>
-                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false"
+                    aria-controls="navMenu">
                     <span class="hamburger-line"></span>
                     <span class="hamburger-line"></span>
                     <span class="hamburger-line"></span>
@@ -72,110 +65,106 @@
     <main class="main">
         <div class="container">
             <div class="legal-header">
-                <div class="back-link">
-                    <a href="index.html" data-i18n="terms.back_to_home">
-                        <i class="fas fa-arrow-left"></i> Back to Home
-                    </a>
-                </div>
-
                 <div class="legal-title-section">
                     <h1 class="legal-title" data-i18n="terms.title">Terms of Service</h1>
                     <p class="legal-updated"><strong data-i18n="terms.last_updated">Last updated:</strong> <span
-                            data-i18n="terms.date">August 2025</span></p>
+                            data-i18n="terms.date">November 2026</span></p>
                 </div>
             </div>
 
             <div class="legal-content">
-
                 <section class="legal-section">
                     <h2 data-i18n="terms.acceptance.title">Acceptance of Terms</h2>
-                    <p data-i18n="terms.acceptance.content">By downloading, installing, or using Aria2 Explorer browser
-                        extension or Aria2 Manager desktop application (collectively, "the Software"), you agree to be bound by
-                        these Terms of Service. If you do not agree to these terms, please do not use the Software.</p>
+                    <p data-i18n="terms.acceptance.content">By visiting aria2e.com, purchasing a license, or downloading, installing, or using Aria2 Explorer, DownHub, or DownCenter (collectively, "the Software"), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not purchase or use the Software.</p>
                 </section>
 
                 <section class="legal-section">
                     <h2 data-i18n="terms.description.title">Software Description</h2>
-                    <p data-i18n="terms.description.content">Aria2 Explorer is a browser extension that integrates with the
-                        Aria2 download utility to manage download tasks. Aria2 Manager is a desktop application that provides an
-                        enhanced interface for Aria2. Both applications are designed to work with the open-source Aria2 download
-                        utility.</p>
+                    <p data-i18n="terms.description.content">Download Suite provides desktop and browser utilities for download management: Aria2 Explorer (browser extension), DownHub (dual-engine desktop downloader with a free Basic edition and paid Premium license), and DownCenter (free Chrome download manager extension). The legacy Aria2 Manager application has been discontinued and is no longer maintained.</p>
                 </section>
 
                 <section class="legal-section">
                     <h2 data-i18n="terms.license.title">License and Usage</h2>
-                    
+
                     <h3 data-i18n="terms.license.explorer_title">Aria2 Explorer</h3>
-                    <p data-i18n="terms.license.explorer_content">Aria2 Explorer browser extension is licensed under the BSD-3-Clause License. You are free to use, modify, and distribute the software in accordance with the terms of the BSD-3-Clause License. The source code is available on GitHub.</p>
-                    
-                    <h3 data-i18n="terms.license.manager_title">Aria2 Manager</h3>
-                    <p data-i18n="terms.license.manager_content">Aria2 Manager desktop application distributed through Microsoft Store is proprietary software. All rights reserved. You are granted a non-exclusive, non-transferable license to use the Software for personal and commercial purposes. You may not reverse engineer, decompile, modify, or attempt to extract the source code. Redistribution of the software is prohibited without explicit written permission.</p>
-                    <p data-i18n="terms.license.manager_note">Note: Aria2 Manager is available in both Trial and Premium versions through Microsoft Store, both versions are proprietary software subject to the same license restrictions.</p>
+                    <p data-i18n="terms.license.explorer_content">The open-source core of Aria2 Explorer is licensed under the BSD-3-Clause License (available on GitHub). Certain advanced or integrated features are available to paid license holders.</p>
+
+                    <h3 data-i18n="terms.license.downhub_title">DownHub (Free Basic &amp; Paid Premium)</h3>
+                    <p data-i18n="terms.license.downhub_content">DownHub desktop application is proprietary software with all rights reserved. The Basic edition is free to use. Upon purchasing a Premium license, you are granted a non-exclusive, personal license to activate and use Premium features up to the device limit specified on your chosen edition (SKU). You may not reverse engineer, decompile, bypass license verification, share your license publicly, or resell or redistribute the software or license keys without written permission.</p>
+
+                    <h3 data-i18n="terms.license.downcenter_title">DownCenter</h3>
+                    <p data-i18n="terms.license.downcenter_content">DownCenter browser extension is provided free of charge for personal and everyday use via official browser extension stores.</p>
                 </section>
 
-            <section class="legal-section">
-                <h2 data-i18n="terms.user_responsibilities.title">User Responsibilities</h2>
-                <p data-i18n="terms.user_responsibilities.content">You are responsible for:</p>
-                <ul class="legal-list" id="user-responsibilities-list">
-                    <li>Using the Software in compliance with all applicable laws and regulations</li>
-                    <li>Ensuring you have the right to download content through the Software</li>
-                    <li>Respecting intellectual property rights and copyright laws</li>
-                    <li>Not using the Software for illegal or unauthorized purposes</li>
-                    <li>Maintaining the security of your download configurations and credentials</li>
-                </ul>
-            </section>
+                <section class="legal-section">
+                    <h2 data-i18n="terms.purchases.title">Purchases, Payment &amp; Delivery</h2>
+                    <p data-i18n="terms.purchases.content">DownHub Premium is sold as a one-time purchase with no automatic renewal or recurring subscription charges. All payments, invoicing, tax calculation and collection (including VAT/GST/sales tax where applicable), and official refunds are processed by waffo.ai acting as our Merchant of Record. Prices are displayed in the currency shown on the purchase and checkout pages (which may vary by region or supported currency), and applicable taxes may be calculated and added at checkout based on your billing location. Upon payment confirmation from waffo.ai, your license code is automatically emailed to the address entered at checkout and can be managed in the License Portal.</p>
+                </section>
 
-            <section class="legal-section">
-                <h2 data-i18n="terms.prohibited_uses.title">Prohibited Uses</h2>
-                <p data-i18n="terms.prohibited_uses.content">You may not use the Software to:</p>
-                <ul class="legal-list" id="prohibited-uses-list">
-                    <li>Download copyrighted content without proper authorization</li>
-                    <li>Engage in any illegal downloading activities</li>
-                    <li>Violate any third-party terms of service or website policies</li>
-                    <li>Distribute malware or engage in harmful activities</li>
-                    <li>Attempt to circumvent security measures or access restrictions</li>
-                </ul>
-            </section>
+                <section class="legal-section">
+                    <h2 data-i18n="terms.entitlements.title">License Activation, Limits &amp; Email Rebinding</h2>
+                    <p data-i18n="terms.entitlements.content">Each license enforces the maximum concurrent device limit, supported version range, and offline lease duration stated at checkout and in the License Portal. Licenses are strictly for personal use by the purchaser and may not be resold or transferred to another person. You may unbind unused devices or rebind your license to a different personal email address inside the License Portal within the permitted quota and cooldown limits; the original purchase email and receipt remain valid proof of ownership.</p>
+                </section>
+
+                <section class="legal-section">
+                    <h2 data-i18n="terms.refunds.title">Refund Policy</h2>
+                    <p>
+                        <span data-i18n="terms.refunds.prefix">Eligible paid license purchases are covered by our 14-day refund policy (subject to non-refundable payment processing and refund fee deductions where applicable). For eligibility, fee details, instructions, and license revocation rules, please review our </span><a href="refund.html" data-i18n="terms.refunds.link_text">Refund Policy</a><span data-i18n="terms.refunds.suffix">.</span>
+                    </p>
+                </section>
+
+                <section class="legal-section">
+                    <h2 data-i18n="terms.user_responsibilities.title">User Responsibilities</h2>
+                    <p data-i18n="terms.user_responsibilities.content">You are solely responsible for:</p>
+                    <ul class="legal-list" id="user-responsibilities-list" data-i18n-list="terms.user_responsibilities.items">
+                        <li>Using the Software in compliance with all applicable local, national, and international laws and regulations</li>
+                        <li>Ensuring that you own or hold valid permission or authorization for all content you download</li>
+                        <li>Respecting intellectual property rights, copyrights, and third-party rights</li>
+                        <li>Keeping your email account, license code, and RPC credentials secure</li>
+                    </ul>
+                </section>
+
+                <section class="legal-section">
+                    <h2 data-i18n="terms.prohibited_uses.title">Prohibited Uses</h2>
+                    <p data-i18n="terms.prohibited_uses.content">You may not use the Software or our licensing services to:</p>
+                    <ul class="legal-list" id="prohibited-uses-list" data-i18n-list="terms.prohibited_uses.items">
+                        <li>Download, copy, or distribute copyrighted material without authorization from the rights holder</li>
+                        <li>Engage in any unlawful downloading or abusive automated scraping</li>
+                        <li>Violate applicable laws or distribute malware, viruses, or harmful code</li>
+                        <li>Circumvent license checks, forge device credentials, or resell/share single-user licenses commercially</li>
+                    </ul>
+                </section>
 
                 <section class="legal-section">
                     <h2 data-i18n="terms.disclaimer.title">Disclaimer of Warranties</h2>
-                    <p data-i18n="terms.disclaimer.content">The Software is provided "as is" without warranties of any kind,
-                        either express or implied. We do not warrant that the Software will be error-free, secure, or
-                        continuously available. Your use of the Software is at your own risk.</p>
+                    <p data-i18n="terms.disclaimer.content">The Software is provided "as is" without warranties of any kind, either express or implied. While we strive for stability and provide responsive support, we do not warrant uninterrupted operation across all third-party network environments or operating system updates.</p>
                 </section>
 
                 <section class="legal-section">
                     <h2 data-i18n="terms.limitation.title">Limitation of Liability</h2>
-                    <p data-i18n="terms.limitation.content">In no event shall the developers be liable for any indirect,
-                        incidental, special, consequential, or punitive damages, including but not limited to loss of data, loss
-                        of profits, or business interruption, arising out of your use of the Software.</p>
+                    <p data-i18n="terms.limitation.content">To the maximum extent permitted by applicable law, in no event shall the developer be liable for any indirect, incidental, special, consequential, or punitive damages, and total liability for any claim relating to a paid license shall not exceed the amount actually paid for that license.</p>
                 </section>
 
                 <section class="legal-section">
                     <h2 data-i18n="terms.updates.title">Software Updates</h2>
-                    <p data-i18n="terms.updates.content">We may provide updates, patches, or new versions of the Software. These
-                        updates may be automatically installed or require manual installation. Continued use of updated Software
-                        constitutes acceptance of any revised terms.</p>
+                    <p data-i18n="terms.updates.content">We may release updates, patches, or version upgrades for the Software. Paid licenses remain valid within the supported version range displayed on the purchase page and License Portal.</p>
                 </section>
 
                 <section class="legal-section">
                     <h2 data-i18n="terms.termination.title">Termination</h2>
-                    <p data-i18n="terms.termination.content">You may stop using the Software at any time by uninstalling it from
-                        your devices. We reserve the right to discontinue the Software or restrict access if these terms are
-                        violated.</p>
+                    <p data-i18n="terms.termination.content">You may stop using the Software at any time by uninstalling it. We reserve the right to suspend or revoke a license if you violate these Terms of Service, engage in payment fraud, file a chargeback, or receive a refund (whether full or partial net of payment fees). In particular, if a license code is publicly posted, shared without authorization, resold, or leaked and abused, we reserve the right to immediately suspend or permanently revoke the license without refund to the extent permitted by applicable law. If you suspect your license code has been unintentionally compromised, please sign in to the License Portal promptly to reset your license code and prevent misuse.</p>
                 </section>
 
                 <section class="legal-section">
                     <h2 data-i18n="terms.changes.title">Changes to Terms</h2>
-                    <p data-i18n="terms.changes.content">We reserve the right to modify these Terms of Service at any time.
-                        Changes will be effective immediately upon posting. Your continued use of the Software after changes
-                        constitutes acceptance of the new terms.</p>
+                    <p data-i18n="terms.changes.content">We may update these Terms of Service from time to time. Updated terms take effect upon posting on this page with a revised update date.</p>
                 </section>
 
                 <section class="legal-section">
                     <h2 data-i18n="terms.contact.title">Contact Information</h2>
-                    <p data-i18n="terms.contact.content">If you have questions about these Terms of Service, please contact us
-                        through our GitHub repository or support channels.</p>
+                    <p>
+                        <span data-i18n="terms.contact.prefix">If you have questions about these Terms of Service, licensing, or orders, please email us at </span><a href="mailto:support@aria2e.com">support@aria2e.com</a><span data-i18n="terms.contact.suffix">.</span>
+                    </p>
                 </section>
             </div>
         </div>
@@ -184,8 +173,54 @@
     <!-- Footer -->
     <footer id="footer" class="footer">
         <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="footer.product.title">Product</h4>
+                    <div class="footer-links">
+                        <a href="index.html#features" data-i18n="footer.product.features">Features</a>
+                        <a href="purchase.html" data-i18n="footer.product.purchase">Purchase</a>
+                        <a href="https://github.com/alexhua/Aria2-Explorer/releases"
+                            data-i18n="footer.product.changelog" target="_blank" rel="noopener">Changelog</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="footer.support.title">Support</h4>
+                    <div class="footer-links">
+                        <a href="https://github.com/alexhua/Aria2-Explorer/issues?q=label%3AFAQ"
+                            data-i18n="footer.support.faq" target="_blank" rel="noopener">FAQ</a>
+                        <a href="https://github.com/alexhua/aria2-explorer/discussions"
+                            data-i18n="footer.support.community" target="_blank" rel="noopener">Community</a>
+                        <a href="mailto:support@aria2e.com" data-i18n="footer.support.email">Email Support</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="footer.company.title">Team</h4>
+                    <div class="footer-links">
+                        <a href="https://github.com/alexhua" data-i18n="footer.company.about" target="_blank"
+                            rel="noopener">About</a>
+                        <a href="https://rec.aria2e.com" data-i18n="footer.company.blog">Blog</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="footer.legal.title">Legal</h4>
+                    <div class="footer-links">
+                        <a href="privacy.html" data-i18n="footer.legal.privacy">Privacy Policy</a>
+                        <a href="terms.html" data-i18n="footer.legal.terms">Terms of Service</a>
+                        <a href="refund.html" data-i18n="footer.legal.refund">Refund Policy</a>
+                    </div>
+                </div>
+            </div>
+
             <div class="footer-bottom">
-                <p data-i18n="footer.copyright">© 2023 Download Suite. All rights reserved.</p>
+                <a href="index.html" class="footer-bottom-brand">aria2e.com</a>
+                <p data-i18n="footer.copyright">© 2023 Alex Hua. All rights reserved.</p>
+                <a href="mailto:support@aria2e.com" class="footer-bottom-email">
+                    <svg class="footer-email-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                    <span>support@aria2e.com</span>
+                </a>
             </div>
         </div>
     </footer>

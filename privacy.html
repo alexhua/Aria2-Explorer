@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" id="html-root">
+<html lang="en" id="html-root" data-theme="auto">
 
 <head>
     <meta charset="UTF-8">
@@ -7,23 +7,18 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
     <title>Privacy Policy - Download Suite</title>
-    <meta name="description" content="Privacy Policy for Aria2 Explorer browser extension and desktop software.">
+    <meta name="description"
+        content="Privacy Policy for Aria2 Explorer, DownHub, DownCenter, and the licensing portal on aria2e.com.">
 
-    <!-- Local Fonts -->
-    <link rel="stylesheet" href="fonts/inter.css">
-
-    <!-- Local Icons -->
+    <link rel="icon" href="favicon.ico">
+    <link rel="canonical" href="https://aria2e.com/privacy.html">
     <link rel="stylesheet" href="assets/icons/icons.css">
-
-    <!-- CSS Files -->
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/themes.css">
-
-
 </head>
 
 <body>
@@ -37,24 +32,27 @@
                 </a>
             </div>
 
-            <div class="nav-menu" id="navMenu">
+            <div class="nav-menu" id="navMenu" aria-hidden="true">
                 <a href="index.html#features" class="nav-link" data-i18n="nav.features">Features</a>
                 <a href="index.html#products" class="nav-link" data-i18n="nav.products">Products</a>
                 <a href="index.html#download" class="nav-link" data-i18n="nav.download">Download</a>
-                <a href="index.html#support" class="nav-link" data-i18n="nav.support">Support</a>
+                <a href="purchase.html" class="nav-link" data-i18n="nav.purchase">Purchase</a>
+                <a href="https://license.aria2e.com/" class="nav-link" data-i18n="nav.licenses" data-license-link>Licenses</a>
             </div>
 
             <div class="nav-actions">
-                <a href="https://github.com/alexhua/Aria2-Explorer" class="github-link" target="_blank" rel="noopener" aria-label="View on GitHub">
+                <a href="https://github.com/alexhua/Aria2-Explorer" class="github-link" target="_blank" rel="noopener"
+                    aria-label="View on GitHub">
                     <i class="fab fa-github"></i>
                 </a>
                 <button class="theme-toggle" id="themeToggle" aria-label="Switch Theme">
-                    <i class="fas fa-sun theme-icon"></i>
+                    <i class="fas fa-circle-half-stroke theme-icon"></i>
                 </button>
                 <button class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch Language">
                     <span class="lang-text">EN | 中文</span>
                 </button>
-                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false"
+                    aria-controls="navMenu">
                     <span class="hamburger-line"></span>
                     <span class="hamburger-line"></span>
                     <span class="hamburger-line"></span>
@@ -67,47 +65,54 @@
     <main class="main">
         <div class="container">
             <div class="legal-header">
-                <div class="back-link">
-                    <a href="index.html" data-i18n="privacy.back_to_home">
-                        <i class="fas fa-arrow-left"></i> Back to Home
-                    </a>
-                </div>
-
                 <div class="legal-title-section">
                     <h1 class="legal-title" data-i18n="privacy.title">Privacy Policy</h1>
                     <p class="legal-updated"><strong data-i18n="privacy.last_updated">Last updated:</strong> <span
-                            data-i18n="privacy.date">August 2025</span></p>
+                            data-i18n="privacy.date">November 2026</span></p>
                 </div>
             </div>
 
             <div class="legal-content">
                 <section class="legal-section">
-                    <h2 data-i18n="privacy.data_collection.title">Data Collection</h2>
-                    <p data-i18n="privacy.data_collection.content">
-                        Aria2 Explorer captures download tasks and related website cookies from your browser solely to connect to
-                        your Aria2 server for downloading network resources.
-                    </p>
+                    <h2 data-i18n="privacy.overview.title">Overview &amp; Data Minimization</h2>
+                    <p data-i18n="privacy.overview.content">This Privacy Policy explains how aria2e.com (including Aria2 Explorer, DownHub, DownCenter, our online purchase page, and the License Portal at license.aria2e.com) handles information. We follow a strict data-minimization principle: we do not sell your personal information, do not display third-party behavioral ads, and do not track or log the files or URLs you download.</p>
                 </section>
 
                 <section class="legal-section">
-                    <h2 data-i18n="privacy.data_storage.title">Data Storage</h2>
-                    <p data-i18n="privacy.data_storage.content">
-                        All Aria2 connection and configuration information is stored locally on your device. You may optionally
-                        upload settings to your logged-in cloud account for synchronization across devices.
-                    </p>
+                    <h2 data-i18n="privacy.local_data.title">Local Software &amp; Browser Extensions</h2>
+                    <p data-i18n="privacy.local_data.content">Aria2 Explorer, DownCenter, and DownHub process download tasks, preferences, and connection settings locally on your device. When you initiate or capture a download task in Aria2 Explorer, task metadata and optional site cookies are sent solely to the Aria2 or DownHub RPC endpoint you configured. Browser extension settings may optionally sync via your browser profile's built-in cloud sync.</p>
                 </section>
 
                 <section class="legal-section">
-                    <h2 data-i18n="privacy.data_sharing.title">Data Sharing</h2>
-                    <p data-i18n="privacy.data_sharing.content">
-                        We do not collect personal data or monitor your network activity. No data is shared with third parties.
-                    </p>
+                    <h2 data-i18n="privacy.purchase_licensing.title">Purchase &amp; Licensing Data</h2>
+                    <p data-i18n="privacy.purchase_licensing.content">When you purchase a paid license (such as DownHub Premium) or sign in to the License Portal, we collect and process only the minimum records required to issue licenses, deliver emails, and manage device activations:</p>
+                    <ul class="legal-list" data-i18n-list="privacy.purchase_licensing.items">
+                        <li>Email address: Used for checkout initiation, delivering license codes and one-time verification codes (OTP), processing email-binding transfers, and handling support or refund requests.</li>
+                        <li>Order &amp; encrypted license records: Order IDs, purchased SKU, billing country/region, payment/refund status, license status, and encrypted email/license payloads stored securely in our database.</li>
+                        <li>Device activation metadata: When activating or refreshing a license inside DownHub, the app submits a device fingerprint hash, device public key, optional device name, and app version to enforce seat limits and issue signed offline leases. Download URLs and downloaded files are never transmitted to our licensing servers.</li>
+                        <li>Essential cookies &amp; preferences: We do not use advertising or analytics tracking cookies. The License Portal uses a single essential session cookie to keep you signed in, and our pages save basic display preferences (such as theme and language) locally in your browser.</li>
+                    </ul>
+                </section>
+
+                <section class="legal-section">
+                    <h2 data-i18n="privacy.third_parties.title">Third-Party Service Providers</h2>
+                    <p data-i18n="privacy.third_parties.content">We share limited, strictly necessary operational data with trusted infrastructure providers solely to complete checkout, email delivery, and security protection:</p>
+                    <ul class="legal-list" data-i18n-list="privacy.third_parties.items">
+                        <li>waffo.ai (Merchant of Record): Handles checkout UI, payment processing, fraud prevention, invoicing, applicable taxes (such as VAT/sales tax), and refunds. We never receive or store your full credit card or payment account credentials.</li>
+                        <li>Resend: Transactional email provider used solely to deliver license codes, portal login verification codes, and transfer confirmation emails.</li>
+                        <li>Cloudflare: Provides edge hosting, Workers compute, database storage, and network security/bot protection across aria2e.com and license.aria2e.com.</li>
+                    </ul>
+                </section>
+
+                <section class="legal-section">
+                    <h2 data-i18n="privacy.retention_rights.title">Data Security, Retention &amp; Your Rights</h2>
+                    <p data-i18n="privacy.retention_rights.content">Customer email addresses and issued license codes are encrypted at rest and accessed only via hashed lookup keys for authentication and support. Temporary sign-in, delivery, and inactive records are automatically cleared on a regular schedule. Paid order and licensing records are retained only as long as necessary to maintain your active entitlement, prevent fraud, and satisfy legal accounting obligations. You may request access to, correction of, or deletion of your personal licensing contact data at any time via our support email.</p>
                 </section>
 
                 <section class="legal-section">
                     <h2 data-i18n="privacy.contact.title">Contact</h2>
-                    <p data-i18n="privacy.contact.content">
-                        If you have questions about this Privacy Policy, please contact us through our support channels.
+                    <p>
+                        <span data-i18n="privacy.contact.prefix">If you have any questions about this Privacy Policy or wish to submit a data request, please email us at </span><a href="mailto:support@aria2e.com">support@aria2e.com</a><span data-i18n="privacy.contact.suffix">.</span>
                     </p>
                 </section>
             </div>
@@ -117,8 +122,54 @@
     <!-- Footer -->
     <footer id="footer" class="footer">
         <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="footer.product.title">Product</h4>
+                    <div class="footer-links">
+                        <a href="index.html#features" data-i18n="footer.product.features">Features</a>
+                        <a href="purchase.html" data-i18n="footer.product.purchase">Purchase</a>
+                        <a href="https://github.com/alexhua/Aria2-Explorer/releases"
+                            data-i18n="footer.product.changelog" target="_blank" rel="noopener">Changelog</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="footer.support.title">Support</h4>
+                    <div class="footer-links">
+                        <a href="https://github.com/alexhua/Aria2-Explorer/issues?q=label%3AFAQ"
+                            data-i18n="footer.support.faq" target="_blank" rel="noopener">FAQ</a>
+                        <a href="https://github.com/alexhua/aria2-explorer/discussions"
+                            data-i18n="footer.support.community" target="_blank" rel="noopener">Community</a>
+                        <a href="mailto:support@aria2e.com" data-i18n="footer.support.email">Email Support</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="footer.company.title">Team</h4>
+                    <div class="footer-links">
+                        <a href="https://github.com/alexhua" data-i18n="footer.company.about" target="_blank"
+                            rel="noopener">About</a>
+                        <a href="https://rec.aria2e.com" data-i18n="footer.company.blog">Blog</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="footer.legal.title">Legal</h4>
+                    <div class="footer-links">
+                        <a href="privacy.html" data-i18n="footer.legal.privacy">Privacy Policy</a>
+                        <a href="terms.html" data-i18n="footer.legal.terms">Terms of Service</a>
+                        <a href="refund.html" data-i18n="footer.legal.refund">Refund Policy</a>
+                    </div>
+                </div>
+            </div>
+
             <div class="footer-bottom">
-                <p data-i18n="footer.copyright">© 2023 Download Suite. All rights reserved.</p>
+                <a href="index.html" class="footer-bottom-brand">aria2e.com</a>
+                <p data-i18n="footer.copyright">© 2023 Alex Hua. All rights reserved.</p>
+                <a href="mailto:support@aria2e.com" class="footer-bottom-email">
+                    <svg class="footer-email-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                    <span>support@aria2e.com</span>
+                </a>
             </div>
         </div>
     </footer>

@@ -232,6 +232,8 @@ html[lang="en"] .hero-actions .btn,
 
 /* GitHub Style Feature Cards */
 .feature-card.github-style {
+  display: flex;
+  flex-direction: column;
   background: linear-gradient(175deg, #e6f1fd 0%, #f6faff 45%, #fff 100%);
   border: 1px solid #cfe4fc;
   border-radius: var(--radius-xl);
@@ -254,6 +256,7 @@ html[lang="en"] .hero-actions .btn,
 
 .feature-card.github-style .feature-icon {
   margin: 0 0 var(--space-3) 0;
+  flex-shrink: 0;
   background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
   position: relative;
   z-index: 3;
@@ -271,6 +274,10 @@ html[lang="en"] .hero-actions .btn,
   margin-bottom: var(--space-4);
   position: relative;
   z-index: 3;
+}
+
+.feature-card.github-style .feature-tags {
+  margin-top: auto;
 }
 
 /* Feature Tags */
@@ -427,7 +434,7 @@ html[lang="en"] .hero-actions .btn,
 /* Download Components */
 .download-section {
   background: linear-gradient(180deg, #ffffff 0%, #f4f8fe 40%, #e2effd 100%);
-  padding: var(--space-4) var(--space-3);
+  padding: var(--space-4) var(--space-2);
   border-radius: var(--radius-xl);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), var(--shadow-lg);
   border: 1px solid #cfe4fc;
@@ -437,12 +444,32 @@ html[lang="en"] .hero-actions .btn,
   overflow: hidden;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 
 .download-section:hover {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), var(--shadow-xl);
   border-color: var(--color-primary);
+}
+
+.download-section-memorial {
+  opacity: 0.9;
+}
+
+.download-section-memorial:hover {
+  opacity: 1;
+}
+
+.download-section-memorial .download-icon {
+  filter: grayscale(0.55);
+  opacity: 0.85;
+}
+
+.download-section-memorial .download-title {
+  color: var(--color-text-light);
 }
 
 .download-icon {
@@ -468,12 +495,21 @@ html[lang="en"] .hero-actions .btn,
 
 .download-description {
   color: var(--color-text-light);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-sm);
+  min-height: 3.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 1.25rem;
+}
+
+.download-buttons {
+  width: 100%;
 }
 
 .store-badge {
   display: inline-block;
+  max-width: 100%;
   transition: all var(--transition-fast);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -487,18 +523,23 @@ html[lang="en"] .hero-actions .btn,
 .store-badge img {
   height: 46px;
   width: auto;
+  max-width: 100%;
+  object-fit: contain;
   display: block;
 }
 
 .download-buttons .btn {
-  padding: 0.625rem 1.25rem;
+  padding: 0.625rem 1rem;
   font-size: var(--font-size-base);
+  height: 46px;
   min-height: 46px;
+  width: 100%;
+  max-width: 180px;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-width: 160px;
 }
 
 .tombstone-badge,
@@ -725,28 +766,10 @@ html[lang="en"] .hero-actions .btn,
 
 /* Legal Pages Styles */
 .legal-header {
+  padding-top: var(--space-6);
   margin-bottom: var(--space-8);
   padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--color-border);
-}
-
-.back-link {
-  margin-bottom: var(--space-4);
-}
-
-.back-link a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--color-primary);
-  text-decoration: none;
-  font-weight: var(--font-weight-medium);
-  transition: all var(--transition-fast);
-}
-
-.back-link a:hover {
-  color: var(--color-secondary);
-  transform: translateX(-2px);
 }
 
 .legal-title-section {
@@ -1230,4 +1253,31 @@ ct Version Sections */
 
 .version-section.version-section-premium h4 {
   color: var(--color-primary);
+}
+
+.version-cta {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(var(--color-primary-rgb), 0.16);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.version-cta .btn-primary,
+.version-cta .btn-primary:hover {
+  color: #ffffff;
+}
+
+.legal-section h3 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.legal-section h3:first-of-type {
+  margin-top: var(--space-2);
 }

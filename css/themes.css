@@ -119,6 +119,16 @@
   border-color: rgba(99, 102, 241, 0.22);
 }
 
+/* Muted styling for discontinued memorial download card in dark mode */
+[data-theme="dark"] .download-section-memorial {
+  opacity: 0.85;
+  border-color: rgba(148, 163, 184, 0.1);
+}
+
+[data-theme="dark"] .download-section-memorial:hover {
+  opacity: 1;
+}
+
 @media (prefers-color-scheme: dark) {
   [data-theme="auto"] .feature-card,
   [data-theme="auto"] .download-section,
@@ -132,6 +142,15 @@
   [data-theme="auto"] .version-section.version-section-premium {
     background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(49, 46, 129, 0.35) 100%);
     border-color: rgba(99, 102, 241, 0.22);
+  }
+
+  [data-theme="auto"] .download-section-memorial {
+    opacity: 0.85;
+    border-color: rgba(148, 163, 184, 0.1);
+  }
+
+  [data-theme="auto"] .download-section-memorial:hover {
+    opacity: 1;
   }
 }
 

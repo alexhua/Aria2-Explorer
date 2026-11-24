@@ -5,6 +5,7 @@
 class UIComponents {
     constructor() {
         this.navEffectsInitialized = false;
+        this.onAnchorNavigate = null;
         this.init();
     }
 
@@ -26,8 +27,12 @@ class UIComponents {
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', (e) => {
                 e.preventDefault();
-                const target = document.querySelector(anchor.getAttribute('href'));
+                const href = anchor.getAttribute('href');
+                const target = document.querySelector(href);
                 if (target) {
+                    if (typeof this.onAnchorNavigate === 'function') {
+                        this.onAnchorNavigate(href, anchor);
+                    }
                     target.scrollIntoView({
                         behavior: 'smooth',
                         block: 'start'
@@ -246,88 +251,254 @@ class UIComponents {
     }
 
     /**
-     * Initialize navigation link sliding background effects
-     * Ensures effects are initialized when resizing from mobile to desktop
+     * Initialize navigation link sliding pill, active magnetic snap, and single-page scroll spy
      */
     initNavLinkEffects() {
         const navMenu = document.querySelector('.nav-menu');
-        const navLinks = document.querySelectorAll('.nav-link');
+        const navLinks = Array.from(document.querySelectorAll('.nav-link'));
         if (!navMenu || navLinks.length === 0) return;
 
         let isHoveringMenu = false;
+        let hoveredLink = null;
+        let hoverLeaveTimer = null;
+        let scrollLockUntil = 0;
+        let scrollLockTimer = null;
 
-        // Move slider to target link
-        const moveSliderToLink = (targetLink) => {
-            if (!targetLink || window.innerWidth < 768) return;
+        // Align breakpoint with responsive.css (@media min-width: 800px)
+        const isDesktop = () => window.innerWidth >= 800;
+        const getActiveLink = () => navMenu.querySelector('.nav-link.active');
+
+        const setInstantMode = (fn) => {
+            navMenu.classList.add('nav-slider-instant');
+            fn();
+            // Force reflow so transition: none applies immediately without initial fly-in animation
+            void navMenu.offsetWidth;
+            requestAnimationFrame(() => {
+                navMenu.classList.remove('nav-slider-instant');
+            });
+        };
+
+        const hideSlider = ({ instant = false } = {}) => {
+            const apply = () => navMenu.style.setProperty('--slider-opacity', '0');
+            if (instant) {
+                setInstantMode(apply);
+            } else {
+                apply();
+            }
+        };
+
+        const moveSliderToLink = (targetLink, { instant = false } = {}) => {
+            if (!targetLink || !isDesktop()) return;
             const menuRect = navMenu.getBoundingClientRect();
             const linkRect = targetLink.getBoundingClientRect();
-            const left = linkRect.left - menuRect.left;
-            const width = linkRect.width;
-            navMenu.style.setProperty('--slider-left', `${left}px`);
-            navMenu.style.setProperty('--slider-width', `${width}px`);
-            navMenu.style.setProperty('--slider-opacity', '1');
+            if (linkRect.width <= 0) return;
+
+            const apply = () => {
+                navMenu.style.setProperty('--slider-left', `${linkRect.left - menuRect.left}px`);
+                navMenu.style.setProperty('--slider-width', `${linkRect.width}px`);
+                navMenu.style.setProperty('--slider-opacity', '1');
+            };
+
+            if (instant) {
+                setInstantMode(apply);
+            } else {
+                apply();
+            }
         };
 
-        // Hide slider
-        const hideSlider = () => {
-            navMenu.style.setProperty('--slider-opacity', '0');
+        const syncToActive = ({ instant = false } = {}) => {
+            if (!isDesktop()) {
+                hideSlider({ instant: true });
+                return;
+            }
+            if (isHoveringMenu && hoveredLink) {
+                moveSliderToLink(hoveredLink, { instant });
+                return;
+            }
+            const activeLink = getActiveLink();
+            if (activeLink) {
+                moveSliderToLink(activeLink, { instant });
+            } else {
+                hideSlider({ instant });
+            }
         };
 
-        // Bind events once
+        const setActiveLink = (nextLink, { instant = false } = {}) => {
+            navLinks.forEach((link) => {
+                link.classList.toggle('active', link === nextLink);
+            });
+            syncToActive({ instant });
+        };
+
+        // Enable scroll spy only on pages with multiple in-page section nav links and no static page active state
+        const anchorEntries = navLinks
+            .map((link) => {
+                const href = link.getAttribute('href') || '';
+                const target = href.startsWith('#') ? document.querySelector(href) : null;
+                return target ? { link, href, target } : null;
+            })
+            .filter(Boolean);
+
+        const hasStaticNonAnchorActive = navLinks.some((link) => {
+            const href = link.getAttribute('href') || '';
+            return link.classList.contains('active') && !href.startsWith('#');
+        });
+
+        const scrollSpyEnabled = anchorEntries.length >= 2 && !hasStaticNonAnchorActive;
+
+        const updateScrollSpy = ({ instant = false } = {}) => {
+            if (!scrollSpyEnabled || Date.now() < scrollLockUntil) return;
+
+            const sorted = anchorEntries
+                .map((entry) => ({
+                    ...entry,
+                    top: entry.target.getBoundingClientRect().top + window.scrollY
+                }))
+                .sort((a, b) => a.top - b.top);
+
+            const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+
+            let nextActive = null;
+            if (atBottom && sorted.length > 0) {
+                nextActive = sorted[sorted.length - 1].link;
+            } else {
+                const scrollPos = window.scrollY + Math.min(220, window.innerHeight * 0.28);
+                if (scrollPos >= sorted[0].top) {
+                    for (const entry of sorted) {
+                        if (entry.top <= scrollPos) {
+                            nextActive = entry.link;
+                        }
+                    }
+                }
+            }
+
+            if (nextActive !== getActiveLink()) {
+                setActiveLink(nextActive, { instant });
+            } else {
+                syncToActive({ instant });
+            }
+        };
+
+        if (scrollSpyEnabled) {
+            this.onAnchorNavigate = (href, anchor) => {
+                const matched = anchorEntries.find((entry) => entry.href === href);
+                scrollLockUntil = Date.now() + 750;
+                clearTimeout(scrollLockTimer);
+                scrollLockTimer = setTimeout(() => updateScrollSpy(), 800);
+
+                if (matched) {
+                    setActiveLink(matched.link);
+                } else if (href === '#hero' || anchor.classList.contains('brand-link')) {
+                    setActiveLink(null);
+                }
+            };
+        }
+
         const bindEvents = () => {
             if (navMenu.dataset.sliderBound === '1') return;
 
             navLinks.forEach((link) => {
                 link.addEventListener('mouseenter', () => {
-                    if (window.innerWidth >= 768) {
-                        isHoveringMenu = true;
+                    if (!isDesktop()) return;
+                    clearTimeout(hoverLeaveTimer);
+                    isHoveringMenu = true;
+                    hoveredLink = link;
+                    moveSliderToLink(link);
+                });
+
+                link.addEventListener('focus', () => {
+                    if (isDesktop()) {
                         moveSliderToLink(link);
                     }
                 });
             });
 
-            navMenu.addEventListener('mouseleave', () => {
-                if (window.innerWidth >= 768) {
-                    isHoveringMenu = false;
-                    setTimeout(() => {
-                        if (!isHoveringMenu) {
-                            hideSlider();
-                        }
-                    }, 100);
-                }
+            navMenu.addEventListener('mouseenter', () => {
+                if (!isDesktop()) return;
+                clearTimeout(hoverLeaveTimer);
+                isHoveringMenu = true;
             });
 
-            navMenu.addEventListener('mouseenter', () => {
-                if (window.innerWidth >= 768) {
-                    isHoveringMenu = true;
-                }
+            navMenu.addEventListener('mouseleave', () => {
+                if (!isDesktop()) return;
+                isHoveringMenu = false;
+                hoveredLink = null;
+                hoverLeaveTimer = setTimeout(() => {
+                    if (!isHoveringMenu) {
+                        syncToActive();
+                    }
+                }, 100);
+            });
+
+            navMenu.addEventListener('focusout', () => {
+                setTimeout(() => {
+                    if (!navMenu.contains(document.activeElement) && !isHoveringMenu) {
+                        syncToActive();
+                    }
+                }, 50);
             });
 
             navMenu.dataset.sliderBound = '1';
         };
 
-        // Initialize immediately if on desktop
-        if (window.innerWidth >= 768 && !this.navEffectsInitialized) {
+        // Initialize CSS custom properties before positioning
+        navMenu.style.setProperty('--slider-left', '0px');
+        navMenu.style.setProperty('--slider-width', '0px');
+        navMenu.style.setProperty('--slider-opacity', '0');
+
+        if (isDesktop() && !this.navEffectsInitialized) {
             bindEvents();
             this.navEffectsInitialized = true;
         }
 
-        // Handle window resize to (re)init or hide
+        if (scrollSpyEnabled) {
+            // Use rAF scheduling so the final resting scroll position is never dropped
+            let scrollTicking = false;
+            window.addEventListener('scroll', () => {
+                if (!scrollTicking) {
+                    scrollTicking = true;
+                    requestAnimationFrame(() => {
+                        scrollTicking = false;
+                        updateScrollSpy();
+                    });
+                }
+            }, { passive: true });
+            updateScrollSpy({ instant: true });
+        } else {
+            syncToActive({ instant: true });
+        }
+
+        // Re-sync slider across resize, language switches, and webfont completion
+        const scheduleInstantSync = () => requestAnimationFrame(() => syncToActive({ instant: true }));
+
+        if (typeof ResizeObserver === 'function') {
+            const observer = new ResizeObserver(() => scheduleInstantSync());
+            observer.observe(navMenu);
+            navLinks.forEach((link) => observer.observe(link));
+        }
+
         window.addEventListener('resize', this.throttle(() => {
-            if (window.innerWidth >= 768) {
+            if (isDesktop()) {
                 if (!this.navEffectsInitialized) {
                     bindEvents();
                     this.navEffectsInitialized = true;
                 }
+                syncToActive({ instant: true });
             } else {
-                hideSlider();
+                isHoveringMenu = false;
+                hoveredLink = null;
+                hideSlider({ instant: true });
             }
         }, 150));
 
-        // Initialize CSS custom properties
-        navMenu.style.setProperty('--slider-left', '0px');
-        navMenu.style.setProperty('--slider-width', '0px');
-        navMenu.style.setProperty('--slider-opacity', '0');
+        window.addEventListener('load', () => syncToActive({ instant: true }));
+        document.addEventListener('aria2suite:languagechange', scheduleInstantSync);
+        document.addEventListener('aria2suite:ready', scheduleInstantSync);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => syncToActive({ instant: true }));
+        }
     }
-}// Export for ES6 modules
+}
+
+// Export for ES6 modules
 export default UIComponents;
