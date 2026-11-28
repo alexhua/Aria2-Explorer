@@ -210,7 +210,7 @@ export class UIController {
 
         // WebStore link
         const storeLink = QS("#webStoreUrl");
-        if (storeLink) storeLink.href = Utils.getWebStoreUrl();
+        if (storeLink) storeLink.href = Utils.getStoreReviewUrl();
 
         // WebUI open style change listener to toggle windowBlurClose option smoothly
         QSA("input[name=webUIOpenStyle]").forEach(radio => {

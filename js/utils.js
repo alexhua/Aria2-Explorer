@@ -256,11 +256,11 @@ class Utils {
         chrome.notifications.create(id, option);
     }
 
-    static getWebStoreUrl() {
+    static getStoreReviewUrl() {
         if (chrome.runtime.id === EXTENSION_ID.Edge)
-            return "https://microsoftedge.microsoft.com/addons/detail/" + EXTENSION_ID.Edge;
+            return `https://microsoftedge.microsoft.com/addons/detail/ngojgbdekanmijaphecgpmfoegoanffi#review-section`;
         else
-            return "https://chromewebstore.google.com/detail/" + EXTENSION_ID.Chrome;
+            return `https://chromewebstore.google.com/detail/${EXTENSION_ID.Chrome}/reviews`;
     }
 
     /**

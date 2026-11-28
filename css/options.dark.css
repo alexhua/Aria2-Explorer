@@ -10,8 +10,11 @@ html.dark-mode {
   --color-primary-glow: rgba(59, 130, 246, 0.32);
   --color-accent: #38bdf8;
 
-  --bg-page: #0f172a; /* Deep slate background */
-  --bg-badge: #162133; /* Balanced transition between --bg-page (#0f172a) and --bg-card (#1e293b) */
+  /* Ambient spotlight + vertical micro-gradient (deep slate-blue palette) */
+  --bg-ambient:
+    radial-gradient(circle at center, #2563eb26, transparent 100%),
+    linear-gradient(180deg, #111b2e 0%, #101521 62%, #13213a 100%) #0f172a;
+  --bg-badge: #162133; /* Balanced transition between page ambient and --bg-card (#1e293b) */
   --bg-card: #1e293b; /* Elevated slate card */
   --bg-input: #0f172a;
   --bg-subtle: #172133;
@@ -37,7 +40,7 @@ html.dark-mode {
 html.dark-mode .app-header {
   background: linear-gradient(180deg, rgba(30, 41, 59, 0.96) 0%, rgba(22, 33, 51, 0.92) 55%, rgba(15, 23, 42, 0.88) 100%);
   border-bottom-color: var(--border-color);
-  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24), 0 6px 22px -3px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 html.dark-mode .settings-card {
@@ -132,7 +135,7 @@ html.dark-mode .footer {
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-color: rgba(148, 163, 184, 0.22);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.45), 0 16px 40px -4px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* Tooltips in Dark Mode (Classic warm yellow with dark text) */

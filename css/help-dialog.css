@@ -340,7 +340,7 @@ html.dark-mode .help-dialog {
   align-items: center;
   justify-content: center;
   height: 80px;
-  background: var(--bg-page);
+  background: var(--bg-subtle);
   border-bottom: 1px solid var(--border-color);
 }
 

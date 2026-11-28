@@ -15,8 +15,11 @@
   --color-primary-glow: rgba(37, 99, 235, 0.2);
   --color-accent: #45b7ed;
   
-  --bg-page: hsl(210, 30%, 95%); /* Soft glacial ice-blue */
-  --bg-badge: #f2f7fe; /* Balanced transition between --bg-page (#edf5fd) and --bg-card (#ffffff) */
+  /* Ambient spotlight + vertical micro-gradient (glacial ice-blue palette) */
+  --bg-ambient:
+    radial-gradient(circle at center, #bfdbfe25, transparent 100%),
+    linear-gradient(180deg, #f8fbff 0%, #fafcfe 62%, #e8f2fb 100%) #f0f7ff;
+  --bg-badge: #f2f7fe; /* Balanced transition between page ambient and --bg-card (#ffffff) */
   --bg-card: #ffffff;
   --bg-input: #ffffff;
   --bg-subtle: #f0f7ff;
@@ -70,13 +73,15 @@ button, input, select, textarea {
 }
 
 body {
+  min-height: 100vh;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   font-size: 0.92rem;
   line-height: 1.5;
   color: var(--text-main);
-  background-color: var(--bg-page);
+  background: var(--bg-ambient);
+  background-attachment: fixed;
   padding-bottom: 110px; /* Floating footer clearance */
-  transition: background-color var(--transition-normal), color var(--transition-normal);
+  transition: color var(--transition-normal);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -227,11 +232,10 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid #d4dff1;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(248, 251, 255, 0.5) 50%, rgba(241, 246, 253, 0.5) 100%);
-  box-shadow: 0 2px 10px -2px rgba(37, 99, 235, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+  backdrop-filter: blur(16px) saturate(120%);
+  border-bottom: 1px solid rgba(148, 179, 218, 0.45);
+  background: linear-gradient(180deg, rgba(246, 250, 255, 0.36) 30%, rgba(226, 239, 254, 0.36) 100%);
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 6px 12px -3px rgba(15, 23, 42, 0.05), inset 0 -1px 0 rgba(255, 255, 255, 0.5);
   transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), background var(--transition-normal), border-color var(--transition-normal);
 }
 
@@ -243,7 +247,7 @@ a {
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 1.5rem;
-  min-height: 64px;
+  min-height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -259,14 +263,14 @@ a {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: x-large;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--text-heading);
 }
 
 #logo img {
-  width: 64px;
-  height: 64px;
+  width: 48px;
+  height: 48px;
   display: block;
   object-fit: contain;
   filter: drop-shadow(0 2px 3px rgba(37, 99, 235, 0.25));
@@ -356,11 +360,11 @@ a {
    -------------------------------------------------------------------------- */
 .main-container {
   max-width: 1120px;
-  margin: 1.5rem auto 0;
+  margin: 2rem auto 0;
   padding: 0 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 2rem;
 }
 
 .settings-card {
@@ -958,12 +962,12 @@ div[id^="markRpc-"] button {
   transform: translateX(-50%);
   z-index: 1000;
   width: calc(100% - 3rem);
-  max-width: 1120px;
+  max-width: 1148px;
   background: rgba(255, 255, 255, 0.62);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(219, 234, 254, 0.85);
-  box-shadow: 0 10px 32px rgba(37, 99, 235, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.08), 0 10px 24px -6px rgba(15, 23, 42, 0.13), 0 18px 40px -8px rgba(37, 99, 235, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   border-radius: var(--radius-full);
   padding: 0.6rem 2rem;
   transition: all var(--transition-normal);
