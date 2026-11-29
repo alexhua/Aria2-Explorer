@@ -375,7 +375,7 @@
       "message": "スマート・ダウンロード・ルーティング"
    },
    "tourStep3Body": {
-      "message": "RPC サーバーをさらに追加し、それぞれに <b>URL Pattern</b>（例：<code>*youtube*</code>, <code>*.iso*</code>）を設定できます。ダウンロード URL がパターンに一致すると、拡張機能は自動的にそのサーバーを選択して保存します。ソースやファイルタイプ別に簡単に自動分類できます。"
+      "message": "RPC サーバーをさらに追加し、それぞれに <b>URL Pattern</b>（例：<code>*github*</code>, <code>*.mp4, *.mkv</code>）を設定できます。ダウンロード URL がパターンに一致すると、拡張機能は自動的にそのサーバーを選択して保存します。ソースやファイルタイプ別に簡単に自動分類できます。"
    },
    "mainUI": {
       "message": "メイン画面"
@@ -424,5 +424,23 @@
    },
    "shortcutNotSet": {
       "message": "未設定"
+   },
+   "reviewDialogTitle": {
+      "message": "使用感をお聞かせください"
+   },
+   "reviewDialogDesc": {
+      "message": "お時間のあるときに Aria2 Explorer を評価いただくか、使用感をお書きください。今後のユーザー体験の継続的な改善に役立てさせていただきます。"
+   },
+   "reviewRateNow": {
+      "message": "評価する"
+   },
+   "reviewAlreadyDone": {
+      "message": "評価済み"
+   },
+   "reviewLater": {
+      "message": "また今度"
+   },
+   "reviewNeverAsk": {
+      "message": "今後表示しない"
    }
 }

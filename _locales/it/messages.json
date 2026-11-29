@@ -375,7 +375,7 @@
       "message": "Instradamento intelligente"
    },
    "tourStep3Body": {
-      "message": "Aggiungi altri server RPC e imposta un <b>Pattern URL</b> per ciascuno (es. <code>*youtube*</code>, <code>*.iso*</code>). Quando un URL di download corrisponde al pattern, l'estensione lo instrada automaticamente a quel server — smistamento automatico dei file senza sforzo."
+      "message": "Aggiungi altri server RPC e imposta un <b>Pattern URL</b> per ciascuno (es. <code>*github*</code>, <code>*.mp4, *.mkv</code>). Quando un URL di download corrisponde al pattern, l'estensione lo instrada automaticamente a quel server — smistamento automatico dei file senza sforzo."
    },
    "mainUI": {
       "message": "interfaccia principale"
@@ -424,5 +424,23 @@
    },
    "shortcutNotSet": {
       "message": "Non impostato"
+   },
+   "reviewDialogTitle": {
+      "message": "Condividi la tua esperienza"
+   },
+   "reviewDialogDesc": {
+      "message": "Dedica un momento a valutare Aria2 Explorer o a scrivere le tue impressioni d'uso: ci aiuterà a migliorare continuamente l'esperienza utente."
+   },
+   "reviewRateNow": {
+      "message": "Valuta"
+   },
+   "reviewAlreadyDone": {
+      "message": "Già valutato"
+   },
+   "reviewLater": {
+      "message": "Magari più tardi"
+   },
+   "reviewNeverAsk": {
+      "message": "Non chiedere più"
    }
 }

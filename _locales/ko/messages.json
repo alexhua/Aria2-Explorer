@@ -375,7 +375,7 @@
       "message": "스마트 다운로드 라우팅"
    },
    "tourStep3Body": {
-      "message": "RPC 서버를 더 추가하고 각각에 대해 <b>URL Pattern</b>（예: <code>*youtube*</code>, <code>*.iso*</code>)을 설정할 수 있습니다. 다운로드 URL이 패턴과 일치하면 확장 프로그램이 자동으로 해당 서버로 라우팅하고 저장합니다. 출처나 파일 유형별로 파일을 쉽게 자동 분류할 수 있습니다."
+      "message": "RPC 서버를 더 추가하고 각각에 대해 <b>URL Pattern</b>（예: <code>*github*</code>, <code>*.mp4, *.mkv</code>)을 설정할 수 있습니다. 다운로드 URL이 패턴과 일치하면 확장 프로그램이 자동으로 해당 서버로 라우팅하고 저장합니다. 출처나 파일 유형별로 파일을 쉽게 자동 분류할 수 있습니다."
    },
    "mainUI": {
       "message": "메인 UI"
@@ -424,5 +424,23 @@
    },
    "shortcutNotSet": {
       "message": "설정되지 않음"
+   },
+   "reviewDialogTitle": {
+      "message": "사용 경험 공유하기"
+   },
+   "reviewDialogDesc": {
+      "message": "잠시 시간을 내어 Aria2 Explorer에 별점을 남기거나 사용 소감을 적어 주세요. 사용자 경험을 지속적으로 개선하는 데 큰 도움이 됩니다."
+   },
+   "reviewRateNow": {
+      "message": "평가하기"
+   },
+   "reviewAlreadyDone": {
+      "message": "이미 평가함"
+   },
+   "reviewLater": {
+      "message": "나중에 하기"
+   },
+   "reviewNeverAsk": {
+      "message": "다시 묻지 않기"
    }
 }

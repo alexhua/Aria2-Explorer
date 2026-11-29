@@ -375,7 +375,7 @@
       "message": "Routage intelligent"
    },
    "tourStep3Body": {
-      "message": "Ajoutez d'autres serveurs RPC et définissez un <b>Modèle d'URL</b> pour chacun (ex: <code>*youtube*</code>, <code>*.iso*</code>). Lorsqu'une URL de téléchargement correspond au modèle, l'extension la dirige automatiquement vers ce serveur — tri automatique des fichiers par source ou par type sans effort."
+      "message": "Ajoutez d'autres serveurs RPC et définissez un <b>Modèle d'URL</b> pour chacun (ex: <code>*github*</code>, <code>*.mp4, *.mkv</code>). Lorsqu'une URL de téléchargement correspond au modèle, l'extension la dirige automatiquement vers ce serveur — tri automatique des fichiers par source ou par type sans effort."
    },
    "mainUI": {
       "message": "l'interface principale"
@@ -424,5 +424,23 @@
    },
    "shortcutNotSet": {
       "message": "Non défini"
+   },
+   "reviewDialogTitle": {
+      "message": "Partagez votre expérience"
+   },
+   "reviewDialogDesc": {
+      "message": "Prenez un instant pour noter Aria2 Explorer ou partager votre ressenti ; cela nous aidera à améliorer continuellement l'expérience utilisateur."
+   },
+   "reviewRateNow": {
+      "message": "Noter"
+   },
+   "reviewAlreadyDone": {
+      "message": "Déjà noté"
+   },
+   "reviewLater": {
+      "message": "Plus tard"
+   },
+   "reviewNeverAsk": {
+      "message": "Ne plus demander"
    }
 }

@@ -283,7 +283,7 @@ export class UIController {
     #setColorMode() {
         const config = this.configService.get();
         const html = document.documentElement;
-        const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const dark = window.matchMedia("(prefers-color-scheme: dark)").matches || chrome.extension.inIncognitoContext;
 
         const isDark =
             config.colorModeId === 1 ||

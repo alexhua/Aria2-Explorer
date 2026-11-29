@@ -375,7 +375,7 @@
       "message": "Enrutamiento inteligente"
    },
    "tourStep3Body": {
-      "message": "Añada más servidores RPC y configure un <b>Patrón de URL</b> para cada uno (ej. <code>*youtube*</code>, <code>*.iso*</code>). Cuando una URL de descarga coincide con el patrón, la extensión la enruta automáticamente a ese servidor y la guarda en su directorio — clasificación automática de archivos sin esfuerzo."
+      "message": "Añada más servidores RPC y configure un <b>Patrón de URL</b> para cada uno (ej. <code>*github*</code>, <code>*.mp4, *.mkv</code>). Cuando una URL de descarga coincide con el patrón, la extensión la enruta automáticamente a ese servidor y la guarda en su directorio — clasificación automática de archivos sin esfuerzo."
    },
    "mainUI": {
       "message": "la interfaz principal"
@@ -424,5 +424,23 @@
    },
    "shortcutNotSet": {
       "message": "No configurado"
+   },
+   "reviewDialogTitle": {
+      "message": "Comparte tu experiencia"
+   },
+   "reviewDialogDesc": {
+      "message": "Tómate un momento para calificar Aria2 Explorer o escribir tus impresiones de uso; esto nos ayudará a mejorar continuamente la experiencia de usuario."
+   },
+   "reviewRateNow": {
+      "message": "Calificar"
+   },
+   "reviewAlreadyDone": {
+      "message": "Ya califiqué"
+   },
+   "reviewLater": {
+      "message": "Quizás luego"
+   },
+   "reviewNeverAsk": {
+      "message": "No volver a preguntar"
    }
 }

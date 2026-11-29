@@ -1,9 +1,7 @@
-chrome.storage.local.get().then(configs => {
-    let darkMode = configs.colorModeId === 1;
-    if (configs.colorModeId === 2 && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        darkMode = true;
-    }
+chrome.storage.local.get('colorModeId').then(({ colorModeId = 2 }) => {
+    const darkMode = colorModeId === 1 ||
+        (colorModeId === 2 && (window.matchMedia('(prefers-color-scheme: dark)').matches || chrome.extension.inIncognitoContext));
     if (darkMode) {
         document.documentElement.classList.add('dark-mode');
     }
-})
+});

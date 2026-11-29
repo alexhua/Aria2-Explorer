@@ -12,6 +12,7 @@
   <link href="css/options.dark.css" rel="stylesheet" />
   <link href="css/welcome-tour.css" rel="stylesheet" />
   <link href="css/help-dialog.css" rel="stylesheet" />
+  <link href="css/review-dialog.css" rel="stylesheet" />
 </head>
 
 <body>
@@ -495,6 +496,33 @@
           <!-- Dynamically populated by HelpDialog.js -->
         </div>
       </section>
+    </div>
+  </dialog>
+
+  <!-- Store Review Prompt Dialog -->
+  <dialog id="reviewDialog" class="review-dialog" aria-labelledby="reviewDialogTitle">
+    <div class="review-dialog-body">
+      <button type="button" id="reviewCloseBtn" class="review-close-btn" title="__MSG_closeDialog__" aria-label="__MSG_closeDialog__">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="review-dialog-badge" aria-hidden="true">
+        <i class="fa-solid fa-star"></i>
+      </div>
+
+      <h3 id="reviewDialogTitle" class="review-dialog-title">__MSG_reviewDialogTitle__</h3>
+      <p class="review-dialog-desc">__MSG_reviewDialogDesc__</p>
+
+      <div class="review-dialog-actions">
+        <button type="button" id="reviewRateBtn" class="review-btn review-btn-primary">
+          <i class="fa-regular fa-thumbs-up"></i>
+          <span>__MSG_reviewRateNow__</span>
+        </button>
+        <div class="review-secondary-actions">
+          <button type="button" id="reviewDoneBtn" class="review-btn review-btn-secondary"></button>
+          <button type="button" id="reviewLaterBtn" class="review-btn review-btn-ghost">__MSG_reviewLater__</button>
+        </div>
+      </div>
     </div>
   </dialog>
 

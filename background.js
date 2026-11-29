@@ -3,6 +3,7 @@
  */
 import Logger from "./js/logger.js";
 import { ConfigService } from "./js/services/ConfigService.js";
+import { ReviewPromptService } from "./js/services/ReviewPromptService.js";
 import { TabContext } from "./js/background/TabContext.js";
 import { DownloadManager } from "./js/background/DownloadManager.js";
 import { CaptureManager } from "./js/background/CaptureManager.js";
@@ -133,6 +134,9 @@ class Application {
             }
 
             if (details.reason === "install" || details.reason === "update") {
+                ReviewPromptService.onInstalled(details.reason)
+                    .catch(error => Logger.error('[App] Failed to initialize review prompt state:', error));
+
                 // Clean deprecated menu IDs without calling global removeAll() (which wipes incognito menus)
                 this.#needsMenuSync = true;
                 chrome.storage.session.remove(SESSION_INIT_KEY).catch(() => { });

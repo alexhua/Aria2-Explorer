@@ -81,7 +81,7 @@ export class HelpDialog {
      */
     static open() {
         const dialog = document.getElementById("helpDialog");
-        if (!dialog || dialog.open) return;
+        if (!dialog || document.querySelector("dialog[open]")) return;
         dialog.showModal();
     }
 

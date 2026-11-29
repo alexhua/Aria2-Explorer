@@ -375,7 +375,7 @@
       "message": "Chytré směrování"
    },
    "tourStep3Body": {
-      "message": "Přidejte další RPC servery a pro každý nastavte <b>Vzor URL</b> (např. <code>*youtube*</code>, <code>*.iso*</code>). Pokud URL stahování odpovídá vzoru, rozšíření jej automaticky přesměruje na daný server — snadné třídění souborů podle zdroje nebo typu."
+      "message": "Přidejte další RPC servery a pro každý nastavte <b>Vzor URL</b> (např. <code>*github*</code>, <code>*.mp4, *.mkv</code>). Pokud URL stahování odpovídá vzoru, rozšíření jej automaticky přesměruje na daný server — snadné třídění souborů podle zdroje nebo typu."
    },
    "mainUI": {
       "message": "webové rozhraní"
@@ -424,5 +424,23 @@
    },
    "shortcutNotSet": {
       "message": "Nenastaveno"
+   },
+   "reviewDialogTitle": {
+      "message": "Podělte se o zkušenosti"
+   },
+   "reviewDialogDesc": {
+      "message": "Najděte si prosím chvilku a ohodnoťte Aria2 Explorer nebo napište, jak se vám s ním pracuje. Pomůže nám to neustále zlepšovat uživatelský zážitek."
+   },
+   "reviewRateNow": {
+      "message": "Ohodnotit"
+   },
+   "reviewAlreadyDone": {
+      "message": "Již ohodnoceno"
+   },
+   "reviewLater": {
+      "message": "Možná později"
+   },
+   "reviewNeverAsk": {
+      "message": "Příště neupozorňovat"
    }
 }

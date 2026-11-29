@@ -375,7 +375,7 @@
       "message": "Smart Download Routing"
    },
    "tourStep3Body": {
-      "message": "Add more RPC servers and set a <b>URL Pattern</b> for each (e.g. <code>*youtube*</code>, <code>*.iso*</code>). When a download URL matches the pattern, the extension automatically routes it to that server and saves to its directory — effortless file auto-sorting by source or type."
+      "message": "Add more RPC servers and set a <b>URL Pattern</b> for each (e.g. <code>*github*</code>, <code>*.mp4, *.mkv</code>). When a download URL matches the pattern, the extension automatically routes it to that server and saves to its directory — effortless file auto-sorting by source or type."
    },
    "mainUI": {
       "message": "Web UI"
@@ -424,5 +424,23 @@
    },
    "shortcutNotSet": {
       "message": "Not set"
+   },
+   "reviewDialogTitle": {
+      "message": "Share Your Experience"
+   },
+   "reviewDialogDesc": {
+      "message": "Take a moment to rate Aria2 Explorer or share your thoughts on using it—this helps us continuously improve the user experience."
+   },
+   "reviewRateNow": {
+      "message": "Rate Now"
+   },
+   "reviewAlreadyDone": {
+      "message": "Already rated"
+   },
+   "reviewLater": {
+      "message": "Maybe later"
+   },
+   "reviewNeverAsk": {
+      "message": "Don't ask again"
    }
 }

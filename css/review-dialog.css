@@ -1,0 +1,299 @@
+/* ==========================================================================
+   Aria2 Explorer - Store Review Prompt Dialog
+   Golden-ratio proportions (~1.618:1) matching the translucent-bezel style
+   of help-dialog.css
+   ========================================================================== */
+
+.review-dialog {
+  max-width: 450px;
+  width: 92%;
+  min-height: 300px;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--text-main);
+  background: var(--bg-card) !important;
+  background-clip: padding-box !important;
+  border: 12px solid rgba(255, 255, 255, 0.65) !important;
+  border-radius: 22px;
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(0, 0, 0, 0.08) !important;
+}
+
+html.dark-mode .review-dialog {
+  background: var(--bg-card) !important;
+  background-clip: padding-box !important;
+  border: 12px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+}
+
+.review-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: reviewScaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.review-dialog[open]::backdrop {
+  background: rgba(0, 0, 0, 0.42) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  animation: reviewFadeIn 0.2s ease-out both;
+}
+
+.review-dialog.is-closing {
+  animation: reviewScaleOut 0.16s cubic-bezier(0.4, 0, 1, 1) both !important;
+}
+
+.review-dialog.is-closing::backdrop {
+  animation: reviewFadeOut 0.16s ease-in both !important;
+}
+
+@keyframes reviewFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes reviewFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes reviewScaleIn {
+  from { opacity: 0; transform: scale(0.96) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes reviewScaleOut {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to { opacity: 0; transform: scale(0.96) translateY(6px); }
+}
+
+.review-dialog-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 32px 28px;
+}
+
+.review-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.review-close-btn:hover {
+  color: var(--text-main);
+  background-color: var(--bg-subtle);
+}
+
+.review-close-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-glow);
+}
+
+.review-dialog-badge {
+  --star-glow-base: rgba(245, 158, 11, 0.16);
+  --star-glow-ring: rgba(245, 158, 11, 0.2);
+  --star-glow-peak: rgba(245, 158, 11, 0.32);
+  --star-icon-glow: rgba(251, 191, 36, 0.6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+  font-size: 1.35rem;
+  color: #f59e0b;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.5) 0%, rgba(251, 191, 36, 0.22) 55%, rgba(251, 191, 36, 0.08) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  border-radius: var(--radius-full);
+}
+
+html.dark-mode .review-dialog-badge {
+  --star-glow-base: rgba(251, 191, 36, 0.16);
+  --star-glow-ring: rgba(251, 191, 36, 0.2);
+  --star-glow-peak: rgba(251, 191, 36, 0.36);
+  --star-icon-glow: rgba(253, 224, 71, 0.68);
+  color: #fbbf24;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.36) 0%, rgba(251, 191, 36, 0.16) 55%, rgba(251, 191, 36, 0.06) 100%);
+  border-color: rgba(251, 191, 36, 0.32);
+}
+
+.review-dialog[open] .review-dialog-badge {
+  animation: reviewBadgeGlow 2.8s ease-in-out infinite;
+}
+
+.review-dialog[open] .review-dialog-badge i {
+  animation: reviewStarGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes reviewBadgeGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 0 var(--star-glow-ring),
+      0 0 8px var(--star-glow-base);
+  }
+  50% {
+    box-shadow:
+      0 0 0 6px var(--star-glow-ring),
+      0 0 20px var(--star-glow-peak);
+  }
+}
+
+@keyframes reviewStarGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 2px transparent);
+  }
+  50% {
+    filter: drop-shadow(0 0 7px var(--star-icon-glow));
+  }
+}
+
+.review-dialog-title {
+  margin-bottom: 12px;
+  font-size: 1.14rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.review-dialog-desc {
+  max-width: 42ch;
+  margin-bottom: 26px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--text-muted);
+  text-wrap: balance;
+}
+
+.review-dialog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.review-secondary-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Second (final) prompt: display Rate and Don't ask again side-by-side in one row */
+.review-dialog.is-second-prompt .review-dialog-actions {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.review-dialog.is-second-prompt .review-btn-primary,
+.review-dialog.is-second-prompt .review-secondary-actions {
+  flex: 1;
+  width: auto;
+}
+
+.review-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.52rem 1rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.review-btn[hidden] {
+  display: none;
+}
+
+.review-btn:active {
+  transform: scale(0.98);
+}
+
+.review-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-glow);
+}
+
+.review-btn-primary {
+  width: 100%;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--color-primary);
+  box-shadow: 0 4px 12px var(--color-primary-glow);
+}
+
+.review-btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px var(--color-primary-glow);
+}
+
+.review-btn-secondary {
+  flex: 1;
+  color: var(--text-main);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.review-btn-secondary:hover {
+  border-color: var(--border-color-focus);
+  background-color: var(--color-primary-light);
+}
+
+.review-btn-ghost {
+  flex: 1;
+  color: var(--text-muted);
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+}
+
+.review-btn-ghost:hover {
+  color: var(--text-main);
+  background-color: var(--bg-subtle);
+}
+
+@media (max-width: 420px) {
+  .review-dialog {
+    min-height: 0;
+  }
+
+  .review-dialog-body {
+    padding: 24px 20px 20px;
+  }
+
+  .review-secondary-actions,
+  .review-dialog.is-second-prompt .review-dialog-actions {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-dialog[open] .review-dialog-badge,
+  .review-dialog[open] .review-dialog-badge i {
+    animation: none;
+  }
+}

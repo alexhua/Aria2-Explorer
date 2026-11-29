@@ -375,7 +375,7 @@
       "message": "智慧下載路由"
    },
    "tourStep3Body": {
-      "message": "點擊 <b>＋引擎配置</b> 新增更多伺服器，並為每個設定 <b>URL Pattern</b>（如 <code>*youtube*</code>, <code>*.iso*</code>）。當下載連結匹配到對應 Pattern 時，擴充功能會自動選擇該伺服器並保存到對應目錄——輕鬆實現按來源或檔案類型自動分類保存。"
+      "message": "點擊 <b>＋引擎配置</b> 新增更多伺服器，並為每個設定 <b>URL Pattern</b>（如 <code>*github*</code>, <code>*.mp4, *.mkv</code>）。當下載連結匹配到對應 Pattern 時，擴充功能會自動選擇該引擎配置並保存到對應目錄——輕鬆實現按來源或檔案類型自動分類保存。"
    },
    "mainUI": {
       "message": "主界面"
@@ -424,5 +424,23 @@
    },
    "shortcutNotSet": {
       "message": "未設定"
+   },
+   "reviewDialogTitle": {
+      "message": "使用體驗回饋"
+   },
+   "reviewDialogDesc": {
+      "message": "抽空為 Aria2 Explorer 打個分，或者寫出您的使用感受，這將有助於我們持續改進使用者體驗。"
+   },
+   "reviewRateNow": {
+      "message": "前往評分"
+   },
+   "reviewAlreadyDone": {
+      "message": "已評分"
+   },
+   "reviewLater": {
+      "message": "下次一定"
+   },
+   "reviewNeverAsk": {
+      "message": "不再提醒"
    }
 }

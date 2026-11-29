@@ -1,8 +1,11 @@
+import DefaultConfigs from "../config.js";
 import { ConfigService } from "../services/ConfigService.js";
+import { ReviewPromptService } from "../services/ReviewPromptService.js";
 import { UIController } from "./UIController.js";
 import { RpcManager } from "./RpcManager.js";
 import { WelcomeTour } from "./WelcomeTour.js";
 import { HelpDialog } from "./HelpDialog.js";
+import { ReviewDialog } from "./ReviewDialog.js";
 import Utils from "../utils.js";
 import Logger from "../logger.js";
 
@@ -10,6 +13,8 @@ import Logger from "../logger.js";
  * Options page app class
  */
 class OptionsApp {
+    #didShowConfirmOnSave = false;
+
     constructor() {
         // ConfigService is a singleton
         this.configService = ConfigService.getInstance();
@@ -34,8 +39,9 @@ class OptionsApp {
         // Bind button events
         this.#bindButtonEvents();
 
-        // Setup help dialog
+        // Setup dialogs
         HelpDialog.init();
+        ReviewDialog.init();
     }
 
     /**
@@ -80,9 +86,16 @@ class OptionsApp {
 
         // Save button
         bind("#save", "click", async () => {
+            const hasInvalidInput = Boolean(document.querySelector(".is-invalid"));
+            this.#didShowConfirmOnSave = false;
+
             const formData = this.uiController.collectFormData();
-            await this.configService.set(formData);
+            const saved = await this.configService.set(formData);
             this.uiController.showSaveSuccess();
+
+            if (saved && !hasInvalidInput && !this.#didShowConfirmOnSave) {
+                ReviewDialog.scheduleCheck();
+            }
         });
 
         // Reset button
@@ -115,8 +128,10 @@ class OptionsApp {
         });
 
         // Export button
-        bind("#exportConfig", "click", () => {
-            const json = this.configService.export();
+        bind("#exportConfig", "click", async () => {
+            const exportData = JSON.parse(this.configService.export());
+            Object.assign(exportData, await ReviewPromptService.getExportMeta());
+            const json = JSON.stringify(exportData, null, 2);
             this.#downloadFile(json, `aria2-explorer-config-${new Date().toISOString().slice(0, 10)}.json`);
             this.uiController.showResult(
                 "import-export-result",
@@ -148,8 +163,18 @@ class OptionsApp {
                 if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
                     throw new TypeError("Invalid config format");
                 }
+                const reviewMeta = {
+                    noReviewPrompt: parsed.noReviewPrompt,
+                    installedAt: parsed.installedAt
+                };
+                delete parsed.noReviewPrompt;
+                delete parsed.installedAt;
+
                 this.#applyAriaNgOptions(parsed);
                 const success = await this.configService.set(parsed);
+                if (success) {
+                    await ReviewPromptService.onConfigRestored(reviewMeta);
+                }
 
                 this.uiController.showResult(
                     "import-export-result",
@@ -196,6 +221,9 @@ class OptionsApp {
             }
         }
 
+        // Attach review prompt metadata without polluting DefaultConfigs
+        Object.assign(config, await ReviewPromptService.getExportMeta());
+
         try {
             await chrome.storage.sync.set(config);
             return {
@@ -219,7 +247,13 @@ class OptionsApp {
      */
     async #downloadConfig() {
         try {
-            const configs = await chrome.storage.sync.get();
+            const raw = await chrome.storage.sync.get();
+            const configs = {};
+            for (const key of Object.keys(DefaultConfigs)) {
+                if (key in raw) {
+                    configs[key] = raw[key];
+                }
+            }
 
             if (Object.keys(configs).length === 0) {
                 throw new TypeError("Invalid extension configs");
@@ -228,7 +262,15 @@ class OptionsApp {
             // Handle AriaNG options
             this.#applyAriaNgOptions(configs);
 
-            await this.configService.set(configs);
+            const success = await this.configService.set(configs);
+            if (!success) {
+                throw new TypeError("Invalid extension configs");
+            }
+
+            await ReviewPromptService.onConfigRestored({
+                noReviewPrompt: raw.noReviewPrompt,
+                installedAt: raw.installedAt
+            });
 
             return {
                 success: true,
@@ -320,8 +362,12 @@ class OptionsApp {
             const newAriaNgOptions = JSON.stringify(Utils.exportRpcToAriaNg(rpcList, ariaNgOptions));
             const str = chrome.i18n.getMessage("OverwriteAriaNgRpcWarn");
 
-            if (newAriaNgOptions !== oldAriaNgOptions && confirm(str)) {
-                localStorage[AriaNgOptionsKey] = newAriaNgOptions;
+            if (newAriaNgOptions !== oldAriaNgOptions) {
+                this.#didShowConfirmOnSave = true;
+                ReviewDialog.cleanup();
+                if (confirm(str)) {
+                    localStorage[AriaNgOptionsKey] = newAriaNgOptions;
+                }
             }
         }
     }
@@ -335,6 +381,9 @@ class OptionsApp {
             this.configUnsubscriber();
             this.configUnsubscriber = null;
         }
+
+        // Cleanup review dialog timer
+        ReviewDialog.cleanup();
 
         // Cleanup UI controller
         if (this.uiController) {
@@ -351,6 +400,7 @@ const app = new OptionsApp();
 window.onload = () => {
     app.init().then(() => {
         WelcomeTour.check();
+        ReviewDialog.checkPreview();
     }).catch(error => {
         Logger.error("Failed to initialize options page:", error);
     });
