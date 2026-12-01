@@ -142,7 +142,7 @@ html.dark-mode .help-dialog {
   color: var(--text-heading);
 }
 
-.help-dialog-title i {
+.help-dialog-title .icon {
   color: var(--color-primary);
 }
 
@@ -155,7 +155,7 @@ html.dark-mode .help-dialog {
   color: var(--text-heading);
 }
 
-.help-section-title i {
+.help-section-title .icon {
   color: var(--color-primary);
 }
 
@@ -387,13 +387,13 @@ html.dark-mode .help-work-badge.gold {
   font-weight: 600;
 }
 
-.help-work-title i {
-  font-size: 0.7rem;
+.help-work-title .icon {
+  font-size: 0.75rem;
   color: var(--text-muted);
   transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
-.help-work-card:hover .help-work-title i {
+.help-work-card:hover .help-work-title .icon {
   color: var(--color-primary);
   transform: translate(2px, -2px);
 }

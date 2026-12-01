@@ -90,6 +90,23 @@ a {
   text-decoration: none;
 }
 
+.icon {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+  fill: currentColor;
+  stroke: none;
+}
+
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 /* --------------------------------------------------------------------------
    3. Native UI Primitives (Replaces Bootstrap .btn, .form-control, .alert)
    -------------------------------------------------------------------------- */
@@ -301,10 +318,10 @@ a {
 
 /* Restored Clickable Icon Transition & Size */
 .clickable {
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   line-height: 1.5;
   cursor: pointer;
-  border-radius: 1.5rem;
+  border-radius: 1.3rem;
   transition: background-color .3s, box-shadow .3s;
 }
 
@@ -317,18 +334,16 @@ a {
   box-shadow: 0 0 0px #d0d0d0, inset 0 0 0.5rem #acacac;
 }
 
-.clickable .fa, .clickable i {
-  text-shadow: 0 0 3px gray;
-  transition: transform .3s, color .48s;
-  display: inline-block;
+.clickable .icon {
+  filter: drop-shadow(0 0 2px rgba(128, 128, 128, 0.5));
+  transition: transform .3s, color .48s, filter .3s;
 }
 
-.clickable .fa:hover, .clickable i:hover {
-  text-decoration: none;
+.clickable:hover .icon {
   transform: rotateY(0deg) scale(1.1);
 }
 
-.clickable:active .fa, .clickable:active i {
+.clickable:active .icon {
   transform: rotateY(90deg) scale(1);
 }
 
@@ -339,20 +354,19 @@ a {
   justify-content: center;
 }
 
-#colorMode .fa-sun {
+#colorMode[data-mode="light"] .icon {
   color: gold;
-  text-shadow: 0 0 5px #7f6c00;
+  filter: drop-shadow(0 0 4px #917b00);
 }
 
-#colorMode .fa-moon {
-  color: #0009;
-  padding-inline: 3px;
-  text-shadow: 3px -1px 1rem #eee;
+#colorMode[data-mode="dark"] .icon {
+  color: #1e293b;
+  filter: drop-shadow(0 0 3px rgba(238, 238, 238, 0.9)) drop-shadow(0 0 8px rgba(238, 238, 238, 0.7));
 }
 
-#colorMode .fa-circle-half-stroke {
+#colorMode[data-mode="system"] .icon {
   color: var(--color-primary);
-  text-shadow: 0 0 5px #003d7e;
+  filter: drop-shadow(0 0 2px #003d7e);
 }
 
 /* --------------------------------------------------------------------------
@@ -403,7 +417,7 @@ a {
   user-select: none;
 }
 
-.card-badge i {
+.card-badge .icon {
   color: var(--color-primary);
   font-size: 1rem;
 }
@@ -995,6 +1009,7 @@ div[id^="markRpc-"] button {
   align-items: center;
   gap: 0.35rem;
   font-size: 0.85rem;
+  font-weight: 600;
   color: var(--text-muted);
   transition: color var(--transition-fast);
 }
@@ -1187,12 +1202,15 @@ button.tool-tip::before {
 }
 
 .tool-tip-icon::after {
-  content: "\f05a";
-  font-family: "Font Awesome 6 Free";
-  font-weight: 900;
-  font-size: 0.85rem;
+  content: "";
+  display: inline-block;
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
   margin-left: 0.4rem;
-  color: var(--color-primary);
+  background-color: var(--color-primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 4.6a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9Zm-1.25 5.4a1.25 1.25 0 0 1 2.5 0v6.2a1.25 1.25 0 0 1-2.5 0V11Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 4.6a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9Zm-1.25 5.4a1.25 1.25 0 0 1 2.5 0v6.2a1.25 1.25 0 0 1-2.5 0V11Z'/%3E%3C/svg%3E") center / contain no-repeat;
   opacity: 0.75;
   cursor: help;
   transition: opacity var(--transition-fast);
@@ -1202,18 +1220,12 @@ button.tool-tip::before {
   opacity: 1;
 }
 
-.fa-circle-check,
-.fa-circle-xmark,
-.fa-lightbulb,
-.fa-thumbs-up,
-.fa-copyright {
+.footer-btn .icon,
+.footer a .icon {
   transition: transform 0.4s ease;
 }
 
-button:hover .fa-circle-check,
-button:hover .fa-circle-xmark,
-a:hover .fa-thumbs-up,
-a:hover .fa-lightbulb,
-a:hover .fa-copyright {
+.footer-btn:hover .icon,
+.footer a:hover .icon {
   transform: scale(1.18);
 }

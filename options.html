@@ -7,7 +7,6 @@
   <meta name="viewport" content="initial-scale=1, width=device-width, initial-scale=1">
   <link href="images/favicon.ico" rel="shortcut icon" type="image/ico" />
   <script src="js/options/initTheme.js"></script>
-  <link href="css/fontawesome.min.css" rel="stylesheet" />
   <link href="css/options.css" rel="stylesheet" />
   <link href="css/options.dark.css" rel="stylesheet" />
   <link href="css/welcome-tour.css" rel="stylesheet" />
@@ -30,7 +29,7 @@
       </div>
       <div class="header-actions">
         <button type="button" id="helpBtn" class="help-btn" title="__MSG_helpTitle__" aria-label="__MSG_helpTitle__">
-          <i class="fa-regular fa-circle-question"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-circle-question"></use></svg>
         </button>
       </div>
     </div>
@@ -42,7 +41,7 @@
       <!-- Section 1: Context Menu -->
       <section class="settings-card">
         <div class="card-badge">
-          <i class="fa-solid fa-rectangle-list"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-rectangle-list"></use></svg>
           <span>__MSG_contextmenuStr__</span>
         </div>
         <div class="card-body card-grid">
@@ -70,7 +69,7 @@
       <!-- Section 2: Browser Download Interception -->
       <section class="settings-card">
         <div class="card-badge">
-          <i class="fa-solid fa-download"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
           <span>__MSG_downloadCaptureStr__</span>
         </div>
         <div class="card-body card-grid">
@@ -85,7 +84,7 @@
                 <input type="number" min="0" class="threshold-input" id="fileSize" required>
                 <span class="threshold-unit">MB</span>
                 <div id="shortcuts-setting" class="tool-tip clickable" tooltip-content="⌨: Alt + A">
-                  <i class="fa fa-gear text-primary"></i>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-gear"></use></svg>
                 </div>
               </div>
             </div>
@@ -128,7 +127,7 @@
       <!-- Section 3: Aria2 Status Monitor & Notifications -->
       <section class="settings-card">
         <div class="card-badge">
-          <i class="fa-solid fa-heart-pulse"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-heart-pulse"></use></svg>
           <span>__MSG_monitorAria2Str__</span>
         </div>
         <div class="card-body card-grid">
@@ -187,7 +186,7 @@
       <!-- Section 4: Aria2 RPC Server Management -->
       <section class="settings-card">
         <div class="card-badge">
-          <i class="fa-solid fa-server"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-server"></use></svg>
           <span>__MSG_rpcServerListStr__</span>
         </div>
         <div class="card-body">
@@ -200,7 +199,7 @@
       <!-- Section 5: WebUI Open Style (Independent Card) -->
       <section class="settings-card">
         <div class="card-badge">
-          <i class="fa-solid fa-window-restore"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-window-restore"></use></svg>
           <span>__MSG_WebUIOpenStyleStr__</span>
         </div>
         <div class="card-body">
@@ -238,7 +237,7 @@
       <!-- Section 6: Icon Off Style (Independent Card) -->
       <section class="settings-card">
         <div class="card-badge">
-          <i class="fa-solid fa-image"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-image"></use></svg>
           <span>__MSG_IconOffStyleStr__</span>
         </div>
         <div class="card-body">
@@ -268,14 +267,14 @@
       <!-- Section 7: File Extensions Filter (Independent Card) -->
       <section class="settings-card">
         <div class="card-badge">
-          <i class="fa-solid fa-file-lines"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-file-lines"></use></svg>
           <span>__MSG_fileExtStr__</span>
         </div>
         <div class="card-body">
           <div class="filter-grid">
             <div class="filter-box">
               <label class="filter-label" for="allowedExts">
-                <i class="fa-solid fa-file-circle-check" style="color: #10b981;"></i>
+                <svg class="icon" style="color: #10b981;" aria-hidden="true"><use href="#icon-file-circle-check"></use></svg>
                 __MSG_whiteListStr__
               </label>
               <textarea class="filter-textarea" rows="8" id="allowedExts" name="allowedExts"
@@ -283,7 +282,7 @@
             </div>
             <div class="filter-box">
               <label class="filter-label" for="blockedExts">
-                <i class="fa-solid fa-file-circle-xmark" style="color: #ef4444;"></i>
+                <svg class="icon" style="color: #ef4444;" aria-hidden="true"><use href="#icon-file-circle-xmark"></use></svg>
                 __MSG_blackListStr__
               </label>
               <textarea class="filter-textarea" rows="8" id="blockedExts" name="blockedExts"
@@ -296,14 +295,14 @@
       <!-- Section 8: Websites Filter (Independent Card) -->
       <section class="settings-card">
         <div class="card-badge">
-          <i class="fa-solid fa-globe"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-globe"></use></svg>
           <span>__MSG_websiteStr__</span>
         </div>
         <div class="card-body">
           <div class="filter-grid">
             <div class="filter-box">
               <label class="filter-label" for="allowedSites">
-                <i class="fa-solid fa-globe" style="color: #10b981;"></i>
+                <svg class="icon" style="color: #10b981;" aria-hidden="true"><use href="#icon-globe"></use></svg>
                 __MSG_whiteListStr__
               </label>
               <textarea class="filter-textarea" rows="8" id="allowedSites" name="allowedSites"
@@ -311,7 +310,7 @@
             </div>
             <div class="filter-box">
               <label class="filter-label" for="blockedSites">
-                <i class="fa-solid fa-ban" style="color: #ef4444;"></i>
+                <svg class="icon" style="color: #ef4444;" aria-hidden="true"><use href="#icon-ban"></use></svg>
                 __MSG_blackListStr__
               </label>
               <textarea class="filter-textarea" rows="8" id="blockedSites" name="blockedSites"
@@ -324,17 +323,17 @@
       <!-- Section 9: Cloud Sync (Independent Card) -->
       <section class="settings-card">
         <div class="card-badge">
-          <i class="fa-solid fa-rotate"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-rotate"></use></svg>
           <span>__MSG_configCloudSync__</span>
         </div>
         <div class="card-body">
           <div class="action-btn-group">
             <button type="button" class="btn btn-primary tool-tip" id="upload" tooltip-content="⌨: U">
-              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <svg class="icon" aria-hidden="true"><use href="#icon-cloud-arrow-up"></use></svg>
               __MSG_upload__
             </button>
             <button type="button" class="btn btn-primary tool-tip" id="download" tooltip-content="⌨: J">
-              <i class="fa-solid fa-cloud-arrow-down"></i>
+              <svg class="icon" aria-hidden="true"><use href="#icon-cloud-arrow-down"></use></svg>
               __MSG_download__
             </button>
             <span class="action-hint">(__MSG_configCloudSyncDes__)</span>
@@ -346,17 +345,17 @@
       <!-- Section 10: Import / Export Config (Independent Card) -->
       <section class="settings-card">
         <div class="card-badge">
-          <i class="fa-solid fa-file-arrow-up"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-file-arrow-up"></use></svg>
           <span>__MSG_configImportExportStr__</span>
         </div>
         <div class="card-body">
           <div class="action-btn-group">
             <button type="button" class="btn btn-success tool-tip" id="importConfig" tooltip-content="⌨: I">
-              <i class="fa-solid fa-file-import"></i>
+              <svg class="icon" aria-hidden="true"><use href="#icon-file-import"></use></svg>
               __MSG_importConfig__
             </button>
             <button type="button" class="btn btn-secondary tool-tip" id="exportConfig" tooltip-content="⌨: E">
-              <i class="fa-solid fa-file-export"></i>
+              <svg class="icon" aria-hidden="true"><use href="#icon-file-export"></use></svg>
               __MSG_exportConfig__
             </button>
             <span class="action-hint">(__MSG_configImportExportDes__)</span>
@@ -373,11 +372,11 @@
       <div class="footer-content">
         <div class="footer-left">
           <div id="colorMode" class="clickable" title="__MSG_ColorMode__">
-            <i class="fa"></i>
+            <svg class="icon" aria-hidden="true"><use href="#icon-contrast"></use></svg>
           </div>
           <span id="copyright">
             <a target="_blank" href="https://www.aria2e.com" title="Aria2 Explorer Website">
-              <i class="fa-regular fa-copyright"></i>
+              <svg class="icon" aria-hidden="true"><use href="#icon-copyright"></use></svg>
               2023 Alex Hua
             </a>
           </span>
@@ -385,11 +384,11 @@
 
         <div class="footer-center">
           <button type="submit" class="footer-btn footer-btn-save tool-tip" id="save" tooltip-content="⌨: S">
-            <i class="fa-regular fa-circle-check"></i>
+            <svg class="icon" aria-hidden="true"><use href="#icon-circle-check"></use></svg>
             __MSG_Save__
           </button>
           <button type="reset" class="footer-btn footer-btn-reset tool-tip" id="reset" tooltip-content="⌨: R">
-            <i class="fa-regular fa-circle-xmark"></i>
+            <svg class="icon" aria-hidden="true"><use href="#icon-circle-xmark"></use></svg>
             __MSG_Reset__
           </button>
         </div>
@@ -397,12 +396,12 @@
         <div class="footer-right">
           <span id="acknowledgment">
             <a href="acknowledgment.txt" target="_blank">
-              <i class="fa-regular fa-lightbulb"></i> __MSG_Acknowledgment__
+              <svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg> __MSG_Acknowledgment__
             </a>
           </span>
           <span id="rate">
             <a id="webStoreUrl" href="" target="_blank">
-              <i class="fa-regular fa-thumbs-up"></i> __MSG_reviewDes__
+              <svg class="icon" aria-hidden="true"><use href="#icon-thumbs-up"></use></svg> __MSG_reviewDes__
             </a>
           </span>
         </div>
@@ -415,22 +414,22 @@
     <div class="help-dialog-body">
       <div class="help-dialog-header">
         <h3 id="helpDialogTitle" class="help-dialog-title">
-          <i class="fa-regular fa-circle-question"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-circle-question"></use></svg>
           <span>__MSG_helpTitle__</span>
         </h3>
         <button type="button" id="helpCloseBtn" class="help-close-btn" title="__MSG_closeDialog__" aria-label="__MSG_closeDialog__">
-          <i class="fa-solid fa-xmark"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-xmark"></use></svg>
         </button>
       </div>
 
       <div class="help-intro">
-        <i class="fa-solid fa-circle-info help-intro-icon"></i>
+        <svg class="icon help-intro-icon" aria-hidden="true"><use href="#icon-circle-info"></use></svg>
         <div class="help-intro-text">__MSG_helpIntroDes__</div>
       </div>
 
       <section class="help-shortcuts" id="helpShortcuts">
         <h3 id="helpShortcutsTitle" class="help-section-title">
-          <i class="fa-regular fa-keyboard"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-keyboard"></use></svg>
           <span>__MSG_shortcutsTitle__</span>
         </h3>
 
@@ -489,7 +488,7 @@
 
       <section class="help-works">
         <h3 class="help-section-title">
-          <i class="fa-solid fa-table-cells-large"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg>
           <span>__MSG_moreWorks__</span>
         </h3>
         <div id="helpWorks" class="help-works-grid">
@@ -503,11 +502,11 @@
   <dialog id="reviewDialog" class="review-dialog" aria-labelledby="reviewDialogTitle">
     <div class="review-dialog-body">
       <button type="button" id="reviewCloseBtn" class="review-close-btn" title="__MSG_closeDialog__" aria-label="__MSG_closeDialog__">
-        <i class="fa-solid fa-xmark"></i>
+        <svg class="icon" aria-hidden="true"><use href="#icon-xmark"></use></svg>
       </button>
 
       <div class="review-dialog-badge" aria-hidden="true">
-        <i class="fa-solid fa-star"></i>
+        <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg>
       </div>
 
       <h3 id="reviewDialogTitle" class="review-dialog-title">__MSG_reviewDialogTitle__</h3>
@@ -515,7 +514,7 @@
 
       <div class="review-dialog-actions">
         <button type="button" id="reviewRateBtn" class="review-btn review-btn-primary">
-          <i class="fa-regular fa-thumbs-up"></i>
+          <svg class="icon" aria-hidden="true"><use href="#icon-thumbs-up"></use></svg>
           <span>__MSG_reviewRateNow__</span>
         </button>
         <div class="review-secondary-actions">
@@ -525,6 +524,156 @@
       </div>
     </div>
   </dialog>
+
+  <!-- Inline SVG Icon Sprite (Solid, full-bleed 24x24) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
+    <!-- Header & Dialog Controls -->
+    <symbol id="icon-circle-question" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.9" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9.3 9.2a2.7 2.7 0 0 1 5.3.7c0 1.6-2.6 2-2.6 3.5"/>
+      <circle cx="12" cy="17.2" r="1.35"/>
+    </symbol>
+    <symbol id="icon-circle-info" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 4.6a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9Zm-1.25 5.4a1.25 1.25 0 0 1 2.5 0v6.2a1.25 1.25 0 0 1-2.5 0V11Z"/>
+    </symbol>
+    <symbol id="icon-xmark" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" d="M18.5 5.5 5.5 18.5M5.5 5.5l13 13"/>
+    </symbol>
+    <symbol id="icon-keyboard" viewBox="0 0 24 24">
+      <rect x="2.1" y="5.1" width="19.8" height="13.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M4.8 7.7h2v2h-2Zm3.1 0h2v2h-2Zm3.1 0h2v2h-2Zm3.1 0h2v2h-2Zm3.1 0h2v2h-2ZM4.8 11h2v2h-2Zm3.1 0h2v2h-2Zm3.1 0h2v2h-2Zm3.1 0h2v2h-2Zm3.1 0h2v2h-2ZM7.4 14.4h9.2v1.9H7.4Z"/>
+    </symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24">
+      <rect x="1.5" y="1.5" width="9.2" height="9.2" rx="2"/>
+      <rect x="13.3" y="1.5" width="9.2" height="9.2" rx="2"/>
+      <rect x="1.5" y="13.3" width="9.2" height="9.2" rx="2"/>
+      <rect x="13.3" y="13.3" width="9.2" height="9.2" rx="2"/>
+    </symbol>
+    <symbol id="icon-chart-line" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.5 3v18h19"/>
+      <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m6.5 15.5 4.2-4.5 3.3 3.2 5.5-6.5M15.5 7.5h4.5V12"/>
+    </symbol>
+    <symbol id="icon-external-link" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M19 13.5V19a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 3 19V8a2.5 2.5 0 0 1 2.5-2.5H11"/>
+      <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M14.5 2.5h7v7M10.5 13.5l10.5-10.5"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <polygon stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" points="12 1.6 14.94 8.55 22.46 9.2 16.76 14.15 18.47 21.5 12 17.6 5.53 21.5 7.24 14.15 1.54 9.2 9.06 8.55"/>
+    </symbol>
+
+    <!-- Settings Section Badges & Controls -->
+    <symbol id="icon-rectangle-list" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M4 3h16a2.5 2.5 0 0 1 2.5 2.5v13A2.5 2.5 0 0 1 20 21H4a2.5 2.5 0 0 1-2.5-2.5v-13A2.5 2.5 0 0 1 4 3Zm1 3.5v2h2v-2H5Zm4 0v2h10v-2H9ZM5 11v2h2v-2H5Zm4 0v2h10v-2H9Zm-4 4.5v2h2v-2H5Zm4 0v2h10v-2H9Z"/>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M10.3 2a1.7 1.7 0 0 1 3.4 0v7.5h3.4a1.1 1.1 0 0 1 .78 1.88l-5.1 5.1a1.1 1.1 0 0 1-1.56 0l-5.1-5.1A1.1 1.1 0 0 1 6.9 9.5h3.4V2Z"/>
+      <path d="M1.5 15.8a1.5 1.5 0 0 1 3 0v3.2a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5v-3.2a1.5 1.5 0 0 1 3 0v3.7a3 3 0 0 1-3 3h-15a3 3 0 0 1-3-3v-3.7Z"/>
+    </symbol>
+    <symbol id="icon-gear" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M10.28 1.61Q10.38 0.92 11.08 0.92L12.92 0.92Q13.62 0.92 13.72 1.61L14.01 3.49Q14.12 4.18 14.77 4.45L15.38 4.7Q16.03 4.97 16.59 4.56L18.13 3.43Q18.69 3.02 19.19 3.51L20.49 4.81Q20.98 5.31 20.57 5.87L19.44 7.41Q19.03 7.97 19.3 8.62L19.55 9.23Q19.82 9.88 20.51 9.99L22.39 10.28Q23.08 10.38 23.08 11.08L23.08 12.92Q23.08 13.62 22.39 13.72L20.51 14.01Q19.82 14.12 19.55 14.77L19.3 15.38Q19.03 16.03 19.44 16.59L20.57 18.13Q20.98 18.69 20.49 19.19L19.19 20.49Q18.69 20.98 18.13 20.57L16.59 19.44Q16.03 19.03 15.38 19.3L14.77 19.55Q14.12 19.82 14.01 20.51L13.72 22.39Q13.62 23.08 12.92 23.08L11.08 23.08Q10.38 23.08 10.28 22.39L9.99 20.51Q9.88 19.82 9.23 19.55L8.62 19.3Q7.97 19.03 7.41 19.44L5.87 20.57Q5.31 20.98 4.81 20.49L3.51 19.19Q3.02 18.69 3.43 18.13L4.56 16.59Q4.97 16.03 4.7 15.38L4.45 14.77Q4.18 14.12 3.49 14.01L1.61 13.72Q0.92 13.62 0.92 12.92L0.92 11.08Q0.92 10.38 1.61 10.28L3.49 9.99Q4.18 9.88 4.45 9.23L4.7 8.62Q4.97 7.97 4.56 7.41L3.43 5.87Q3.02 5.31 3.51 4.81L4.81 3.51Q5.31 3.02 5.87 3.43L7.41 4.56Q7.97 4.97 8.62 4.7L9.23 4.45Q9.88 4.18 9.99 3.49ZM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/>
+    </symbol>
+    <symbol id="icon-heart-pulse" viewBox="0 0 24 24">
+      <path d="M12 5.2C10.5 2.9 8 1.8 5.8 2.2 2.9 2.7 1 5.2 1 8.2c0 1.1.3 2.1.7 3h5.8l1.6-3.2a1 1 0 0 1 1.82.06l1.75 4.2 1.15-2.06a1 1 0 0 1 1.75.02l.65 1h6.08c.4-.9.7-1.9.7-3 0-3-1.9-5.5-4.8-6-2.2-.4-4.7.7-6.2 3Z"/>
+      <path d="M16.1 13.2a1 1 0 0 1-.86-.48l-.56-.88-1.36 2.45a1 1 0 0 1-1.8-.12l-1.7-4.08-1.1 2.22a1 1 0 0 1-.9.55H2.8c.5.7 1.1 1.35 1.8 2.04l6.55 6.3a1.2 1.2 0 0 0 1.7 0l6.55-6.3c.7-.69 1.3-1.34 1.8-2.04h-5.1Z"/>
+    </symbol>
+    <symbol id="icon-server" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M3.5 2.5h17A2.5 2.5 0 0 1 23 5v3.5a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 1 8.5V5a2.5 2.5 0 0 1 2.5-2.5Zm2.5 3a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Zm7.5.3a.95.95 0 0 0 0 1.9h5.8a.95.95 0 0 0 0-1.9h-5.8ZM3.5 13h17a2.5 2.5 0 0 1 2.5 2.5V19a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 1 19v-3.5A2.5 2.5 0 0 1 3.5 13ZM6 16a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Zm7.5.3a.95.95 0 0 0 0 1.9h5.8a.95.95 0 0 0 0-1.9h-5.8Z"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M12 3.5v17M3.5 12h17"/>
+    </symbol>
+    <symbol id="icon-pencil" viewBox="0 0 24 24">
+      <path d="M17.2 2.1a2.7 2.7 0 0 1 3.82 0l.88.88a2.7 2.7 0 0 1 0 3.82l-2.05 2.05-4.7-4.7L17.2 2.1Z"/>
+      <path d="M13.85 5.45 3.6 15.7a1.5 1.5 0 0 0-.38.68l-1.58 5.25a.9.9 0 0 0 1.13 1.13l5.25-1.58a1.5 1.5 0 0 0 .68-.38l10.25-10.25-5.1-5.1Z"/>
+    </symbol>
+    <symbol id="icon-window-restore" viewBox="0 0 24 24">
+      <path d="M8 2h12a2.5 2.5 0 0 1 2.5 2.5v10A2.5 2.5 0 0 1 20 17h-1.2V9.5A3.5 3.5 0 0 0 15.3 6H5.5V4.5A2.5 2.5 0 0 1 8 2Z"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M4 7.5h11a2.5 2.5 0 0 1 2.5 2.5v9.5A2.5 2.5 0 0 1 15 22H4a2.5 2.5 0 0 1-2.5-2.5V10A2.5 2.5 0 0 1 4 7.5Zm0 4.5v7.5h11V12H4Z"/>
+    </symbol>
+    <symbol id="icon-image" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M4 2.5h16A2.5 2.5 0 0 1 22.5 5v14a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 19V5A2.5 2.5 0 0 1 4 2.5Zm3.5 3.7a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12.3 12.3L14.9 11a.9.9 0 0 0-1.48-.04l-3.32 4.6-1.58-1.92a.9.9 0 0 0-1.42.04L4.2 18.5h15.6Z"/>
+    </symbol>
+    <symbol id="icon-file-lines" viewBox="0 0 24 24">
+      <path d="M14.5 1.5V6a2 2 0 0 0 2 2H21L14.5 1.5Z"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M5.5 1.5h7.3V6a3.7 3.7 0 0 0 3.7 3.7H21V20a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 20V4a2.5 2.5 0 0 1 2.5-2.5ZM7 12.2a1 1 0 1 0 0 2h10a1 1 0 1 0 0-2H7Zm0 4a1 1 0 1 0 0 2h6.5a1 1 0 1 0 0-2H7Z"/>
+    </symbol>
+    <symbol id="icon-file-circle-check" viewBox="0 0 24 24">
+      <path d="M13 1.5V6a1.8 1.8 0 0 0 1.8 1.8h4.5L13 1.5Z"/>
+      <path d="M4.5 1.5h6.8V6a3.5 3.5 0 0 0 3.5 3.5h4.5v.8a7.4 7.4 0 0 0-8.6 12.2H4.5A2.5 2.5 0 0 1 2 20V4a2.5 2.5 0 0 1 2.5-2.5Z"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M17.2 11.4a5.8 5.8 0 1 0 0 11.6 5.8 5.8 0 0 0 0-11.6Zm3.42 4.92-3.5 3.5a.88.88 0 0 1-1.24 0l-1.9-1.9a.88.88 0 0 1 1.24-1.24l1.28 1.28 2.88-2.88a.88.88 0 0 1 1.24 1.24Z"/>
+    </symbol>
+    <symbol id="icon-file-circle-xmark" viewBox="0 0 24 24">
+      <path d="M13 1.5V6a1.8 1.8 0 0 0 1.8 1.8h4.5L13 1.5Z"/>
+      <path d="M4.5 1.5h6.8V6a3.5 3.5 0 0 0 3.5 3.5h4.5v.8a7.4 7.4 0 0 0-8.6 12.2H4.5A2.5 2.5 0 0 1 2 20V4a2.5 2.5 0 0 1 2.5-2.5Z"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M17.2 11.4a5.8 5.8 0 1 0 0 11.6 5.8 5.8 0 0 0 0-11.6Zm2.19 6.79a.85.85 0 0 1-1.2 1.2l-.99-.99-.99.99a.85.85 0 0 1-1.2-1.2l.99-.99-.99-.99a.85.85 0 0 1 1.2-1.2l.99.99.99-.99a.85.85 0 0 1 1.2 1.2l-.99.99.99.99Z"/>
+    </symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24">
+      <path d="M12 1.02C15.17 2.8 16.4 6.8 16.39 11.15H7.61C7.6 6.8 8.83 2.8 12 1.02ZM12 22.98C15.17 21.2 16.4 17.2 16.39 12.85H7.61C7.6 17.2 8.83 21.2 12 22.98ZM13.85 1.16A11 11 0 0 1 22.97 11.15H17.93C17.95 7 16.64 3.2 13.85 1.16ZM22.97 12.85A11 11 0 0 1 13.85 22.84C16.64 20.8 17.95 17 17.93 12.85ZM1.03 11.15A11 11 0 0 1 10.15 1.16C7.36 3.2 6.05 7 6.07 11.15ZM10.15 22.84A11 11 0 0 1 1.03 12.85H6.07C6.05 17 7.36 20.8 10.15 22.84Z"/>
+    </symbol>
+    <symbol id="icon-ban" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22ZM5.42 7.56A7.8 7.8 0 0 0 16.44 18.58L5.42 7.56Zm13.16 8.88A7.8 7.8 0 0 0 7.56 5.42L18.58 16.44Z"/>
+    </symbol>
+    <symbol id="icon-rotate" viewBox="0 0 24 24">
+      <path d="M12 2.2a9.8 9.8 0 0 0-7.7 3.74L2.6 4.24A.9.9 0 0 0 1.05 4.9v5.4a.9.9 0 0 0 .9.9h5.4a.9.9 0 0 0 .64-1.54L6.3 7.97a7.1 7.1 0 0 1 12.2 1.83 1.35 1.35 0 1 0 2.52-.96A9.8 9.8 0 0 0 12 2.2Z"/>
+      <path d="M22.05 12.8h-5.4a.9.9 0 0 0-.64 1.54l1.69 1.69a7.1 7.1 0 0 1-12.2-1.83 1.35 1.35 0 1 0-2.52.96 9.8 9.8 0 0 0 16.72 2.9l1.7 1.7a.9.9 0 0 0 1.55-.66v-5.4a.9.9 0 0 0-.9-.9Z"/>
+    </symbol>
+    <symbol id="icon-cloud-arrow-up" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M6.4 20.5h11.8a5.3 5.3 0 0 0 1.05-10.5 6.8 6.8 0 0 0-13.2-1.55A5.6 5.6 0 0 0 6.4 20.5Zm6.7-3.4a1.1 1.1 0 1 1-2.2 0v-4.3l-1.45 1.45a1.1 1.1 0 0 1-1.56-1.56l3.33-3.33a1.1 1.1 0 0 1 1.56 0l3.33 3.33a1.1 1.1 0 0 1-1.56 1.56L13.1 12.8v4.3Z"/>
+    </symbol>
+    <symbol id="icon-cloud-arrow-down" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M6.4 20.5h11.8a5.3 5.3 0 0 0 1.05-10.5 6.8 6.8 0 0 0-13.2-1.55A5.6 5.6 0 0 0 6.4 20.5Zm6.7-10.2a1.1 1.1 0 1 0-2.2 0v4.3l-1.45-1.45a1.1 1.1 0 1 0-1.56 1.56l3.33 3.33a1.1 1.1 0 0 0 1.56 0l3.33-3.33a1.1 1.1 0 0 0-1.56-1.56L13.1 14.6v-4.3Z"/>
+    </symbol>
+    <symbol id="icon-file-arrow-up" viewBox="0 0 24 24">
+      <path d="M14.5 1.5V6a2 2 0 0 0 2 2H21L14.5 1.5Z"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M5.5 1.5h7.3V6a3.7 3.7 0 0 0 3.7 3.7H21V20a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 20V4a2.5 2.5 0 0 1 2.5-2.5Zm7.6 17.1a1.1 1.1 0 1 1-2.2 0v-4.1l-1.4 1.4a1.1 1.1 0 1 1-1.56-1.56l3.28-3.28a1.1 1.1 0 0 1 1.56 0l3.28 3.28a1.1 1.1 0 0 1-1.56 1.56l-1.4-1.4v4.1Z"/>
+    </symbol>
+    <symbol id="icon-file-import" viewBox="0 0 24 24">
+      <path d="M15.8 1.5V6a1.8 1.8 0 0 0 1.8 1.8H22L15.8 1.5Z"/>
+      <path d="M9 1.5h5.1V6a3.5 3.5 0 0 0 3.5 3.5H22V20a2.5 2.5 0 0 1-2.5 2.5H9A2.5 2.5 0 0 1 6.5 20v-3.2H10v1.7a1 1 0 0 0 1.6.8l4.9-3.9a1.15 1.15 0 0 0 0-1.8L11.6 9.7a1 1 0 0 0-1.6.8v1.7H6.5V4A2.5 2.5 0 0 1 9 1.5Z"/>
+      <path d="M2.3 13.4a1.1 1.1 0 0 0 0 2.2h8.9v2a.65.65 0 0 0 1.07.5l3.35-3.1a.68.68 0 0 0 0-1l-3.35-3.1a.65.65 0 0 0-1.07.5v2H2.3Z"/>
+    </symbol>
+    <symbol id="icon-file-export" viewBox="0 0 24 24">
+      <path d="M11.3 1.5V6a1.8 1.8 0 0 0 1.8 1.8h4.4L11.3 1.5Z"/>
+      <path d="M4.5 1.5h5.1V6a3.5 3.5 0 0 0 3.5 3.5h4.4v2.7h-7.3a2.3 2.3 0 0 0 0 4.6h7.3V20a2.5 2.5 0 0 1-2.5 2.5H4.5A2.5 2.5 0 0 1 2 20V4a2.5 2.5 0 0 1 2.5-2.5Z"/>
+      <path d="M10.2 13.4a1.1 1.1 0 0 0 0 2.2h8.3v2a.65.65 0 0 0 1.07.5l3.35-3.1a.68.68 0 0 0 0-1l-3.35-3.1a.65.65 0 0 0-1.07.5v2h-8.3Z"/>
+    </symbol>
+
+    <!-- Footer & Color Mode -->
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M11.2 1.69Q12 0.6 12.8 1.69L14.07 3.41Q15.02 4.7 16.61 4.46L18.73 4.14Q20.06 3.94 19.86 5.27L19.54 7.39Q19.3 8.98 20.59 9.93L22.31 11.2Q23.4 12 22.31 12.8L20.59 14.07Q19.3 15.02 19.54 16.61L19.86 18.73Q20.06 20.06 18.73 19.86L16.61 19.54Q15.02 19.3 14.07 20.59L12.8 22.31Q12 23.4 11.2 22.31L9.93 20.59Q8.98 19.3 7.39 19.54L5.27 19.86Q3.94 20.06 4.14 18.73L4.46 16.61Q4.7 15.02 3.41 14.07L1.69 12.8Q0.6 12 1.69 11.2L3.41 9.93Q4.7 8.98 4.46 7.39L4.14 5.27Q3.94 3.94 5.27 4.14L7.39 4.46Q8.98 4.7 9.93 3.41ZM12 6.1a5.9 5.9 0 1 0 0 11.8 5.9 5.9 0 0 0 0-11.8Z"/>
+      <circle cx="12" cy="12" r="4.1"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M22.2 13.4A10.2 10.2 0 1 1 10.6 1.8a8 8 0 0 0 11.6 11.6Z"/>
+    </symbol>
+    <symbol id="icon-contrast" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 2.8v16.4a8.2 8.2 0 0 1 0-16.4Z"/>
+    </symbol>
+    <symbol id="icon-copyright" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.9" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M15.05 15.05a4.3 4.3 0 1 1 0-6.1"/>
+    </symbol>
+    <symbol id="icon-circle-check" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.9" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="m8 12.2 2.8 2.8 5.4-5.6"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12.8 9.2 18.5 20.5 6.2"/>
+    </symbol>
+    <symbol id="icon-circle-xmark" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.9" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" d="m8.8 8.8 6.4 6.4M15.2 8.8l-6.4 6.4"/>
+    </symbol>
+    <symbol id="icon-lightbulb" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M9.3 15.9c-.18-1-.74-1.85-1.56-2.58a6.35 6.35 0 1 1 8.52 0c-.82.73-1.38 1.58-1.56 2.58Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8.65 8.5A3.4 3.4 0 0 1 11.1 5.35"/>
+      <path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M9.6 18.9h4.8M10.4 21.6h3.2"/>
+    </symbol>
+    <symbol id="icon-thumbs-up" viewBox="0 0 24 24">
+      <rect x="1.5" y="10" width="4.8" height="12" rx="1.6"/>
+      <path d="M8.2 10.5v10a1.5 1.5 0 0 0 1.5 1.5h8.2a2.6 2.6 0 0 0 2.52-1.97l1.82-7.3A2.4 2.4 0 0 0 19.9 9.7h-4.7l.75-4.35a2.6 2.6 0 0 0-2.56-3.05h-.4a1 1 0 0 0-.93.62L8.7 9.1a2.2 2.2 0 0 0-.5 1.4Z"/>
+    </symbol>
+  </svg>
 
   <script src="js/options/options.js" type="module"></script>
 </body>

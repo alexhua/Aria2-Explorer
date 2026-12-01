@@ -60,7 +60,7 @@ html.dark-mode .card-badge {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
-html.dark-mode .card-badge i {
+html.dark-mode .card-badge .icon {
   color: #60a5fa;
 }
 

@@ -134,11 +134,16 @@ html.dark-mode .review-dialog-badge {
   border-color: rgba(251, 191, 36, 0.32);
 }
 
+.review-dialog-badge .icon {
+  width: 1.18em;
+  height: 1.18em;
+}
+
 .review-dialog[open] .review-dialog-badge {
   animation: reviewBadgeGlow 2.8s ease-in-out infinite;
 }
 
-.review-dialog[open] .review-dialog-badge i {
+.review-dialog[open] .review-dialog-badge .icon {
   animation: reviewStarGlow 2.8s ease-in-out infinite;
 }
 
@@ -293,7 +298,7 @@ html.dark-mode .review-dialog-badge {
 
 @media (prefers-reduced-motion: reduce) {
   .review-dialog[open] .review-dialog-badge,
-  .review-dialog[open] .review-dialog-badge i {
+  .review-dialog[open] .review-dialog-badge .icon {
     animation: none;
   }
 }

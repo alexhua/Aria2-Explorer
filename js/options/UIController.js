@@ -7,9 +7,9 @@ import Logger from "../logger.js";
 const SHORTCUTS_PAGE_URL = "chrome://extensions/shortcuts";
 
 const ColorModeList = [
-    { name: 'light', icon: 'fa-sun', title: 'LightMode' },
-    { name: 'dark', icon: 'fa-moon', title: 'DarkMode' },
-    { name: 'system', icon: 'fa-circle-half-stroke', title: 'FollowSystem' }
+    { name: 'light', icon: 'icon-sun', title: 'LightMode' },
+    { name: 'dark', icon: 'icon-moon', title: 'DarkMode' },
+    { name: 'system', icon: 'icon-contrast', title: 'FollowSystem' }
 ];
 
 const OptionDeps = {
@@ -44,6 +44,7 @@ export class UIController {
         this._keydownHandler = (e) => this.#handleKeyboardShortcuts(e);
         this._scrollHandler = null;
         this._savedSnapshot = "";
+        this._saveFeedbackTimer = null;
         this._focusHandler = () => this.updateCommandShortcuts();
     }
 
@@ -291,12 +292,13 @@ export class UIController {
 
         html.classList.toggle("dark-mode", isDark);
 
-        const mode = ColorModeList[config.colorModeId];
-        const iconEl = QS("#colorMode .fa");
-        if (iconEl) {
-            iconEl.classList.remove("fa-moon", "fa-sun", "fa-circle-half-stroke");
-            iconEl.classList.add(mode.icon);
-            iconEl.title = chrome.i18n.getMessage(mode.title);
+        const mode = ColorModeList[config.colorModeId] || ColorModeList[2];
+        const colorModeBtn = QS("#colorMode");
+        const iconUse = QS("#colorMode .icon use");
+        if (colorModeBtn && iconUse) {
+            colorModeBtn.dataset.mode = mode.name;
+            iconUse.setAttribute("href", `#${mode.icon}`);
+            colorModeBtn.title = chrome.i18n.getMessage(mode.title);
         }
     }
 
@@ -434,22 +436,21 @@ export class UIController {
         const saveBtn = QS("#save");
         if (!saveBtn) return;
 
-        const icon = QS("i", saveBtn);
+        const iconUse = QS(".icon use", saveBtn);
         saveBtn.classList.remove("has-changes");
         saveBtn.classList.add("is-saved");
 
-        if (icon) {
-            const originalClass = icon.className;
-            icon.className = "fa-solid fa-check";
-            setTimeout(() => {
-                saveBtn.classList.remove("is-saved");
-                icon.className = originalClass;
-            }, 1200);
-        } else {
-            setTimeout(() => {
-                saveBtn.classList.remove("is-saved");
-            }, 1200);
+        clearTimeout(this._saveFeedbackTimer);
+        if (iconUse) {
+            iconUse.setAttribute("href", "#icon-check");
         }
+        this._saveFeedbackTimer = setTimeout(() => {
+            saveBtn.classList.remove("is-saved");
+            if (iconUse) {
+                iconUse.setAttribute("href", "#icon-circle-check");
+            }
+            this._saveFeedbackTimer = null;
+        }, 1200);
     }
 
     /**
@@ -603,6 +604,8 @@ export class UIController {
      * Cleanup resources
      */
     cleanup() {
+        clearTimeout(this._saveFeedbackTimer);
+        this._saveFeedbackTimer = null;
         window.removeEventListener("keydown", this._keydownHandler);
         if (this.mediaQueryList) {
             this.mediaQueryList.onchange = null;

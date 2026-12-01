@@ -11,7 +11,7 @@ const WORKS = [
     {
         name: "DownCenter",
         descKey: "downCenterDesc",
-        icon: "fa-solid fa-download",
+        icon: "icon-download",
         stores: {
             chrome: "downcenter/fdigeipllamghcclefoogimaofjelcln",
             edge: "downcenter/iddkhghdnohpcpnlhhglcchokilnghel"
@@ -20,7 +20,7 @@ const WORKS = [
     {
         name: "Gold Index",
         descKey: "goldIndexDesc",
-        icon: "fa-solid fa-chart-line",
+        icon: "icon-chart-line",
         iconClass: "gold",
         stores: {
             chrome: "gold-index/ehkdekfplfleigejnihhphiehgngmlla",
@@ -115,12 +115,12 @@ export class HelpDialog {
         container.innerHTML = WORKS.map(work => `
             <a class="help-work-card" href="${STORE_BASE[store]}${work.stores[store]}" target="_blank" rel="noopener noreferrer">
                 <div class="help-work-banner">
-                    <div class="help-work-badge ${work.iconClass || ""}"><i class="${work.icon}"></i></div>
+                    <div class="help-work-badge ${work.iconClass || ""}"><svg class="icon" aria-hidden="true"><use href="#${work.icon}"></use></svg></div>
                 </div>
                 <div class="help-work-body">
                     <div class="help-work-title">
                         <span>${work.name}</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <svg class="icon" aria-hidden="true"><use href="#icon-external-link"></use></svg>
                     </div>
                     <div class="help-work-desc">${chrome.i18n.getMessage(work.descKey)}</div>
                 </div>

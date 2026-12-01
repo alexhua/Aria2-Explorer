@@ -72,12 +72,12 @@ export class RpcManager {
     #buildRpcItemHtml(index, enableRequired) {
         const required = (enableRequired || index == 0) ? "required" : "";
         const addBtnOrPattern = index == 0
-            ? `<div class="add-rpc-wrapper"><button class="btn btn-primary" id="add-rpc"><i class="fa-solid fa-plus"></i> ${AddEngineConfigStr}</button></div>`
+            ? `<div class="add-rpc-wrapper"><button class="btn btn-primary" id="add-rpc"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> ${AddEngineConfigStr}</button></div>`
             : `<input id="pattern-${index}" type="text" class="form-control col-sm-3 pattern" placeholder="${UrlPatternPlaceholderDes}">`;
 
         return `<div class="form-group row rpcGroup">
             <label class="col-form-label col-sm-2 text-info">
-                ${index == 0 ? '<i class="fa-solid fa-server"></i> ' + RpcServerListStr : ''}
+                ${index == 0 ? '<svg class="icon" aria-hidden="true"><use href="#icon-server"></use></svg> ' + RpcServerListStr : ''}
             </label>
             <div id="rpcItem-${index}" class="input-group col-sm-10">
                 <input id="name-${index}" type="text" class="form-control col-sm-1 name"
@@ -88,7 +88,7 @@ export class RpcManager {
                     placeholder="RPC URL ∗" ${required}>
                 <div id="markRpc-${index}" class="input-group-append tool-tip" tooltip-content="">
                     <button id="markButton-${index}" class="btn btn-success" type="button">
-                        <i class="fa-solid fa-pencil"></i> ${Mark}
+                        <svg class="icon" aria-hidden="true"><use href="#icon-pencil"></use></svg> ${Mark}
                     </button>
                 </div>
                 <input id="location-${index}" type="text" class="form-control col-sm-2 location"
