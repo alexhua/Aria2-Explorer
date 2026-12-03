@@ -13,15 +13,23 @@ class Aria2 {
     #socket;
     #online;
     #supportsWebSocket;
+    #authHeader;
+    #authRejected;
 
     /**
      * @param {object} Aria2 
      * @param {string} Aria2.name
      * @param {string} Aria2.rpcUrl 
      * @param {string} Aria2.secretKey
+     * @param {string} [Aria2.username] HTTP basic auth username
+     * @param {string} [Aria2.password] HTTP basic auth password
      */
     constructor(aria2 = DEFAULT_ARIA2) {
-        Object.assign(this, aria2);
+        // Keep basic auth credentials private so they never show up when the instance is logged
+        const { username = '', password = '', ...remote } = aria2;
+        Object.assign(this, remote);
+        this.#authHeader = Utils.buildBasicAuthHeader(username, password);
+        this.#authRejected = false;
         this.#isLocalhost = Utils.isLocalhost(this.rpcUrl);
         this.#messageHandlers = new Set();
         this.#pendingRequests = new Map(); // Used to manage pending RPC requests
@@ -39,20 +47,25 @@ class Aria2 {
     }
 
     /**
-     * Change the remote RPC URL and secretKey, closing any existing WebSocket connection.
+     * Change the remote RPC URL, secretKey and basic auth credentials, closing any existing WebSocket connection.
      * @param {string} rpcUrl Aria2 RPC URL
      * @param {string} secretKey Aria2 RPC secretKey
+     * @param {string} username HTTP basic auth username
+     * @param {string} password HTTP basic auth password
      * @returns {Aria2} Returns this for chaining
      * @throws {Error} If rpcUrl is invalid
      */
-    setRemote(name = "Aria2", rpcUrl, secretKey = '') {
-        if (rpcUrl === this.rpcUrl && secretKey === this.secretKey)
+    setRemote(name = "Aria2", rpcUrl, secretKey = '', username = '', password = '') {
+        const authHeader = Utils.buildBasicAuthHeader(username, password);
+        if (rpcUrl === this.rpcUrl && secretKey === this.secretKey && authHeader === this.#authHeader)
             return this;
         if (Utils.validateRpcUrl(rpcUrl) === 'INVALID') {
             throw new Error(`Invalid RPC URL for ${name}: ${rpcUrl}`);
         }
         this.closeSocket();
         this.#isLocalhost = Utils.isLocalhost(rpcUrl);
+        this.#authHeader = authHeader;
+        this.#authRejected = false;
         Object.assign(this, { name, rpcUrl, secretKey });
         return this;
     }
@@ -61,7 +74,8 @@ class Aria2 {
      * Open the WebSocket connection and register global event listeners.
      */
     openSocket() {
-        if (!this.#supportsWebSocket) return;
+        // A browser WebSocket handshake cannot carry an Authorization header, so use HTTP only
+        if (!this.#supportsWebSocket || this.#authHeader) return;
 
         let url = this.rpcUrl;
         url = url.replace(/^http/, "ws");
@@ -196,8 +210,21 @@ class Aria2 {
                 }, SOCKET_TIMEOUT);
             });
         } else { // Use HTTP fetch as a fallback.
+            // Do not retry credentials the server already rejected: repeated 401s can get the client IP banned
+            if (this.#authRejected) {
+                return Promise.reject(new Error(`HTTP 401 Unauthorized: basic auth rejected by ${this.name}`));
+            }
+
             let url = request.url;
             url = url.replace(/^ws/, "http");
+
+            const headers = {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            };
+            if (this.#authHeader) {
+                headers["Authorization"] = this.#authHeader;
+            }
 
             const controller = new AbortController();
             const { signal } = controller;
@@ -207,14 +234,15 @@ class Aria2 {
                 const response = await fetch(url, {
                     method: "POST",
                     body: request.payload,
-                    headers: {
-                        "Accept": "application/json",
-                        "Content-Type": "application/json"
-                    },
+                    headers,
                     signal
                 });
-                this.#online = true;
                 clearTimeout(timeoutId);
+                if (response.status === 401 && this.#authHeader) {
+                    this.#authRejected = true;
+                    throw new Error(`HTTP 401 Unauthorized: basic auth rejected by ${this.name}`);
+                }
+                this.#online = true;
                 return await response.json();
             } catch (error) {
                 clearTimeout(timeoutId);

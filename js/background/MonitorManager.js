@@ -32,12 +32,11 @@ export class MonitorManager {
         for (const i in uniqueRpcList) {
             this.remoteAria2List = this.remoteAria2List.slice(0, uniqueRpcList.length);
             const rpcItem = uniqueRpcList[i];
-            const remote = Utils.parseUrl(rpcItem.url);
-            remote.name = rpcItem.name;
+            const remote = Utils.getRemote(rpcItem);
 
             try {
                 if (this.remoteAria2List[i]) {
-                    this.remoteAria2List[i].setRemote(remote.name, remote.rpcUrl, remote.secretKey);
+                    this.remoteAria2List[i].setRemote(remote.name, remote.rpcUrl, remote.secretKey, remote.username, remote.password);
                 } else {
                     this.remoteAria2List[i] = new Aria2(remote);
                 }
@@ -166,7 +165,9 @@ export class MonitorManager {
      */
     #parseMonitorError(error) {
         const msg = error.message?.toLowerCase() || '';
-        if (msg.includes('unauthorized')) {
+        if (msg.includes('basic auth')) {
+            return "HTTP basic auth username or password is incorrect";
+        } else if (msg.includes('unauthorized')) {
             return "Secret key is incorrect";
         } else if (msg.includes("failed to fetch")) {
             return "Aria2 server is unreachable";

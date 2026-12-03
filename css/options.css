@@ -935,6 +935,32 @@ input.threshold-input:focus {
   white-space: nowrap;
 }
 
+.rpcAuth {
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+}
+
+.rpcAuth > summary {
+  width: fit-content;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.rpcAuthFields {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin-top: 0.3rem;
+}
+
+.rpcGroup input.authUser,
+.rpcGroup input.authPass {
+  flex: 0 0 180px;
+  width: 180px;
+}
+
 div[id^="markRpc-"] {
   display: none;
   flex: 0 0 auto;

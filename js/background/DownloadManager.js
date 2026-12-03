@@ -84,9 +84,7 @@ export class DownloadManager {
         const headers = this.#buildHeaders(cookieItems);
         const options = await this.#buildAria2Options(downloadItem, rpcItem, headers);
 
-        const remote = Utils.parseUrl(rpcItem.url);
-        remote.name = rpcItem.name;
-        const aria2 = new Aria2(remote);
+        const aria2 = new Aria2(Utils.getRemote(rpcItem));
 
         try {
             const response = await aria2.addUri(downloadItem.url, options);
@@ -179,7 +177,9 @@ export class DownloadManager {
         if (!error?.message) return '';
 
         const msg = error.message.toLowerCase();
-        if (msg.includes('unauthorized')) {
+        if (msg.includes('basic auth')) {
+            return "HTTP basic auth username or password is incorrect.";
+        } else if (msg.includes('unauthorized')) {
             return "Secret key is incorrect.";
         } else if (msg.includes("failed to fetch")) {
             return "Aria2 server is unreachable.";

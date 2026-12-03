@@ -39,6 +39,7 @@ class Utils {
                 target.rpcPort = url.port;
                 target.rpcInterface = url.pathname.replace('/', '');
                 target.secret = btoa(decodeURIComponent(url.password));
+                Utils.#applyAriaNgAuthHeader(target, uniqueRpcList[i]);
                 if (i > 0)
                     ariaNgOptions.extendRpcServers.push(target);
             }
@@ -47,6 +48,56 @@ class Utils {
         }
 
         return ariaNgOptions;
+    }
+
+    /**
+     * Set or clear the HTTP basic auth header of an AriaNG RPC setting.
+     * Other request headers the user set in AriaNG are kept. A browser cannot send
+     * headers on a WebSocket handshake, so a server with credentials uses HTTP(S).
+     *
+     * @param {object} target AriaNG RPC setting (main options or an extendRpcServers entry)
+     * @param {object} rpcItem RPC item of the extension config
+     */
+    static #applyAriaNgAuthHeader(target, rpcItem) {
+        const otherHeaders = (target.rpcRequestHeaders || '').split('\n')
+            .filter(line => line.trim() && !/^\s*authorization\s*:/i.test(line));
+        const authHeader = Utils.buildBasicAuthHeader(rpcItem.username, rpcItem.password);
+        if (authHeader) {
+            otherHeaders.push("Authorization: " + authHeader);
+            target.protocol = target.protocol.replace(/^ws/, 'http');
+        }
+        target.rpcRequestHeaders = otherHeaders.join('\n');
+    }
+
+    /**
+     * Build the value of an HTTP basic auth "Authorization" header.
+     * The credentials are UTF-8 encoded, so non-ASCII passwords work.
+     *
+     * @param {string} username
+     * @param {string} password
+     * @return {string} "Basic ..." or '' when no credentials are set
+     */
+    static buildBasicAuthHeader(username = '', password = '') {
+        if (!username && !password) return '';
+        const bytes = new TextEncoder().encode(`${username}:${password}`);
+        let binary = '';
+        for (const byte of bytes) binary += String.fromCharCode(byte);
+        return "Basic " + btoa(binary);
+    }
+
+    /**
+     * Build the Aria2 constructor argument from an RPC item of the extension config
+     *
+     * @param {object} rpcItem RPC item of the extension config
+     * @return {object} An object contains name, RPC URL, secret key and basic auth credentials
+     */
+    static getRemote(rpcItem) {
+        return {
+            ...Utils.parseUrl(rpcItem.url),
+            name: rpcItem.name,
+            username: rpcItem.username || '',
+            password: rpcItem.password || ''
+        };
     }
 
     static compactRpcList(rpcList) {

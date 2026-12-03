@@ -37,6 +37,17 @@ export class ConfigService {
     }
 
     /**
+     * Return a copy of config data with RPC basic auth passwords masked, for logging
+     * @param {Object} data - Full config or a subset containing rpcList
+     * @returns {Object}
+     */
+    static redact(data) {
+        if (!Array.isArray(data?.rpcList)) return data;
+        const rpcList = data.rpcList.map(rpc => rpc?.password ? { ...rpc, password: '***' } : rpc);
+        return { ...data, rpcList };
+    }
+
+    /**
      * Get singleton instance
      */
     static getInstance() {
@@ -69,7 +80,7 @@ export class ConfigService {
             }
 
             this.initialized = true;
-            Logger.log('[ConfigService] Hydrated config from storage:', this.config);
+            Logger.log('[ConfigService] Hydrated config from storage:', ConfigService.redact(this.config));
 
             return { ...this.config };
         } catch (error) {
@@ -120,7 +131,7 @@ export class ConfigService {
      */
     async set(updates) {
         if (!updates || typeof updates !== 'object') {
-            Logger.error('[ConfigService] Invalid updates:', updates);
+            Logger.error('[ConfigService] Invalid updates:', ConfigService.redact(updates));
             return false;
         }
 
@@ -258,7 +269,7 @@ export class ConfigService {
             }
 
             this.#notifyListeners(updates, oldValues);
-            Logger.log('[ConfigService] Storage changed, notifying listeners:', updates);
+            Logger.log('[ConfigService] Storage changed, notifying listeners:', ConfigService.redact(updates));
         });
     }
 
@@ -308,13 +319,13 @@ export class ConfigService {
                 : rawValue;
 
             if (!this.#isValidType(key, value)) {
-                Logger.warn(`[ConfigService] Invalid type for ${key}:`, rawValue);
+                Logger.warn(`[ConfigService] Invalid type for ${key}:`, ConfigService.redact({ [key]: rawValue })[key]);
                 continue;
             }
 
             const validator = VALUE_VALIDATORS[key];
             if (validator && !validator(value)) {
-                Logger.warn(`[ConfigService] Invalid value for ${key}:`, rawValue);
+                Logger.warn(`[ConfigService] Invalid value for ${key}:`, ConfigService.redact({ [key]: rawValue })[key]);
                 continue;
             }
 

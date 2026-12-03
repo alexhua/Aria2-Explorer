@@ -55,7 +55,7 @@ class OptionsApp {
 
         // Subscribe to all config changes
         this.configUnsubscriber = this.configService.subscribe((changes, config, oldValues) => {
-            Logger.log('[OptionsApp] Config changed:', changes);
+            Logger.log('[OptionsApp] Config changed:', ConfigService.redact(changes));
 
             // Update UI with new config
             this.uiController.updateUI(config);
@@ -336,6 +336,8 @@ class OptionsApp {
         for (let i in newList) {
             if (newList[i].name !== oldList[i].name ||
                 newList[i].url !== oldList[i].url ||
+                (newList[i].username || '') !== (oldList[i].username || '') ||
+                (newList[i].password || '') !== (oldList[i].password || '') ||
                 (newList[i].pattern === '*' && oldList[i].pattern !== '*')) {
                 return true;
             }

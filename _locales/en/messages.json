@@ -302,6 +302,15 @@
    "SecretKey": {
       "message": "Secret Key"
    },
+   "BasicAuth": {
+      "message": "HTTP basic auth"
+   },
+   "BasicAuthUser": {
+      "message": "Username"
+   },
+   "BasicAuthPassword": {
+      "message": "Password"
+   },
    "downloadLocation": {
       "message": "Download Location"
    },

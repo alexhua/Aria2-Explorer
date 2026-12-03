@@ -8,6 +8,9 @@ import DefaultConfigs from "../config.js";
 const Mark = chrome.i18n.getMessage("Mark");
 const NameStr = chrome.i18n.getMessage("Name");
 const SecretKeyStr = chrome.i18n.getMessage("SecretKey");
+const BasicAuthStr = chrome.i18n.getMessage("BasicAuth");
+const BasicAuthUserStr = chrome.i18n.getMessage("BasicAuthUser");
+const BasicAuthPasswordStr = chrome.i18n.getMessage("BasicAuthPassword");
 const DownloadLocationStr = chrome.i18n.getMessage("DownloadLocation");
 const MarkAsSecureTip = chrome.i18n.getMessage("MarkAsSecureTip");
 const MarkAsInsecureTip = chrome.i18n.getMessage("MarkAsInsecureTip");
@@ -59,6 +62,10 @@ export class RpcManager {
         QS(`#secretKey-${index}`).value = rpc.secretKey;
         QS(`#rpcUrl-${index}`).value = rpc.rpcUrl;
 
+        QS(`#authUser-${index}`).value = rpcItem.username || "";
+        QS(`#authPass-${index}`).value = rpcItem.password || "";
+        QS(`#rpcAuth-${index}`).open = Boolean(rpcItem.username || rpcItem.password);
+
         if (index > 0) {
             QS(`#pattern-${index}`).value = rpcItem.pattern || "";
         }
@@ -95,6 +102,15 @@ export class RpcManager {
                     placeholder="${DownloadLocationStr}">
                 ${addBtnOrPattern}
             </div>
+            <details id="rpcAuth-${index}" class="rpcAuth">
+                <summary>${BasicAuthStr}</summary>
+                <div class="rpcAuthFields">
+                    <input id="authUser-${index}" type="text" class="form-control authUser"
+                        placeholder="${BasicAuthUserStr}" autocomplete="off">
+                    <input id="authPass-${index}" type="password" class="form-control authPass"
+                        placeholder="${BasicAuthPasswordStr}" autocomplete="new-password">
+                </div>
+            </details>
         </div>`;
     }
 
@@ -222,8 +238,16 @@ export class RpcManager {
 
             const location = Utils.formatFilepath(QS(`#location-${i}`)?.value?.trim() || "");
             const pattern = QS(`#pattern-${i}`)?.value?.trim() || "";
+            const rpcItem = { name: name.trim(), url: combinedUrl, location, pattern };
 
-            rpcList.push({ name: name.trim(), url: combinedUrl, location, pattern });
+            // HTTP basic auth credentials are optional and only stored when set
+            const username = QS(`#authUser-${i}`)?.value || "";
+            const password = QS(`#authPass-${i}`)?.value || "";
+            if (username || password) {
+                Object.assign(rpcItem, { username, password });
+            }
+
+            rpcList.push(rpcItem);
         }
 
         return rpcList.length ? rpcList : DefaultConfigs.rpcList;
