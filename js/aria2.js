@@ -47,6 +47,13 @@ class Aria2 {
     }
 
     /**
+     * Whether a WebSocket is open or connecting, i.e. task events are (or will be) pushed by aria2.
+     */
+    get hasSocket() {
+        return Boolean(this.#socket && this.#socket.readyState <= WebSocket.OPEN);
+    }
+
+    /**
      * Change the remote RPC URL, secretKey and basic auth credentials, closing any existing WebSocket connection.
      * @param {string} rpcUrl Aria2 RPC URL
      * @param {string} secretKey Aria2 RPC secretKey
@@ -328,6 +335,30 @@ class Aria2 {
         const request = (Array.isArray(keys) && keys.length > 0)
             ? this.#buildRequest("aria2.tellStatus", gid, keys)
             : this.#buildRequest("aria2.tellStatus", gid);
+        return this.#doRPC(request);
+    }
+
+    /**
+     * Get the active tasks.
+     * @param {string[]} keys Status keys (optional).
+     */
+    tellActive(keys) {
+        const request = (Array.isArray(keys) && keys.length > 0)
+            ? this.#buildRequest("aria2.tellActive", keys)
+            : this.#buildRequest("aria2.tellActive");
+        return this.#doRPC(request);
+    }
+
+    /**
+     * Get the stopped tasks. A negative offset counts from the newest task, in reversed order.
+     * @param {number} offset Offset in the stopped task list.
+     * @param {number} num Number of tasks.
+     * @param {string[]} keys Status keys (optional).
+     */
+    tellStopped(offset, num, keys) {
+        const request = (Array.isArray(keys) && keys.length > 0)
+            ? this.#buildRequest("aria2.tellStopped", offset, num, keys)
+            : this.#buildRequest("aria2.tellStopped", offset, num);
         return this.#doRPC(request);
     }
 

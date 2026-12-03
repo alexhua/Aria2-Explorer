@@ -16,6 +16,8 @@ export class MonitorManager {
         this.monitorId = null;
         this.monitorInterval = INTERVAL_LONG;
         this.remoteAria2List = [];
+        // Per-server state for detecting task events by polling: { stoppedTotal, seeding }
+        this.taskEventState = new WeakMap();
         // Share the same AnimationController instance with NotificationManager
         this.iconAnimController = notificationManager.getAnimationController();
         // Store bound handler to ensure same reference for reg/unreg
@@ -131,6 +133,12 @@ export class MonitorManager {
                 stats.uploadSpeed += Number(response.result.uploadSpeed);
                 stats.downloadSpeed += Number(response.result.downloadSpeed);
 
+                if (config.allowNotification) {
+                    await this.#pollTaskEvents(remoteAria2, response.result);
+                } else {
+                    this.taskEventState.delete(remoteAria2);
+                }
+
                 // Handle progress animation (default Aria2 only)
                 // Only show progress when there are active tasks
                 if (i == 0 && response.result.percentActive) {
@@ -158,6 +166,60 @@ export class MonitorManager {
         this.#updatePowerState(stats.active, stats.waiting, stats.localConnected);
         this.#updateIconAnimation(stats.active, stats.waiting);
         this.#updateBadgeAndTitle(stats);
+    }
+
+    /**
+     * Detect task events by polling when no WebSocket pushes them, e.g. for a server
+     * behind HTTP basic auth, which a browser WebSocket cannot send.
+     * Emits the same events aria2 sends over WebSocket, so notifications look the same.
+     * @param {Aria2} remoteAria2
+     * @param {object} globalStat Result of aria2.getGlobalStat
+     */
+    async #pollTaskEvents(remoteAria2, globalStat) {
+        if (remoteAria2.hasSocket) {
+            this.taskEventState.delete(remoteAria2);
+            return;
+        }
+
+        try {
+            const previous = this.taskEventState.get(remoteAria2);
+            const stoppedTotal = Number(globalStat.numStoppedTotal);
+            const seeding = new Set();
+
+            if (Number(globalStat.numActive) > 0) {
+                const active = await remoteAria2.tellActive(["gid", "seeder"]);
+                for (const task of active?.result ?? []) {
+                    if (task.seeder === "true") seeding.add(task.gid);
+                }
+            }
+            this.taskEventState.set(remoteAria2, { stoppedTotal, seeding });
+
+            // The first poll only records a baseline
+            if (!previous) return;
+
+            // A torrent that started seeding has finished downloading
+            for (const gid of seeding) {
+                if (!previous.seeding.has(gid)) {
+                    this.boundMessageHandler({ method: "aria2.onBtDownloadComplete", source: remoteAria2, params: [{ gid }] });
+                }
+            }
+
+            // A smaller total means aria2 restarted; the new value is the baseline
+            const newlyStopped = stoppedTotal - previous.stoppedTotal;
+            if (newlyStopped <= 0) return;
+
+            const stopped = await remoteAria2.tellStopped(-1, newlyStopped, ["gid", "status"]);
+            for (const task of stopped?.result ?? []) {
+                const method = task.status === "complete" ? "aria2.onDownloadComplete"
+                    : task.status === "error" ? "aria2.onDownloadError"
+                    : '';
+                if (method) {
+                    this.boundMessageHandler({ method, source: remoteAria2, params: [{ gid: task.gid }] });
+                }
+            }
+        } catch (error) {
+            Logger.warn(`[MonitorManager] Failed to poll task events of ${remoteAria2.name}`, error.message);
+        }
     }
 
     /**
