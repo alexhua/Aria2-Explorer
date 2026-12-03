@@ -123,6 +123,10 @@ html.dark-mode .rpcGroup {
   border-color: var(--border-color);
 }
 
+html.dark-mode .rpcAuthNote-warning {
+  color: #fbbf24;
+}
+
 html.dark-mode .rpcGroup input.form-control {
   background-color: #0d1522;
   color: #f1f5f9;

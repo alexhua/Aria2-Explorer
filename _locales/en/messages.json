@@ -311,6 +311,15 @@
    "BasicAuthPassword": {
       "message": "Password"
    },
+   "BasicAuthNoWebSocket": {
+      "message": "WebSocket is off for this server: browsers cannot send basic auth over WebSocket."
+   },
+   "BasicAuthNotifyPolling": {
+      "message": "Task notifications are checked over HTTP instead, every 1–3 s."
+   },
+   "BasicAuthNotifyOff": {
+      "message": "Turn on \"Monitor Aria2 download status\" and \"Task status notifications\" to get task notifications from this server."
+   },
    "downloadLocation": {
       "message": "Download Location"
    },

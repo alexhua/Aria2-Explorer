@@ -961,6 +961,16 @@ input.threshold-input:focus {
   width: 180px;
 }
 
+.rpcAuthNote {
+  flex: 1 1 240px;
+  margin-left: 0.35rem;
+  color: var(--text-muted);
+}
+
+.rpcAuthNote-warning {
+  color: #b45309;
+}
+
 div[id^="markRpc-"] {
   display: none;
   flex: 0 0 auto;

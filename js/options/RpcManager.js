@@ -11,6 +11,9 @@ const SecretKeyStr = chrome.i18n.getMessage("SecretKey");
 const BasicAuthStr = chrome.i18n.getMessage("BasicAuth");
 const BasicAuthUserStr = chrome.i18n.getMessage("BasicAuthUser");
 const BasicAuthPasswordStr = chrome.i18n.getMessage("BasicAuthPassword");
+const BasicAuthNoWebSocketStr = chrome.i18n.getMessage("BasicAuthNoWebSocket");
+const BasicAuthNotifyPollingStr = chrome.i18n.getMessage("BasicAuthNotifyPolling");
+const BasicAuthNotifyOffStr = chrome.i18n.getMessage("BasicAuthNotifyOff");
 const DownloadLocationStr = chrome.i18n.getMessage("DownloadLocation");
 const MarkAsSecureTip = chrome.i18n.getMessage("MarkAsSecureTip");
 const MarkAsInsecureTip = chrome.i18n.getMessage("MarkAsInsecureTip");
@@ -25,6 +28,8 @@ const QS = (sel, ctx = document) => ctx.querySelector(sel);
 const QSA = (sel, ctx = document) => ctx.querySelectorAll(sel);
 
 export class RpcManager {
+    #monitorSwitchesBound = false;
+
     constructor() {
         this.configService = ConfigService.getInstance();
     }
@@ -109,6 +114,7 @@ export class RpcManager {
                         placeholder="${BasicAuthUserStr}" autocomplete="off">
                     <input id="authPass-${index}" type="password" class="form-control authPass"
                         placeholder="${BasicAuthPasswordStr}" autocomplete="new-password">
+                    <small id="rpcAuthNote-${index}" class="rpcAuthNote"></small>
                 </div>
             </details>
         </div>`;
@@ -159,6 +165,7 @@ export class RpcManager {
                 QS(`#rpcUrl-${i}`).addEventListener("input", this.validateInput);
                 QS(`#location-${i}`).addEventListener("input", this.validateInput);
                 QS(`#markRpc-${i}`).addEventListener("click", e => this.markRpc(e));
+                QSA(`#authUser-${i}, #authPass-${i}`).forEach(el => el.addEventListener("input", () => this.updateAuthNotes()));
                 window.dispatchEvent(new CustomEvent("formChange"));
             });
         }
@@ -171,6 +178,33 @@ export class RpcManager {
         QSA(".rpcGroup [id^='markRpc-']").forEach(el =>
             el.addEventListener("click", e => this.markRpc(e))
         );
+
+        // Basic auth notes follow the credentials and the monitor/notification switches
+        QSA(".rpcGroup .authUser, .rpcGroup .authPass").forEach(el =>
+            el.addEventListener("input", () => this.updateAuthNotes())
+        );
+        if (!this.#monitorSwitchesBound) {
+            QSA("#monitorAria2, #allowNotification").forEach(el =>
+                el.addEventListener("change", () => this.updateAuthNotes())
+            );
+            this.#monitorSwitchesBound = true;
+        }
+        this.updateAuthNotes();
+    }
+
+    /**
+     * Explain, for each server with basic auth credentials, that no WebSocket is used
+     * and how task notifications are received from it.
+     */
+    updateAuthNotes() {
+        const notifyOn = QS("#monitorAria2")?.checked && QS("#allowNotification")?.checked;
+        QSA(".rpcGroup .rpcAuthNote").forEach(note => {
+            const i = note.id.split("-")[1];
+            const hasCredentials = Boolean(QS(`#authUser-${i}`)?.value || QS(`#authPass-${i}`)?.value);
+            note.hidden = !hasCredentials;
+            note.textContent = `${BasicAuthNoWebSocketStr} ${notifyOn ? BasicAuthNotifyPollingStr : BasicAuthNotifyOffStr}`;
+            note.classList.toggle("rpcAuthNote-warning", !notifyOn);
+        });
     }
 
     /**
