@@ -91,25 +91,24 @@ class Utils {
     }
 
     /**
-     *  Get a human readable speed string
+     * Get a human readable speed string
      * 
-     * @param {string} speed A byte/s format speed string
+     * @param {string|number} speed A byte/s format speed
      * @return {string} A readable speed string  
      */
     static getReadableSpeed(speed) {
-        let unit = "";
-        speed = parseInt(speed);
-        if (speed >= 1024 * 1024) {
-            speed /= 1024 * 1024;
-            unit = " MB/s";
-        } else if (speed >= 1024) {
-            speed /= 1024;
-            unit = " KB/s";
-        } else if (speed >= 0) {
-            unit = " B/s";
-            return speed + unit;
+        const base = Utils.getUnitBase();
+        const units = [" B/s", " KB/s", " MB/s", " GB/s"];
+        let value = parseInt(speed, 10);
+        if (!Number.isFinite(value) || value < 0) {
+            value = 0;
         }
-        return speed.toFixed(2) + unit;
+        let unitIndex = 0;
+        while (unitIndex < units.length - 1 && value >= base) {
+            value /= base;
+            unitIndex++;
+        }
+        return (unitIndex === 0 ? value : value.toFixed(2)) + units[unitIndex];
     }
 
     /**
@@ -298,7 +297,16 @@ class Utils {
      * @return {string} OS platform name
      */
     static getPlatform() {
-        return navigator.userAgentData.platform;
+        return navigator?.userAgentData?.platform || '';
+    }
+
+    /**
+     * Return the unit conversion base according to the OS platform
+     * @return {number} 1024 on Windows, 1000 otherwise
+     */
+    static getUnitBase() {
+        // Windows uses binary (1024) with KB/MB labels; other platforms use SI decimal (1000)
+        return Utils.getPlatform() === "Windows" ? 1024 : 1000;
     }
 
     /**

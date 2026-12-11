@@ -406,7 +406,7 @@ a {
   gap: 0.5rem;
   padding: 0.22rem 0.95rem;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-heading);
   background-color: var(--bg-badge);
   border: 1px solid var(--border-badge);

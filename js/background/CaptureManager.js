@@ -246,7 +246,8 @@ export class CaptureManager {
         }
 
         // Check file size
-        return downloadItem.fileSize >= config.fileSize * 1024 * 1024;
+        const unitBase = Utils.getUnitBase();
+        return downloadItem.fileSize >= config.fileSize * unitBase * unitBase;
     }
 
     /**
