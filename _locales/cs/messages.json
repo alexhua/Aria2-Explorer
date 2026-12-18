@@ -54,7 +54,7 @@
       "message": "Monitorovat všechny servery Aria2"
    },
    "monitorAllTip": {
-      "message": "Pokud je nastaveno více serverů Aria2, monitorujte stav všech a zobrazte souhrnné výsledky."
+      "message": "Pokud je nastaveno více serverů Aria2, monitorujte stav všech stahovacích enginů, odebírejte oznámení o úlohách a zobrazte souhrnné výsledky."
    },
    "keepAwakeDes": {
       "message": "Během stahování udržovat systém aktivní"

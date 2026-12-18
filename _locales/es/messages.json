@@ -54,7 +54,7 @@
       "message": "Monitorizar todos los servidores de Aria2"
    },
    "monitorAllTip": {
-      "message": "Cuando se configuran varios servidores de Aria2, monitorizar el estado de todos ellos y mostrar los resultados agregados."
+      "message": "Cuando se configuran varios servidores de Aria2, monitorizar el estado de todos los motores de descarga, suscribirse a las notificaciones de tareas y mostrar los resultados agregados."
    },
    "keepAwakeDes": {
       "message": "Mantener el sistema activo durante la descarga"

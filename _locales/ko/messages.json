@@ -54,7 +54,7 @@
       "message": "모든 Aria2 모니터링"
    },
    "monitorAllTip": {
-      "message": "여러 Aria2가 설정된 경우 모든 Aria2의 상태를 모니터링하고 결과를 집계합니다."
+      "message": "여러 Aria2가 설정된 경우 모든 다운로드 엔진의 상태를 모니터링하고 작업 알림을 구독하여 결과를 집계 표시합니다."
    },
    "keepAwakeDes": {
       "message": "다운로드할 때 시스템 깨우기 유지"

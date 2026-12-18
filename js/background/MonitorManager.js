@@ -8,8 +8,15 @@ import { ConfigService } from "../services/ConfigService.js";
 
 const INTERVAL_SHORT = 1000;
 const INTERVAL_LONG = 3000;
+const MAX_RETRY_DELAY_LOCAL = 15000;
+const MAX_RETRY_DELAY_REMOTE = 30000;
+const RENDER_DEBOUNCE_MS = 30;
 
 export class MonitorManager {
+    #generation = 0;
+    #nodeStates = new WeakMap(); // Aria2 -> per-node snapshot & backoff state
+    #renderTimer = null;
+
     constructor(notificationManager) {
         this.configService = ConfigService.getInstance();
         this.notificationManager = notificationManager;
@@ -29,8 +36,13 @@ export class MonitorManager {
         const config = this.configService.get();
         const uniqueRpcList = Utils.compactRpcList(config.rpcList);
 
-        for (const i in uniqueRpcList) {
-            this.remoteAria2List = this.remoteAria2List.slice(0, uniqueRpcList.length);
+        // Clean up removed remote instances without expanding the array
+        for (const removed of this.remoteAria2List.splice(uniqueRpcList.length)) {
+            removed.unRegMessageHandler(this.boundMessageHandler);
+            removed.closeSocket();
+        }
+
+        for (let i = 0; i < uniqueRpcList.length; i++) {
             const rpcItem = uniqueRpcList[i];
             const remote = Utils.parseUrl(rpcItem.url);
             remote.name = rpcItem.name;
@@ -45,17 +57,44 @@ export class MonitorManager {
                 Logger.error('Failed to initialize Aria2 RPC server', error.message);
             }
         }
-        this.processMessageHandlers(config.allowNotification);
+
+        this.syncMonitorTargets();
     }
 
-    processMessageHandlers(allowNotification) {
-        for (const remote of this.remoteAria2List) {
-            if (allowNotification) {
+    /**
+     * Sync WebSocket subscriptions and sockets when monitorAll or rpcList changes
+     */
+    syncMonitorTargets() {
+        this.#generation++;
+        this.#clearRenderTimer();
+        this.#nodeStates = new WeakMap();
+        this.processMessageHandlers();
+
+        if (this.monitorId) {
+            this.#tick();
+        }
+    }
+
+    /**
+     * Register or unregister task notification handlers according to monitorAll and allowNotification
+     */
+    processMessageHandlers(allowNotification = this.configService.get('allowNotification')) {
+        const { monitorAria2, monitorAll } = this.configService.get();
+
+        for (let i = 0; i < this.remoteAria2List.length; i++) {
+            const remote = this.remoteAria2List[i];
+            const isMonitored = monitorAria2 && (i === 0 || monitorAll);
+
+            if (isMonitored && allowNotification) {
                 Logger.log('[MonitorManager] Registering message handler for', remote.name);
                 remote.regMessageHandler(this.boundMessageHandler);
             } else {
                 Logger.log('[MonitorManager] Unregistering message handler for', remote.name);
                 remote.unRegMessageHandler(this.boundMessageHandler);
+            }
+
+            if (!isMonitored) {
+                remote.closeSocket();
             }
         }
     }
@@ -69,20 +108,28 @@ export class MonitorManager {
             return;
         }
 
-        this.#monitor();
-        this.monitorId = setInterval(() => this.#monitor(), this.monitorInterval);
+        this.monitorId = setInterval(() => this.#tick(), this.monitorInterval);
+        this.#tick();
     }
 
     /**
      * Disable monitoring
      */
     disable() {
+        this.#generation++;
+        this.#clearRenderTimer();
+        this.#nodeStates = new WeakMap();
+        this.monitorInterval = INTERVAL_LONG;
+
         if (this.monitorId) {
             clearInterval(this.monitorId);
             this.monitorId = null;
         }
 
-        this.remoteAria2List.forEach(aria2 => aria2.closeSocket());
+        this.remoteAria2List.forEach(aria2 => {
+            aria2.unRegMessageHandler(this.boundMessageHandler);
+            aria2.closeSocket();
+        });
         chrome.action.setBadgeText({ text: "" });
         chrome.action.setTitle({ title: "" });
         chrome.power.releaseKeepAwake();
@@ -96,10 +143,132 @@ export class MonitorManager {
     }
 
     /**
-     * Monitor Aria2 servers
+     * Get currently monitored Aria2 instances
      */
-    async #monitor() {
+    #getMonitorTargets(config = this.configService.get()) {
+        return config.monitorAll
+            ? this.remoteAria2List
+            : this.remoteAria2List.slice(0, 1);
+    }
+
+    /**
+     * Get or create cached state snapshot for a server
+     */
+    #getNodeState(remoteAria2) {
+        let state = this.#nodeStates.get(remoteAria2);
+        if (!state) {
+            state = {
+                status: 'unknown', // 'unknown' | 'connected' | 'disconnected'
+                inFlight: false,
+                stats: null,
+                errorMessage: '',
+                delay: 0,
+                nextRetryAt: 0
+            };
+            this.#nodeStates.set(remoteAria2, state);
+        }
+        return state;
+    }
+
+    /**
+     * Producer tick: dispatch non-blocking probes for due servers
+     */
+    #tick() {
         const config = this.configService.get();
+        if (!config.monitorAria2) return;
+
+        const targets = this.#getMonitorTargets(config);
+        if (targets.length === 0) return;
+
+        const gen = this.#generation;
+        const now = Date.now();
+
+        for (const remoteAria2 of targets) {
+            const state = this.#getNodeState(remoteAria2);
+            if (state.inFlight || now < state.nextRetryAt) continue;
+            this.#probe(remoteAria2, state, gen);
+        }
+    }
+
+    /**
+     * Probe a single Aria2 server and write back its latest state snapshot
+     */
+    async #probe(remoteAria2, state, gen) {
+        state.inFlight = true;
+        try {
+            remoteAria2.openSocket();
+            const response = await remoteAria2.getGlobalStat();
+            if (response?.error) {
+                throw response.error;
+            }
+            if (!response?.result) {
+                throw new Error("Invalid RPC response");
+            }
+
+            if (gen !== this.#generation || !this.monitorId) return;
+
+            const result = response.result;
+            state.status = 'connected';
+            state.stats = {
+                active: Number(result.numActive) || 0,
+                stopped: Number(result.numStopped) || 0,
+                waiting: Number(result.numWaiting) || 0,
+                uploadSpeed: Number(result.uploadSpeed) || 0,
+                downloadSpeed: Number(result.downloadSpeed) || 0,
+                percentActive: this.#parsePercentActive(result.percentActive)
+            };
+            state.errorMessage = '';
+            state.delay = 0;
+            state.nextRetryAt = 0;
+        } catch (error) {
+            if (gen !== this.#generation || !this.monitorId) return;
+
+            remoteAria2.closeSocket();
+            const maxDelay = remoteAria2.isLocalhost ? MAX_RETRY_DELAY_LOCAL : MAX_RETRY_DELAY_REMOTE;
+            state.delay = state.delay ? Math.min(state.delay * 2, maxDelay) : INTERVAL_LONG;
+            state.nextRetryAt = Date.now() + state.delay;
+            state.status = 'disconnected';
+            state.stats = null;
+            state.errorMessage = this.#parseMonitorError(error);
+        } finally {
+            state.inFlight = false;
+            if (gen === this.#generation && this.monitorId) {
+                this.#scheduleRender();
+            }
+        }
+    }
+
+    /**
+     * Coalesce rapid multi-node probe completions into a single UI render
+     */
+    #scheduleRender() {
+        if (this.#renderTimer) return;
+        this.#renderTimer = setTimeout(() => {
+            this.#renderTimer = null;
+            this.#render();
+        }, RENDER_DEBOUNCE_MS);
+    }
+
+    /**
+     * Cancel any pending coalesced render
+     */
+    #clearRenderTimer() {
+        if (this.#renderTimer) {
+            clearTimeout(this.#renderTimer);
+            this.#renderTimer = null;
+        }
+    }
+
+    /**
+     * Consumer render: aggregate latest cached node snapshots and update UI/power/interval
+     */
+    #render() {
+        const config = this.configService.get();
+        if (!config.monitorAria2 || !this.monitorId) return;
+
+        const targets = this.#getMonitorTargets(config);
+        if (targets.length === 0) return;
+
         const stats = {
             connected: 0,
             disconnected: 0,
@@ -111,61 +280,63 @@ export class MonitorManager {
             downloadSpeed: 0,
             errorMessage: ''
         };
+        let pendingCount = 0;
+        let defaultPercentActive = null;
 
-        for (const i in this.remoteAria2List) {
-            const remoteAria2 = this.remoteAria2List[i];
+        targets.forEach((remoteAria2, i) => {
+            const state = this.#nodeStates.get(remoteAria2);
+            if (!state || state.status === 'unknown') {
+                pendingCount++;
+                return;
+            }
 
-            try {
-                remoteAria2.openSocket();
-                const response = await remoteAria2.getGlobalStat();
-
-                if (response?.error) {
-                    throw response.error;
-                }
-
+            if (state.status === 'connected' && state.stats) {
+                const nodeStats = state.stats;
                 stats.connected++;
                 if (remoteAria2.isLocalhost) stats.localConnected++;
+                stats.active += nodeStats.active;
+                stats.stopped += nodeStats.stopped;
+                stats.waiting += nodeStats.waiting;
+                stats.uploadSpeed += nodeStats.uploadSpeed;
+                stats.downloadSpeed += nodeStats.downloadSpeed;
 
-                stats.active += Number(response.result.numActive);
-                stats.stopped += Number(response.result.numStopped);
-                stats.waiting += Number(response.result.numWaiting);
-                stats.uploadSpeed += Number(response.result.uploadSpeed);
-                stats.downloadSpeed += Number(response.result.downloadSpeed);
-
-                // Handle progress animation (default Aria2 only)
-                // Only show progress when there are active tasks
-                if (i == 0 && response.result.percentActive) {
-                    const numActive = Number(response.result.numActive);
-                    const percent = response.result.percentActive;
-
-                    if (numActive > 0 && !isNaN(percent)) {
-                        this.iconAnimController.start('Progress', percent / 100);
-                    }
+                if (i === 0 && nodeStats.active > 0 && nodeStats.percentActive !== null) {
+                    defaultPercentActive = nodeStats.percentActive;
                 }
-            } catch (error) {
+            } else {
                 stats.disconnected++;
-                if (i == 0) {
-                    stats.errorMessage = this.#parseMonitorError(error);
+                if (i === 0) {
+                    stats.errorMessage = state.errorMessage;
                 }
-            } finally {
-                if (!config.monitorAria2) {
-                    remoteAria2.closeSocket();
-                }
-                if (!config.monitorAll) break;
             }
-        }
+        });
+
+        // Avoid flashing error state before slow initial probes finish
+        if (stats.connected === 0 && pendingCount > 0) return;
 
         this.#updateMonitorInterval(stats.active);
-        this.#updatePowerState(stats.active, stats.waiting, stats.localConnected);
-        this.#updateIconAnimation(stats.active, stats.waiting);
-        this.#updateBadgeAndTitle(stats);
+        this.#updatePowerState(config, stats.active, stats.localConnected);
+        this.#updateIconAnimation(stats.active, stats.waiting, defaultPercentActive);
+        this.#updateBadgeAndTitle(config, stats);
+    }
+
+    /**
+     * Safely parse optional non-standard percentActive field (0-100)
+     */
+    #parsePercentActive(raw) {
+        if (typeof raw !== 'number' && (typeof raw !== 'string' || raw.trim() === '')) {
+            return null;
+        }
+        const value = Number(raw);
+        if (!Number.isFinite(value)) return null;
+        return Math.max(0, Math.min(100, value));
     }
 
     /**
      * Parse monitor error
      */
     #parseMonitorError(error) {
-        const msg = error.message?.toLowerCase() || '';
+        const msg = error?.message?.toLowerCase() || '';
         if (msg.includes('unauthorized')) {
             return "Secret key is incorrect";
         } else if (msg.includes("failed to fetch")) {
@@ -178,21 +349,20 @@ export class MonitorManager {
      * Update monitor interval
      */
     #updateMonitorInterval(active) {
+        if (!this.monitorId) return;
         const newInterval = active > 0 ? INTERVAL_SHORT : INTERVAL_LONG;
 
         if (this.monitorInterval !== newInterval) {
             this.monitorInterval = newInterval;
             clearInterval(this.monitorId);
-            this.monitorId = setInterval(() => this.#monitor(), this.monitorInterval);
+            this.monitorId = setInterval(() => this.#tick(), this.monitorInterval);
         }
     }
 
     /**
      * Update power state
      */
-    #updatePowerState(active, waiting, localConnected) {
-        const config = this.configService.get();
-
+    #updatePowerState(config, active, localConnected) {
         if (active > 0 && config.keepAwake && localConnected > 0) {
             chrome.power.requestKeepAwake("system");
         } else {
@@ -203,8 +373,10 @@ export class MonitorManager {
     /**
      * Update icon animation
      */
-    #updateIconAnimation(active, waiting) {
-        if (active === 0 && waiting > 0) {
+    #updateIconAnimation(active, waiting, defaultPercentActive) {
+        if (defaultPercentActive !== null) {
+            this.iconAnimController.start('Progress', defaultPercentActive / 100);
+        } else if (active === 0 && waiting > 0) {
             this.iconAnimController.start('Pause');
         }
     }
@@ -212,12 +384,8 @@ export class MonitorManager {
     /**
      * Update badge and title
      */
-    #updateBadgeAndTitle(stats) {
-        const config = this.configService.get();
-
-        if (!config.monitorAria2) return;
-
-        const { connected, disconnected, active, waiting, stopped, uploadSpeed, downloadSpeed, errorMessage, localConnected } = stats;
+    #updateBadgeAndTitle(config, stats) {
+        const { connected, disconnected, active, waiting, stopped, uploadSpeed, downloadSpeed, errorMessage } = stats;
 
         let bgColor = 'green';
         let textColor = 'white';
@@ -232,8 +400,8 @@ export class MonitorManager {
         }
 
         if (connected > 0) {
-            text = this.#getBadgeText(active, waiting, connected);
-            bgColor = this.#getBadgeColor(active, waiting, connected);
+            text = this.#getBadgeText(config, active, waiting);
+            bgColor = this.#getBadgeColor(config, active, waiting, connected);
             textColor = (active === 0 && waiting === 0) ? '#666' : 'white';
 
             const uploadStr = chrome.i18n.getMessage("upload");
@@ -247,12 +415,11 @@ export class MonitorManager {
             title += `${downloadStr}: ${active}  ${waitStr}: ${waiting}  ${finishStr}: ${stopped}\n`;
             title += `${uploadStr}: ${upSpeed}  ${downloadStr}: ${downSpeed}`;
         } else {
-            if (localConnected === 0) chrome.power.releaseKeepAwake();
             bgColor = "#A83030";
             text = 'E';
             title += config.monitorAll
                 ? 'No Aria2 server is reachable.'
-                : `Failed to connect with ${this.remoteAria2List[0].name}. ${errorMessage}.`;
+                : `Failed to connect with ${this.remoteAria2List[0]?.name || 'Aria2'}.${errorMessage ? ` ${errorMessage}.` : ''}`;
         }
 
         chrome.action.setBadgeTextColor({ color: textColor });
@@ -264,9 +431,7 @@ export class MonitorManager {
     /**
      * Get badge text
      */
-    #getBadgeText(active, waiting, connected) {
-        const config = this.configService.get();
-
+    #getBadgeText(config, active, waiting) {
         if (!config.badgeText) return '';
         if (active > 0) return active.toString();
         if (waiting > 0) return waiting.toString();
@@ -276,9 +441,7 @@ export class MonitorManager {
     /**
      * Get badge color
      */
-    #getBadgeColor(active, waiting, connected) {
-        const config = this.configService.get();
-
+    #getBadgeColor(config, active, waiting, connected) {
         if (active > 0) {
             return (config.monitorAll && connected < this.remoteAria2List.length)
                 ? '#0077cc'

@@ -54,7 +54,7 @@
       "message": "Surveiller tous les serveurs Aria2"
    },
    "monitorAllTip": {
-      "message": "Lorsque plusieurs serveurs Aria2 sont configurés, surveillez tous leurs états et affichez les résultats agrégés."
+      "message": "Lorsque plusieurs serveurs Aria2 sont configurés, surveillez l'état de tous les moteurs de téléchargement, abonnez-vous aux notifications de tâches et affichez les résultats agrégés."
    },
    "keepAwakeDes": {
       "message": "Garder le système éveillé pendant le téléchargement"

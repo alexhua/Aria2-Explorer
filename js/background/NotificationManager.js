@@ -11,6 +11,41 @@ const NID_TASK_NEW = "NID_TASK_NEW";
 const NID_TASK_STOPPED = "NID_TASK_STOPPED";
 const NID_CAPTURED_OTHERS = "NID_CAPTURED_OTHERS";
 
+/**
+ * Build a self-contained task notification ID encoding gid and RPC alias
+ * (survives MV3 Service Worker restarts without in-memory state).
+ */
+function buildTaskNotificationId(prefix, gid = '', alias = '') {
+    return `${prefix}:${encodeURIComponent(gid)}:${encodeURIComponent(alias)}`;
+}
+
+/**
+ * Parse a task notification ID into { prefix, gid, alias }
+ */
+function parseTaskNotificationId(id) {
+    if (typeof id !== 'string') return null;
+
+    const prefix = [NID_TASK_STOPPED, NID_TASK_NEW].find(p => id.startsWith(p));
+    if (!prefix) return null;
+
+    const rest = id.slice(prefix.length);
+    if (rest.startsWith(':')) {
+        const [encodedGid = '', encodedAlias = ''] = rest.slice(1).split(':');
+        try {
+            return {
+                prefix,
+                gid: decodeURIComponent(encodedGid),
+                alias: decodeURIComponent(encodedAlias)
+            };
+        } catch {
+            return { prefix, gid: '', alias: '' };
+        }
+    }
+
+    // Backward compatibility for legacy IDs without separator/alias
+    return { prefix, gid: rest, alias: '' };
+}
+
 export class NotificationManager {
     constructor() {
         this.configService = ConfigService.getInstance();
@@ -144,6 +179,8 @@ export class NotificationManager {
             nid: ''
         };
 
+        const alias = source?.name || '';
+
         switch (event) {
             case "aria2.onDownloadStart":
                 data.message = "DownloadStart";
@@ -151,24 +188,20 @@ export class NotificationManager {
                 data.nid = NID_DEFAULT + gid;
                 break;
             case "aria2.onDownloadComplete":
+            case "aria2.onBtDownloadComplete":
                 data.message = "DownloadComplete";
                 data.sign = ' ✅';
-                data.nid = NID_TASK_STOPPED + gid;
+                data.nid = buildTaskNotificationId(NID_TASK_STOPPED, gid, alias);
                 break;
             case "aria2.onSeedingComplete":
                 data.message = "SeedingOver";
                 data.sign = ' ⬆️ ✅';
                 data.nid = NID_DEFAULT + gid;
                 break;
-            case "aria2.onBtDownloadComplete":
-                data.message = "DownloadComplete";
-                data.sign = ' ✅';
-                data.nid = NID_TASK_STOPPED + gid;
-                break;
             case "aria2.onDownloadError":
                 data.message = "DownloadError";
                 data.sign = ' ❌';
-                data.nid = NID_TASK_STOPPED + gid;
+                data.nid = buildTaskNotificationId(NID_TASK_STOPPED, gid, alias);
                 break;
             case "aria2.onExportSuccess":
                 data.title = "ExportSucceedStr";
@@ -188,4 +221,11 @@ export class NotificationManager {
     }
 }
 
-export { NID_DEFAULT, NID_TASK_NEW, NID_TASK_STOPPED, NID_CAPTURED_OTHERS };
+export {
+    NID_DEFAULT,
+    NID_TASK_NEW,
+    NID_TASK_STOPPED,
+    NID_CAPTURED_OTHERS,
+    buildTaskNotificationId,
+    parseTaskNotificationId
+};

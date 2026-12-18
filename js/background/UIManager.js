@@ -4,8 +4,8 @@
 import { ConfigService } from "../services/ConfigService.js";
 import Logger from "../logger.js";
 import Utils from "../utils.js";
+import { NID_TASK_NEW, parseTaskNotificationId } from "./NotificationManager.js";
 
-const NID_TASK_STOPPED = "NID_TASK_STOPPED";
 const POPUP_UI_INDEX = "ui/ariang/popup.html";
 const DEFAULT_UI_INDEX = "ui/ariang/index.html";
 
@@ -167,9 +167,15 @@ export class UIManager {
      */
     async #buildWebUiUrl(baseUrl, info) {
         // Launch from notification
-        if (typeof info === "string" && info.startsWith(NID_TASK_STOPPED)) {
-            const gid = info.slice(NID_TASK_STOPPED.length) || '';
-            return baseUrl + (gid ? "/task/detail/" + gid : "/stopped");
+        const taskNotification = parseTaskNotificationId(info);
+        if (taskNotification) {
+            const { prefix, gid, alias } = taskNotification;
+            const fallbackPath = prefix === NID_TASK_NEW ? "/downloading" : "/stopped";
+            const taskPath = gid ? `/task/detail/${encodeURIComponent(gid)}` : fallbackPath;
+            if (alias) {
+                return `${baseUrl}/settings/rpc/switch?alias=${encodeURIComponent(alias)}&redirect=${encodeURIComponent(taskPath)}`;
+            }
+            return baseUrl + taskPath;
         }
 
         // Launch for new task

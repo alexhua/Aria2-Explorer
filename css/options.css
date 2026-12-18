@@ -672,7 +672,6 @@ input.threshold-input:focus {
   margin-left: 0.25rem;
   color: var(--color-primary);
   cursor: pointer;
-  padding: 0.2rem;
   border-radius: var(--radius-sm);
   transition: background-color var(--transition-fast), transform var(--transition-fast);
 }

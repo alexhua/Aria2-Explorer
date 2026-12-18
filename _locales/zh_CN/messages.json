@@ -54,7 +54,7 @@
       "message": "监测所有Aria2"
    },
    "monitorAllTip": {
-      "message": "当设置了多个Aria2时，监测所有Aria2状态，并聚合显示监测结果。"
+      "message": "当设置了多个Aria2时，监测所有下载引擎状态并订阅任务通知，聚合显示监测结果。"
    },
    "keepAwakeDes": {
       "message": "下载时保持系统唤醒"

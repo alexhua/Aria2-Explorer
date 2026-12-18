@@ -54,7 +54,7 @@
       "message": "Monitor all Aria2 Servers"
    },
    "monitorAllTip": {
-      "message": "When multiple Aria2 servers are set, monitor all the status of them and display the aggregate results."
+      "message": "When multiple Aria2 servers are set, monitor the status of all download engines, subscribe to their task notifications, and display the aggregate results."
    },
    "keepAwakeDes": {
       "message": "Keep system awake when downloading"

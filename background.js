@@ -169,17 +169,6 @@ class Application {
             this.managers.menuManager.updateChecked("MENU_CAPTURE_DOWNLOAD", value);
         });
 
-        configService.subscribe('monitorAria2', (value) => {
-            Logger.log('[App] MonitorAria2 changed to:', value);
-            this.#syncMonitorState(value);
-            this.managers.menuManager.updateChecked("MENU_MONITOR_ARIA2", value);
-        });
-
-        configService.subscribe('allowNotification', (value) => {
-            Logger.log('[App] AllowNotification changed to:', value);
-            this.managers.monitorManager.processMessageHandlers(value);
-        });
-
         configService.subscribe('webUIOpenStyle', async (value) => {
             Logger.log('[App] WebUIOpenStyle changed to:', value);
             await this.managers.uiManager.syncActionBehavior(value);
@@ -204,9 +193,21 @@ class Application {
         });
 
         configService.subscribe(async (changes) => {
-            if ('rpcList' in changes && configService.get('monitorAria2')) {
-                Logger.log('[App] Refreshing remote Aria2 list due to rpcList change');
-                this.managers.monitorManager.initRemoteAria2List();
+            if ('monitorAria2' in changes) {
+                Logger.log('[App] MonitorAria2 changed to:', changes.monitorAria2);
+                this.#syncMonitorState(changes.monitorAria2);
+                this.managers.menuManager.updateChecked("MENU_MONITOR_ARIA2", changes.monitorAria2);
+            } else if (configService.get('monitorAria2')) {
+                if ('rpcList' in changes) {
+                    Logger.log('[App] Refreshing remote Aria2 list due to rpcList change');
+                    this.managers.monitorManager.initRemoteAria2List();
+                } else if ('monitorAll' in changes) {
+                    Logger.log('[App] MonitorAll changed to:', changes.monitorAll);
+                    this.managers.monitorManager.syncMonitorTargets();
+                } else if ('allowNotification' in changes) {
+                    Logger.log('[App] AllowNotification changed to:', changes.allowNotification);
+                    this.managers.monitorManager.processMessageHandlers(changes.allowNotification);
+                }
             }
 
             if ('rpcList' in changes || 'contextMenus' in changes || 'askBeforeExport' in changes) {

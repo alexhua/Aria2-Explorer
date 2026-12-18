@@ -54,7 +54,7 @@
       "message": "Monitora tutti i server Aria2"
    },
    "monitorAllTip": {
-      "message": "Quando sono configurati più server Aria2, monitora tutti i loro stati e visualizza i risultati aggregati."
+      "message": "Quando sono configurati più server Aria2, monitora lo stato di tutti i motori di download, iscriviti alle notifiche delle attività e visualizza i risultati aggregati."
    },
    "keepAwakeDes": {
       "message": "Mantieni il sistema attivo durante il download"

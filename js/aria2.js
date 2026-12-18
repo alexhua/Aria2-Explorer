@@ -46,8 +46,10 @@ class Aria2 {
      * @throws {Error} If rpcUrl is invalid
      */
     setRemote(name = "Aria2", rpcUrl, secretKey = '') {
-        if (rpcUrl === this.rpcUrl && secretKey === this.secretKey)
+        if (rpcUrl === this.rpcUrl && secretKey === this.secretKey) {
+            this.name = name;
             return this;
+        }
         if (Utils.validateRpcUrl(rpcUrl) === 'INVALID') {
             throw new Error(`Invalid RPC URL for ${name}: ${rpcUrl}`);
         }
@@ -68,34 +70,39 @@ class Aria2 {
         if (this.#socket && this.#socket.url === url && this.#socket.readyState <= WebSocket.OPEN)
             return this.#socket;
 
-        try {
-            this.#socket = new WebSocket(url);
+        if (this.#socket) {
+            this.closeSocket();
+        }
 
-            this.#socket.addEventListener('open', (event) => {
+        try {
+            const socket = new WebSocket(url);
+            this.#socket = socket;
+
+            socket.addEventListener('open', (event) => {
+                if (this.#socket !== socket) return;
                 this.#online = true;
             });
 
             // Register a global message event listener to handle all RPC responses and subscription messages.
-            this.#socket.addEventListener('message', this.#onMessage.bind(this));
+            socket.addEventListener('message', (event) => {
+                if (this.#socket !== socket) return;
+                this.#onMessage(event);
+            });
 
             // Error event: notify all pending requests about the error.
-            this.#socket.addEventListener('error', (event) => {
-                this.#pendingRequests.forEach(({ reject }) => {
-                    reject(new Error("WebSocket encountered an error"));
-                });
-                this.#pendingRequests.clear();
+            socket.addEventListener('error', () => {
+                if (this.#socket !== socket) return;
+                this.#rejectPendingRequests(new Error("WebSocket encountered an error"));
                 if (this.#online) {
-                    this.#supportsWebSocket = false
+                    this.#supportsWebSocket = false;
                     console.warn(`Failed to connect to ${this.name} via WebSocket. Task notification will not be received.`);
                 }
             });
 
             // Close event: also notify all pending requests.
-            this.#socket.addEventListener('close', (event) => {
-                this.#pendingRequests.forEach(({ reject }) => {
-                    reject(new Error("WebSocket closed"));
-                });
-                this.#pendingRequests.clear();
+            socket.addEventListener('close', () => {
+                if (this.#socket !== socket) return;
+                this.#rejectPendingRequests(new Error("WebSocket closed"));
                 this.#socket = null;
             });
         } catch (error) {
@@ -109,10 +116,20 @@ class Aria2 {
      */
     closeSocket() {
         if (this.#socket) {
-            this.#socket.close();
+            const socket = this.#socket;
             this.#socket = null;
+            socket.close();
+            this.#rejectPendingRequests(new Error("WebSocket closed"));
         }
         this.#supportsWebSocket = true;
+    }
+
+    /**
+     * Reject and clear all pending WebSocket RPC requests.
+     */
+    #rejectPendingRequests(error) {
+        this.#pendingRequests.forEach(({ reject }) => reject(error));
+        this.#pendingRequests.clear();
     }
 
     /**
@@ -179,21 +196,30 @@ class Aria2 {
         // Prefer using WebSocket if it is open.
         if (this.#socket && this.#socket.readyState === WebSocket.OPEN) {
             return new Promise((resolve, reject) => {
+                // Set a timeout (e.g., 8 seconds) for the RPC request.
+                const timer = setTimeout(() => {
+                    if (this.#pendingRequests.delete(request.id)) {
+                        reject(new Error("RPC request timeout"));
+                    }
+                }, SOCKET_TIMEOUT);
+
+                const settle = (fn) => (value) => {
+                    clearTimeout(timer);
+                    fn(value);
+                };
+
                 // Add the request to the pending queue.
-                this.#pendingRequests.set(request.id, { resolve, reject });
+                this.#pendingRequests.set(request.id, {
+                    resolve: settle(resolve),
+                    reject: settle(reject)
+                });
                 try {
                     this.#socket.send(request.payload);
                 } catch (error) {
                     this.#pendingRequests.delete(request.id);
-                    return reject(error);
+                    clearTimeout(timer);
+                    reject(error);
                 }
-                // Set a timeout (e.g., 8 seconds) for the RPC request.
-                setTimeout(() => {
-                    if (this.#pendingRequests.has(request.id)) {
-                        this.#pendingRequests.delete(request.id);
-                        reject(new Error("RPC request timeout"));
-                    }
-                }, SOCKET_TIMEOUT);
             });
         } else { // Use HTTP fetch as a fallback.
             let url = request.url;
