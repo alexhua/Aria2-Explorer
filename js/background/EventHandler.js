@@ -200,6 +200,17 @@ export class EventHandler {
                 this.managers.captureManager.setAltKeyPressed(message.data?.altKeyPressed);
                 return false;
 
+            case "STREAM_DOWNLOAD": {
+                const downloadItem = message.data || {};
+                downloadItem.type = "STREAM_DOWNLOAD";
+                downloadItem.askBeforeDownload = true;
+                const run = () => this.managers.downloadManager.download(downloadItem);
+                (this.runtime.isReady() ? run() : this.runtime.ready.then(run))
+                    .then(success => sendResponse({ success }))
+                    .catch(error => sendResponse({ success: false, error: error.message }));
+                return true;
+            }
+
             default:
                 return false;
         }

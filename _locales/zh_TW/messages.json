@@ -77,6 +77,12 @@
    "captureMagnetTip": {
       "message": "如果不需要系統級攔截，請在Windows彈出UAC對話框時點擊[否]。"
    },
+   "sniffStreamDes": {
+      "message": "嗅探視頻播放器中的 MP4/HLS 流地址"
+   },
+   "sniffStreamTip": {
+      "message": "開啟網路請求偵測，精準匹配串流媒體地址到每一個視訊播放器。所見即所得，一鍵發送下載任務到 DownHub Pro 內建的 StreamD 下載引擎。\n\n嗅探過程本地處理，不收集或上傳任何個人資訊，並遵守網站黑/白名單設定。\n\n暫不支援 YouTube、BiliBili、Facebook、Instagram 等 DASH 協定網站。\n\n免費開放中，更多協定支援請參閱 DownHub Pro 桌面端說明。"
+   },
    "websiteStr": {
       "message": "網站"
    },
@@ -171,10 +177,10 @@
       }
    },
    "allowedSitesPlaceholderDes": {
-      "message": "設定需要攔截的域名、擴充功能ID，每行一個，支援正規表達式。（白名單優先）"
+      "message": "設定需要攔截或嗅探的域名、擴充功能ID，每行一個，支援正規表達式。（白名單優先）"
    },
    "blockedSitesPlaceholderDes": {
-      "message": "設定不需要攔截的域名、擴充功能ID，每行一個，支援正規表達式，* 代表所有。"
+      "message": "設定不需要攔截或嗅探的域名、擴充功能ID，每行一個，支援正規表達式，* 代表所有。"
    },
    "allowedExtsPlaceholderDes": {
       "message": "設定需要攔截或匯出的文件類型，\n每行一個副檔名，*代表所有。\n（白名單優先）"

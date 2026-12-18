@@ -107,6 +107,7 @@ class Application {
                 await Promise.all([
                     this.managers.uiManager.syncActionBehavior(config.webUIOpenStyle),
                     this.managers.captureManager.syncClickChecker(),
+                    this.managers.captureManager.syncStreamSniffer(),
                     needSync
                         ? this.managers.menuManager.syncMenus()
                         : this.managers.menuManager.ensureMenus()
@@ -145,6 +146,13 @@ class Application {
                     ? task.then(() => this.managers.menuManager.syncMenus())
                     : task;
                 finalTask.catch(error => Logger.error('[App] Failed to reconcile menus on install:', error));
+            }
+
+            if (details.reason === "update") {
+                // Re-register dynamic content scripts after update so changed script definitions take effect
+                this.runtime.ready
+                    .then(() => this.managers.captureManager.resetContentScripts())
+                    .catch(error => Logger.error('[App] Failed to reconcile content scripts on update:', error));
             }
         });
     }
@@ -189,6 +197,12 @@ class Application {
             await this.managers.menuManager.syncExportAll();
         });
 
+        configService.subscribe('sniffStream', async (value) => {
+            if (chrome.extension.inIncognitoContext) return;
+            Logger.log('[App] SniffStream changed to:', value);
+            await this.managers.captureManager.syncStreamSniffer();
+        });
+
         configService.subscribe(async (changes) => {
             if ('rpcList' in changes && configService.get('monitorAria2')) {
                 Logger.log('[App] Refreshing remote Aria2 list due to rpcList change');
@@ -202,7 +216,8 @@ class Application {
                 this.managers.menuManager.updateOptionMenu(this.managers.tabContext.asTab(), true);
             }
 
-            if ('integration' in changes || 'captureMagnet' in changes || 'checkClick' in changes) {
+            if (!chrome.extension.inIncognitoContext &&
+                ('integration' in changes || 'captureMagnet' in changes || 'checkClick' in changes)) {
                 Logger.log('[App] ClickChecker config changed');
                 await this.managers.captureManager.syncClickChecker();
             }

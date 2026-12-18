@@ -77,6 +77,12 @@
    "captureMagnetTip": {
       "message": "시스템 수준 차단이 필요하지 않은 경우 Windows에서 UAC 대화 상자가 나타날 때 [아니오]를 클릭하세요."
    },
+   "sniffStreamDes": {
+      "message": "비디오 플레이어에서 MP4/HLS 스트림 URL 감지"
+   },
+   "sniffStreamTip": {
+      "message": "네트워크 요청 감지를 활성화하여 스트림 URL을 각 비디오 플레이어에 정확히 매칭합니다. 보는 그대로 원클릭으로 DownHub Pro에 내장된 StreamD 다운로드 엔진으로 다운로드 작업을 전송할 수 있습니다.\n\n감지 과정은 로컬에서 처리되어 개인정보를 수집하거나 업로드하지 않으며, 사이트 화이트리스트/블랙리스트 설정을 준수합니다.\n\nYouTube, BiliBili, Facebook, Instagram 등 DASH 프로토콜 사이트는 아직 지원하지 않습니다.\n\n무료 개방 중이며, 추가 프로토콜 지원은 DownHub Pro 데스크톱 앱 설명을 참고하세요."
+   },
    "websiteStr": {
       "message": "웹 사이트"
    },
@@ -171,10 +177,10 @@
       }
    },
    "allowedSitesPlaceholderDes": {
-      "message": "차단할 도메인 또는 확장 프로그램 ID를 설정하세요. 한 줄에 하나씩, 정규 표현식이 지원됩니다. (허용 목록이 더 높은 우선 순위를 가집니다)"
+      "message": "차단 또는 스트림을 감지할 도메인이나 확장 프로그램 ID를 설정하세요. 한 줄에 하나씩, 정규 표현식이 지원됩니다. (허용 목록이 더 높은 우선 순위를 가집니다)"
    },
    "blockedSitesPlaceholderDes": {
-      "message": "차단에서 제외할 도메인 또는 확장 프로그램 ID를 설정하세요. 한 줄에 하나씩, 정규 표현식이 지원됩니다. *는 모두를 의미합니다."
+      "message": "차단 및 스트림 감지에서 제외할 도메인이나 확장 프로그램 ID를 설정하세요. 한 줄에 하나씩, 정규 표현식이 지원됩니다. *는 모두를 의미합니다."
    },
    "allowedExtsPlaceholderDes": {
       "message": "캡처하거나 내보낼 파일 유형을 설정하십시오. 한 줄에 한 확장자씩, *는 모두를 의미합니다.\n(허용 목록이 더 높은 우선 순위를 가집니다)"

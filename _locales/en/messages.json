@@ -77,6 +77,12 @@
    "captureMagnetTip": {
       "message": "Click 'No' on Windows prompts UAC confirm dialog, if you don't want the system level capture."
    },
+   "sniffStreamDes": {
+      "message": "Sniff MP4/HLS stream URLs from video players"
+   },
+   "sniffStreamTip": {
+      "message": "Enables network request detection to accurately match stream URLs to each video player. What you see is what you download—send download tasks in one click to DownHub Pro's built-in StreamD download engine.\n\nSniffing runs locally with no personal data collected or uploaded, respecting website Allow/Block lists.\n\nDASH sites such as YouTube, BiliBili, Facebook, and Instagram are not supported yet.\n\nFree during open access. See the DownHub Pro desktop app for additional protocol support."
+   },
    "websiteStr": {
       "message": "Website"
    },
@@ -171,10 +177,10 @@
       }
    },
    "allowedSitesPlaceholderDes": {
-      "message": "Set domains or extension IDs to intercept, one per line, regular expressions supported. (Allow-list has higher priority)"
+      "message": "Set domains or extension IDs to intercept or sniff, one per line, regular expressions supported. (Allow-list has higher priority)"
    },
    "blockedSitesPlaceholderDes": {
-      "message": "Set domains or extension IDs to exclude from interception, one per line, regular expressions supported, * means all."
+      "message": "Set domains or extension IDs to exclude from interception or sniffing, one per line, regular expressions supported, * means all."
    },
    "allowedExtsPlaceholderDes": {
       "message": "Set the file types that you want to capture or export, one extension per line, * means all. (Allow-List has higher priority)"

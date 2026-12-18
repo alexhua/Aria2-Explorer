@@ -77,6 +77,12 @@
    "captureMagnetTip": {
       "message": "Cliquez sur 'Non' dans la fenêtre de confirmation UAC de Windows si vous ne voulez pas la capture au niveau du système."
    },
+   "sniffStreamDes": {
+      "message": "Détecter les URL de flux MP4/HLS des lecteurs vidéo"
+   },
+   "sniffStreamTip": {
+      "message": "Active la détection des requêtes réseau pour associer avec précision les URL de flux à chaque lecteur vidéo. Vous téléchargez exactement ce que vous voyez : envoyez en un clic les tâches de téléchargement au moteur StreamD intégré à DownHub Pro.\n\nLa détection s'effectue localement : aucune donnée personnelle n'est collectée ni envoyée, dans le respect de la liste autorisée et de la liste noire.\n\nLes sites DASH comme YouTube, BiliBili, Facebook et Instagram ne sont pas encore pris en charge.\n\nAccès gratuit en cours. Consultez l'application de bureau DownHub Pro pour davantage de protocoles pris en charge."
+   },
    "websiteStr": {
       "message": "Site web"
    },
@@ -171,10 +177,10 @@
       }
    },
    "allowedSitesPlaceholderDes": {
-      "message": "Définissez les domaines ou les ID d'extension à intercepter, un par ligne ; les expressions régulières sont prises en charge. (La liste blanche a la priorité)"
+      "message": "Définissez les domaines ou les ID d'extension à intercepter ou détecter, un par ligne ; les expressions régulières sont prises en charge. (La liste blanche a la priorité)"
    },
    "blockedSitesPlaceholderDes": {
-      "message": "Définissez les domaines ou les ID d'extension à exclure de l'interception, un par ligne ; les expressions régulières sont prises en charge. * signifie tous."
+      "message": "Définissez les domaines ou les ID d'extension à exclure de l'interception ou de la détection, un par ligne ; les expressions régulières sont prises en charge. * signifie tous."
    },
    "allowedExtsPlaceholderDes": {
       "message": "Définissez les types de fichiers que vous souhaitez capturer ou exporter, un par ligne, * signifie tous. (La liste autorisée a une priorité plus élevée)"

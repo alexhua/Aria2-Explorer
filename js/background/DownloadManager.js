@@ -26,18 +26,19 @@ export class DownloadManager {
             return false;
         }
 
-        downloadItem.multiTask = downloadItem.multiTask ?? downloadItem.url.includes('\n');
+        downloadItem.hasMultiUrls ||= downloadItem.url.includes('\n');
 
         if (downloadItem.type === "DOWNLOAD_VIA_BROWSER") {
             return await this.#downloadViaBrowser(downloadItem);
         }
 
+        downloadItem.filename = downloadItem.hasMultiUrls ? '' : (downloadItem.filename || '');
+
         rpcItem = rpcItem || this.getRpcServer(downloadItem.url + downloadItem.filename);
         downloadItem.dir = rpcItem.location;
-        downloadItem.filename = downloadItem.filename || '';
 
         const config = this.configService.get();
-        if (config.askBeforeDownload || downloadItem.multiTask) {
+        if (config.askBeforeDownload || downloadItem.askBeforeDownload) {
             try {
                 await this.uiManager.launchUI(downloadItem);
                 return true;
@@ -55,7 +56,7 @@ export class DownloadManager {
      */
     async #downloadViaBrowser(downloadItem) {
         try {
-            if (downloadItem.multiTask) {
+            if (downloadItem.hasMultiUrls) {
                 const urls = downloadItem.url.split('\n');
                 for (const url of urls) {
                     await chrome.downloads.download({ url });
@@ -116,7 +117,6 @@ export class DownloadManager {
             return false;
         }
     }
-
 
     /**
      * Build request headers

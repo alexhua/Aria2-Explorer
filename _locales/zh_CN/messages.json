@@ -77,6 +77,12 @@
    "captureMagnetTip": {
       "message": "如果不需要系统级拦截，请在Windows弹出UAC对话框时点击[否]。"
    },
+   "sniffStreamDes": {
+      "message": "嗅探视频播放器中的 MP4/HLS 流地址"
+   },
+   "sniffStreamTip": {
+      "message": "开启网络请求检测，精准匹配流媒体地址到每一个视频播放器。所见即所得，一键发送下载任务到 DownHub Pro 内置的 StreamD 下载引擎。\n\n嗅探过程本地处理，不收集或上传任何个人信息，并遵守网站黑/白名单设置。\n\n暂不支持 YouTube、BiliBili、Facebook、Instagram 等 DASH 协议网站。\n\n免费开放中，更多协议支持请参阅 DownHub Pro 桌面端说明。"
+   },
    "websiteStr": {
       "message": "网站"
    },
@@ -171,10 +177,10 @@
       }
    },
    "allowedSitesPlaceholderDes": {
-      "message": "设置需要拦截的域名、扩展ID，每行一个，支持正则表达式。（白名单优先）"
+      "message": "设置需要拦截或嗅探的域名、扩展ID，每行一个，支持正则表达式。（白名单优先）"
    },
    "blockedSitesPlaceholderDes": {
-      "message": "设置不需要拦截的域名、扩展ID，每行一个，支持正则表达式，* 代表所有。"
+      "message": "设置不需要拦截或嗅探的域名、扩展ID，每行一个，支持正则表达式，* 代表所有。"
    },
    "allowedExtsPlaceholderDes": {
       "message": "设置需要拦截或导出的文件类型，\n每行一个扩展名，* 代表所有。\n（白名单优先）"

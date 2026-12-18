@@ -60,6 +60,7 @@ export const DefaultConfigs = {
     allowNotification: true,
     keepSilent: false,
     captureMagnet: false,
+    sniffStream: false,
     remindCaptureTip: true,
     rpcList: [{ "name": "Aria2", "url": "http://localhost:6800/jsonrpc", "pattern": "" }],
     webUIOpenStyle: "window",   // window, popup, tab, sidePanel

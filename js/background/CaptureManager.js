@@ -1,5 +1,5 @@
 /**
- * CaptureManager - Handles download capture and click checker script registration
+ * CaptureManager - Handles download capture and dynamic content script registration
  */
 import Utils from "../utils.js";
 import { IconManager } from "../IconUtils/IconManager.js";
@@ -7,9 +7,22 @@ import { ConfigService } from "../services/ConfigService.js";
 
 const ALT_KEY_TIMEOUT = 8000;
 const CLICK_CHECKER_CS_ID = 'ALT_CLICK_CHECKER';
+const STREAM_SNIFFER_CS_ID = 'STREAM_SNIFFER';
+const STREAM_OVERLAY_CS_ID = 'STREAM_OVERLAY';
+const STREAM_CS_IDS = [STREAM_SNIFFER_CS_ID, STREAM_OVERLAY_CS_ID];
+const STREAM_EXCLUDE_MATCHES = [
+    '*://*.youtube.com/*',
+    '*://*.youtu.be/*',
+    '*://*.youtube-nocookie.com/*',
+    '*://*.bilibili.com/*',
+    '*://*.bilibili.tv/*',
+    '*://*.facebook.com/*',
+    '*://*.fb.watch/*',
+    '*://*.instagram.com/*'
+];
 
 export class CaptureManager {
-    #clickCheckerTask = Promise.resolve();
+    #scriptTask = Promise.resolve();
 
     constructor(downloadManager, tabContext, runtime) {
         this.configService = ConfigService.getInstance();
@@ -61,12 +74,37 @@ export class CaptureManager {
     }
 
     /**
+     * Serialize dynamic content script operations to prevent concurrent interleaving
+     */
+    #enqueueScript(fn) {
+        const run = this.#scriptTask.then(fn);
+        this.#scriptTask = run.catch(() => { });
+        return run;
+    }
+
+    /**
      * Sync click checker content script registration (Alt+Click bypass and magnet capture)
      */
     syncClickChecker() {
-        const run = this.#clickCheckerTask.then(() => this.#applyClickChecker());
-        this.#clickCheckerTask = run.catch(() => { });
-        return run;
+        return this.#enqueueScript(() => this.#applyClickChecker());
+    }
+
+    /**
+     * Sync stream sniffer content script registration
+     */
+    syncStreamSniffer() {
+        return this.#enqueueScript(() => this.#applyStreamSniffer());
+    }
+
+    /**
+     * Unregister all dynamic content scripts and re-register from current config (e.g. on extension update)
+     */
+    resetContentScripts() {
+        return this.#enqueueScript(async () => {
+            await chrome.scripting.unregisterContentScripts();
+            await this.#applyClickChecker();
+            await this.#applyStreamSniffer();
+        });
     }
 
     async #applyClickChecker() {
@@ -84,6 +122,38 @@ export class CaptureManager {
             }]);
         } else if (!shouldRegister && scripts.length !== 0) {
             await chrome.scripting.unregisterContentScripts({ ids: [CLICK_CHECKER_CS_ID] });
+        }
+    }
+
+    async #applyStreamSniffer() {
+        const scripts = await chrome.scripting.getRegisteredContentScripts({ ids: STREAM_CS_IDS });
+        const shouldRegister = Boolean(this.configService.get('sniffStream'));
+
+        if (shouldRegister && scripts.length !== STREAM_CS_IDS.length) {
+            if (scripts.length > 0) {
+                await chrome.scripting.unregisterContentScripts({ ids: scripts.map(s => s.id) });
+            }
+            await chrome.scripting.registerContentScripts([
+                {
+                    id: STREAM_SNIFFER_CS_ID,
+                    matches: ['<all_urls>'],
+                    excludeMatches: STREAM_EXCLUDE_MATCHES,
+                    js: ['js/content/streamSniffer.js'],
+                    runAt: 'document_start',
+                    world: 'MAIN',
+                    allFrames: true
+                },
+                {
+                    id: STREAM_OVERLAY_CS_ID,
+                    matches: ['<all_urls>'],
+                    excludeMatches: STREAM_EXCLUDE_MATCHES,
+                    js: ['js/content/streamOverlay.js'],
+                    runAt: 'document_start',
+                    allFrames: true
+                }
+            ]);
+        } else if (!shouldRegister && scripts.length > 0) {
+            await chrome.scripting.unregisterContentScripts({ ids: scripts.map(s => s.id) });
         }
     }
 

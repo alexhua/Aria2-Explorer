@@ -77,6 +77,12 @@
    "captureMagnetTip": {
       "message": "Fai clic su 'No' nella finestra di conferma UAC di Windows, se non vuoi la cattura a livello di sistema."
    },
+   "sniffStreamDes": {
+      "message": "Rileva gli URL dei flussi MP4/HLS dai lettori video"
+   },
+   "sniffStreamTip": {
+      "message": "Attiva il rilevamento delle richieste di rete per associare con precisione gli URL dei flussi a ciascun lettore video. Scarichi esattamente ciò che vedi: invia con un clic le attività di download al motore StreamD integrato in DownHub Pro.\n\nIl rilevamento avviene localmente: nessun dato personale viene raccolto o caricato, nel rispetto della lista consentita e della lista nera.\n\nI siti DASH come YouTube, BiliBili, Facebook e Instagram non sono ancora supportati.\n\nAccesso gratuito aperto. Consulta l'app desktop DownHub Pro per ulteriori protocolli supportati."
+   },
    "websiteStr": {
       "message": "Sito web"
    },
@@ -171,10 +177,10 @@
       }
    },
    "allowedSitesPlaceholderDes": {
-      "message": "Imposta domini o ID estensione da intercettare, uno per riga, supportate espressioni regolari. (La lista consentita ha priorità più alta)"
+      "message": "Imposta domini o ID estensione da intercettare o rilevare, uno per riga, supportate espressioni regolari. (La lista consentita ha priorità più alta)"
    },
    "blockedSitesPlaceholderDes": {
-      "message": "Imposta domini o ID estensione da escludere dall'intercettazione, uno per riga, supportate espressioni regolari, * significa tutti."
+      "message": "Imposta domini o ID estensione da escludere dall'intercettazione o dal rilevamento, uno per riga, supportate espressioni regolari, * significa tutti."
    },
    "allowedExtsPlaceholderDes": {
       "message": "Imposta i tipi di file che vuoi catturare o esportare, uno per riga, * significa tutti. (La lista consentita ha priorità più alta)"

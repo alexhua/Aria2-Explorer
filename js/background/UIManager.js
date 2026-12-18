@@ -185,32 +185,34 @@ export class UIManager {
      * Build new task URL
      */
     async #buildNewTaskUrl(baseUrl, downloadItem) {
-        let url = baseUrl + "/new?url=" + encodeURIComponent(btoa(encodeURI(downloadItem.url)));
+        let taskPath = "/new?url=" + encodeURIComponent(btoa(encodeURI(downloadItem.url)));
 
         // Add referrer
         if (downloadItem.referrer &&
             downloadItem.referrer !== "" &&
             downloadItem.referrer !== "about:blank") {
-            url += "&referer=" + encodeURIComponent(downloadItem.referrer);
+            taskPath += "&referer=" + encodeURIComponent(downloadItem.referrer);
         }
 
         // Add header
         const header = await this.#buildHeader(downloadItem);
         if (header) {
-            url += "&header=" + encodeURIComponent(header);
+            taskPath += "&header=" + encodeURIComponent(header);
         }
 
         // Add filename
         if (downloadItem.filename) {
-            url += "&filename=" + encodeURIComponent(downloadItem.filename);
+            taskPath += "&filename=" + encodeURIComponent(downloadItem.filename);
         }
 
         // Add dir
         if (downloadItem.dir) {
-            url += "&dir=" + encodeURIComponent(downloadItem.dir);
+            taskPath += "&dir=" + encodeURIComponent(downloadItem.dir);
         }
 
-        return url;
+        // Switch RPC by download type before opening new task page
+        const rpcType = downloadItem.type === "STREAM_DOWNLOAD" ? "streamd" : "aria2";
+        return `${baseUrl}/settings/rpc/switch?type=${rpcType}&redirect=${encodeURIComponent(taskPath)}`;
     }
 
     /**

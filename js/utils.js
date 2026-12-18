@@ -317,7 +317,7 @@ class Utils {
     static async getCookies(downloadItem) {
         try {
             const storeId = chrome.extension.inIncognitoContext ? "1" : "0";
-            const url = downloadItem.multiTask ? downloadItem.referrer : downloadItem.url;
+            const url = downloadItem.hasMultiUrls ? downloadItem.referrer : downloadItem.url;
             const cookies = await chrome.cookies.getAll({ url, storeId });
 
             let pCookies = [];

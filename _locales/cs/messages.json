@@ -77,6 +77,12 @@
    "captureMagnetTip": {
       "message": "Pokud nechcete zachytávání na úrovni systému, klikněte na \"Ne\" v dialogovém okně s potvrzením UAC v systému Windows."
    },
+   "sniffStreamDes": {
+      "message": "Detekovat URL adresy streamů MP4/HLS z videopřehrávačů"
+   },
+   "sniffStreamTip": {
+      "message": "Zapíná detekci síťových požadavků a přesně přiřazuje URL streamů ke každému videopřehrávači. Stáhnete přesně to, co vidíte — jedním kliknutím odešlete úlohu stahování do vestavěného enginu StreamD v DownHub Pro.\n\nDetekce probíhá lokálně bez shromažďování či odesílání osobních údajů a respektuje seznam povolených a blokovaných webů.\n\nWeby s protokolem DASH, jako YouTube, BiliBili, Facebook a Instagram, zatím nejsou podporovány.\n\nZdarma v rámci otevřeného přístupu. Další podporované protokoly naleznete v popisu desktopové aplikace DownHub Pro."
+   },
    "websiteStr": {
       "message": "Webová stránka"
    },
@@ -171,10 +177,10 @@
       }
    },
    "allowedSitesPlaceholderDes": {
-      "message": "Nastavte domény nebo ID rozšíření, které chcete zachytávat, jeden na řádek, podporovány jsou regulární výrazy. (Seznam povolených má vyšší prioritu)"
+      "message": "Nastavte domény nebo ID rozšíření, které chcete zachytávat nebo detekovat, jeden na řádek, podporovány jsou regulární výrazy. (Seznam povolených má vyšší prioritu)"
    },
    "blockedSitesPlaceholderDes": {
-      "message": "Nastavte domény nebo ID rozšíření, které nechcete zachytávat, jeden na řádek, podporovány jsou regulární výrazy, * znamená všechny."
+      "message": "Nastavte domény nebo ID rozšíření, které nechcete zachytávat ani detekovat, jeden na řádek, podporovány jsou regulární výrazy, * znamená všechny."
    },
    "allowedExtsPlaceholderDes": {
       "message": "Nastavte typy souborů, které chcete zachytávat nebo exportovat, jednu příponu na řádek, * znamená všechny. (Seznam povolených má vyšší prioritu)"

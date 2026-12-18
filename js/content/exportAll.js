@@ -77,7 +77,7 @@ export function exportAllLinks(allowedExts, blockedExts) {
             url: links.join('\n'),
             referrer: window.location.href,
             askBeforeDownload: true,
-            multiTask: true
+            hasMultiUrls: true
         };
         chrome.runtime.sendMessage({ type: "EXPORT_ALL", data: downloadItem });
     } else {
