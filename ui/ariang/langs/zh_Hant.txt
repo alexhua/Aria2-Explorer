@@ -199,6 +199,9 @@ Classic=經典
 Sky Blue=深空藍
 Sapphire=寶石藍
 Rose Pink=玫瑰粉
+Begonia=海棠嫣
+Peach Blossom=桃夭媚
+Midnight Blue=午夜藍
 Dark=深色
 Follow system settings=跟隨系统設定
 Transition Animation=過渡動畫
@@ -365,6 +368,7 @@ Tap to configure and get started with AriaNg.=您還沒有進行過設定，點�
 Cannot initialize WebSocket!=無法初始化 WebSocket!
 Cannot connect to aria2!=無法連線到下載引擎!
 Switch Download Engine=切換下載引擎
+Failed to switch download engine, cannot find {rpcAlias}.=切換下載引擎失敗, 無法找到 {{rpcAlias}}
 Access Denied!=拒絕訪問!
 You cannot use AriaNg because this browser does not meet the minimum requirements for data storage.=您無法使用此客戶端，因為此瀏覽器不滿足資料儲存的最低要求。
 Install DownHub=安裝 DownHub
@@ -834,7 +838,7 @@ truncate-console-readout.description=縮短控制台輸出的內容在一行中.
 
 [options.streamd]
 concurrent.name=併發數
-concurrent.description=併發下載連接數
+concurrent.description=併發下載連接數 (推薦數值5, 最高16. 過高的併發數不一定能加快下載, 但是會明顯增加資源消耗, 並可能引發潛在的不穩定性和被伺服器封鎖的可能.)
 format.name=媒體格式
 format.description=當有多種格式提供時, 指定優先選擇的媒體格式. 自動則會選擇最佳畫質.
 video-container.name=封裝格式
@@ -844,9 +848,9 @@ downloader.description=選擇用於下載任務的引擎. Native 能應付大部
 skip-unavailable-fragments.name=跳過不可用片段
 skip-unavailable-fragments.description=跳過無法下載的片段. (如果設為否, 可以保證下載結果的完整性, 但某個片段達到最大重試次數後仍無法下載時, 整個任務將出錯.)
 impersonate.name=TLS 指紋模擬
-impersonate.description=模擬瀏覽器的 TLS 指紋. 啟用後, 下載引擎將降級為單執行緒下載模式.
+impersonate.description=模擬瀏覽器的 TLS 指紋, 可以更好地通過某些網站的安全檢查.
 js-runtimes.name=JavaScript 執行階段
-js-runtimes.description=供需要執行 JS 的視訊擷取器使用的 JavaScript 執行階段 (需使用者自行安裝).
+js-runtimes.description=自動擷取某些網站的串流媒體連結時需要 JavaScript 執行階段. (需使用者自行安裝, 推薦使用 Deno)
 js-runtimes-path.name=JavaScript 執行階段路徑
 js-runtimes-path.description=本機安裝的 JavaScript 執行階段執行檔路徑. 留空則自動從系統環境變數中偵測.
 retry-wait-strategy.name=重試等待策略
@@ -863,4 +867,12 @@ rpc-listen-all.description=在所有網路介面上監聽 JSON-RPC 請求. 關�
 save-session.description=用於儲存並在重新啟動後還原任務狀態的工作階段檔案路徑.
 max-concurrent-downloads.description=設定最大同時下載任務數. 一般使用者最大任務數限制為 1.
 header.description=增加 HTTP 要求標頭內容. 每行放置一項, 每項包含 "標頭名: 標頭值". 傳遞 Cookies 資訊僅限進階版.
+
+[theme.desc]
+skyblue=晴霄高遠，素淨清朗
+sapphire=湛藍澄澈，流光溢彩
+pink=絳粉生煙，芳菲盈袖
+haitang=嫣然淺醉，暮色微醺
+taoyao=灼灼其華，明媚如春
+midnight=深宵落靛，萬籟俱寂
 
