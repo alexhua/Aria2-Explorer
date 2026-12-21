@@ -1,0 +1,446 @@
+{
+   "appName": {
+      "message": "Aria2 Explorer"
+   },
+   "description": {
+      "message": "Beschleunige deine Downloads mit Aria2 und verwalte deine Download-Aufgaben ganz einfach."
+   },
+   "contextmenuTitle": {
+      "message": "Exportieren nach "
+   },
+   "configPageTitle": {
+      "message": "Erweiterungseinstellungen"
+   },
+   "contextmenuStr": {
+      "message": "Kontextmenü"
+   },
+   "contextmenuDes": {
+      "message": "Aufgabe aus dem Kontextmenü exportieren"
+   },
+   "exportAllDes": {
+      "message": "Alle Links exportieren"
+   },
+   "exportAllFailedDes": {
+      "message": "Kein gültiger Download-Link gefunden."
+   },
+   "checkAltClickDes": {
+      "message": "Download-Abfangen mit der Alt-Taste verhindern"
+   },
+   "checkAltClickTip": {
+      "message": "Verhindert das Abfangen von Downloads, wenn du bei gedrückter Alt-Taste auf einen Link klickst. Die neue Einstellung wird nach dem Neuladen der Seiten wirksam."
+   },
+   "askBeforeExportDes": {
+      "message": "Vor dem Export Detaileinstellungen abfragen"
+   },
+   "downloadCaptureStr": {
+      "message": "Download-Erfassung"
+   },
+   "downloadCaptureDes": {
+      "message": "Automatische Erfassung ab dieser Dateigröße aktivieren"
+   },
+   "askBeforeDownloadDes": {
+      "message": "Vor dem automatischen Download Detaileinstellungen abfragen"
+   },
+   "allowExternalRequestDes": {
+      "message": "Aria2-Download-Anfragen von anderen Erweiterungen empfangen"
+   },
+   "monitorAria2Str": {
+      "message": "Aria2-Status überwachen"
+   },
+   "monitorAria2Des": {
+      "message": "Aria2-Download-Status überwachen"
+   },
+   "monitorAllDes": {
+      "message": "Alle Aria2-Server überwachen"
+   },
+   "monitorAllTip": {
+      "message": "Wenn mehrere Aria2-Server eingerichtet sind, werden alle überwacht und die Ergebnisse zusammengefasst angezeigt."
+   },
+   "keepAwakeDes": {
+      "message": "System beim Herunterladen wach halten"
+   },
+   "badgeTextDes": {
+      "message": "Aufgabenanzahl per Symbol-Badge anzeigen"
+   },
+   "allowNotificationDes": {
+      "message": "Benachrichtigungen zum Aufgabenstatus"
+   },
+   "keepSilentDes": {
+      "message": "Benachrichtigungen stumm halten"
+   },
+   "captureMagnetDes": {
+      "message": "Magnet-Link erfassen"
+   },
+   "captureMagnetWarn": {
+      "message": "Erfassung auf Systemebene, bitte vor der Deinstallation deaktivieren."
+   },
+   "captureMagnetTip": {
+      "message": "Klicke unter Windows im UAC-Dialog auf „Nein“, wenn du die Erfassung auf Systemebene nicht möchtest."
+   },
+   "websiteStr": {
+      "message": "Website"
+   },
+   "websiteFilterStr": {
+      "message": "Website-Filter"
+   },
+   "selectDefaultRpcStr": {
+      "message": "Standard-Aria2"
+   },
+   "fileExtStr": {
+      "message": "Dateiendung"
+   },
+   "whiteListStr": {
+      "message": "Positivliste"
+   },
+   "BlackListStr": {
+      "message": "Sperrliste"
+   },
+   "addToWhiteListStr": {
+      "message": "Aktuelle URL -> Positivliste"
+   },
+   "addToBlackListStr": {
+      "message": "Aktuelle URL -> Sperrliste"
+   },
+   "removeFromWhiteListStr": {
+      "message": "Aus Positivliste entfernen"
+   },
+   "removeFromBlackListStr": {
+      "message": "Aus Sperrliste entfernen"
+   },
+   "exportFailedStr": {
+      "message": "Export fehlgeschlagen"
+   },
+   "exportFailedDes": {
+      "message": "$rpcName$ konnte die Aufgabe nicht starten!",
+      "placeholders": {
+         "rpcName": {
+            "content": "$1",
+            "example": "Aria2 RPC name."
+         }
+      }
+   },
+   "exportSucceedStr": {
+      "message": "Export erfolgreich"
+   },
+   "exportSucceedDes": {
+      "message": "$rpcName$ hat den Download gestartet.",
+      "placeholders": {
+         "rpcName": {
+            "content": "$1",
+            "example": "Aria2 RPC name."
+         }
+      }
+   },
+   "taskNotification": {
+      "message": "Aufgabenbenachrichtigung"
+   },
+   "downloadStart": {
+      "message": "$rpcName$ Download gestartet.",
+      "placeholders": {
+         "rpcName": {
+            "content": "$1",
+            "example": "Aria2"
+         }
+      }
+   },
+   "downloadComplete": {
+      "message": "$rpcName$ Download abgeschlossen.",
+      "placeholders": {
+         "rpcName": {
+            "content": "$1",
+            "example": "Aria2"
+         }
+      }
+   },
+   "seedingOver": {
+      "message": "$rpcName$ Seeding beendet.",
+      "placeholders": {
+         "rpcName": {
+            "content": "$1",
+            "example": "Aria2"
+         }
+      }
+   },
+   "downloadError": {
+      "message": "$rpcName$ Download-Fehler aufgetreten.",
+      "placeholders": {
+         "rpcName": {
+            "content": "$1",
+            "example": "Aria2"
+         }
+      }
+   },
+   "allowedSitesPlaceholderDes": {
+      "message": "Domains oder Erweiterungs-IDs zum Abfangen festlegen, eine pro Zeile, reguläre Ausdrücke werden unterstützt. (Die Positivliste hat Vorrang)"
+   },
+   "blockedSitesPlaceholderDes": {
+      "message": "Domains oder Erweiterungs-IDs festlegen, die vom Abfangen ausgenommen werden, eine pro Zeile, reguläre Ausdrücke werden unterstützt, * steht für alle."
+   },
+   "allowedExtsPlaceholderDes": {
+      "message": "Dateitypen festlegen, die erfasst oder exportiert werden sollen, eine Endung pro Zeile, * steht für alle. (Die Positivliste hat Vorrang)"
+   },
+   "blockedExtsPlaceholderDes": {
+      "message": "Dateitypen festlegen, die nicht erfasst oder exportiert werden sollen, eine Endung pro Zeile, * steht für alle."
+   },
+   "IconOffStyleStr": {
+      "message": "Symbol bei deaktivierter Erfassung"
+   },
+   "WebUIOpenStyleStr": {
+      "message": "Web-UI-Anzeigemodus"
+   },
+   "WebUIOpenStyle1": {
+      "message": "Popup"
+   },
+   "WebUIOpenStyle2": {
+      "message": "Neuer Tab"
+   },
+   "WebUIOpenStyle3": {
+      "message": "Neues Fenster"
+   },
+   "WebUIOpenStyle4": {
+      "message": "Seitenleiste"
+   },
+   "windowBlurCloseDes": {
+      "message": "Fenster automatisch schließen, wenn der Fokus verloren geht"
+   },
+   "openWebUIStr": {
+      "message": "Web UI öffnen"
+   },
+   "startAria2Str": {
+      "message": "Aria2 starten"
+   },
+   "toggleCapture": {
+      "message": "Download-Erfassung umschalten"
+   },
+   "configCloudSync": {
+      "message": "Cloud-Synchronisierung"
+   },
+   "configCloudSyncDes": {
+      "message": "Web-UI- und Erweiterungseinstellungen mit dem aktuell angemeldeten Browser-Konto synchronisieren"
+   },
+   "uploadConfigWarn": {
+      "message": "Lokale Konfigurationsdaten ungültig oder leer, trotzdem fortfahren?"
+   },
+   "uploadConfigSucceed": {
+      "message": "Konfiguration erfolgreich hochgeladen"
+   },
+   "uploadConfigFailed": {
+      "message": "Hochladen der Konfiguration fehlgeschlagen: "
+   },
+   "downloadConfigSucceed": {
+      "message": "Konfiguration erfolgreich heruntergeladen"
+   },
+   "downloadConfigFailed": {
+      "message": "Herunterladen der Konfiguration fehlgeschlagen: Daten ungültig oder Netzwerkverbindung getrennt."
+   },
+   "download": {
+      "message": "Download"
+   },
+   "upload": {
+      "message": "Upload"
+   },
+   "wait": {
+      "message": "Warten"
+   },
+   "finish": {
+      "message": "Fertig"
+   },
+   "connected": {
+      "message": "Verbunden"
+   },
+   "disconnected": {
+      "message": "Getrennt"
+   },
+   "review": {
+      "message": "Bewertung"
+   },
+   "reviewDes": {
+      "message": "Bewerte uns!"
+   },
+   "Save": {
+      "message": "Speichern"
+   },
+   "Reset": {
+      "message": "Zurücksetzen"
+   },
+   "Acknowledgment": {
+      "message": "Danksagung"
+   },
+   "OverwriteAriaNgRpcWarn": {
+      "message": "Die RPC-Einstellungen wurden geändert. Änderungen mit der Web UI synchronisieren und überschreiben?"
+   },
+   "RpcUrlTooltipWarnDes": {
+      "message": "Das Erstellen von Download-Aufgaben über das unsichere HTTP/WebSocket-Protokoll kann den geheimen Schlüssel und zugehörige Website-Cookies im öffentlichen Netzwerk offenlegen."
+   },
+   "AutoDownloadCookiesTooltipDes": {
+      "message": "Bei unsicherem RPC werden die zugehörigen Website-Cookies beim automatischen Download oder direkten Export nicht angehängt."
+   },
+   "ManualDownloadCookiesTooltipDes": {
+      "message": "Beim Abfragen der Download-Einstellungen solltest du entscheiden, ob die zugehörigen Website-Cookies gelöscht werden sollen."
+   },
+   "Aria2ManagerPromotionDes": {
+      "message": "Aria2 Manager scheint nicht installiert zu sein. Den Kanal „Alex Recommends“ für weitere Informationen aufrufen?"
+   },
+   "ResetSettingsDes": {
+      "message": "Erweiterungskonfiguration wirklich auf die Standardwerte zurücksetzen?"
+   },
+   "ColorMode": {
+      "message": "Farbmodus"
+   },
+   "LightMode": {
+      "message": "Heller Modus"
+   },
+   "DarkMode": {
+      "message": "Dunkler Modus"
+   },
+   "FollowSystem": {
+      "message": "System folgen"
+   },
+   "Name": {
+      "message": "Name"
+   },
+   "SecretKey": {
+      "message": "Geheimer Schlüssel"
+   },
+   "downloadLocation": {
+      "message": "Speicherort"
+   },
+   "RemindCaptureTip": {
+      "message": "Download einer anderen Erweiterung erfasst"
+   },
+   "RemindCaptureTipDes": {
+      "message": "Wenn der Dateiname fehlerhaft ist, schalte die automatische Erfassung bitte aus."
+   },
+   "Dismiss": {
+      "message": "Schließen"
+   },
+   "NeverRemind": {
+      "message": "Nicht mehr erinnern"
+   },
+   "Mark": {
+      "message": "Markieren"
+   },
+   "MarkAsSecureTip": {
+      "message": "Als sicheres RPC-Protokoll markieren, Cookies immer einschließen."
+   },
+   "MarkAsInsecureTip": {
+      "message": "Als unsicheres RPC-Protokoll markieren"
+   },
+   "exportConfig": {
+      "message": "Konfiguration exportieren"
+   },
+   "importConfig": {
+      "message": "Konfiguration importieren"
+   },
+   "exportConfigSuccess": {
+      "message": "Konfiguration erfolgreich exportiert"
+   },
+   "importConfigSuccess": {
+      "message": "Konfiguration erfolgreich importiert"
+   },
+   "importConfigFailed": {
+      "message": "Import der Konfiguration fehlgeschlagen"
+   },
+   "importConfigConfirm": {
+      "message": "Konfiguration wirklich importieren? Dadurch werden alle aktuellen Einstellungen überschrieben."
+   },
+   "configImportExportStr": {
+      "message": "Konfiguration importieren/exportieren"
+   },
+   "configImportExportDes": {
+      "message": "Erweiterungseinstellungen sichern und wiederherstellen"
+   },
+   "tourSkip": {
+      "message": "Überspringen"
+   },
+   "tourNext": {
+      "message": "Weiter →"
+   },
+   "tourDone": {
+      "message": "Los geht's!"
+   },
+   "tourStep1Title": {
+      "message": "Mit Aria2 verbinden"
+   },
+   "tourStep1Body": {
+      "message": "Gib deine Aria2-RPC-Adresse ein. Die Erweiterung sendet und exportiert abgefangene Download-Aufgaben über diese Verbindung."
+   },
+   "tourStep2Title": {
+      "message": "Download-Verzeichnis"
+   },
+   "tourStep2Body": {
+      "message": "Lege fest, wo abgefangene Dateien gespeichert werden. Bleibt das Feld leer, ermittelt die Erweiterung den Pfad in dieser Reihenfolge: <b>Web-UI-Einstellungen</b> (<code>dir</code>) → <b>Aria2-Konfiguration</b> (<code>dir</code>) → <b>Ordner der Aria2-Programmdatei</b>."
+   },
+   "tourStep3Title": {
+      "message": "Intelligentes Download-Routing"
+   },
+   "tourStep3Body": {
+      "message": "Füge weitere RPC-Server hinzu und lege für jeden ein <b>URL-Muster</b> fest (z. B. <code>*github*</code>, <code>*.mp4, *.mkv</code>). Passt eine Download-URL zum Muster, leitet die Erweiterung sie automatisch an diesen Server weiter und speichert im zugehörigen Verzeichnis – mühelose automatische Sortierung nach Quelle oder Dateityp."
+   },
+   "mainUI": {
+      "message": "Web UI"
+   },
+   "rpcServerListStr": {
+      "message": "Liste der Download-Engines"
+   },
+   "addEngineConfigStr": {
+      "message": "Engine-Konfiguration"
+   },
+   "urlPatternPlaceholderDes": {
+      "message": "URL-Muster, getrennt durch ,"
+   },
+   "helpTitle": {
+      "message": "Hilfe"
+   },
+   "shortcutsTitle": {
+      "message": "Tastenkürzel"
+   },
+   "closeDialog": {
+      "message": "Schließen"
+   },
+   "shortcutGroupExtension": {
+      "message": "Erweiterung"
+   },
+   "shortcutGroupPage": {
+      "message": "Diese Seite"
+   },
+   "shortcutUploadConfig": {
+      "message": "Konfiguration in die Cloud hochladen"
+   },
+   "shortcutDownloadConfig": {
+      "message": "Konfiguration aus der Cloud herunterladen"
+   },
+   "moreWorks": {
+      "message": "Weitere Werke"
+   },
+   "downCenterDesc": {
+      "message": "Erweiterter Download-Verlauf und erweiterte Verwaltung"
+   },
+   "goldIndexDesc": {
+      "message": "Tracker für Edelmetall- und Goldpreise"
+   },
+   "helpIntroDes": {
+      "message": "Diese Erweiterung besteht aus zwei Teilen: Download-Abfangen und Aufgabenverwaltung. Diese Seite enthält die Einstellungen zum Abfangen von Downloads. Klicke auf das Symbol in der Symbolleiste, um die Haupt-Web-UI zu öffnen, in der du Aufgaben verwalten und Download-Engines konfigurieren kannst."
+   },
+   "shortcutNotSet": {
+      "message": "Nicht festgelegt"
+   },
+   "reviewDialogTitle": {
+      "message": "Teile deine Erfahrung"
+   },
+   "reviewDialogDesc": {
+      "message": "Nimm dir einen Moment Zeit, Aria2 Explorer zu bewerten oder deine Gedanken zur Nutzung zu teilen – das hilft uns, die Benutzererfahrung stetig zu verbessern."
+   },
+   "reviewRateNow": {
+      "message": "Jetzt bewerten"
+   },
+   "reviewAlreadyDone": {
+      "message": "Bereits bewertet"
+   },
+   "reviewLater": {
+      "message": "Vielleicht später"
+   },
+   "reviewNeverAsk": {
+      "message": "Nicht mehr fragen"
+   }
+}
