@@ -229,7 +229,7 @@ export class UIManager {
 
         const cookies = await Utils.getCookies(downloadItem);
         if (cookies.length > 0) {
-            header += "\nCookie: " + cookies.join(";");
+            header += "\nCookie: " + cookies.join("; ");
         }
 
         return header;

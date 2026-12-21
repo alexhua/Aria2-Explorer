@@ -372,6 +372,7 @@ Notify in page when connected=Notifier dans la page lors de la connexion
 Enhanced Edition=Édition améliorée
 Install DownHub=Installer DownHub
 DownHub is not installed, go to Alex Recommends channel for more information?=DownHub n'est pas installé, consultez la chaîne « Alex recommande » pour plus d'informations ?
+Connection failed. StreamD is a streaming media download engine capable of downloading various streaming video resources. Go to Alex Recommends channel for more information?=Échec de la connexion. StreamD est un moteur de téléchargement de médias en streaming capable de télécharger diverses ressources vidéo en streaming. Consulter la chaîne « Alex recommande » pour plus d'informations ?
 Download via Browser=Télécharger via le navigateur
 Confirm to download multiple URLs from Browser simultaneously?=Confirmer le téléchargement simultané de plusieurs URL depuis le navigateur ?
 Aria2 is disconnected, All tasks will be downloaded via Browser. Invalid URL will be ignored.=Aria2 est déconnecté, toutes les tâches seront téléchargées via le navigateur. Les URL invalides seront ignorées.

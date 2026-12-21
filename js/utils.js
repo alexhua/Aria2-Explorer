@@ -310,25 +310,132 @@ class Utils {
     }
 
     /**
-     * Get combined cookies
+     * Parse an HTTP/HTTPS URL string safely
+     * @param {string} rawUrl
+     * @returns {URL|null}
+     */
+    static #parseHttpUrl(rawUrl) {
+        if (!rawUrl || typeof rawUrl !== 'string') return null;
+        try {
+            const parsed = new URL(rawUrl.trim());
+            return (parsed.protocol === 'http:' || parsed.protocol === 'https:') ? parsed : null;
+        } catch {
+            return null;
+        }
+    }
+
+    /**
+     * Resolve the target HTTP/HTTPS URL used for cookie lookup
+     * @param {Object} downloadItem
+     * @param {URL|null} contextUrl
+     * @returns {URL|null}
+     */
+    static #resolveCookieTargetUrl(downloadItem, contextUrl) {
+        if (!downloadItem?.url || typeof downloadItem.url !== 'string') return null;
+
+        const isMulti = Boolean(downloadItem.hasMultiUrls) || downloadItem.url.includes('\n');
+        if (!isMulti) {
+            return Utils.#parseHttpUrl(downloadItem.url);
+        }
+
+        const httpUrls = downloadItem.url
+            .split(/\r?\n/)
+            .map(line => Utils.#parseHttpUrl(line))
+            .filter(Boolean);
+
+        if (httpUrls.length === 0) return null;
+
+        if (contextUrl) {
+            const sameHost = httpUrls.find(u => u.hostname === contextUrl.hostname);
+            if (sameHost) return sameHost;
+        }
+
+        return httpUrls[0];
+    }
+
+    /**
+     * Check whether a URL belongs to a serialized SchemefulSite (e.g. "https://example.com")
+     * @param {URL|null} urlObj
+     * @param {string} topLevelSite
+     * @returns {boolean}
+     */
+    static #matchesTopLevelSite(urlObj, topLevelSite) {
+        if (!urlObj || !topLevelSite) return false;
+        try {
+            const site = new URL(topLevelSite);
+            return urlObj.protocol === site.protocol &&
+                (urlObj.hostname === site.hostname || urlObj.hostname.endsWith('.' + site.hostname));
+        } catch {
+            return false;
+        }
+    }
+
+    /**
+     * Select unpartitioned cookies plus at most one matching partition in native RFC 6265 order
+     * @param {Array<chrome.cookies.Cookie>} cookies
+     * @param {URL} targetUrl
+     * @param {URL|null} contextUrl
+     * @param {boolean} preferCrossSite
+     * @returns {Array<chrome.cookies.Cookie>}
+     */
+    static #filterCookiesForContext(cookies, targetUrl, contextUrl, preferCrossSite) {
+        const firstParty = [];
+        const crossSite = [];
+        const otherKeys = new Set();
+        const otherPartitioned = [];
+
+        for (const c of cookies) {
+            const pk = c.partitionKey;
+            if (!pk?.topLevelSite) continue;
+
+            if (Utils.#matchesTopLevelSite(targetUrl, pk.topLevelSite)) {
+                if (pk.hasCrossSiteAncestor !== true) firstParty.push(c);
+            } else if (contextUrl && Utils.#matchesTopLevelSite(contextUrl, pk.topLevelSite)) {
+                if (pk.hasCrossSiteAncestor !== false) crossSite.push(c);
+            } else {
+                otherKeys.add(`${pk.topLevelSite}|${Boolean(pk.hasCrossSiteAncestor)}`);
+                otherPartitioned.push(c);
+            }
+        }
+
+        let picked = preferCrossSite
+            ? (crossSite.length ? crossSite : firstParty)
+            : (firstParty.length ? firstParty : crossSite);
+
+        // Preserve a sole cross-site partition when context/referer is absent (e.g. no-referrer)
+        if (!picked.length && otherKeys.size === 1) {
+            picked = otherPartitioned;
+        }
+
+        const pickedSet = picked.length ? new Set(picked) : null;
+        return cookies.filter(c => !c.partitionKey?.topLevelSite || Boolean(pickedSet?.has(c)));
+    }
+
+    /**
+     * Get combined cookies (unpartitioned + matching partitioned cookies)
      * @param {Object} downloadItem 
      * @returns {Promise<Array<string>>}
      */
     static async getCookies(downloadItem) {
         try {
-            const storeId = chrome.extension.inIncognitoContext ? "1" : "0";
-            const url = downloadItem.hasMultiUrls ? downloadItem.referrer : downloadItem.url;
-            const cookies = await chrome.cookies.getAll({ url, storeId });
+            const contextUrl = Utils.#parseHttpUrl(downloadItem?.topLevelUrl) || Utils.#parseHttpUrl(downloadItem?.referrer);
+            const targetUrl = Utils.#resolveCookieTargetUrl(downloadItem, contextUrl);
+            if (!targetUrl) return [];
 
-            let pCookies = [];
+            const url = targetUrl.href;
+            let cookies;
             try {
-                pCookies = await chrome.cookies.getAll({ url, storeId, partitionKey: {} });
-            } catch (e) {
-                // 忽略不支持 partitionKey 的旧版本浏览器
+                cookies = await chrome.cookies.getAll({ url, partitionKey: {} });
+            } catch {
+                // Fallback for older browsers without partitionKey support (Chrome < 119)
+                cookies = await chrome.cookies.getAll({ url });
             }
 
-            const cookieMap = new Map([...cookies, ...pCookies].map(c => [c.name, c.value]));
-            return Array.from(cookieMap.entries()).map(([name, value]) => `${name}=${value}`);
+            if (!cookies?.length) return [];
+
+            const preferCrossSite = downloadItem?.type === 'STREAM_DOWNLOAD';
+            const filtered = Utils.#filterCookiesForContext(cookies, targetUrl, contextUrl, preferCrossSite);
+            return filtered.map(c => `${c.name}=${c.value}`);
         } catch {
             return [];
         }

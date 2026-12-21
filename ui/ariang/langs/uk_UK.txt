@@ -370,6 +370,7 @@ Access Denied!=Доступ заборонено!
 You cannot use AriaNg because this browser does not meet the minimum requirements for data storage.=Ви не можете використовувати клієнта, оскільки цей браузер не відповідає мінімальним вимогам до зберігання даних.
 Install DownHub=Встановити DownHub
 DownHub is not installed, go to Alex Recommends channel for more information?=DownHub не встановлено, перейдіть на канал "Alex Recommends" для отримання додаткової інформації?
+Connection failed. StreamD is a streaming media download engine capable of downloading various streaming video resources. Go to Alex Recommends channel for more information?=Помилка підключення. StreamD — це рушій завантаження потокових медіа, здатний завантажувати різноманітні потокові відеоресурси. Перейти на канал "Alex Recommends" для отримання додаткової інформації?
 Download via Browser=Завантажити через браузер
 Confirm to download multiple URLs from Browser simultaneously?=Підтвердьте завантаження кількох URL-адрес одночасно через браузер?
 Aria2 is disconnected, All tasks will be downloaded via Browser. Invalid URL will be ignored.=Aria2 відключено, всі завдання будуть завантажені через браузер. Недійсні URL будуть ігноровані.

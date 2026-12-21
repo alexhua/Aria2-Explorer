@@ -370,6 +370,7 @@ Access Denied!=액세스 거부!
 You cannot use AriaNg because this browser does not meet the minimum requirements for data storage.=이 브라우저는 데이터 저장을 위한 최소 요구 사항을 충족하지 않아서 클라이언트를 사용할 수 없습니다.
 Install DownHub=Aria2 관리자 설치
 DownHub is not installed, go to Alex Recommends channel for more information?=Aria2 관리자가 설치되지 않았습니다. 더 많은 정보를 원하시면 Alex 추천 채널을 방문하세요.
+Connection failed. StreamD is a streaming media download engine capable of downloading various streaming video resources. Go to Alex Recommends channel for more information?=연결에 실패했습니다. StreamD는 다양한 스트리밍 비디오 리소스를 다운로드할 수 있는 스트리밍 미디어 다운로드 엔진입니다. Alex 추천 채널에서 자세한 정보를 확인하시겠습니까?
 Download via Browser=브라우저로 다운로드
 Confirm to download multiple URLs from Browser simultaneously?=브라우저에서 여러 URL을 동시에 다운로드하시겠습니까?
 Aria2 is disconnected, All tasks will be downloaded via Browser. Invalid URL will be ignored.=Aria2가 연결되지 않았습니다. 모든 작업은 브라우저를 통해 다운로드됩니다. 잘못된 URL은 무시됩니다.

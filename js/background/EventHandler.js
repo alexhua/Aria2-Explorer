@@ -174,7 +174,11 @@ export class EventHandler {
         switch (message.type) {
             case "DOWNLOAD":
             case "EXPORT_ALL": {
-                const run = () => this.managers.downloadManager.download(message.data);
+                const downloadItem = message.data;
+                if (downloadItem && typeof downloadItem === "object" && !downloadItem.topLevelUrl && sender?.tab?.url) {
+                    downloadItem.topLevelUrl = sender.tab.url;
+                }
+                const run = () => this.managers.downloadManager.download(downloadItem);
                 (this.runtime.isReady() ? run() : this.runtime.ready.then(run))
                     .then(success => sendResponse({ success }))
                     .catch(error => sendResponse({ success: false, error: error.message }));
@@ -204,6 +208,9 @@ export class EventHandler {
                 const downloadItem = message.data || {};
                 downloadItem.type = "STREAM_DOWNLOAD";
                 downloadItem.askBeforeDownload = true;
+                if (!downloadItem.topLevelUrl && sender?.tab?.url) {
+                    downloadItem.topLevelUrl = sender.tab.url;
+                }
                 const run = () => this.managers.downloadManager.download(downloadItem);
                 (this.runtime.isReady() ? run() : this.runtime.ready.then(run))
                     .then(success => sendResponse({ success }))

@@ -447,6 +447,7 @@ export class MenuManager {
         const downloadItem = {
             url,
             referrer,
+            topLevelUrl: tab?.url || info.pageUrl || '',
             filename: '',
             incognito: tab.incognito
         };
