@@ -137,16 +137,14 @@ class Utils {
      * @return {string} RPC URL with secret key
      */
     static combineUrl(secretKey, rpcUrl) {
-        let url = null;
-        try {
-            url = new URL(rpcUrl);
-            if (secretKey) {
-                url.username = "token";
-                url.password = encodeURIComponent(secretKey);
-            }
-        } catch (error) {
+        const url = URL.parse(rpcUrl);
+        if (!url) {
             Logger.warn('Input a invalid RPC URL! URL ="' + rpcUrl + '"');
             return '';
+        }
+        if (secretKey) {
+            url.username = "token";
+            url.password = encodeURIComponent(secretKey);
         }
         return url.toString();
     }
@@ -226,14 +224,11 @@ class Utils {
     }
 
     static validateRpcUrl(rpcUrl) {
-        try {
-            var url = new URL(rpcUrl);
-        } catch (error) {
-            return "INVALID";
-        }
+        const url = URL.parse(rpcUrl);
+        if (!url) return "INVALID";
         if (url.pathname.length < 2) return "INVALID";
         if (!/^(http|ws)s?:$/.test(url.protocol)) return "INVALID";
-        if (!Utils.isLocalhost(rpcUrl) && /^(http|ws):$/.test(url.protocol)) return "WARNING"
+        if (!Utils.isLocalhost(rpcUrl) && /^(http|ws):$/.test(url.protocol)) return "WARNING";
         return "VALID";
     }
 
@@ -268,14 +263,9 @@ class Utils {
      * @return {string} filename
      */
     static getFileNameFromUrl(url) {
-        try {
-            url = new URL(url);
-        } catch (error) {
-            return '';
-        }
-        if (url.pathname.length < 2) return '';
-        let paths = url.pathname.split('/');
-        return paths[paths.length - 1]
+        const parsed = URL.parse(url);
+        if (!parsed || parsed.pathname.length < 2) return '';
+        return parsed.pathname.split('/').pop();
     }
 
     /**
@@ -284,12 +274,9 @@ class Utils {
      * @return {bool} result
      */
     static isLocalhost(url) {
-        try {
-            var u = new URL(url);
-        } catch (error) {
-            return false;
-        }
-        return u.hostname == "[::1]" || u.hostname == "127.0.0.1" || u.hostname.toLowerCase() == "localhost"
+        const u = URL.parse(url);
+        if (!u) return false;
+        return u.hostname === "[::1]" || u.hostname === "127.0.0.1" || u.hostname === "localhost";
     }
 
     /**
@@ -316,12 +303,8 @@ class Utils {
      */
     static #parseHttpUrl(rawUrl) {
         if (!rawUrl || typeof rawUrl !== 'string') return null;
-        try {
-            const parsed = new URL(rawUrl.trim());
-            return (parsed.protocol === 'http:' || parsed.protocol === 'https:') ? parsed : null;
-        } catch {
-            return null;
-        }
+        const parsed = URL.parse(rawUrl.trim());
+        return (parsed && (parsed.protocol === 'http:' || parsed.protocol === 'https:')) ? parsed : null;
     }
 
     /**
@@ -361,13 +344,10 @@ class Utils {
      */
     static #matchesTopLevelSite(urlObj, topLevelSite) {
         if (!urlObj || !topLevelSite) return false;
-        try {
-            const site = new URL(topLevelSite);
-            return urlObj.protocol === site.protocol &&
-                (urlObj.hostname === site.hostname || urlObj.hostname.endsWith('.' + site.hostname));
-        } catch {
-            return false;
-        }
+        const site = URL.parse(topLevelSite);
+        if (!site) return false;
+        return urlObj.protocol === site.protocol &&
+            (urlObj.hostname === site.hostname || urlObj.hostname.endsWith('.' + site.hostname));
     }
 
     /**
@@ -422,15 +402,7 @@ class Utils {
             const targetUrl = Utils.#resolveCookieTargetUrl(downloadItem, contextUrl);
             if (!targetUrl) return [];
 
-            const url = targetUrl.href;
-            let cookies;
-            try {
-                cookies = await chrome.cookies.getAll({ url, partitionKey: {} });
-            } catch {
-                // Fallback for older browsers without partitionKey support (Chrome < 119)
-                cookies = await chrome.cookies.getAll({ url });
-            }
-
+            const cookies = await chrome.cookies.getAll({ url: targetUrl.href, partitionKey: {} });
             if (!cookies?.length) return [];
 
             const preferCrossSite = downloadItem?.type === 'STREAM_DOWNLOAD';

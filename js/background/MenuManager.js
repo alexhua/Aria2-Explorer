@@ -40,7 +40,7 @@ export class MenuManager {
     }
 
     /**
-     * Verify menus exist via a callback-based static probe (works across all Chrome versions);
+     * Verify menus exist via a static probe;
      * rebuild only if absent (e.g. incognito window launch, install/update, or extension re-enable).
      * @returns {Promise<boolean>} true if menus were freshly created
      */
@@ -267,18 +267,10 @@ export class MenuManager {
     }
 
     /**
-     * Promise wrapper over callback-based chrome.contextMenus.update (reliable on all Chrome 116+ versions)
+     * Update a menu item using native Promise support (Chrome 123+)
      */
     #updateMenu(menuId, updateProperties) {
-        return new Promise((resolve, reject) => {
-            chrome.contextMenus.update(menuId, updateProperties, () => {
-                if (chrome.runtime.lastError) {
-                    reject(new Error(chrome.runtime.lastError.message));
-                } else {
-                    resolve();
-                }
-            });
-        });
+        return chrome.contextMenus.update(menuId, updateProperties);
     }
 
     /**
@@ -303,13 +295,7 @@ export class MenuManager {
      * Remove a menu item (and any descendants) silently
      */
     #removeSilent(menuId) {
-        return new Promise((resolve) => {
-            chrome.contextMenus.remove(menuId, () => {
-                // Read lastError to suppress unchecked runtime warning when item does not exist
-                void chrome.runtime.lastError;
-                resolve();
-            });
-        });
+        return chrome.contextMenus.remove(menuId).catch(() => { });
     }
 
     #isLocalWindowsRpc(rpcList) {
@@ -324,11 +310,7 @@ export class MenuManager {
     }
 
     #getHostname(rawUrl) {
-        try {
-            return new URL(rawUrl || "about:blank").hostname;
-        } catch {
-            return "";
-        }
+        return URL.parse(rawUrl || '')?.hostname || '';
     }
 
     #getWebsiteFilterTitles(config, hostname) {

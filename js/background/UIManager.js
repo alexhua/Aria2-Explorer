@@ -150,7 +150,6 @@ export class UIManager {
      * Check if side panel is currently open
      */
     async #isSidePanelOpen() {
-        if (!chrome.runtime.getContexts) return false;
         try {
             const contexts = await chrome.runtime.getContexts({
                 contextTypes: ['SIDE_PANEL'],
