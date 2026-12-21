@@ -1,0 +1,446 @@
+{
+  "appName": {
+    "message": "Aria2 Explorer"
+  },
+  "description": {
+    "message": "سرّع تنزيلاتك باستخدام Aria2 وأدر مهام التنزيل بسهولة."
+  },
+  "contextmenuTitle": {
+    "message": "تصدير إلى "
+  },
+  "configPageTitle": {
+    "message": "إعدادات خيارات الإضافة"
+  },
+  "contextmenuStr": {
+    "message": "قائمة السياق"
+  },
+  "contextmenuDes": {
+    "message": "تصدير المهمة من قائمة السياق"
+  },
+  "exportAllDes": {
+    "message": "تصدير جميع الروابط"
+  },
+  "exportAllFailedDes": {
+    "message": "لم يُعثر على رابط تنزيل صالح."
+  },
+  "checkAltClickDes": {
+    "message": "منع اعتراض التنزيل بالضغط على مفتاح Alt"
+  },
+  "checkAltClickTip": {
+    "message": "يمنع اعتراض التنزيل عند الضغط على مفتاح Alt مع النقر على رابط. يسري الإعداد الجديد بعد تحديث الصفحات."
+  },
+  "askBeforeExportDes": {
+    "message": "عرض إعدادات التفاصيل قبل التصدير"
+  },
+  "downloadCaptureStr": {
+    "message": "التقاط التنزيلات"
+  },
+  "downloadCaptureDes": {
+    "message": "تفعيل الالتقاط التلقائي حسب حجم الملف المنزَّل"
+  },
+  "askBeforeDownloadDes": {
+    "message": "عرض إعدادات التفاصيل قبل التنزيل التلقائي"
+  },
+  "allowExternalRequestDes": {
+    "message": "استقبال طلبات التنزيل إلى Aria2 من إضافات أخرى"
+  },
+  "monitorAria2Str": {
+    "message": "مراقبة حالة Aria2"
+  },
+  "monitorAria2Des": {
+    "message": "مراقبة حالة تنزيلات Aria2"
+  },
+  "monitorAllDes": {
+    "message": "مراقبة جميع خوادم Aria2"
+  },
+  "monitorAllTip": {
+    "message": "عند ضبط عدة خوادم Aria2، تُراقَب حالة جميعها وتُعرض النتائج مجمَّعة."
+  },
+  "keepAwakeDes": {
+    "message": "إبقاء النظام نشطًا أثناء التنزيل"
+  },
+  "badgeTextDes": {
+    "message": "عرض عدد المهام على شارة الأيقونة"
+  },
+  "allowNotificationDes": {
+    "message": "إشعارات حالة المهام"
+  },
+  "keepSilentDes": {
+    "message": "إبقاء الإشعارات صامتة"
+  },
+  "captureMagnetDes": {
+    "message": "التقاط روابط Magnet"
+  },
+  "captureMagnetWarn": {
+    "message": "التقاط على مستوى نظام التشغيل، يُرجى التأكد من تعطيله قبل إلغاء التثبيت."
+  },
+  "captureMagnetTip": {
+    "message": "انقر «لا» في مربع تأكيد UAC على Windows إن لم ترغب في الالتقاط على مستوى النظام."
+  },
+  "websiteStr": {
+    "message": "المواقع"
+  },
+  "websiteFilterStr": {
+    "message": "تصفية المواقع"
+  },
+  "selectDefaultRpcStr": {
+    "message": "Aria2 الافتراضي"
+  },
+  "fileExtStr": {
+    "message": "امتداد الملف"
+  },
+  "whiteListStr": {
+    "message": "قائمة السماح"
+  },
+  "BlackListStr": {
+    "message": "قائمة الحظر"
+  },
+  "addToWhiteListStr": {
+    "message": "الرابط الحالي ← قائمة السماح"
+  },
+  "addToBlackListStr": {
+    "message": "الرابط الحالي ← قائمة الحظر"
+  },
+  "removeFromWhiteListStr": {
+    "message": "إزالة من قائمة السماح"
+  },
+  "removeFromBlackListStr": {
+    "message": "إزالة من قائمة الحظر"
+  },
+  "exportFailedStr": {
+    "message": "فشل التصدير"
+  },
+  "exportFailedDes": {
+    "message": "تعذّر على $rpcName$ بدء المهمة!",
+    "placeholders": {
+      "rpcName": {
+        "content": "$1",
+        "example": "Aria2 RPC name."
+      }
+    }
+  },
+  "exportSucceedStr": {
+    "message": "تم التصدير بنجاح"
+  },
+  "exportSucceedDes": {
+    "message": "بدأ $rpcName$ التنزيل.",
+    "placeholders": {
+      "rpcName": {
+        "content": "$1",
+        "example": "Aria2 RPC name."
+      }
+    }
+  },
+  "taskNotification": {
+    "message": "إشعار المهمة"
+  },
+  "downloadStart": {
+    "message": "بدأ التنزيل في $rpcName$.",
+    "placeholders": {
+      "rpcName": {
+        "content": "$1",
+        "example": "Aria2"
+      }
+    }
+  },
+  "downloadComplete": {
+    "message": "اكتمل التنزيل في $rpcName$.",
+    "placeholders": {
+      "rpcName": {
+        "content": "$1",
+        "example": "Aria2"
+      }
+    }
+  },
+  "seedingOver": {
+    "message": "انتهى البذر في $rpcName$.",
+    "placeholders": {
+      "rpcName": {
+        "content": "$1",
+        "example": "Aria2"
+      }
+    }
+  },
+  "downloadError": {
+    "message": "حدث خطأ في التنزيل في $rpcName$.",
+    "placeholders": {
+      "rpcName": {
+        "content": "$1",
+        "example": "Aria2"
+      }
+    }
+  },
+  "allowedSitesPlaceholderDes": {
+    "message": "حدّد النطاقات أو معرّفات الإضافات المراد اعتراضها، واحدًا في كل سطر، مع دعم التعابير النمطية. (قائمة السماح لها الأولوية الأعلى)"
+  },
+  "blockedSitesPlaceholderDes": {
+    "message": "حدّد النطاقات أو معرّفات الإضافات المراد استثناؤها من الاعتراض، واحدًا في كل سطر، مع دعم التعابير النمطية، والرمز * يعني الكل."
+  },
+  "allowedExtsPlaceholderDes": {
+    "message": "حدّد أنواع الملفات التي تريد التقاطها أو تصديرها، امتدادًا واحدًا في كل سطر، والرمز * يعني الكل. (قائمة السماح لها الأولوية الأعلى)"
+  },
+  "blockedExtsPlaceholderDes": {
+    "message": "حدّد أنواع الملفات التي لا تريد التقاطها أو تصديرها، امتدادًا واحدًا في كل سطر، والرمز * يعني الكل."
+  },
+  "IconOffStyleStr": {
+    "message": "أيقونة حالة إيقاف الالتقاط"
+  },
+  "WebUIOpenStyleStr": {
+    "message": "وضع عرض واجهة الويب"
+  },
+  "WebUIOpenStyle1": {
+    "message": "نافذة منبثقة"
+  },
+  "WebUIOpenStyle2": {
+    "message": "علامة تبويب جديدة"
+  },
+  "WebUIOpenStyle3": {
+    "message": "نافذة جديدة"
+  },
+  "WebUIOpenStyle4": {
+    "message": "اللوحة الجانبية"
+  },
+  "windowBlurCloseDes": {
+    "message": "إغلاق النافذة تلقائيًا عند فقدان التركيز"
+  },
+  "openWebUIStr": {
+    "message": "فتح واجهة الويب"
+  },
+  "startAria2Str": {
+    "message": "تشغيل Aria2"
+  },
+  "toggleCapture": {
+    "message": "تبديل التقاط التنزيلات"
+  },
+  "configCloudSync": {
+    "message": "المزامنة السحابية"
+  },
+  "configCloudSyncDes": {
+    "message": "مزامنة واجهة الويب وإعدادات الإضافة مع حساب المتصفح الذي سُجّل الدخول إليه حاليًا"
+  },
+  "uploadConfigWarn": {
+    "message": "بيانات الإعدادات المحلية غير صالحة أو فارغة، هل تريد المتابعة؟"
+  },
+  "uploadConfigSucceed": {
+    "message": "تم رفع الإعدادات بنجاح"
+  },
+  "uploadConfigFailed": {
+    "message": "فشل رفع الإعدادات: "
+  },
+  "downloadConfigSucceed": {
+    "message": "تم تنزيل الإعدادات بنجاح"
+  },
+  "downloadConfigFailed": {
+    "message": "فشل تنزيل الإعدادات: البيانات غير صالحة أو انقطع الاتصال بالشبكة."
+  },
+  "download": {
+    "message": "تنزيل"
+  },
+  "upload": {
+    "message": "رفع"
+  },
+  "wait": {
+    "message": "انتظار"
+  },
+  "finish": {
+    "message": "اكتمل"
+  },
+  "connected": {
+    "message": "متصل"
+  },
+  "disconnected": {
+    "message": "غير متصل"
+  },
+  "review": {
+    "message": "التقييم"
+  },
+  "reviewDes": {
+    "message": "قيّمنا!"
+  },
+  "Save": {
+    "message": "حفظ"
+  },
+  "Reset": {
+    "message": "إعادة تعيين"
+  },
+  "Acknowledgment": {
+    "message": "شكر وتقدير"
+  },
+  "OverwriteAriaNgRpcWarn": {
+    "message": "تغيّرت إعدادات RPC. هل تريد مزامنة هذه التغييرات مع واجهة الويب والكتابة فوقها؟"
+  },
+  "RpcUrlTooltipWarnDes": {
+    "message": "قد يؤدي إنشاء مهمة تنزيل عبر بروتوكول HTTP/WebSocket غير الآمن إلى كشف المفتاح السري وملفات تعريف الارتباط الخاصة بالمواقع ذات الصلة على الشبكة العامة."
+  },
+  "AutoDownloadCookiesTooltipDes": {
+    "message": "في حالة RPC غير الآمن، لا تُرفق ملفات تعريف الارتباط الخاصة بالمواقع ذات الصلة عند التنزيل التلقائي أو التصدير المباشر."
+  },
+  "ManualDownloadCookiesTooltipDes": {
+    "message": "عليك أن تقرر ما إذا كنت ستحذف ملفات تعريف الارتباط الخاصة بالمواقع ذات الصلة عند عرض إعدادات التنزيل."
+  },
+  "Aria2ManagerPromotionDes": {
+    "message": "يبدو أن Aria2 Manager غير مثبّت. هل تريد زيارة قناة «Alex Recommends» لمزيد من المعلومات؟"
+  },
+  "ResetSettingsDes": {
+    "message": "هل تؤكد إعادة ضبط إعدادات الإضافة إلى قيمها الافتراضية؟"
+  },
+  "ColorMode": {
+    "message": "وضع الألوان"
+  },
+  "LightMode": {
+    "message": "الوضع الفاتح"
+  },
+  "DarkMode": {
+    "message": "الوضع الداكن"
+  },
+  "FollowSystem": {
+    "message": "اتباع النظام"
+  },
+  "Name": {
+    "message": "الاسم"
+  },
+  "SecretKey": {
+    "message": "المفتاح السري"
+  },
+  "downloadLocation": {
+    "message": "موقع التنزيل"
+  },
+  "RemindCaptureTip": {
+    "message": "تم التقاط تنزيل من إضافة أخرى"
+  },
+  "RemindCaptureTipDes": {
+    "message": "إذا كان اسم الملف غير سليم، يُرجى إيقاف الالتقاط التلقائي."
+  },
+  "Dismiss": {
+    "message": "تجاهل"
+  },
+  "NeverRemind": {
+    "message": "لا تذكّرني مرة أخرى"
+  },
+  "Mark": {
+    "message": "وسم"
+  },
+  "MarkAsSecureTip": {
+    "message": "وسم بوصفه بروتوكول RPC آمنًا، مع تضمين ملفات تعريف الارتباط دائمًا."
+  },
+  "MarkAsInsecureTip": {
+    "message": "وسم بوصفه بروتوكول RPC غير آمن"
+  },
+  "exportConfig": {
+    "message": "تصدير الإعدادات"
+  },
+  "importConfig": {
+    "message": "استيراد الإعدادات"
+  },
+  "exportConfigSuccess": {
+    "message": "تم تصدير الإعدادات بنجاح"
+  },
+  "importConfigSuccess": {
+    "message": "تم استيراد الإعدادات بنجاح"
+  },
+  "importConfigFailed": {
+    "message": "فشل استيراد الإعدادات"
+  },
+  "importConfigConfirm": {
+    "message": "هل تؤكد استيراد الإعدادات؟ سيؤدي ذلك إلى الكتابة فوق جميع الإعدادات الحالية."
+  },
+  "configImportExportStr": {
+    "message": "استيراد الإعدادات وتصديرها"
+  },
+  "configImportExportDes": {
+    "message": "نسخ احتياطي لإعدادات الإضافة واستعادتها"
+  },
+  "tourSkip": {
+    "message": "تخطّي"
+  },
+  "tourNext": {
+    "message": "التالي ←"
+  },
+  "tourDone": {
+    "message": "ابدأ الآن!"
+  },
+  "tourStep1Title": {
+    "message": "الاتصال بـ Aria2"
+  },
+  "tourStep1Body": {
+    "message": "أدخل عنوان RPC الخاص بـ Aria2. تُرسل الإضافة مهام التنزيل المعترَضة وتصدّرها عبر هذا الاتصال."
+  },
+  "tourStep2Title": {
+    "message": "مجلد التنزيل"
+  },
+  "tourStep2Body": {
+    "message": "حدّد المكان الذي تُحفظ فيه الملفات المعترَضة. إذا تُرك فارغًا، فستحدد الإضافة المسار بالترتيب التالي: <b>إعدادات واجهة الويب</b> (<code>dir</code>) ← <b>إعدادات Aria2</b> (<code>dir</code>) ← <b>مجلد الملف التنفيذي لـ Aria2</b>."
+  },
+  "tourStep3Title": {
+    "message": "التوجيه الذكي للتنزيل"
+  },
+  "tourStep3Body": {
+    "message": "أضف خوادم RPC أخرى وحدّد <b>نمط رابط</b> لكل منها (مثل <code>*github*</code> أو <code>*.mp4, *.mkv</code>). عندما يطابق رابط التنزيل النمط، توجّهه الإضافة تلقائيًا إلى ذلك الخادم وتحفظه في مجلده — فرز تلقائي للملفات حسب المصدر أو النوع دون عناء."
+  },
+  "mainUI": {
+    "message": "واجهة الويب"
+  },
+  "rpcServerListStr": {
+    "message": "قائمة محركات التنزيل"
+  },
+  "addEngineConfigStr": {
+    "message": "إعدادات المحرك"
+  },
+  "urlPatternPlaceholderDes": {
+    "message": "أنماط الروابط مفصولة بـ ,"
+  },
+  "helpTitle": {
+    "message": "المساعدة"
+  },
+  "shortcutsTitle": {
+    "message": "اختصارات لوحة المفاتيح"
+  },
+  "closeDialog": {
+    "message": "إغلاق"
+  },
+  "shortcutGroupExtension": {
+    "message": "الإضافة"
+  },
+  "shortcutGroupPage": {
+    "message": "هذه الصفحة"
+  },
+  "shortcutUploadConfig": {
+    "message": "رفع الإعدادات إلى السحابة"
+  },
+  "shortcutDownloadConfig": {
+    "message": "تنزيل الإعدادات من السحابة"
+  },
+  "moreWorks": {
+    "message": "مزيد من الأعمال"
+  },
+  "downCenterDesc": {
+    "message": "سجل تنزيلات وإدارة محسّنان"
+  },
+  "goldIndexDesc": {
+    "message": "متتبع أسعار المعادن الثمينة والذهب"
+  },
+  "helpIntroDes": {
+    "message": "تتألف هذه الإضافة من جزأين: اعتراض التنزيلات وإدارة المهام. تتناول هذه الصفحة الإعدادات المتعلقة باعتراض التنزيلات. انقر أيقونة شريط الأدوات لفتح واجهة الويب الرئيسية، حيث يمكنك إدارة المهام وضبط محركات التنزيل."
+  },
+  "shortcutNotSet": {
+    "message": "غير محدد"
+  },
+  "reviewDialogTitle": {
+    "message": "شاركنا تجربتك"
+  },
+  "reviewDialogDesc": {
+    "message": "خذ لحظة لتقييم Aria2 Explorer أو مشاركة رأيك في استخدامه — فهذا يساعدنا على تحسين التجربة باستمرار."
+  },
+  "reviewRateNow": {
+    "message": "قيّم الآن"
+  },
+  "reviewAlreadyDone": {
+    "message": "قيّمت بالفعل"
+  },
+  "reviewLater": {
+    "message": "ربما لاحقًا"
+  },
+  "reviewNeverAsk": {
+    "message": "لا تسألني مرة أخرى"
+  }
+}
