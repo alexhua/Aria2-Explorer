@@ -280,6 +280,54 @@ class Utils {
     }
 
     /**
+     * Match a string against a wildcard/regex rule (case-insensitive)
+     * @param {string} str
+     * @param {string} rule
+     * @returns {boolean}
+     */
+    static matchRule(str, rule) {
+        if (!str || !rule || typeof str !== 'string' || typeof rule !== 'string') return false;
+        const trimmed = rule.trim();
+        if (!trimmed) return false;
+        try {
+            return new RegExp("^(?:" + trimmed.replaceAll('*', '.*') + ")$", 'i').test(str);
+        } catch {
+            return false;
+        }
+    }
+
+    /**
+     * Evaluate allow-list and block-list rules for a source extension ID and candidate hostnames.
+     * Extension ID is evaluated before hostnames so a blocked extension (or '*') cannot be bypassed
+     * by URL/referrer, while an allow-listed extension overrides block rules.
+     *
+     * @param {Object} target
+     * @param {string} [target.extensionId] - Source extension ID
+     * @param {Iterable<string>} [target.hosts] - Candidate hostnames
+     * @param {Array<string>} [allowedSites] - Allow-list rules (higher priority)
+     * @param {Array<string>} [blockedSites] - Block-list rules
+     * @returns {'allow'|'block'|'none'}
+     */
+    static checkSiteFilter({ extensionId = '', hosts = [] } = {}, allowedSites = [], blockedSites = []) {
+        const allowList = Array.isArray(allowedSites) ? allowedSites : [];
+        const blockList = Array.isArray(blockedSites) ? blockedSites : [];
+        if (!allowList.length && !blockList.length) return 'none';
+
+        const matchesAny = (value, rules) => rules.some(rule => Utils.matchRule(value, rule));
+
+        if (extensionId) {
+            if (matchesAny(extensionId, allowList)) return 'allow';
+            if (matchesAny(extensionId, blockList)) return 'block';
+        }
+
+        const uniqueHosts = [...new Set(hosts)].filter(Boolean);
+        if (uniqueHosts.some(host => matchesAny(host, allowList))) return 'allow';
+        if (uniqueHosts.some(host => matchesAny(host, blockList))) return 'block';
+
+        return 'none';
+    }
+
+    /**
      * Return the OS platform name
      * @return {string} OS platform name
      */

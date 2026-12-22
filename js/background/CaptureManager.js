@@ -274,43 +274,33 @@ export class CaptureManager {
             return false;
         }
 
-        // Check extension blacklist
-        if (downloadItem.byExtensionId &&
-            !config.allowedSites.includes(downloadItem.byExtensionId) &&
-            (config.blockedSites.includes("*") ||
-                config.blockedSites.includes(downloadItem.byExtensionId))) {
+        const hosts = [
+            URL.parse(this.tabContext.url)?.hostname,
+            URL.parse(downloadItem.referrer)?.hostname,
+            URL.parse(downloadItem.url)?.hostname
+        ];
+        const siteDecision = Utils.checkSiteFilter(
+            { extensionId: downloadItem.byExtensionId, hosts },
+            config.allowedSites,
+            config.blockedSites
+        );
+        if (siteDecision === 'allow') {
+            return true;
+        }
+        if (siteDecision === 'block') {
             return false;
-        }
-
-        const currentTabUrl = new URL(this.tabContext.url);
-        const url = new URL(downloadItem.referrer || downloadItem.url);
-
-        // Check whitelist
-        for (const pattern of config.allowedSites) {
-            if (this.#matchRule(currentTabUrl.hostname, pattern) ||
-                this.#matchRule(url.hostname, pattern)) {
-                return true;
-            }
-        }
-
-        // Check blacklist
-        for (const pattern of config.blockedSites) {
-            if (this.#matchRule(currentTabUrl.hostname, pattern) ||
-                this.#matchRule(url.hostname, pattern)) {
-                return false;
-            }
         }
 
         // Check file extension whitelist
         for (const ext of config.allowedExts) {
-            if (downloadItem.filename.endsWith(ext) || ext === "*") {
+            if (ext === "*" || downloadItem.filename.endsWith(ext)) {
                 return true;
             }
         }
 
         // Check file extension blacklist
         for (const ext of config.blockedExts) {
-            if (downloadItem.filename.endsWith(ext) || ext === "*") {
+            if (ext === "*" || downloadItem.filename.endsWith(ext)) {
                 return false;
             }
         }
@@ -318,12 +308,5 @@ export class CaptureManager {
         // Check file size
         const unitBase = Utils.getUnitBase();
         return downloadItem.fileSize >= config.fileSize * unitBase * unitBase;
-    }
-
-    /**
-     * Match rule pattern
-     */
-    #matchRule(str, rule) {
-        return new RegExp("^" + rule.replaceAll('*', '.*') + "$").test(str);
     }
 }

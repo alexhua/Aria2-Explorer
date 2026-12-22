@@ -2,6 +2,7 @@
  * EventHandler - Pure Chrome event router with unified cold-start readiness gating
  */
 import Logger from "../logger.js";
+import Utils from "../utils.js";
 import { NID_TASK_NEW, NID_TASK_STOPPED, NID_CAPTURED_OTHERS } from "./NotificationManager.js";
 
 export class EventHandler {
@@ -145,11 +146,8 @@ export class EventHandler {
      */
     #registerRuntimeListeners() {
         // External message listener
-        chrome.runtime.onMessageExternal.addListener(this.#onReady((downloadItem) => {
-            const config = this.configService.get();
-            if (config.allowExternalRequest) {
-                this.managers.downloadManager.download(downloadItem);
-            }
+        chrome.runtime.onMessageExternal.addListener(this.#onReady((downloadItem, sender) => {
+            this.#handleExternalMessage(downloadItem, sender);
         }));
 
         // Internal message listener (must return true synchronously for async sendResponse)
@@ -161,6 +159,28 @@ export class EventHandler {
         chrome.contextMenus.onClicked.addListener(this.#onReady((info, tab) => {
             this.managers.menuManager.handleMenuClick(info, tab);
         }));
+    }
+
+    /**
+     * Handle external download requests from other extensions
+     */
+    #handleExternalMessage(downloadItem, sender) {
+        const config = this.configService.get();
+        if (!config.allowExternalRequest) {
+            return;
+        }
+
+        const decision = Utils.checkSiteFilter(
+            { extensionId: sender?.id },
+            config.allowedSites,
+            config.blockedSites
+        );
+        if (decision === 'block') {
+            Logger.warn('[EventHandler] External download request blocked by site filter:', sender?.id || 'unknown');
+            return;
+        }
+
+        this.managers.downloadManager.download(downloadItem);
     }
 
     /**

@@ -197,27 +197,19 @@ export class DownloadManager {
         let defaultIndex = 0;
         for (let i = 1; i < rpcList.length; i++) {
             const patternStr = rpcList[i].pattern;
+            if (!patternStr) continue;
             if (patternStr === '*') {
                 defaultIndex = i;
                 continue;
             }
 
-            const patterns = patternStr.split(',');
-            for (let pattern of patterns) {
-                pattern = pattern.trim();
-                if (this.#matchRule(url, pattern)) {
+            for (const pattern of patternStr.split(',')) {
+                if (Utils.matchRule(url, pattern)) {
                     return rpcList[i];
                 }
             }
         }
 
         return rpcList[defaultIndex];
-    }
-
-    /**
-     * Match rule
-     */
-    #matchRule(str, rule) {
-        return new RegExp("^" + rule.replaceAll('*', '.*') + "$").test(str);
     }
 }
