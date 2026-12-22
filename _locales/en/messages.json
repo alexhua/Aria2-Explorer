@@ -3,7 +3,7 @@
       "message": "Aria2 Explorer"
    },
    "description": {
-      "message": "Speed up your downloads with Aria2, manage your download tasks easily."
+      "message": "Smart download capture & streaming video sniffing. All-in-one download extension with built-in Web UI for easy task management."
    },
    "contextmenuTitle": {
       "message": "Export to "
@@ -426,7 +426,7 @@
       "message": "Precious metals & gold price tracker"
    },
    "helpIntroDes": {
-      "message": "This extension consists of two parts: Download Interception and Task Management. This page handles settings related to download interception. Click the toolbar icon to open the main Web UI, where you can manage tasks and configure download engines."
+      "message": "This extension mainly consists of three parts: Download Interception, Stream Sniffing, and Task Management. This page handles settings related to download interception and stream sniffing. Click the toolbar icon to open the main Web UI, where you can manage tasks and configure download engines."
    },
    "shortcutNotSet": {
       "message": "Not set"

@@ -3,7 +3,7 @@
       "message": "Aria2 Explorer"
    },
    "description": {
-      "message": "Urychlete stahování pomocí Aria2, spravujte své úlohy stahování snadno."
+      "message": "Chytré zachytávání stahování a detekce streamů videí. Multifunkční rozšíření s vestavěným rozhraním pro snadnou správu úloh."
    },
    "contextmenuTitle": {
       "message": "Exportovat do "
@@ -426,7 +426,7 @@
       "message": "Sledování cen drahých kovů a zlata"
    },
    "helpIntroDes": {
-      "message": "Rozšíření se skládá ze dvou částí: zachytávání stahování a správy úloh. Tato stránka slouží ke konfiguraci zachytávání stahování. Kliknutím na ikonu na panelu nástrojů otevřete webové rozhraní, kde můžete spravovat úlohy a konfigurovat stahovací moduly."
+      "message": "Rozšíření se skládá hlavně ze tří částí: zachytávání stahování, detekce streamů a správy úloh. Tato stránka slouží ke konfiguraci zachytávání stahování a detekce streamů. Kliknutím na ikonu na panelu nástrojů otevřete webové rozhraní, kde můžete spravovat úlohy a konfigurovat stahovací moduly."
    },
    "shortcutNotSet": {
       "message": "Nenastaveno"

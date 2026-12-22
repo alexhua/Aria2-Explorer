@@ -3,7 +3,7 @@
       "message": "Aria2 Explorer"
    },
    "description": {
-      "message": "Accelera i tuoi download con Aria2, gestisci facilmente le tue attività di download."
+      "message": "Cattura intelligente dei download e rilevamento di flussi video. Estensione multifunzione con interfaccia integrata di gestione."
    },
    "contextmenuTitle": {
       "message": "Esporta in "
@@ -426,7 +426,7 @@
       "message": "Monitoraggio metalli preziosi e prezzo dell'oro"
    },
    "helpIntroDes": {
-      "message": "L'estensione è composta da due parti: cattura dei download e gestione delle attività. Questa pagina gestisce le impostazioni relative alla cattura dei download. Fai clic sull'icona della barra degli strumenti per aprire l'interfaccia principale, dove puoi gestire le attività e configurare i motori di download."
+      "message": "L'estensione è composta principalmente da tre parti: cattura dei download, rilevamento dei flussi e gestione delle attività. Questa pagina gestisce le impostazioni relative alla cattura dei download e al rilevamento dei flussi. Fai clic sull'icona della barra degli strumenti per aprire l'interfaccia principale, dove puoi gestire le attività e configurare i motori di download."
    },
    "shortcutNotSet": {
       "message": "Non impostato"

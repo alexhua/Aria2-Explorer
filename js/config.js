@@ -62,7 +62,10 @@ export const DefaultConfigs = {
     captureMagnet: false,
     sniffStream: false,
     remindCaptureTip: true,
-    rpcList: [{ "name": "Aria2", "url": "http://localhost:6800/jsonrpc", "pattern": "" }],
+    rpcList: [
+        { "name": "Aria2", "url": "http://localhost:6800/jsonrpc", "pattern": "" },
+        { "name": "Stream", "url": "http://localhost:6900/jsonrpc", "pattern": "" }
+    ],
     webUIOpenStyle: "window",   // window, popup, tab, sidePanel
     uiWindowBounds: null,       // { left, top, width, height } - persisted popup window geometry
     windowBlurClose: false,
