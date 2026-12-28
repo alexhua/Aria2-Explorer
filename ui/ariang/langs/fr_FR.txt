@@ -25,6 +25,9 @@ Global=Général
 New=Nouveau
 Start=Démarrer
 Pause=Pause
+Stop Recording=Arrêter l'enregistrement
+Reseed=Repartager
+Live=En direct
 Retry=Réessayer
 Retry Selected Tasks=Relancer les tâches sélectionnées
 Delete=Supprimer
@@ -64,6 +67,8 @@ Filters=Filtres
 Download=Téléchargements
 Upload=Téléversement
 Downloading=Téléchargements en cours
+Recording=Enregistrement
+Finalizing=Finalisation
 Pending Verification=Vérification en attente
 Verifying=Vérification en cours
 Seeding=Seed en cours
@@ -148,6 +153,7 @@ Speed=Vitesse
 No Data=Aucune donnée
 No connected peers=Aucun peer connecté
 Failed to change some tasks state.=Echec lors du changement d'état des tâches.
+Failed to reseed some tasks.=Échec du repartage de certaines tâches.
 Confirm Retry=Confirmer nouvel essai
 Are you sure you want to retry the selected task? AriaNg will create same task after clicking OK.=Êtes-vous sûr de vouloir relancer la tâche sélectionnée ? Le client créera la même tâche après confirmation.
 Failed to retry this task.=Échec de la nouvelle tentative pour cette tâche.
@@ -329,6 +335,7 @@ URL is not base64 encoded!=L'URL n'est pas encodée en base64!
 Tap to configure and get started with AriaNg.=Cliquer pour configurer et démarrer le client.
 Cannot initialize WebSocket!=Initialisation du WebSocket impossible!
 Cannot connect to aria2!=Connexion au moteur de téléchargement impossible!
+Download queue is full. Upgrade to premium or wait for current download to complete.=La file d'attente de téléchargement est pleine. Passez à Premium ou attendez la fin du téléchargement en cours.
 Switch Download Engine=Changer de moteur de téléchargement
 Failed to switch download engine, cannot find {rpcAlias}.=Échec du changement de moteur de téléchargement, impossible de trouver {{rpcAlias}}.
 Access Denied!=Accès refusé!
@@ -353,6 +360,7 @@ Torrent Name=Nom du torrent
 Open download folder=Ouvrir le dossier de téléchargement
 Compact Mode=Mode compact
 Download Folder Open Handler URL=URL du gestionnaire d'ouverture du dossier de téléchargement
+Prefill=Préremplir
 Customize the URL of Download Folder Open Handler=Personnaliser l'URL du gestionnaire d'ouverture du dossier de téléchargement
 Download Dir Absolute Path=Chemin absolu du répertoire de téléchargement
 Download Dir Relative Path=Chemin relatif du répertoire de téléchargement
@@ -494,11 +502,13 @@ port=port
 prealloc=Pré-allouer
 random=Aléatoire
 select=Sélectionner
+libuv=libuv
 trunc=trunc
 SSLv3=SSLv3
 TLSv1=TLSv1
 TLSv1.1=TLSv1.1
 TLSv1.2=TLSv1.2
+TLSv1.3=TLSv1.3
 disabled=Désactivé
 auto=Auto
 prefer-mp4=Préférer MP4
@@ -515,107 +525,107 @@ jitter=Gigue intelligente
 dir.name=Répertoire de téléchargement
 dir.description=
 log.name=Nom du fichier de log
-log.description=Le nom du fichier de log. Si - est spécifié, le fichier sera écrit dans le stdout. Si il est vide (""), ou si cette option est oubliée, aucun fichier de log ne sera écrit sur le disque..
+log.description=<p>Spécifie le chemin du fichier de log.</p><ul><li><code>-</code> : écrit les logs dans <code>stdout</code></li><li>Vide (<code>""</code>) ou omis : n'écrit aucun fichier de log sur le disque</li></ul>
 max-concurrent-downloads.name=Nombre maximum de téléchargements simultanés
 max-concurrent-downloads.description=Définit le nombre maximum de téléchargements simultanés.
 check-integrity.name=Vérifier l'intégrité
-check-integrity.description=Vérifier l'intégrité d'un fichier en validant le hash par pièce ou avec le fichier entier. Cette option n'a d'effet que sur BitTorrent, les liens Metalink se téléchargent avec les checksums ou les liens HTTP(S)/FTP se téléchargent --checksum option.
+check-integrity.description=<p>Vérifie l'intégrité d'un fichier en validant le hash par pièce ou le hash du fichier entier.</p><div class="desc-note">S'applique uniquement aux téléchargements BitTorrent, Metalink avec checksums et HTTP(S)/FTP avec <code>--checksum</code>.</div>
 continue.name=Reprendre le téléchargement
-continue.description=Poursuivre le téléchargement d'un fichier partiellement téléchargé. Utilisez cette option pour reprendre un téléchargement commencé par un navigateur web ou un autre programme qui télécharge les fichiers séquentiellement depuis le début. Actuellement, cette option ne s'applique qu'aux téléchargements HTTP(S)/FTP.
+continue.description=<p>Poursuit le téléchargement d'un fichier partiellement téléchargé commencé séquentiellement par un navigateur web ou un autre programme.</p><div class="desc-note">Actuellement applicable uniquement aux téléchargements HTTP(S)/FTP.</div>
 all-proxy.name=Serveur proxy
-all-proxy.description=Utiliser un serveur proxy pour tous les protocoles. Vous pouvez également remplacer ce paramètre et spécifier un serveur proxy pour un protocole particulier en utilisant --http-proxy, --https-proxy et --ftp-proxy. Le format de PROXY est [http://][UTILISATEUR:MOT DE PASSE@]HÔTE[:PORT].
+all-proxy.description=<p>Utilise un serveur proxy pour tous les protocoles, affectant tous les téléchargements.</p><p><b>Format :</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">Peut être remplacé par protocole via <code>--http-proxy</code>, <code>--https-proxy</code> et <code>--ftp-proxy</code>.<br><b>Premium :</b> le proxy SOCKS5/SOCKS5h nécessite DownHub Premium (<code>socks5h://</code> résout les noms de domaine côté proxy pour éviter les fuites DNS).</div>
 all-proxy-user.name=Nom d'utilisateur du serveur proxy
 all-proxy-user.description=
 all-proxy-passwd.name=Mot de passe du serveur proxy
 all-proxy-passwd.description=
 checksum.name=Checksum
-checksum.description= Définir le checksum. Le format de la valeur de l'option est TYPE=DIGEST. TYPE est le type de hachage. Le type de hachage supporté est listé dans Algorithmes de hachage dans aria2c -v. DIGEST est un condensé hexadécimal. Par exemple, l'option sha-1 digest ressemble à ceci : sha-1=0192ba11326fe2298c8cb4de616f4d4140213838 Cette option ne s'applique qu'aux téléchargements HTTP(S)/FTP.
+checksum.description=<p>Définit le checksum du fichier au format <code>TYPE=DIGEST</code>.</p><ul><li><b><code>TYPE</code></b> : algorithme de hachage (voir <b>Algorithmes de hachage</b> dans <code>aria2c -v</code>)</li><li><b><code>DIGEST</code></b> : condensé hexadécimal</li></ul><div class="desc-note"><b>Exemple :</b> <code>sha-1=0192ba11326fe2298c8cb4de616f4d4140213838</code><br>S'applique uniquement aux téléchargements HTTP(S)/FTP.</div>
 connect-timeout.name=Temps de connexion
-connect-timeout.description=Définit le délai de connexion en secondes pour établir la connexion au serveur HTTP/FTP/proxy. Une fois la connexion établie, cette option n'a plus d'effet et l'option --timeout est utilisée à la place.
+connect-timeout.description=<p>Définit le délai de connexion (en secondes) pour établir la connexion au serveur HTTP/FTP/proxy.</p><div class="desc-note">Une fois la connexion établie, cette option n'a plus d'effet et <code>--timeout</code> est utilisée à la place.</div>
 dry-run.name=Test à blanc
-dry-run.description=Si vrai est donné, aria2 vérifie simplement si le fichier distant est disponible et ne télécharge pas les données. Cette option a un effet sur les téléchargements HTTP/FTP. Les téléchargements BitTorrent sont annulés si vrai est spécifié.
+dry-run.description=<p>Si <b>vrai</b>, vérifie uniquement si le fichier distant est disponible sans télécharger les données.</p><div class="desc-note">S'applique aux téléchargements HTTP/FTP ; les téléchargements BitTorrent sont annulés lorsque cette option est activée.</div>
 lowest-speed-limit.name=Limite de vitesse la plus basse
-lowest-speed-limit.description=Couper la connexion si la vitesse de téléchargement est inférieure ou égale à cette valeur (octets par seconde). 0 signifie qu'aria2 n'a pas de limite de vitesse minimale. Vous pouvez ajouter K ou M (1K = 1024, 1M = 1024K). Cette option n'affecte pas les téléchargements BitTorrent.
+lowest-speed-limit.description=<p>Coupe la connexion si la vitesse de téléchargement est inférieure ou égale à cette valeur (octets/seconde). Définir <code>0</code> pour désactiver.</p><div class="desc-note">Prend en charge le suffixe <code>K</code> ou <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>). N'affecte pas les téléchargements BitTorrent.</div>
 max-connection-per-server.name=Nombre maximum de connexions par serveur.
-max-connection-per-server.description=aria2 limite le nombre maximal de connexions par serveur à 16. Pour utiliser plus de connexions, vous devez recompiler aria2 vous-même, sans dépasser un maximum de 32 connexions.
+max-connection-per-server.description=<p>Nombre maximal de connexions simultanées par serveur, limité à <code>16</code> dans aria2 standard.</p><div class="desc-note">Des valeurs plus élevées nécessitent de recompiler aria2 vous-même, sans dépasser <code>32</code>.</div>
 max-file-not-found.name=Nombre maximum d'essais de fichier non trouvé
-max-file-not-found.description=Si aria2 reçoit NUM fois le statut « fichier non trouvé » des serveurs HTTP/FTP distants sans obtenir un seul octet, il faut alors forcer l'échec du téléchargement. Spécifiez 0 pour désactiver cette option. Cette option n'est efficace que lors de l'utilisation de serveurs HTTP/FTP. Le nombre de tentatives est pris en compte dans l'option --max-tries, et doit donc être configuré également.
+max-file-not-found.description=<p>Force l'échec du téléchargement après avoir reçu « fichier non trouvé » des serveurs HTTP/FTP <code>NUM</code> fois sans obtenir un seul octet. Définir <code>0</code> pour désactiver.</p><div class="desc-note">S'applique uniquement aux serveurs HTTP/FTP ; les tentatives comptent également dans <code>--max-tries</code>.</div>
 max-tries.name=Nombre maximum de tentatives.
-max-tries.description=Définir le nombre de tentatives maximum. 0 signifie illimité.
+max-tries.description=Définit le nombre maximum de tentatives. <code>0</code> signifie illimité.
 min-split-size.name=Taille minimale du fractionnement.
-min-split-size.description=Aria2 ne fractionne pas les fichiers d'une taille inférieure à 2*POIDS octets. Par exemple, considérons le téléchargement d'un fichier de 20MiB. Si POIDS est 10M, aria2 peut diviser le fichier en 2 plages [0-10MiB) et [10MiB-20MiB) et le télécharger en utilisant 2 sources (si --split >= 2, bien sûr). Si POIDS est 15M, puisque 2*15M > 20MiB, aria2 ne divise pas le fichier et le télécharge en utilisant 1 source. Vous pouvez ajouter K ou M (1K = 1024, 1M = 1024K). Valeurs possibles : 1M-1024M.
+min-split-size.description=<p>aria2 ne fractionne pas les fichiers d'une taille inférieure à <code>2 * POIDS</code> octets.</p><ul><li><b>Exemple (fichier de 20MiB, <code>--split &gt;= 2</code>) :</b> <code>10M</code> divise en <code>[0-10MiB)</code> et <code>[10MiB-20MiB)</code> avec 2 sources ; <code>15M</code> ne divise pas car <code>2 * 15M &gt; 20MiB</code></li></ul><div class="desc-note">Prend en charge <code>K</code> ou <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>). Valeurs possibles : <code>1M-1024M</code>.</div>
 netrc-path.name=Chemin d'accès au .netrc
 netrc-path.description=
 no-netrc.name=Désactiver netrc
 no-netrc.description=
 no-proxy.name=Liste des serveurs pour lesquels ne pas utiliser de proxy.
-no-proxy.description=Spécifiez une liste de noms d'hôtes, de domaines et d'adresses réseau séparés par des virgules, avec ou sans masque de sous-réseau, pour lesquels aucun proxy ne doit être utilisé.
+no-proxy.description=<p>Noms d'hôtes, domaines ou adresses réseau (avec ou sans masque de sous-réseau) pour lesquels aucun proxy ne doit être utilisé.</p><div class="desc-note">Séparez plusieurs entrées par des virgules (<code>,</code>).</div>
 out.name=Nom de fichier
-out.description=Le nom du fichier téléchargé. Il est toujours relatif au répertoire donné dans l'option --dir. Lorsque l'option --force-sequential est utilisée, cette option est ignorée.
+out.description=<p>Nom du fichier téléchargé, toujours relatif au répertoire donné dans <code>--dir</code>.</p><div class="desc-note">Ignoré lorsque <code>--force-sequential</code> est activé.</div>
 proxy-method.name=Méthode de requête du serveur proxy
-proxy-method.description=Définit la méthode à utiliser dans la requête proxy. METHOD ou GET ou TUNNEL. Les téléchargements HTTPS utilisent toujours TUNNEL, quelle que soit cette option.
+proxy-method.description=<p>Méthode utilisée pour la requête proxy : <code>GET</code> ou <code>TUNNEL</code>.</p><div class="desc-note">Les téléchargements HTTPS utilisent toujours <code>TUNNEL</code> quelle que soit cette option.</div>
 remote-time.name=Horodatage du fichier distant
-remote-time.description=Récupérer l'horodatage du fichier distant à partir du serveur HTTP/FTP distant et, s'il est disponible, l'appliquer au fichier local.
+remote-time.description=Récupère l'horodatage du fichier distant à partir du serveur HTTP/FTP et l'applique au fichier local s'il est disponible.
 reuse-uri.name=Réutiliser L'URI
-reuse-uri.description=Réutiliser les URI déjà utilisés s'il ne reste plus d'URI inutilisés.
+reuse-uri.description=Réutilise les URI déjà utilisés s'il ne reste plus d'URI inutilisés.
 retry-wait.name=Temps d'attente pour une nouvelle tentative.
-retry-wait.description=Définit le nombre de secondes à attendre entre les tentatives. Lorsque SEC > 0, aria2 réessaie les téléchargements lorsque le serveur HTTP renvoie une réponse 503.
+retry-wait.description=<p>Définit le nombre de secondes à attendre entre les tentatives.</p><div class="desc-note">Lorsque <code>SEC &gt; 0</code>, aria2 réessaie également les téléchargements lorsque le serveur HTTP renvoie une réponse <code>503</code>.</div>
 server-stat-of.name=Sortie des statistiques du serveur.
-server-stat-of.description=Spécifie le nom du fichier dans lequel le profil de performance des serveurs est sauvegardé. Vous pouvez charger les données enregistrées à l'aide de l'option --server-stat-if.
+server-stat-of.description=<p>Chemin du fichier dans lequel le profil de performance des serveurs est sauvegardé.</p><div class="desc-note">Chargez les profils enregistrés à l'aide de <code>--server-stat-if</code>.</div>
 server-stat-timeout.name=Délai d'attente pour le statut du serveur
-server-stat-timeout.description=Spécifie le délai en secondes pour invalider le profil de performance des serveurs depuis le dernier contact avec eux.
+server-stat-timeout.description=Délai en secondes avant d'invalider le profil de performance des serveurs depuis le dernier contact.
 split.name=Connexion par téléchargement
-split.description=Télécharger un fichier en utilisant N connexions. Si plus de N URIs sont donnés, les N premiers URIs sont utilisés et les URIs restants sont utilisés pour la sauvegarde. Si moins de N URIs sont donnés, ces URIs sont utilisés plus d'une fois de façon à ce que N connexions au total soient effectuées simultanément. Le nombre de connexions au même hôte est limité par l'option --max-connexion-par-serveur.
+split.description=<p>Télécharge un fichier en utilisant <code>N</code> connexions simultanées.</p><ul><li>Plus de <code>N</code> URI : utilise les <code>N</code> premiers et conserve les autres en secours</li><li>Moins de <code>N</code> URI : réutilise les URI pour maintenir <code>N</code> connexions simultanées</li></ul><div class="desc-note">Le nombre de connexions au même hôte reste limité par <code>--max-connection-per-server</code>.</div>
 stream-piece-selector.name=Algorithme de sélection des pièces.
-stream-piece-selector.description=Spécifie l'algorithme de sélection des morceaux utilisé dans le téléchargement HTTP/FTP. Un morceau est un segment de longueur fixe qui est téléchargé en parallèle dans le cadre d'un téléchargement segmenté. Si la valeur par défaut est donnée, aria2 sélectionne le morceau de manière à réduire le nombre de connexions à établir. Ce comportement par défaut est raisonnable car l'établissement d'une connexion est une opération coûteuse. Si dans l'ordre est donné, aria2 sélectionne le morceau qui a l'index minimum. Index=0 signifie le premier du fichier. Ceci est utile pour visionner un film pendant son téléchargement. L'option --enable-http-pipelining peut être utile pour réduire les frais de reconnexion. Veuillez noter qu'aria2 honore l'option --min-split-size, il sera donc nécessaire de spécifier une valeur raisonnable à l'option --min-split-size. Si random est donné, aria2 sélectionne les pièces de manière aléatoire. Comme pour dans l'ordre, l'option --min-split-size est respectée. Si geom est donné, au début, aria2 sélectionne le morceau qui a l'index minimum comme dans l'ordre, mais il garde exponentiellement de plus en plus de place par rapport au morceau précédemment sélectionné. Cela réduira le nombre de connexions à établir et, en même temps, téléchargera d'abord le début du fichier. Cela permet de visionner un film tout en le téléchargeant.
+stream-piece-selector.description=<p>Algorithme utilisé pour sélectionner les morceaux de longueur fixe dans les téléchargements segmentés HTTP/FTP :</p><ul><li><b>default</b> : réduit le nombre de nouvelles connexions à établir (comportement par défaut recommandé)</li><li><b>inorder</b> : sélectionne le morceau d'index minimum en premier (<code>0</code> = début du fichier), utile pour visionner un média pendant le téléchargement</li><li><b>random</b> : sélectionne les morceaux de manière aléatoire</li><li><b>geom</b> : commence à l'index minimum comme <b>inorder</b> tout en espaçant exponentiellement les morceaux suivants, équilibrant streaming et nombre de connexions</li></ul><div class="desc-note"><b>inorder</b> et <b>random</b> respectent <code>--min-split-size</code> ; <code>--enable-http-pipelining</code> aide à réduire les frais de reconnexion.</div>
 timeout.name=Timeout
 timeout.description=
 uri-selector.name=Algorithme de sélection des URI
-uri-selector.description=Spécifie l'algorithme de sélection des URI. Les valeurs possibles sont dans l'ordre, feedback et adaptif. Si dans l'ordre est donné, l'URI est essayé dans l'ordre où il apparaît dans la liste des URI. Si feedback est donné, aria2 utilise la vitesse de téléchargement observée lors des téléchargements précédents et choisit le serveur le plus rapide dans la liste des URI. Cela permet également d'éviter les miroirs morts. La vitesse de téléchargement observée fait partie du profil de performance des serveurs mentionnés dans --server-stat-of et --server-stat-if Si adaptif est indiqué, aria2 sélectionne l'un des meilleurs miroirs pour la première connexion et les connexions réservées. Pour les connexions supplémentaires, il renvoie les miroirs qui n'ont pas encore été testés, et si chacun d'entre eux a déjà été testé, il renvoie les miroirs qui doivent être testés à nouveau. Dans le cas contraire, il ne sélectionne plus de miroirs. Comme le feedback, il utilise un profil de performance des serveurs.
+uri-selector.description=<p>Stratégie de sélection des miroirs dans la liste des URI :</p><ul><li><b>inorder</b> : essaie les URI dans l'ordre où ils apparaissent</li><li><b>feedback</b> : choisit le serveur le plus rapide selon les vitesses précédentes et évite les miroirs morts</li><li><b>adaptive</b> : utilise les meilleurs miroirs pour les connexions principales/réservées et teste les miroirs non testés ou anciens pour les connexions supplémentaires</li></ul><div class="desc-note"><b>feedback</b> et <b>adaptive</b> utilisent le profil de performance des serveurs (voir <code>--server-stat-of</code> et <code>--server-stat-if</code>).</div>
 check-certificate.name=Vérifier le certificat
 check-certificate.description=
 http-accept-gzip.name=Accepter GZip
-http-accept-gzip.description= Envoyer l'en-tête de requête Accepter : deflate, gzip et la réponse inflate si le serveur distant répond avec Content-Encoding : gzip ou Content-Encoding : deflate.
+http-accept-gzip.description=Envoie l'en-tête <code>Accept: deflate, gzip</code> et décompresse automatiquement les réponses avec <code>Content-Encoding: gzip</code> ou <code>deflate</code>.
 http-auth-challenge.name=Authentification défi-réponse
-http-auth-challenge.description=Envoyer l'en-tête d'autorisation HTTP uniquement lorsque le serveur le demande. Si faux est défini, l'en-tête d'autorisation est toujours envoyé au serveur. Il existe une exception : si le nom d'utilisateur et le mot de passe sont intégrés dans l'URI, l'en-tête d'autorisation est toujours envoyé au serveur, indépendamment de cette option.
+http-auth-challenge.description=<p>Envoie l'en-tête d'autorisation HTTP uniquement lorsque le serveur le demande. Si <b>faux</b>, l'en-tête est envoyé à chaque requête.</p><div class="desc-note"><b>Exception :</b> si le nom d'utilisateur et le mot de passe sont intégrés dans l'URI, l'en-tête d'autorisation est toujours envoyé quelle que soit cette option.</div>
 http-no-cache.name=Désactiver le cache
-http-no-cache.description=Envoyer les en-têtes Cache-Control : no-cache et Pragma : no-cache pour éviter le contenu mis en cache. Si faux est donné, ces en-têtes ne sont pas envoyés et vous pouvez ajouter l'en-tête Cache-Control avec une directive de votre choix en utilisant l'option --header.
+http-no-cache.description=<p>Envoie les en-têtes <code>Cache-Control: no-cache</code> et <code>Pragma: no-cache</code> pour éviter le contenu mis en cache.</p><div class="desc-note">Si <b>faux</b>, ces en-têtes ne sont pas envoyés et vous pouvez personnaliser <code>Cache-Control</code> via <code>--header</code>.</div>
 http-user.name=Nom d'utilisateur HTTP par défaut
 http-user.description=
 http-passwd.name=Mot de passe HTTP par défaut
 http-passwd.description=
 http-proxy.name=Serveur proxy HTTP
-http-proxy.description=
+http-proxy.description=<p>Utilise un serveur proxy pour HTTP. Laisser vide (<code>""</code>) pour remplacer un proxy global défini précédemment.</p><p><b>Format :</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium :</b> le proxy SOCKS5/SOCKS5h nécessite DownHub Premium (<code>socks5h://</code> résout les noms de domaine côté proxy).</div>
 http-proxy-user.name=Nom d'utilisateur serveur proxy HTTP
 http-proxy-user.description=
 http-proxy-passwd.name=Mot de passe serveur proxy HTTP
 http-proxy-passwd.description=
 https-proxy.name=Serveur proxy HTTPS
-https-proxy.description=
+https-proxy.description=<p>Utilise un serveur proxy pour HTTPS. Laisser vide (<code>""</code>) pour remplacer un proxy global défini précédemment.</p><p><b>Format :</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium :</b> le proxy SOCKS5/SOCKS5h nécessite DownHub Premium (<code>socks5h://</code> résout les noms de domaine côté proxy).</div>
 https-proxy-user.name=Nom d'utilisateur serveur proxy HTTPS
 https-proxy-user.description=
 https-proxy-passwd.name=Mot de passe serveur proxy HTTPS
 https-proxy-passwd.description=
 referer.name=Référent
-referer.description=Définir un référent http (Référent). Ceci affecte tous les téléchargements http/https. Si * est donné, l'URI de téléchargement est également utilisé comme référent. Cette option peut être utile lorsqu'elle est utilisée avec l'option --parameterized-uri.
+referer.description=<p>Définit l'en-tête HTTP <code>Referer</code> pour tous les téléchargements HTTP/HTTPS.</p><div class="desc-note">Utilisez <code>*</code> pour envoyer l'URI de téléchargement elle-même comme référent (utile avec <code>--parameterized-uri</code>).</div>
 enable-http-keep-alive.name=Activer la connexion permanente
-enable-http-keep-alive.description=Activer la connexion persistante pour HTTP/1.1.
+enable-http-keep-alive.description=Active la connexion persistante pour HTTP/1.1.
 enable-http-pipelining.name=Activer le pipeline pour HTTP
-enable-http-pipelining.description=Activer le pipeline pour HTTP/1.1.
+enable-http-pipelining.description=Active le pipeline pour HTTP/1.1.
 header.name=En-tête personnalisée
-header.description=Ajouter EN-TÊTE à l'en-tête de la requête HTTP. Mettre un élément par ligne, chaque élément contenant « nom de l'en-tête : valeur de l'en-tête ».
+header.description=<p>Ajoute des en-têtes personnalisés aux requêtes HTTP.</p><div class="desc-note">Un élément par ligne au format <code>Nom-En-Tête: valeur</code>.</div>
 save-cookies.name=Chemin des cookies
-save-cookies.description=Sauvegarde des cookies dans un FICHIER au format Mozilla/Firefox (1.x/2.x)/ Netscape. Si FICHIER existe déjà, il est écrasé. Les cookies de session sont également sauvegardés et leurs valeurs d'expiration sont traitées comme 0.
+save-cookies.description=<p>Sauvegarde les cookies dans un fichier au format Mozilla/Firefox(1.x/2.x)/Netscape.</p><div class="desc-note">Écrase les fichiers existants. Les cookies de session sont également sauvegardés avec une expiration définie à <code>0</code>.</div>
 use-head.name=Utiliser la méthode HEAD
-use-head.description=Utiliser la méthode HEAD pour la première requête adressée au serveur HTTP.
+use-head.description=Utilise la méthode <code>HEAD</code> pour la première requête adressée au serveur HTTP.
 user-agent.name=Agent utilisateur personnalisé
 user-agent.description=
 ftp-user.name=Nom d'utilisateur FTP par défaut
 ftp-user.description=
 ftp-passwd.name=Mot de passe FTP par défaut
-ftp-passwd.description=Si le nom d'utilisateur est intégré mais que le mot de passe est absent de l'URI, aria2 tente de résoudre le mot de passe à l'aide de .netrc. Si le mot de passe est trouvé dans .netrc, il est utilisé comme mot de passe. Sinon, il faut utiliser le mot de passe spécifié dans cette option.
+ftp-passwd.description=<p>Mot de passe de secours utilisé lorsqu'un nom d'utilisateur est intégré dans l'URI sans mot de passe.</p><div class="desc-note">aria2 vérifie d'abord <code>.netrc</code> et utilise cette valeur s'il n'est pas trouvé.</div>
 ftp-pasv.name=Mode passif
-ftp-pasv.description=Utiliser le mode passif dans FTP. Si faux est donné, le mode actif sera utilisé. Cette option est ignorée pour les transferts SFTP.
+ftp-pasv.description=<p>Utilise le mode passif pour FTP ; si <b>faux</b>, le mode actif est utilisé.</p><div class="desc-note">Ignoré pour les transferts SFTP.</div>
 ftp-proxy.name=Serveur Proxy FTP
 ftp-proxy.description=
 ftp-proxy-user.name=Nom d'utilisateur serveur proxy FTP
@@ -627,243 +637,256 @@ ftp-type.description=
 ftp-reuse-connection.name=Réutiliser la connexion
 ftp-reuse-connection.description=
 ssh-host-key-md.name=Checksum de la clé publique SSH
-ssh-host-key-md.description=Définir le checksum pour la clé publique de l'hôte SSH. Le format de la valeur de l'option est TYPE=DIGEST. TYPE est le type de hachage. Le type de hachage pris en charge est sha-1 ou md5. DIGEST est un condensé hexagonal. Par exemple : sha-1=b030503d4de4539dc7885e6f0f5e256704edf4c3. Cette option peut être utilisée pour valider la clé publique du serveur lorsque SFTP est utilisé. Si cette option n'est pas définie, ce qui est le cas par défaut, aucune validation n'a lieu.
+ssh-host-key-md.description=<p>Définit le checksum de la clé publique de l'hôte SSH pour la vérification SFTP au format <code>TYPE=DIGEST</code>.</p><ul><li><b><code>TYPE</code></b> : <code>sha-1</code> ou <code>md5</code></li><li><b><code>DIGEST</code></b> : condensé hexadécimal</li></ul><div class="desc-note"><b>Exemple :</b> <code>sha-1=b030503d4de4539dc7885e6f0f5e256704edf4c3</code><br>Si non défini (par défaut), aucune validation de clé d'hôte n'est effectuée.</div>
 bt-detach-seed-only.name=Séparer uniquement les tâches de seed
-bt-detach-seed-only.description=Exclure les téléchargements en mode seed only lors du comptage des téléchargements actifs simultanés (voir l'option -j). Cela signifie que si -j3 est donné et que cette option est activée, que 3 téléchargements sont actifs et que l'un d'entre eux entre en mode semence, il est exclu du décompte des téléchargements actifs (il devient donc 2), et le téléchargement suivant qui attend dans la file d'attente démarre. Mais attention, l'élément en mode semence est toujours reconnu comme un téléchargement actif dans la méthode RPC.
+bt-detach-seed-only.description=<p>Exclut les tâches BitTorrent en mode seed uniquement lors du comptage des téléchargements actifs simultanés (voir <code>-j</code>), permettant à la tâche suivante en file d'attente de démarrer.</p><div class="desc-note"><b>Exemple :</b> avec <code>-j3</code> et 3 tâches actives dont 1 passe en seed, le décompte actif passe à <code>2</code> et une tâche en attente démarre.<br>Remarque : les tâches en seed restent reconnues comme actives dans les méthodes RPC.</div>
 bt-enable-hook-after-hash-check.name=Activer l'événement de fin de contrôle de Hash
-bt-enable-hook-after-hash-check.description=Autorise l'invocation de la commande hook après la vérification du hachage (voir l'option -V) dans le téléchargement BitTorrent. Par défaut, lorsque la vérification du hachage réussit, la commande donnée par l'option --on-bt-download-complete est exécutée. Pour désactiver cette action, mettez faux à cette option.
+bt-enable-hook-after-hash-check.description=<p>Autorise l'invocation de la commande hook après la vérification du hachage BitTorrent (voir <code>-V</code>).</p><div class="desc-note">Par défaut, <code>--on-bt-download-complete</code> est exécutée lorsque la vérification réussit ; définir sur <b>faux</b> pour désactiver.</div>
 bt-enable-lpd.name=Activer la découverte locale de peer (LPD)
-bt-enable-lpd.description=Activer la découverte de peer locaux. Si un drapeau privé est défini dans un torrent, aria2 n'utilise pas cette fonctionnalité pour ce téléchargement, même si vrai est indiqué.
+bt-enable-lpd.description=<p>Active la découverte locale de pairs (LPD) sur le réseau local.</p><div class="desc-note">Désactivé automatiquement pour les torrents privés même si défini sur <b>vrai</b>.</div>
 bt-exclude-tracker.name=Exclure les trackers BitTorrent.
-bt-exclude-tracker.description=Liste séparée par des virgules des URI d'annonce des trackers BitTorrent à supprimer. Vous pouvez utiliser la valeur spéciale * qui correspond à tous les URI et supprime donc tous les URI d'annonce. Lorsque vous spécifiez * dans la ligne de commande du shell, n'oubliez pas de l'échapper ou de le mettre entre guillemets.
+bt-exclude-tracker.description=<p>Liste séparée par des virgules des URI d'annonce des trackers BitTorrent à exclure.</p><div class="desc-note">Utilisez <code>*</code> pour correspondre et exclure tous les trackers (échappez-le ou mettez-le entre guillemets en ligne de commande).</div>
 bt-external-ip.name=Adresse IP Externe
-bt-external-ip.description=Spécifiez l'adresse IP externe à utiliser pour le téléchargement BitTorrent et le DHT. Elle peut être envoyée au tracker BitTorrent. Pour le DHT, cette option doit être définie pour signaler que le nœud local télécharge un torrent particulier. Cela est essentiel pour utiliser le DHT dans un réseau privé. Bien que cette fonction soit nommée externe, elle peut accepter n'importe quel type d'adresse IP.
+bt-external-ip.description=<p>Spécifie l'adresse IP externe à utiliser pour les téléchargements BitTorrent et le DHT.</p><ul><li>Peut être envoyée aux trackers BitTorrent</li><li>Annonce le nœud local dans le DHT (essentiel pour le DHT dans un réseau privé)</li></ul><div class="desc-note">Accepte n'importe quelle adresse IP malgré le nom « externe ».</div>
 bt-force-encryption.name=Forcer chiffrement
-bt-force-encryption.description=Requiert le chiffrement de la charge utile des messages BitTorrent avec arc4. Il s'agit d'une abréviation de --bt-require-crypto --bt-min-crypto-level=arc4. Cette option ne modifie pas la valeur de ces options. Si vrai est donné, refuser l'ancienne poignée de main BitTorrent et n'utiliser que l'établissement d'une liaison Obfuscation et toujours crypter les données utiles du message.
+bt-force-encryption.description=<p>Exige le chiffrement <code>arc4</code> de la charge utile des messages BitTorrent. Refuse l'ancienne poignée de main et utilise toujours l'obfuscation avec données chiffrées.</p><div class="desc-note">Abréviation de <code>--bt-require-crypto --bt-min-crypto-level=arc4</code> sans modifier directement ces options.</div>
 bt-hash-check-seed.name=Vérifier le hash avant de seed
-bt-hash-check-seed.description=Si vrai est donné, après la vérification du hachage en utilisant l'option --check-integrity et que le fichier est complet, continuer à ensemencer le fichier. Si vous souhaitez vérifier le fichier et le télécharger uniquement lorsqu'il est endommagé ou incomplet, mettez cette option sur faux. Cette option n'a d'effet que sur les téléchargements BitTorrent.
+bt-hash-check-seed.description=<p>Si <b>vrai</b>, continue à partager après que <code>--check-integrity</code> confirme que le fichier est complet. Définir sur <b>faux</b> pour vérifier et télécharger uniquement s'il est endommagé ou incomplet.</p><div class="desc-note">S'applique uniquement aux téléchargements BitTorrent.</div>
 bt-load-saved-metadata.name=Charger le fichier de métadonnées enregistré
-bt-load-saved-metadata.description=Avant d'obtenir les métadonnées du torrent à partir du DHT lors d'un téléchargement avec un lien magnétique, essayez d'abord de lire le fichier enregistré avec l'option --bt-save-metadata. Si l'opération réussit, ignorez le téléchargement des métadonnées à partir de la DHT.
+bt-load-saved-metadata.description=<p>Lors du téléchargement de liens magnet, essaie d'abord de lire le fichier local enregistré par <code>--bt-save-metadata</code> avant d'interroger le DHT.</p><div class="desc-note">Ignore la récupération des métadonnées depuis le DHT si le chargement réussit.</div>
 bt-max-open-files.name=Nombre maximum de fichiers ouverts
-bt-max-open-files.description=Spécifier le nombre maximum de fichiers à ouvrir dans un téléchargement BitTorrent/Metalink multi-fichiers de manière globale.
+bt-max-open-files.description=Nombre maximum de fichiers ouverts globalement dans les téléchargements multi-fichiers BitTorrent/Metalink.
 bt-max-peers.name=Peer maximum
-bt-max-peers.description=Spécifiez le nombre maximum de peer par torrent. 0 signifie illimité.
+bt-max-peers.description=Nombre maximum de pairs par torrent. <code>0</code> signifie illimité.
 bt-metadata-only.name=Télécharger les métadonnées uniquement
-bt-metadata-only.description=Télécharger uniquement les métadonnées. Le(s) fichier(s) décrit(s) dans les métadonnées ne sera(ont) pas téléchargé(s). Cette option n'a d'effet que lorsque l'URI BitTorrent Magnet est utilisé.
+bt-metadata-only.description=<p>Télécharge uniquement les métadonnées du torrent sans télécharger les fichiers qu'elles décrivent.</p><div class="desc-note">S'applique uniquement aux URI BitTorrent Magnet.</div>
 bt-min-crypto-level.name=Niveau minimum de cryptage
-bt-min-crypto-level.description=Définir le niveau minimum de la méthode de cryptage. Si plusieurs méthodes de chiffrement sont fournies par un peer, aria2 choisit la plus basse qui satisfait le niveau donné.
+bt-min-crypto-level.description=Niveau minimum de chiffrement requis. Si un pair propose plusieurs méthodes, aria2 choisit la plus basse qui satisfait ce niveau.
 bt-prioritize-piece.name=Donner la priorité à une pièce
-bt-prioritize-piece.description=Essayer de télécharger d'abord le premier et le dernier morceau de chaque fichier. Ceci est utile pour la prévisualisation des fichiers. L'argument peut contenir 2 mots-clés : head et tail. Pour inclure les deux mots-clés, ils doivent être séparés par une virgule. Ces mots-clés peuvent prendre un paramètre, POIDS. Par exemple, si head=POIDS est spécifié, les pièces situées dans la plage des premiers octets de taille de chaque fichier ont une priorité plus élevée. tail=POIDS signifie la plage des derniers octets de taille de chaque fichier. POIDS peut inclure K ou M (1K = 1024, 1M = 1024K).
+bt-prioritize-piece.description=<p>Donne la priorité aux premiers et/ou derniers morceaux de chaque fichier pour la prévisualisation. Séparez les mots-clés par des virgules :</p><ul><li><code>head=POIDS</code> : priorise les premiers <code>POIDS</code> octets de chaque fichier</li><li><code>tail=POIDS</code> : priorise les derniers <code>POIDS</code> octets de chaque fichier</li></ul><div class="desc-note"><code>POIDS</code> est facultatif et prend en charge <code>K</code> ou <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
+bt-sequential.name=Téléchargement séquentiel
+bt-sequential.description=<p>Télécharge les pièces BitTorrent séquentiellement du début à la fin, idéal pour prévisualiser ou lire un média pendant le téléchargement.</p><div class="desc-note">Combinable avec <code>--bt-prioritize-piece</code>.</div>
+bt-anti-leech.name=Activer le filtre anti-leech
+bt-anti-leech.description=Active le filtrage anti-leech des pairs BitTorrent pour bloquer et bannir automatiquement les clients sangsues connus et les pairs anormaux via des signatures intégrées et une détection comportementale.
+bt-peer-blacklist.name=Liste noire personnalisée de pairs
+bt-peer-blacklist.description=<p>Règles personnalisées de liste noire de pairs BitTorrent séparées par des virgules :</p><ul><li>Commençant par <code>-</code> : correspond aux préfixes Peer ID</li><li>Autres règles : correspond aux noms de clients ou sous-chaînes Peer ID (insensible à la casse)</li></ul><div class="desc-note"><b>Exemple :</b> <code>-XL,Thunder,BadBot</code><br>Reste actif même si <code>--bt-anti-leech</code> est désactivé.</div>
 bt-remove-unselected-file.name=Supprimer les fichiers non sélectionnés
-bt-remove-unselected-file.description=Supprime les fichiers non sélectionnés lorsque le téléchargement est terminé dans BitTorrent. Pour sélectionner des fichiers, utilisez l'option --select-file. Si elle n'est pas utilisée, tous les fichiers sont supposés être sélectionnés. Veuillez utiliser cette option avec précaution car elle supprimera des fichiers de votre disque.
+bt-remove-unselected-file.description=<p>Supprime les fichiers non sélectionnés lorsque le téléchargement BitTorrent est terminé (utilisez <code>--select-file</code> pour choisir les fichiers ; sinon tous sont sélectionnés).</p><div class="desc-note"><b>Avertissement :</b> supprime définitivement des fichiers de votre disque — à utiliser avec précaution.</div>
 bt-require-crypto.name=Exiger cryptage
-bt-require-crypto.description=Si vrai est donné, aria2 n'accepte pas et n'établit pas de connexion avec l'établissement d'une liaison BitTorrent (protocole BitTorrent). Ainsi, aria2 utilise toujours l'établissement d'une liaison Obfuscation.
+bt-require-crypto.description=Si <b>vrai</b>, refuse l'ancienne poignée de main BitTorrent (<code>\19BitTorrent protocol</code>) et utilise toujours la poignée de main par obfuscation.
 bt-request-peer-speed-limit.name=Vitesse de téléchargement préférée
-bt-request-peer-speed-limit.description=Si la vitesse de téléchargement totale de chaque torrent est inférieure à VITESSE, aria2 augmente temporairement le nombre de peer pour essayer d'augmenter la vitesse de téléchargement. Configurer cette option avec votre vitesse de téléchargement préférée peut augmenter votre vitesse de téléchargement dans certains cas. Vous pouvez ajouter K ou M (1K = 1024, 1M = 1024K).
+bt-request-peer-speed-limit.description=<p>Si la vitesse de téléchargement totale du torrent est inférieure à cette valeur, aria2 augmente temporairement le nombre de pairs pour améliorer la vitesse.</p><div class="desc-note">Prend en charge le suffixe <code>K</code> ou <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 bt-save-metadata.name=Sauvegarder Metadata
-bt-save-metadata.description=Enregistrer les métadonnées dans un fichier « .torrent ». Cette option n'a d'effet que lorsque l'URI BitTorrent Magnet est utilisé. Le nom du fichier est un hachage d'informations codé en hexadécimal avec le suffixe « .torrent ». Le répertoire à enregistrer est le même que celui dans lequel le fichier de téléchargement est enregistré. Si le même fichier existe déjà, les métadonnées ne sont pas sauvegardées.
+bt-save-metadata.description=<p>Enregistre les métadonnées magnet dans un fichier <code>.torrent</code> nommé avec le hachage d'informations hexadécimal dans le répertoire de téléchargement.</p><div class="desc-note">S'applique uniquement aux URI Magnet. Ignoré si un fichier du même nom existe déjà.</div>
 bt-seed-unverified.name=Ne pas vérifier les fichiers téléchargés.
-bt-seed-unverified.description=Ne vérifie pas la valeur de hachage de chaque pièce des fichiers précédemment téléchargés.
+bt-seed-unverified.description=Partage les fichiers précédemment téléchargés sans vérifier le hachage des pièces.
 bt-stop-timeout.name=Délai d'arrêt automatique si blocage à 0
-bt-stop-timeout.description=Lorsque la vitesse de téléchargement d'une tâche BT reste à 0 pendant la durée définie par cette option, le téléchargement s'arrête. Si cette option est réglée sur 0, cette fonctionnalité est désactivée.
+bt-stop-timeout.description=Arrête le téléchargement BitTorrent si la vitesse reste à <code>0</code> pendant des secondes consécutives. Définir <code>0</code> pour désactiver.
 bt-tracker.name=Adresse du traqueur BitTorrent
-bt-tracker.description=Adresses des serveurs BitTorrent séparées par des virgules. Ces adresses ne sont pas affectées par l'option --bt-exclude-tracker, car elles ne sont ajoutées qu'après que l'option --bt-exclude-tracker a exclu d'autres adresses.
+bt-tracker.description=<p>Liste séparée par des virgules d'URI d'annonce de trackers BitTorrent supplémentaires.</p><div class="desc-note">Ajoutés après le filtrage de <code>--bt-exclude-tracker</code>, ils ne sont donc pas exclus par celui-ci.</div>
 bt-tracker-connect-timeout.name=Délai de connexion au serveur BitTorrent.
-bt-tracker-connect-timeout.description=Définit le délai de connexion au serveur BT en secondes. Une fois la connexion établie, cette option n'a plus d'effet, utilisez l'option --bt-tracker-timeout.
+bt-tracker-connect-timeout.description=<p>Définit le délai de connexion (en secondes) aux trackers BitTorrent.</p><div class="desc-note">Une fois la connexion établie, cette option n'a plus d'effet et <code>--bt-tracker-timeout</code> est utilisée à la place.</div>
 bt-tracker-interval.name=Intervalle de connexion au serveur BT.
-bt-tracker-interval.description=Définit l'intervalle de requête vers le serveur BT en secondes. Cette option remplace complètement l'intervalle minimum et l'intervalle renvoyé par le serveur, Aria2 n'utilisera que la valeur de cette option. Si elle est fixée à 0, aria2 décidera de l'intervalle en fonction de la réponse du serveur et de la progression du téléchargement.
+bt-tracker-interval.description=<p>Définit un intervalle fixe (en secondes) entre les requêtes vers le tracker, remplaçant l'intervalle et l'intervalle minimum renvoyés par le serveur.</p><div class="desc-note">Définir <code>0</code> pour laisser aria2 déterminer l'intervalle automatiquement selon la réponse du tracker et la progression.</div>
 bt-tracker-timeout.name=Délai d'attente pour le serveur BT.
 bt-tracker-timeout.description=
 dht-file-path.name=Fichier DHT (IPv4)
-dht-file-path.description=Modifier le chemin d'accès au fichier de la table de routage du DHT IPv4.
+dht-file-path.description=Chemin d'accès au fichier de la table de routage DHT IPv4.
 dht-file-path6.name=Fichier DHT (IPv6)
-dht-file-path6.description=Modifier le chemin d'accès au fichier de la table de routage du DHT IPv6.
+dht-file-path6.description=Chemin d'accès au fichier de la table de routage DHT IPv6.
 dht-listen-port.name=Port d'écoute DHT
-dht-listen-port.description=Définit le port UDP utilisé par la DHT (IPv4, IPv6) et le serveur UDP. Plusieurs ports peuvent être séparés par des virgules ',', par exemple : 6881,6885. Vous pouvez également utiliser un tiret '-' pour indiquer une plage : 6881-6999, ou les deux ensemble : 6881-6889, 6999.
+dht-listen-port.description=<p>Ports d'écoute UDP utilisés par le DHT (IPv4/IPv6) et les trackers UDP.</p><ul><li>Plusieurs ports : <code>6881,6885</code></li><li>Plage de ports : <code>6881-6999</code></li><li>Combiné : <code>6881-6889,6999</code></li></ul>
 dht-message-timeout.name=Délai d'attente pour les messages DHT.
 dht-message-timeout.description=
 enable-dht.name=Activer DHT (IPv4)
-enable-dht.description=Activer la fonction DHT IPv4. Cette option active également la prise en charge du serveur UDP. Si le torrent est marqué comme privé, aria2 n'activera pas la fonction DHT même si cette option est réglée sur vrai.
+enable-dht.description=<p>Active la fonction DHT IPv4 et la prise en charge des trackers UDP.</p><div class="desc-note">Désactivé automatiquement pour les torrents privés même si défini sur <b>vrai</b>.</div>
 enable-dht6.name=Activer DHT (IPv6)
-enable-dht6.description=Activer la fonction DHT IPv4. Cette option active également la prise en charge du serveur UDP. Si le torrent est marqué comme privé, aria2 n'activera pas la fonction DHT même si cette option est réglée sur vrai. Utilisez l'option --dht-listen-port pour spécifier le numéro de port sur lequel écouter.
+enable-dht6.description=<p>Active la fonction DHT IPv6 (port d'écoute configuré via <code>--dht-listen-port</code>).</p><div class="desc-note">Désactivé automatiquement pour les torrents privés même si défini sur <b>vrai</b>.</div>
 enable-peer-exchange.name=Activer l'échange entre peer
-enable-peer-exchange.description=Activer l'extension d'échange entre peer. Si le torrent est marqué comme privé, Aria2 n'activera pas cette fonction même si cette option est réglée sur vrai.
+enable-peer-exchange.description=<p>Active l'extension d'échange entre pairs (PEX).</p><div class="desc-note">Désactivé automatiquement pour les torrents privés même si défini sur <b>vrai</b>.</div>
 follow-torrent.name=Télécharger des fichiers .torrent
-follow-torrent.description=Si vrai ou mémoire seulement est spécifié, lorsqu'un fichier dont le suffixe est .torrent ou le type de contenu est application/x-bittorrent est téléchargé, Aria2 l'analyse comme un fichier torrent et télécharge les fichiers qui y sont mentionnés. Si mémoire seulement est spécifié, un fichier torrent n'est pas écrit sur le disque, mais est simplement conservé en mémoire. Si faux est spécifié, le fichier .torrent est téléchargé sur le disque, mais n'est pas analysé comme un torrent et son contenu n'est pas téléchargé.
+follow-torrent.description=<p>Action après le téléchargement d'un fichier <code>.torrent</code> ou <code>application/x-bittorrent</code> :</p><ul><li><b>vrai</b> : enregistre sur le disque, puis analyse et télécharge ses fichiers</li><li><b>mémoire seulement</b> : conserve en mémoire sans écrire sur le disque, puis télécharge ses fichiers</li><li><b>faux</b> : enregistre uniquement le fichier <code>.torrent</code> sans télécharger son contenu</li></ul>
 listen-port.name=Port d'écoute
-listen-port.description=Définit le numéro de port TCP pour les téléchargements BitTorrent. Plusieurs ports peuvent être spécifiés en utilisant « , », par exemple : 6881,6885. Vous pouvez également utiliser - pour spécifier une plage : 6881-6999. Les caractères , et - peuvent être utilisées ensemble : 6881-6889,6999.
+listen-port.description=<p>Ports d'écoute TCP pour les téléchargements BitTorrent.</p><ul><li>Plusieurs ports : <code>6881,6885</code></li><li>Plage de ports : <code>6881-6999</code></li><li>Combiné : <code>6881-6889,6999</code></li></ul>
 max-overall-upload-limit.name=Vitesse maximale de téléversement global
-max-overall-upload-limit.description=Définit la vitesse maximale de téléversement global en octets/seconde. 0 indique qu'il n'y a pas de limite. Vous pouvez augmenter la valeur en ajoutant des unités K ou M (1K=1024, 1M=1024K).
+max-overall-upload-limit.description=<p>Définit la vitesse maximale de téléversement global (octets/seconde). <code>0</code> indique aucune limite.</p><div class="desc-note">Prend en charge le suffixe <code>K</code> ou <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 max-upload-limit.name=Vitesse maximale de téléversement
-max-upload-limit.description=Définit la vitesse maximale de téléversement pour chaque tâche en octets/seconde. 0 indique qu'il n'y a pas de limite. Vous pouvez augmenter la valeur en ajoutant des unités K ou M (1K=1024, 1M=1024K).
+max-upload-limit.description=<p>Définit la vitesse maximale de téléversement par torrent (octets/seconde). <code>0</code> indique aucune limite.</p><div class="desc-note">Prend en charge le suffixe <code>K</code> ou <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 peer-id-prefix.name=Préfixe de l'ID du nœud
-peer-id-prefix.description=Spécifie le préfixe de l'ID du nœud. L'ID de nœud dans BitTorrent a une longueur de 20 octets. S'il est plus long que 20 octets, seuls les 20 premiers octets seront utilisés. S'il est plus court que 20 octets, des données aléatoires seront ajoutées pour atteindre 20 octets.
+peer-id-prefix.description=<p>Spécifie le préfixe de l'ID de pair BitTorrent de <code>20</code> octets.</p><div class="desc-note">Tronqué à 20 octets s'il est plus long ; complété par des octets aléatoires s'il est plus court.</div>
 peer-agent.name=Agent de peer
-peer-agent.description=Spécifie la chaîne utilisée pour la version du client du nœud lors de l'établissement de la liaison étendue de BT.
+peer-agent.description=Chaîne de version du client envoyée lors de la poignée de main étendue BitTorrent.
 seed-ratio.name=Ratio de partage minimum
-seed-ratio.description=Spécifie le ratio de partage. Le partage se termine lorsque le ratio de partage atteint la valeur définie dans cette option. Il est fortement recommandé de fixer cette option à une valeur supérieure ou égale à 1,0. Si vous ne souhaitez pas limiter le ratio de partage, vous pouvez le fixer à 0.0. Si vous définissez également l'option --seed-time, le partage se terminera lorsque l'une ou l'autre de ces conditions sera remplie.
+seed-ratio.description=<p>Partage les torrents terminés jusqu'à atteindre ce ratio. Des valeurs <code>&gt;= 1.0</code> sont fortement recommandées ; définir <code>0.0</code> pour un ratio illimité.</p><div class="desc-note">Combiné avec <code>--seed-time</code>, le partage s'arrête dès que l'une des deux conditions est remplie.</div>
 seed-time.name=Temps de partage minimum.
-seed-time.description=Spécifie le temps de partage en minutes (au format décimal). Si cette option a la valeur 0, le partage n'aura pas lieu après l'achèvement du téléchargement de la tâche BT.
+seed-time.description=<p>Spécifie la durée de partage en minutes (valeurs décimales autorisées).</p><div class="desc-note">Définir <code>0</code> pour désactiver le partage après l'achèvement du téléchargement.</div>
 follow-metalink.name=Télécharger des fichiers dans Metalink.
-follow-metalink.description=S'il est réglé sur vrai ou mémoire seulement, lorsqu'un fichier avec un suffixe .meta4 ou .metalink ou un contenu de type application/metalink4+xml ou application/metalink+xml est terminé, Aria2 lira et téléchargera les fichiers mentionnés dans le fichier Metalink. Si le réglage est mémoire seulement, le fichier Metalink ne sera pas écrit sur le disque, mais seulement stocké en mémoire. S'il est réglé sur faux, le fichier .metalink sera téléchargé sur le disque, mais ne sera pas lu et les fichiers qu'il contient ne seront pas téléchargés.
+follow-metalink.description=<p>Action après le téléchargement d'un fichier <code>.meta4</code> / <code>.metalink</code> (ou type MIME correspondant) :</p><ul><li><b>vrai</b> : enregistre sur le disque, puis analyse et télécharge ses fichiers</li><li><b>mémoire seulement</b> : conserve en mémoire sans écrire sur le disque, puis télécharge ses fichiers</li><li><b>faux</b> : enregistre uniquement le fichier metalink sans télécharger son contenu</li></ul>
 metalink-base-uri.name=URI de base.
-metalink-base-uri.description=Spécifier l'URI de base pour résoudre l'URI relatif dans les éléments metalink:url et metalink:metaurl d'un fichier metalink stocké sur le disque local. Si l'URI pointe vers un répertoire, il doit se terminer par /.
+metalink-base-uri.description=<p>URI de base utilisée pour résoudre les URL relatives dans les éléments <code>metalink:url</code> et <code>metalink:metaurl</code> des fichiers Metalink locaux.</p><div class="desc-note">Doit se terminer par <code>/</code> si l'URI pointe vers un répertoire.</div>
 metalink-language.name=Langage
 metalink-language.description=
 metalink-location.name=Localisation préféré du serveur
-metalink-location.description=Localisation préféré du serveur. Vous pouvez utiliser une liste séparée par des virgules, par exemple : jp,us.
+metalink-location.description=Localisation préférée du serveur ; accepte une liste séparée par des virgules (ex. : <code>jp,us</code>).
 metalink-os.name=Système d'exploitation
 metalink-os.descriptionURI di base=Le système d'exploitation du fichier à télécharger.
 metalink-version.name=Numéro de version
 metalink-version.description=Le numéro de version du fichier à télécharger.
 metalink-preferred-protocol.name=Protocole préféré
-metalink-preferred-protocol.description=Spécifie le protocole préféré à utiliser. Il peut s'agir de http, https, ftp ou aucun. Si la valeur est aucun, cette option est désactivée.
+metalink-preferred-protocol.description=Protocole préféré : <code>http</code>, <code>https</code>, <code>ftp</code> ou <b>aucun</b> (désactiver).
 metalink-enable-unique-protocol.name=Utiliser un protocole unique.
-metalink-enable-unique-protocol.description=Si un fichier Metalink est disponible sur plusieurs protocoles et que cette option est réglée sur vrai, aria2 n'utilisera que l'un d'entre eux. Utilisez le paramètre --metalink-preferred-protocol pour spécifier le protocole préféré.
+metalink-enable-unique-protocol.description=<p>Lorsqu'un miroir Metalink propose plusieurs protocoles, n'en utilise qu'un seul.</p><div class="desc-note">Spécifiez la préférence avec <code>--metalink-preferred-protocol</code>.</div>
 enable-rpc.name=Active le serveur JSON-RPC/XML-RPC
 enable-rpc.description=
 pause-metadata.name=Pause après le téléchargement des métadonnées
-pause-metadata.description=Interrompre les téléchargements créés à la suite d'un téléchargement de métadonnées. Il existe 3 types de téléchargements de métadonnées dans aria2 : (1) téléchargement d'un fichier .torrent. (2) téléchargement de métadonnées de torrent à l'aide d'un lien magnet. (3) téléchargement d'un fichier metalink. Ces téléchargements de métadonnées génèrent des téléchargements à partir de leurs métadonnées. Cette option met en pause ces téléchargements ultérieurs. Cette option n'est efficace que si l'option --enable-rpc=true est activée.
+pause-metadata.description=<p>Met en pause les téléchargements ultérieurs générés par un téléchargement de métadonnées, couvrant 3 types :</p><ul><li>Téléchargement d'un fichier <code>.torrent</code></li><li>Récupération des métadonnées de torrent via un lien magnet</li><li>Téléchargement d'un fichier Metalink</li></ul><div class="desc-note">Efficace uniquement lorsque <code>--enable-rpc=true</code> est activé.</div>
 rpc-allow-origin-all.name=Accepte toutes les requêtes à distance.
-rpc-allow-origin-all.description=Ajouter le champ d'en-tête Access-Control-Allow-Origin avec la valeur * à la réponse RPC.
+rpc-allow-origin-all.description=Ajoute <code>Access-Control-Allow-Origin: *</code> aux réponses RPC.
 rpc-listen-all.name=Écoute sur toutes les interfaces réseau.
-rpc-listen-all.description=Écoute les requêtes JSON-RPC/XML-RPC entrantes sur toutes les interfaces réseau. Si faux est donné, l'écoute ne se fera que sur l'interface loopback locale.
+rpc-listen-all.description=Écoute les requêtes JSON-RPC/XML-RPC sur toutes les interfaces réseau. Si <b>faux</b>, écoute uniquement sur l'interface locale de bouclage.
 rpc-listen-port.name=Port d'écoute.
 rpc-listen-port.description=
 rpc-max-request-size.name=Taille maximale de la requête.
-rpc-max-request-size.description=Définit la taille maximale d'une requête JSON-RPC/XML-RPC. Si aria2 détecte que la requête est supérieure à POIDS bytes, il interrompt la connexion.
+rpc-max-request-size.description=Taille maximale d'une requête JSON-RPC/XML-RPC en octets. Les requêtes plus volumineuses entraînent la fermeture de la connexion.
 rpc-save-upload-metadata.name=Sauvegarder les fichiers torrent téléchargés.
-rpc-save-upload-metadata.description=Enregistrer les métadonnées du torrent ou du métalink téléchargés dans le répertoire spécifié par l'option --dir. Le nom du fichier se compose de la chaîne hexagonale de hachage SHA-1 des métadonnées et de l'extension. Pour le torrent, l'extension est \'.torrent\'. Pour metalink, il s'agit de \'.meta4\'. Si faux est donné à cette option, les téléchargements ajoutés par aria2.addTorrent() ou aria2.addMetalink() ne seront pas sauvegardés par l'option --save-session.
+rpc-save-upload-metadata.description=<p>Enregistre les métadonnées torrent ou Metalink téléversées dans <code>--dir</code> sous le nom du hachage SHA-1 hexadécimal suivi de l'extension (<code>.torrent</code> ou <code>.meta4</code>).</p><div class="desc-note">Si <b>faux</b>, les tâches ajoutées via <code>aria2.addTorrent()</code> ou <code>aria2.addMetalink()</code> ne seront pas sauvegardées par <code>--save-session</code>.</div>
 rpc-secure.name=Activer SSL/TLS.
-rpc-secure.description=Le RPC sera transmis via un cryptage SSL/TLS. Le client RPC doit utiliser le protocole https pour se connecter au serveur. Pour les clients WebSocket, utilisez le protocole wss. Utilisez les options --rpc-certificate et --rpc-private-key pour définir le certificat et la clé privée du serveur.
+rpc-secure.description=<p>Chiffre le transport RPC via SSL/TLS : les clients doivent se connecter en <code>https</code> (ou <code>wss</code> pour WebSocket).</p><div class="desc-note">Configurez le certificat et la clé du serveur avec <code>--rpc-certificate</code> et <code>--rpc-private-key</code>.</div>
 allow-overwrite.name=Autoriser l'écrasement
-allow-overwrite.description=Recharge le fichier depuis le début si le fichier de contrôle correspondant n'existe pas. Voir l'option --auto-file-renaming.
+allow-overwrite.description=<p>Redémarre le téléchargement depuis le début et écrase les fichiers existants s'il n'existe pas de fichier de contrôle.</p><div class="desc-note">Voir aussi <code>--auto-file-renaming</code>.</div>
 allow-piece-length-change.name=Autoriser la modification de la longueur des pièces.
-allow-piece-length-change.description=Si faux est donné, Aria2 interrompt le téléchargement lorsque la longueur d'un morceau est différente de celle d'un fichier de contrôle. Si vrai est donné, vous pouvez continuer mais une partie de la progression du téléchargement sera perdue.
+allow-piece-length-change.description=<p>Comportement lorsque la longueur des pièces diffère de celle du fichier de contrôle :</p><ul><li><b>faux</b> : interrompt le téléchargement</li><li><b>vrai</b> : poursuit le téléchargement, mais une partie de la progression sera perdue</li></ul>
 always-resume.name=Toujours reprendre le téléchargement.
-always-resume.description=Toujours reprendre le téléchargement. Si vrai est donné, aria2 essaie toujours de reprendre le téléchargement et si la reprise n'est pas possible, abandonne le téléchargement. Si faux est donné, lorsque tous les URIs donnés ne supportent pas la reprise ou que aria2 rencontre N URIs qui ne supportent pas la reprise (N est la valeur spécifiée avec l'option --max-resume-failure-tries), aria2 télécharge le fichier à partir de zéro. Voir l'option --max-resume-failure-tries.
+always-resume.description=<p>Comportement lorsque les serveurs ne prennent pas en charge la reprise :</p><ul><li><b>vrai</b> : essaie toujours de reprendre et abandonne si ce n'est pas possible</li><li><b>faux</b> : recommence depuis le début dès que tous les URI ou <code>N</code> URI échouent à reprendre (<code>N</code> défini par <code>--max-resume-failure-tries</code>)</li></ul>
 async-dns.name=DNS asynchrone
 async-dns.description=
+doh.name=DNS over HTTPS (DoH)
+doh.description=<p>Spécifie l'URL du serveur DoH pour la résolution DNS chiffrée ; laisser vide pour utiliser le DNS système/asynchrone.</p><div class="desc-note"><b>Exemple :</b> <code>https://1.1.1.1/dns-query</code> ou <code>https://8.8.8.8/dns-query</code><br><b>Remarque :</b> impose DoH sans basculer vers le DNS en clair ; assurez-vous que le serveur choisi est accessible.</div>
+doh-proxy.name=Serveur proxy DoH
+doh-proxy.description=<p>Spécifie le serveur proxy utilisé pour les requêtes DNS over HTTPS (DoH) :</p><ul><li><b>Vide</b> : connexion directe</li><li><code>auto</code> : réutilise <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> et les variables d'environnement proxy</li><li><b>Proxy dédié</b> : format <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">Ignore toujours <code>--no-proxy</code>.</div>
 auto-file-renaming.name=Rennomage automatique de fichier
-auto-file-renaming.description=Renommer le nom du fichier si le même fichier existe déjà. Cette option ne fonctionne que pour les téléchargements HTTP(S)/FTP. Le nouveau nom de fichier est suivi d'un point et d'un nombre (1..9999), mais pas de l'extension du fichier, le cas échéant.
+auto-file-renaming.description=<p>Renomme automatiquement si un fichier existe déjà en ajoutant <code>.1</code> à <code>.9999</code> avant l'extension du fichier.</p><div class="desc-note">S'applique uniquement aux téléchargements HTTP(S)/FTP.</div>
 auto-save-interval.name=Intervalle de sauvegarde automatique.
-auto-save-interval.description=Enregistre automatiquement le fichier de contrôle (*.aria2) toutes les secondes spécifiées. Si la valeur est 0, le fichier de contrôle n'est pas sauvegardé automatiquement pendant le téléchargement. Quelle que soit la valeur définie, aria2 enregistre le fichier de contrôle à la fin de la tâche. La valeur peut être comprise entre 0 et 600.
+auto-save-interval.description=<p>Enregistre le fichier de contrôle (<code>*.aria2</code>) toutes les <code>SEC</code> secondes. Définir <code>0</code> pour désactiver la sauvegarde périodique pendant le téléchargement.</p><div class="desc-note">aria2 enregistre toujours le fichier de contrôle à l'arrêt quelle que soit la valeur. Plage valide : <code>0-600</code>.</div>
 conditional-get.name=Téléchargement conditionnel
-conditional-get.description=Télécharger le fichier uniquement s'il est plus ancien que le fichier local. Cette fonction ne fonctionne que pour les téléchargements HTTP(S). Si la taille du fichier a déjà été spécifiée dans Metalink, la fonction n'aura aucun effet. En outre, cette fonction ignore l'en-tête de réponse Content-Disposition. Si un fichier de contrôle existe, il sera ignoré. Cette fonction utilise l'en-tête de requête If-Modified-Since pour récupérer le fichier le plus récent. Lorsque l'heure de modification du fichier local est récupérée, cette fonction utilise le nom de fichier fourni par l'utilisateur (voir l'option --out), ou le nom de fichier dans l'URI si l'option --out n'est pas spécifiée. Pour écraser un fichier existant, le paramètre --allow-overwrite doit être utilisé.
+conditional-get.description=<p>Télécharge uniquement lorsque le fichier local est plus ancien que le fichier distant à l'aide de l'en-tête <code>If-Modified-Since</code>.</p><div class="desc-note"><b>Limites :</b> HTTP(S) uniquement ; ignoré si Metalink spécifie la taille ou si un fichier de contrôle existe, et ignore <code>Content-Disposition</code>.<br>Utilise <code>--out</code> ou le nom de fichier dans l'URI pour vérifier la date locale ; nécessite <code>--allow-overwrite</code> pour écraser.</div>
 conf-path.name=Chemin d'accès au fichier de configuration.
 conf-path.description=
 console-log-level.name=Niveau de log de la console
 console-log-level.description=
 content-disposition-default-utf8.name=Utiliser UTF-8 pour gérer Content-Disposition.
-content-disposition-default-utf8.description=Traite les chaînes entre guillemets dans l'en-tête Content-Disposition en UTF-8 au lieu d'ISO-8859-1, par exemple le paramètre nom de fichier, mais pas le nom de fichier de la version étendue.
+content-disposition-default-utf8.description=<p>Décode les chaînes entre guillemets de l'en-tête <code>Content-Disposition</code> (comme <code>filename</code>) en <code>UTF-8</code> au lieu d'<code>ISO-8859-1</code>.</p><div class="desc-note">Ne s'applique pas aux paramètres étendus de nom de fichier (<code>filename*</code>).</div>
 daemon.name=Activer le processus d'arrière-plan.
 daemon.description=
 deferred-input.name=Charge différée
-deferred-input.description=Si vrai est donné, aria2 ne lit pas tous les URIs et options du fichier spécifié par l'option --input-file au démarrage, mais il les lit un par un quand il en a besoin plus tard. Cela peut réduire l'utilisation de la mémoire si le fichier d'entrée contient beaucoup d'URIs à télécharger. Si faux est donné, aria2 lit tous les URIs et toutes les options au démarrage. L'option --deferred-input sera désactivée si l'option --save-session est utilisée en même temps.
+deferred-input.description=<p>Contrôle quand les URI et options sont lus depuis <code>--input-file</code> :</p><ul><li><b>vrai</b> : lit les entrées à la demande, réduisant l'utilisation mémoire pour les grands fichiers d'entrée</li><li><b>faux</b> : lit toutes les entrées au démarrage</li></ul><div class="desc-note">Désactivé automatiquement lorsqu'il est utilisé avec <code>--save-session</code>.</div>
 disable-ipv6.name=Désactiver IPv6
 disable-ipv6.description=
 disk-cache.name=Cache du disque
-disk-cache.description=Active la mémoire cache du disque. Si POIDS est égal à 0, la mémoire cache du disque est désactivée. Cette fonction permet de mettre en cache les données téléchargées dans la mémoire, dont la taille maximale est de POIDS octets. La mémoire cache est créée pour l'instance aria2 et partagée par tous les téléchargements. L'avantage du cache disque est de réduire les entrées/sorties du disque, car les données sont écrites dans une unité plus grande et sont réordonnées en fonction du décalage du fichier. Si la vérification du hachage est impliquée et que les données sont mises en cache dans la mémoire, il n'est pas nécessaire de les lire sur le disque. Le poids peut être K ou M (1K = 1024, 1M = 1024K).
+disk-cache.description=<p>Met en cache les données téléchargées en mémoire (partagée entre tous les téléchargements, jusqu'à <code>POIDS</code> octets) et écrit par blocs plus grands ordonnés par décalage pour réduire les E/S disque. Définir <code>0</code> pour désactiver.</p><div class="desc-note">Évite de relire le disque lors de la vérification du hachage lorsque les données sont en cache.<br>Prend en charge le suffixe <code>K</code> ou <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 download-result.name=Résultat du téléchargement
-download-result.description=Cette option modifie le format du résultat du téléchargement. Si elle est réglée sur Défaut, elle imprimera le GID, l'état, la vitesse moyenne de téléchargement et le chemin/URI. Si plusieurs fichiers sont concernés, seul le chemin/URI du premier fichier demandé sera imprimé, les autres seront ignorés. S'il est défini sur Complet, il imprimera le GID, l'état, la vitesse moyenne de téléchargement, la progression du téléchargement et le chemin/URI. Dans ce cas, la progression du téléchargement et le chemin/URI seront imprimés sur une ligne pour chaque fichier. S'il est défini sur Caché, le résultat du téléchargement sera caché.
+download-result.description=<p>Contrôle le format d'affichage du résultat du téléchargement dans la console :</p><ul><li><b>Défaut</b> : affiche le GID, l'état, la vitesse moyenne et le chemin/URI du premier fichier</li><li><b>Complet</b> : ajoute la progression et affiche chaque fichier sur sa propre ligne</li><li><b>Caché</b> : masque les résultats du téléchargement</li></ul>
 dscp.name=DSCP
-dscp.description=Définir la valeur DSCP dans les paquets IP sortants du trafic BitTorrent pour la qualité de service. Ce paramètre définit uniquement les bits DSCP dans le champ TOS des paquets IP, et non l'ensemble du champ. Si vous prenez des valeurs dans /usr/include/netinet/ip.h, divisez-les par 4 (sinon les valeurs seraient incorrectes, par exemple votre classe CS1 deviendrait CS4). Si vous prenez des valeurs couramment utilisées dans les RFC, la documentation des vendeurs de réseaux, Wikipedia ou toute autre source, utilisez-les telles quelles.
+dscp.description=<p>Définit les bits DSCP dans le champ TOS des paquets IP sortants du trafic BitTorrent pour la QoS (pas l'ensemble du champ TOS).</p><div class="desc-note">Utilisez telles quelles les valeurs des RFC, documentations réseau ou Wikipédia ; divisez celles de <code>/usr/include/netinet/ip.h</code> par <code>4</code> (sinon ex. CS1 devient CS4).</div>
 rlimit-nofile.name=Nombre maximal de fichiers descripteurs ouverts
-rlimit-nofile.description=Définir la limite souple du nombre de fichiers descripteurs ouverts. Cette option n'est efficace que si : a. Le système la supporte (POSIX). b. La limite ne dépasse pas la limite stricte. c. La limite spécifiée est supérieure à la limite souple actuelle. Cette option est équivalente à l'option ulimit, sauf qu'elle ne peut pas abaisser la limite. Cette option n'est efficace que si le système prend en charge l'API rlimit.
+rlimit-nofile.description=<p>Augmente la limite souple du nombre de descripteurs de fichiers ouverts (comme <code>ulimit -n</code>, sans jamais l'abaisser). N'a d'effet que lorsque :</p><ul><li>Le système prend en charge l'API POSIX <code>rlimit</code></li><li>La valeur ne dépasse pas la limite stricte</li><li>La valeur est supérieure à la limite souple actuelle</li></ul>
 enable-color.name=Utiliser les couleurs dans les sorties terminales.
 enable-color.description=
 enable-mmap.name=Activer MMap
-enable-mmap.description=Stocke les fichiers mappés en mémoire. Si l'espace de fichier n'est pas pré-alloué, cette option n'est pas valide. Voir --file-allocation.
+enable-mmap.description=<p>Mappe les fichiers directement en mémoire.</p><div class="desc-note">Peut ne pas fonctionner si l'espace de fichier n'est pas pré-alloué (voir <code>--file-allocation</code>).</div>
 event-poll.name=Méthode d'interrogation des événements.
-event-poll.description=Définit la méthode d'interrogation des événements. Les valeurs possibles sont epoll, kqueue, port, poll et sélectionner. Les valeurs epoll, kqueue, port et poll ne sont disponibles que si le système les prend en charge. La plupart des distributions Linux supportent epoll. Plusieurs systèmes *BSD, y compris Mac OS X, supportent kqueue. Open Solaris supporte port. La valeur par défaut varie en fonction du système d'exploitation utilisé.
+event-poll.description=<p>Sélectionne le backend d'interrogation des événements (disponibilité selon le système) :</p><ul><li><code>epoll</code> : Linux récent</li><li><code>kqueue</code> : *BSD / macOS</li><li><code>port</code> : Open Solaris</li><li><code>libuv</code> : IOCP sous Windows (par défaut dans les versions Windows améliorées)</li><li><code>poll</code> / <code>select</code> : solutions portables</li></ul><div class="desc-note">La valeur par défaut varie selon votre système.</div>
 file-allocation.name=Méthode d'allocation des fichiers
-file-allocation.description=Spécifie la méthode d'allocation des fichiers. Aucune n'alloue pas d'espace à l'avance.  Pré-allouer alloue l'espace avant le début du téléchargement. Cela prendra un certain temps en fonction de la taille du fichier. Si un système de fichiers plus récent est utilisé, tel que ext4 (avec un support étendu), btrfs, xfs ou NTFS (versions MinGW uniquement), falloc est le meilleur choix. Il peut allouer de gros fichiers (plusieurs GiB) presque instantanément. N'utilisez pas 'falloc' sur les anciens systèmes de fichiers, tels que ext3 et FAT32, car il prend le même temps que pré-allouer et bloque aria2 jusqu'à ce que l'allocation soit terminée. falloc peut ne pas être disponible si votre système ne supporte pas la fonction posix_fallocate(3). Trunc utilise l'appel système ftruncate(2) ou une implémentation spécifique à la plate-forme pour tronquer un fichier à une longueur spécifique. Dans les téléchargements BitTorrent avec plusieurs fichiers, si un fichier partage les mêmes sections avec un fichier adjacent, les fichiers adjacents seront également alloués.
+file-allocation.description=<p>Spécifie comment l'espace disque est alloué avant le téléchargement :</p><ul><li><b>Aucune</b> : pas de pré-allocation</li><li><code>prealloc</code> : pré-alloue l'espace avant le début du téléchargement (peut être lent pour les gros fichiers)</li><li><code>falloc</code> : allocation quasi instantanée sur ext4, btrfs, xfs ou NTFS (versions MinGW uniquement) ; à éviter sur ext3/FAT32 (bloque aria2 comme prealloc), nécessite <code>posix_fallocate(3)</code></li><li><code>trunc</code> : tronque les fichiers à la longueur cible via <code>ftruncate(2)</code> ou équivalent plateforme</li></ul><div class="desc-note">Dans les torrents multi-fichiers, les fichiers adjacents partageant un même morceau sont également alloués.</div>
 force-save.name=Forcer la sauvegarde
-force-save.description=Sauvegarde la tâche même si elle a été terminée ou supprimée lors de l'utilisation de l'option --save-session. Dans ce cas, cette option enregistre également le fichier de contrôle. Cette option permet de sauvegarder les tâches de BT qui sont considérées comme achevées mais qui sont toujours en seed.
+force-save.description=<p>Sauvegarde les tâches terminées ou supprimées (ainsi que leurs fichiers de contrôle) lors de l'utilisation de <code>--save-session</code>.</p><div class="desc-note">Utile pour conserver les tâches BitTorrent terminées qui sont toujours en seed.</div>
 save-not-found.name=Enregistrer un fichier introuvable
-save-not-found.description=Lorsque vous utilisez l'option --save-session, la tâche de téléchargement est sauvegardée même si les fichiers de la tâche n'existent pas. Cette option enregistre également cette situation dans le fichier de contrôle.
+save-not-found.description=Sauvegarde les tâches (et leurs fichiers de contrôle) avec <code>--save-session</code> même lorsque le fichier est introuvable sur le serveur.
 hash-check-only.name=Vérification du hachage uniquement
-hash-check-only.description=S'il a la valeur vrai, il met fin au téléchargement en fonction de la fin du téléchargement après l'exécution de la vérification du hachage à l'aide de l'option --check-integrity.
+hash-check-only.description=Si <b>vrai</b>, interrompt le téléchargement immédiatement après <code>--check-integrity</code>, que le fichier soit complet ou non.
 human-readable.name=Sortie lisible par la console
-human-readable.description=Imprimer le poids et la vitesse dans un format lisible par la console (par exemple, 1.2Ki, 3.4Mi).
+human-readable.description=Affiche les tailles et vitesses dans un format lisible (ex. : <code>1.2Ki</code>, <code>3.4Mi</code>) dans la sortie console.
 keep-unfinished-download-result.name=Conserver les résultats des tâches inachevées
-keep-unfinished-download-result.description=Conserve tous les résultats des tâches de téléchargement non terminées, même s'ils dépassent le nombre défini par l'option --max-download-result. Cela peut aider à préserver tous les téléchargements inachevés dans le fichier de session (voir l'option --save-session). Il est important de noter qu'il n'y a pas de limite au nombre de tâches inachevées. Si vous ne le souhaitez pas, désactivez cette option.
+keep-unfinished-download-result.description=<p>Conserve tous les résultats des tâches inachevées même au-delà de <code>--max-download-result</code> afin qu'ils puissent être sauvegardés via <code>--save-session</code>.</p><div class="desc-note"><b>Remarque :</b> il n'y a pas de limite supérieure au nombre de résultats inachevés conservés ; désactivez si non souhaité.</div>
 max-download-result.name=Nombre maximum de téléchargements terminés
-max-download-result.description=Définit le nombre maximum de résultats de téléchargement conservés en mémoire. Les résultats des téléchargements sont les téléchargements terminés, les erreurs et les téléchargements supprimés. Les résultats de téléchargement sont stockés dans une file d'attente FIFO qui peut contenir au maximum NUM résultats de téléchargement. Lorsque la file d'attente est pleine et qu'un nouveau résultat de téléchargement est créé, le résultat de téléchargement le plus ancien est supprimé de l'avant de la file d'attente et le nouveau est repoussé à l'arrière. La définition d'un nombre élevé dans cette option peut entraîner une forte consommation de mémoire après des milliers de téléchargements. La valeur 0 signifie qu'aucun résultat de téléchargement n'est conservé. Notez que les téléchargements inachevés sont conservés en mémoire quelle que soit la valeur de cette option. Voir l'option --keep-unfinished-download-result.
+max-download-result.description=<p>Nombre maximum de résultats terminés (terminés/erreur/supprimés) conservés en mémoire dans une file FIFO ; les plus anciens sont évincés lorsque la file est pleine. Définir <code>0</code> pour n'en conserver aucun.</p><div class="desc-note">Des valeurs élevées peuvent augmenter l'utilisation mémoire après des milliers de téléchargements. Les tâches inachevées sont toujours conservées (voir <code>--keep-unfinished-download-result</code>).</div>
 max-mmap-limit.name=Limite maximale de MMap
-max-mmap-limit.description=Définissez le poids maximal du fichier pour activer le MMap (voir l'option --enable-mmap). Le poids du fichier est déterminé par la somme de tout les poids de fichiers dans une tâche de téléchargement. Par exemple, si un téléchargement contient 5 fichiers, le poids du fichier sera le poids total de ces fichiers. Si le poids du fichier dépasse le poids défini pour cette option, MMap sera désactivé.
+max-mmap-limit.description=<p>Taille totale maximale de fichier pour activer mmap (voir <code>--enable-mmap</code>) ; mmap est désactivé pour les tâches plus volumineuses.</p><div class="desc-note">Calculée comme la somme de tous les fichiers d'un téléchargement multi-fichiers.</div>
 max-resume-failure-tries.name=Nombre maximal de tentatives de reprise des téléchargements interrompus
-max-resume-failure-tries.description=Lorsque l'option --always-resume est définie sur vrai, si aria2 détecte que N URIs ne supportent pas la reprise des téléchargements interrompus, le téléchargement du fichier commencera depuis le début. Si N est fixé à 0, le téléchargement du fichier ne commencera au début que si tous les URI ne prennent pas en charge la reprise des téléchargements interrompus. Voir l'option --always-resume.
+max-resume-failure-tries.description=<p>Utilisé avec <code>--always-resume=false</code> : recommence depuis le début après avoir détecté <code>N</code> URI ne prenant pas en charge la reprise.</p><div class="desc-note">Définir <code>0</code> pour ne recommencer que si tous les URI ne prennent pas en charge la reprise.</div>
 min-tls-version.name=Version minimum de TLS
-min-tls-version.description=Spécifie la version minimum de SSL/TLS activée.
+min-tls-version.description=Spécifie la version minimale de SSL/TLS à activer.
 log-level.name=Niveau de journalisation
 log-level.description=
 optimize-concurrent-downloads.name=Optimiser les téléchargements simultanés
-optimize-concurrent-downloads.description=Optimise le nombre de téléchargements simultanés en fonction de la bande passante disponible. aria2 utilise la vitesse de téléchargement précédemment mesurée pour obtenir le nombre de téléchargements simultanés via la règle N=A + B Log10 (la vitesse est en Mbps). Les coefficients A et B peuvent être personnalisés en les séparant par deux points dans le paramètre. La valeur par défaut (A=5, B=25) permet d'utiliser 5 téléchargements simultanés sur un réseau de 1 Mbps et 50 sur un réseau de 100 Mbps. Le nombre de téléchargements simultanés est limité au maximum défini par le paramètre --max-concurrent-downloads.
+optimize-concurrent-downloads.description=<p>Ajuste dynamiquement le nombre de téléchargements simultanés selon la bande passante observée via <code>N = A + B * log10(Mbps)</code>.</p><div class="desc-note">Personnalisez les coefficients en <code>A:B</code> (par défaut <code>5:25</code>, soit ~5 sur 1 Mbps et 50+ sur 100 Mbps) ; reste plafonné par <code>--max-concurrent-downloads</code>.</div>
 piece-length.name=Poids des blocs de fichiers
-piece-length.description=Définir le poids d'allocation pour les téléchargements HTTP/FTP. aria2 divise les fichiers en fonction de cette limite. Toutes les sections seront des multiples de cette longueur. Cette option n'est pas valable pour les téléchargements BitTorrent.
+piece-length.description=<p>Définit la longueur des blocs pour les téléchargements HTTP/FTP ; tous les fractionnements s'effectuent sur des multiples de cette longueur.</p><div class="desc-note">Ignoré pour les téléchargements BitTorrent et les fichiers Metalink contenant des hachages de pièces.</div>
 show-console-readout.name=Afficher la sortie de la console
 show-console-readout.description=
 summary-interval.name=Télécharger le résumé de l'intervalle de sortie
-summary-interval.description=Définit l'intervalle de sortie du résumé de la progression du téléchargement (en secondes). La valeur 0 désactive la sortie.
+summary-interval.description=Intervalle en secondes pour afficher le résumé de progression du téléchargement. Définir <code>0</code> pour désactiver.
 max-overall-download-limit.name=Vitesse maximale de téléchargement global
-max-overall-download-limit.description=Définit la vitesse maximale de téléchargement global (octets/seconde). 0 indique qu'il n'y a pas de restriction. La valeur peut être augmentée en unités K ou M (1K=1024, 1M=1024K).
+max-overall-download-limit.description=<p>Définit la vitesse maximale de téléchargement global (octets/seconde). <code>0</code> indique aucune restriction.</p><div class="desc-note">Prend en charge le suffixe <code>K</code> ou <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 max-download-limit.name=Vitesse de téléchargement maximale
-max-download-limit.description=Définit la vitesse de téléchargement maximale pour chaque tâche (octets/seconde). 0 indique qu'il n'y a pas de restriction. Vous pouvez augmenter la valeur avec des unités K ou M (1K=1024, 1M=1024K).
+max-download-limit.description=<p>Définit la vitesse maximale de téléchargement par tâche (octets/seconde). <code>0</code> indique aucune restriction.</p><div class="desc-note">Prend en charge le suffixe <code>K</code> ou <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 no-conf.name=Désactiver le fichier de configuration
 no-conf.description=
 no-file-allocation-limit.name=Pas de limite d'allocation de fichiers
-no-file-allocation-limit.description=Aucune allocation de fichier n'est effectuée pour les fichiers dont le poids est inférieur à POIDS. Vous pouvez ajouter K ou M (1K = 1024, 1M = 1024K).
+no-file-allocation-limit.description=<p>Ignore la pré-allocation pour les fichiers dont la taille est inférieure à <code>POIDS</code>.</p><div class="desc-note">Prend en charge le suffixe <code>K</code> ou <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 parameterized-uri.name=Activer la prise en charge des URI paramétrés
-parameterized-uri.description=Active la prise en charge des URI paramétrés. Vous pouvez spécifier un ensemble de parties : http://{sv1,sv2,sv3}/foo.iso. Il est également possible d'utiliser un compteur de pas pour spécifier des séquences numérotées : http://host/image[000-100:2].img. Le compteur d'étapes est facultatif. Si tous les URI ne pointent pas vers le même fichier, comme dans le deuxième exemple ci-dessus, l'option -Z doit être utilisée.
+parameterized-uri.description=<p>Active l'expansion d'URI à l'aide d'ensembles ou de séquences numériques :</p><ul><li><b>Ensemble :</b> <code>http://{sv1,sv2,sv3}/foo.iso</code></li><li><b>Séquence :</b> <code>http://host/image[000-100:2].img</code> (pas facultatif)</li></ul><div class="desc-note">Si les URI étendus pointent vers des fichiers différents (comme dans le second exemple), l'option <code>-Z</code> est requise.</div>
 quiet.name=Désactiver la sortie de la console
 quiet.description=
 realtime-chunk-checksum.name=Contrôle de l'intégrité des données en temps réel
-realtime-chunk-checksum.description=Si la somme de contrôle des blocs de données est fournie, vérifiez les blocs de données avec la somme de contrôle pendant le téléchargement.
+realtime-chunk-checksum.description=Valide les blocs de données en temps réel pendant le téléchargement lorsque des sommes de contrôle de blocs sont fournies.
 remove-control-file.name=Supprimer le fichier de contrôle
-remove-control-file.description=Supprime le fichier de contrôle avant le téléchargement. En combinaison avec l'option --allow-overwrite=true, le téléchargement du fichier commencera toujours au début. Cette option peut s'avérer utile pour les utilisateurs de proxys qui ne permettent pas de reprendre un téléchargement interrompu.
+remove-control-file.description=<p>Supprime le fichier de contrôle avant le téléchargement. Combiné avec <code>--allow-overwrite=true</code>, le téléchargement recommence toujours depuis le début.</p><div class="desc-note">Utile derrière des proxys qui désactivent la reprise.</div>
 save-session.name=Fichier de sauvegarde de la session
-save-session.description=Il enregistre les téléchargements avec des erreurs et les téléchargements non terminés dans un fichier spécifié à la sortie. Vous pouvez les recharger en utilisant l'option --input-file lorsque vous redémarrez aria2. Si vous souhaitez compresser la sortie avec GZip, vous pouvez ajouter l'extension .gz au nom du fichier. Notez que les métadonnées des téléchargements ajoutés via les méthodes RPC aria2.addTorrent() et aria2.addMetalink() ne seront pas sauvegardées si elles ne sont pas sauvegardées dans le fichier. Les téléchargements supprimés avec aria2.remove() et aria2.forceRemove() ne seront pas sauvegardés.
+save-session.description=<p>Enregistre les téléchargements en erreur ou non terminés dans un fichier à la sortie ; rechargez-les au redémarrage avec <code>--input-file</code>.</p><div class="desc-note">Ajoutez l'extension <code>.gz</code> pour la compression GZip.<br><b>Remarque :</b> les tâches ajoutées via <code>aria2.addTorrent()</code> / <code>aria2.addMetalink()</code> dont les métadonnées n'ont pas été enregistrées sur disque, ainsi que celles supprimées via <code>aria2.remove()</code> / <code>aria2.forceRemove()</code>, ne sont pas sauvegardées.</div>
+auto-save-session.name=Sauvegarde automatique de session
+auto-save-session.description=<p>Sauvegarde automatiquement l'état des tâches dans <code>--save-session</code> à chaque changement (regroupement anti-rebond de 1 seconde + déduplication SHA-1 pour réduire les écritures disque).</p><div class="desc-note">Si <b>faux</b>, revient à la sauvegarde périodique via <code>--save-session-interval</code>.</div>
 save-session-interval.name=Intervalle de sauvegarde de la session
-save-session-interval.description=Sauvegarde les téléchargements échoués ou non terminés dans le fichier spécifié par l'option --save-session toutes les quelques secondes. Si cette option vaut 0, la session ne sera sauvegardée que lorsque aria2 quittera le système.
+save-session-interval.description=<p>Sauvegarde les téléchargements échoués ou non terminés dans <code>--save-session</code> toutes les <code>SEC</code> secondes. Définir <code>0</code> pour sauvegarder uniquement à la fermeture.</p><div class="desc-note">Ne s'applique que lorsque <code>--auto-save-session</code> est désactivé.</div>
 socket-recv-buffer-size.name=Poids du tampon de réception du socket
-socket-recv-buffer-size.description=Définit le poids maximum du tampon de réception du socket en octets. Si il vaut 0, cette option est désactivée. La valeur de cette option est définie dans le descripteur de fichier de la socket lors de l'appel à setsockopt() avec l'option SO_RCVBUF.
+socket-recv-buffer-size.description=<p>Définit la taille maximale du tampon de réception du socket en octets (via <code>setsockopt()</code> <code>SO_RCVBUF</code>).</p><div class="desc-note">Définir <code>0</code> pour désactiver.</div>
 stop.name=Temps d'arrêt automatique
-stop.description=Arrête l'application au bout de SEC secondes. Si la valeur 0 est donnée, cette fonction est désactivée.
+stop.description=Arrête l'application au bout de <code>SEC</code> secondes. Définir <code>0</code> pour désactiver.
 truncate-console-readout.name=Raccourcit la sortie de la console
-truncate-console-readout.description=Raccourcit la sortie de la console à une seule ligne.
+truncate-console-readout.description=Raccourcit la sortie de la console pour qu'elle tienne sur une seule ligne.
 enable-pmap.name=Activer le mappage de ports UPnP
-enable-pmap.description=Activer le mappage automatique des ports UPnP pour les téléchargements BT et le protocole DHT, et définir automatiquement l'adresse IP externe (bt-external-ip) pour améliorer la connectivité BT et la découverte des nœuds. (Nécessite que la fonctionnalité UPnP soit activée sur la passerelle du réseau local)
+enable-pmap.description=<p>Active le mappage automatique des ports UPnP pour BT et DHT, et met à jour l'IP externe (<code>bt-external-ip</code>) pour améliorer la connectivité et la découverte des nœuds.</p><div class="desc-note">Nécessite que la fonctionnalité UPnP soit activée sur votre routeur/passerelle LAN.</div>
 
 [options.streamd]
 concurrent.name=Simultané
-concurrent.description=Nombre de connexions de téléchargement simultanées (recommandé : 5, maximum : 16. Une concurrence trop élevée n'accélère pas forcément le téléchargement, mais augmente sensiblement la consommation de ressources et peut entraîner une instabilité ou un blocage par le serveur.)
+concurrent.description=<p>Nombre de connexions de téléchargement simultanées par tâche (recommandé : <code>5</code>, maximum : <code>16</code>).</p><div class="desc-note">Une concurrence trop élevée n'accélère pas forcément le téléchargement, augmente sensiblement la consommation de ressources et peut entraîner une instabilité ou un blocage par le serveur.</div>
 format.name=Format de média
-format.description=Spécifiez le format multimédia préféré lorsque plusieurs formats sont disponibles. Auto signifie préférer la meilleure qualité.
+format.description=Spécifie le format multimédia préféré lorsque plusieurs formats sont disponibles. <b>Auto</b> sélectionne la meilleure qualité.
 video-container.name=Conteneur vidéo
-video-container.description=Remuxer la vidéo dans un autre conteneur si nécessaire (Nécessite FFmpeg).
+video-container.description=Remuxe la vidéo dans le conteneur spécifié si nécessaire.
+merge-live-chunks.name=Fusionner automatiquement les segments en direct
+merge-live-chunks.description=<p>Fusionne automatiquement sans réencodage les multiples segments produits par les pauses/reprises ou coupures réseau à la fin d'un enregistrement en direct.</p><div class="desc-note"><b>Remarque :</b> si le format, le codec ou la résolution diffère entre les segments, la fusion est ignorée et les segments sont conservés en fichiers séparés.</div>
 downloader.name=Téléchargeur
-downloader.description=Sélectionnez le téléchargeur. Natif gère la plupart des cas mais ne prend pas en charge les flux en direct. FFmpeg prend en charge les flux en direct, mais il peut ne pas afficher la progression de manière précise, ne prend pas en charge les téléchargements simultanés ni la reprise. Sélectionner Auto laisse le backend décider du téléchargeur à utiliser.
+downloader.description=<p>Sélectionne le moteur de téléchargement pour les tâches multimédias :</p><ul><li><b>Auto</b> : laisse le backend choisir automatiquement</li><li><b>Natif</b> : gère la plupart des cas VOD avec concurrence et reprise, mais ne prend pas en charge les flux en direct</li><li><b>FFmpeg</b> : prend en charge les flux en direct, mais la progression peut être moins précise et les téléchargements simultanés ou la reprise ne sont pas pris en charge</li></ul>
 skip-unavailable-fragments.name=Ignorer les fragments indisponibles
-skip-unavailable-fragments.description=Ignore les fragments qui ne peuvent pas être téléchargés. (Si cette option est définie sur Non, le résultat du téléchargement peut rester complet, mais toute la tâche échouera si un fragment ne peut toujours pas être téléchargé après le nombre maximal de tentatives.)
+skip-unavailable-fragments.description=<p>Ignore les fragments multimédias qui ne peuvent pas être téléchargés.</p><div class="desc-note">Définir sur <b>Non</b> garantit l'intégralité, mais fait échouer toute la tâche si un fragment échoue encore après le nombre maximal de tentatives.</div>
 impersonate.name=Empreinte TLS (Impersonate)
-impersonate.description=Imiter l'empreinte TLS d'un navigateur afin de mieux passer les contrôles de sécurité de certains sites web.
+impersonate.description=Imite l'empreinte TLS d'un navigateur afin de mieux passer les contrôles de sécurité de certains sites web.
 js-runtimes.name=Environnement d'exécution JavaScript
-js-runtimes.description=Un environnement d'exécution JavaScript est requis lors de l'extraction automatique des liens de médias en streaming de certains sites web. (doit être installé séparément par l'utilisateur, Deno est recommandé)
+js-runtimes.description=<p>Requis lors de l'extraction automatique des liens de médias en streaming de certains sites web.</p><div class="desc-note">Doit être installé séparément ; <b>Deno</b> est recommandé.</div>
 js-runtimes-path.name=Chemin de l'environnement JavaScript
-js-runtimes-path.description=Chemin vers l'exécutable de l'environnement JavaScript installé localement. Laissez vide pour une détection automatique depuis le PATH système.
+js-runtimes-path.description=Chemin vers l'exécutable de l'environnement JavaScript installé localement. Laissez vide pour une détection automatique depuis le <code>PATH</code> système.
 retry-wait-strategy.name=Stratégie d'attente de nouvelle tentative
-retry-wait-strategy.description=Spécifie l'algorithme de repli utilisé lors des nouvelles tentatives. Constante: Délai fixe. Linéaire: Le délai augmente linéairement. Gigue intelligente: Délai exponentiel avec gigue aléatoire pour éviter l'encombrement du serveur.
+retry-wait-strategy.description=<p>Spécifie l'algorithme de repli utilisé lors des nouvelles tentatives :</p><ul><li><b>Constante</b> : délai fixe entre les tentatives</li><li><b>Linéaire</b> : le délai augmente linéairement à chaque tentative</li><li><b>Gigue intelligente</b> : délai exponentiel avec gigue aléatoire pour éviter la congestion du serveur</li></ul>
 out.description=Nom du fichier téléchargé, relatif au répertoire de téléchargement configuré. Laissez vide pour utiliser le nom de fichier par défaut.
-all-proxy.description=Utiliser un serveur proxy pour les téléchargements. Le format de PROXY est [http|https|socks4|socks5]://[UTILISATEUR:MOT DE PASSE@]HÔTE[:PORT].
-referer.description=Définit l'en-tête HTTP Referer pour les téléchargements.
-retry-wait.description=Définit le temps d'attente de base (en secondes) entre les tentatives. Réglez sur 0 pour réessayer immédiatement sans attendre.
+all-proxy.description=<p>Utilise un serveur proxy pour les téléchargements.</p><p><b>Format :</b> <code>[http|https|socks4|socks5]://[UTILISATEUR:MOT DE PASSE@]HÔTE[:PORT]</code></p>
+referer.description=Définit l'en-tête HTTP <code>Referer</code> pour les téléchargements.
+retry-wait.description=Temps d'attente de base entre les tentatives (en secondes). Réglez sur <code>0</code> pour réessayer immédiatement.
 allow-overwrite.description=Écrase le fichier existant si un fichier portant le même nom existe déjà dans le répertoire de téléchargement.
 force-save.description=Enregistre la tâche de téléchargement dans le fichier de session même si elle est terminée ou supprimée.
-max-download-result.description=Définit le nombre maximal de résultats de téléchargement terminés, échoués ou supprimés conservés en mémoire (file FIFO). Réglez sur 0 pour ne conserver aucun résultat terminé. Les téléchargements inachevés sont toujours conservés.
-save-session-interval.description=Enregistre les tâches dans le fichier de session toutes les secondes spécifiées. Si réglé sur 0, la session n'est enregistrée qu'à la fermeture.
-rpc-listen-all.description=Écouter les requêtes JSON-RPC sur toutes les interfaces réseau. Si désactivé, écoute uniquement sur l'interface locale de bouclage.
-save-session.description=Chemin du fichier utilisé pour enregistrer et restaurer les sessions de tâches entre les redémarrages.
-max-concurrent-downloads.description=Définit le nombre maximal de téléchargements simultanés. Les utilisateurs standard sont limités à 1.
-header.description=Ajouter EN-TÊTE à l'en-tête de la requête HTTP. Mettre un élément par ligne, chaque élément contenant « nom de l'en-tête : valeur de l'en-tête ». La transmission de cookies est réservée aux utilisateurs Premium.
+max-download-result.description=<p>Nombre maximal de résultats terminés (terminés/échoués/supprimés) conservés en mémoire (file FIFO). Réglez sur <code>0</code> pour n'en conserver aucun.</p><div class="desc-note">Les téléchargements inachevés sont toujours conservés.</div>
+rpc-listen-all.description=Écoute les requêtes JSON-RPC sur toutes les interfaces réseau. Si désactivé, écoute uniquement sur l'interface locale de bouclage.
+save-session.description=Chemin du fichier de session utilisé pour enregistrer et restaurer l'état des tâches entre les redémarrages.
+max-concurrent-downloads.description=<p>Nombre maximal de téléchargements simultanés.</p><div class="desc-note">Les utilisateurs standard sont limités à <code>1</code>.</div>
+header.description=<p>Ajoute des en-têtes personnalisés aux requêtes HTTP.</p><div class="desc-note">Un élément par ligne au format <code>Nom-En-Tête: valeur</code>.<br><b>Premium :</b> la transmission de cookies est réservée aux utilisateurs Premium.</div>
 

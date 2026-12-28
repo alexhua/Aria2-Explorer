@@ -224,6 +224,17 @@ export class EventHandler {
                 this.managers.captureManager.setAltKeyPressed(message.data?.altKeyPressed);
                 return false;
 
+            case "CONSUME_NEW_TASK_DRAFT": {
+                const uiPrefix = chrome.runtime.getURL('ui/ariang/');
+                if (sender?.id !== chrome.runtime.id || !sender?.url?.startsWith(uiPrefix)) {
+                    sendResponse({ data: null });
+                    return false;
+                }
+                const draft = this.managers.uiManager.consumeTaskDraft(message.id);
+                sendResponse({ data: draft });
+                return false;
+            }
+
             case "STREAM_DOWNLOAD": {
                 const downloadItem = message.data || {};
                 downloadItem.type = "STREAM_DOWNLOAD";

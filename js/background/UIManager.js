@@ -8,6 +8,8 @@ import { NID_TASK_NEW, parseTaskNotificationId } from "./NotificationManager.js"
 
 const POPUP_UI_INDEX = "ui/ariang/popup.html";
 const DEFAULT_UI_INDEX = "ui/ariang/index.html";
+const TASK_DRAFT_TTL_MS = 60 * 1000;
+const MAX_TASK_DRAFTS = 20;
 
 export class UIManager {
     #uiWindowId = 0;    // track the popup window opened by openInWindow
@@ -17,6 +19,7 @@ export class UIManager {
     #isClosingWindow = false; // flag to prevent duplicate close calls
     #restorePromise = null;
     #boundsSaveTimer = null;
+    #taskDrafts = new Map(); // draftId -> { payload, expiresAt, timerId }
 
     constructor(tabContext) {
         this.configService = ConfigService.getInstance();
@@ -187,37 +190,83 @@ export class UIManager {
     }
 
     /**
-     * Build new task URL
+     * Build new task URL backed by an ephemeral in-memory draft ticket
      */
     async #buildNewTaskUrl(baseUrl, downloadItem) {
-        let taskPath = "/new?url=" + encodeURIComponent(btoa(encodeURI(downloadItem.url)));
-
-        // Add referrer
-        if (downloadItem.referrer &&
-            downloadItem.referrer !== "" &&
-            downloadItem.referrer !== "about:blank") {
-            taskPath += "&referer=" + encodeURIComponent(downloadItem.referrer);
-        }
-
-        // Add header
         const header = await this.#buildHeader(downloadItem);
-        if (header) {
-            taskPath += "&header=" + encodeURIComponent(header);
+        const draftId = this.#createTaskDraft({
+            url: downloadItem.url,
+            referer: (downloadItem.referrer && downloadItem.referrer !== "about:blank")
+                ? downloadItem.referrer
+                : "",
+            header,
+            filename: downloadItem.filename || "",
+            dir: downloadItem.dir || ""
+        });
+        const taskPath = `/new?draft=${encodeURIComponent(draftId)}`;
+
+        // Only stream downloads auto-switch to streamd; regular downloads stay on the user's active RPC
+        if (downloadItem.type === "STREAM_DOWNLOAD") {
+            return `${baseUrl}/settings/rpc/switch?type=streamd&redirect=${encodeURIComponent(taskPath)}`;
         }
 
-        // Add filename
-        if (downloadItem.filename) {
-            taskPath += "&filename=" + encodeURIComponent(downloadItem.filename);
+        return baseUrl + taskPath;
+    }
+
+    /**
+     * Store a short-lived, single-use new-task draft in SW memory
+     */
+    #createTaskDraft(payload) {
+        const now = Date.now();
+        this.#pruneExpiredDrafts(now);
+
+        while (this.#taskDrafts.size >= MAX_TASK_DRAFTS) {
+            const oldestId = this.#taskDrafts.keys().next().value;
+            const oldest = this.#taskDrafts.get(oldestId);
+            clearTimeout(oldest?.timerId);
+            this.#taskDrafts.delete(oldestId);
         }
 
-        // Add dir
-        if (downloadItem.dir) {
-            taskPath += "&dir=" + encodeURIComponent(downloadItem.dir);
+        const id = crypto.randomUUID();
+        const timerId = setTimeout(() => {
+            this.#taskDrafts.delete(id);
+        }, TASK_DRAFT_TTL_MS);
+
+        this.#taskDrafts.set(id, {
+            payload,
+            expiresAt: now + TASK_DRAFT_TTL_MS,
+            timerId
+        });
+
+        return id;
+    }
+
+    /**
+     * Consume and immediately discard a one-time new-task draft by ticket ID
+     */
+    consumeTaskDraft(id) {
+        if (!id || typeof id !== 'string') {
+            return null;
         }
 
-        // Switch RPC by download type before opening new task page
-        const rpcType = downloadItem.type === "STREAM_DOWNLOAD" ? "streamd" : "aria2";
-        return `${baseUrl}/settings/rpc/switch?type=${rpcType}&redirect=${encodeURIComponent(taskPath)}`;
+        const entry = this.#taskDrafts.get(id);
+        if (!entry) {
+            return null;
+        }
+
+        clearTimeout(entry.timerId);
+        this.#taskDrafts.delete(id);
+
+        return Date.now() <= entry.expiresAt ? entry.payload : null;
+    }
+
+    #pruneExpiredDrafts(now) {
+        for (const [id, entry] of this.#taskDrafts) {
+            if (entry.expiresAt <= now) {
+                clearTimeout(entry.timerId);
+                this.#taskDrafts.delete(id);
+            }
+        }
     }
 
     /**

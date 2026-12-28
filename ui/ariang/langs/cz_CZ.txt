@@ -25,6 +25,9 @@ Global=Globální
 New=Nový
 Start=Spustit
 Pause=Pozastavit
+Stop Recording=Zastavit nahrávání
+Reseed=Znovu seedovat
+Live=Živě
 Retry=Zkusit znovu
 Retry Selected Tasks=Znovu spustit vybrané úlohy
 Delete=Smazat
@@ -64,6 +67,8 @@ Filters=Filtry
 Download=Stáhnout
 Upload=Nahrát
 Downloading=Stahuje se
+Recording=Nahrává se
+Finalizing=Dokončování
 Pending Verification=Čeká na ověření
 Verifying=Ověřování
 Seeding=Sdílení
@@ -148,6 +153,7 @@ Speed=Rychlost
 No Data=Žádná data
 No connected peers=Žádné připojené peery
 Failed to change some tasks state.=Nepodařilo se změnit stav některých úloh.
+Failed to reseed some tasks.=Nepodařilo se znovu seedovat některé úlohy.
 Confirm Retry=Potvrdit opakování
 Are you sure you want to retry the selected task? AriaNg will create same task after clicking OK.=Opravdu chcete opakovat vybranou úlohu? Klient vytvoří stejnou úlohu po kliknutí na OK.
 Failed to retry this task.=Nepodařilo se opakovat tuto úlohu.
@@ -329,6 +335,7 @@ URL is not base64 encoded!=URL není zakódováno v base64!
 Tap to configure and get started with AriaNg.=Klepněte pro konfiguraci a začněte používat klienta.
 Cannot initialize WebSocket!=Nelze inicializovat WebSocket!
 Cannot connect to aria2!=Nelze se připojit ke stahovacímu modulu!
+Download queue is full. Upgrade to premium or wait for current download to complete.=Fronta stahování je plná. Upgradujte na verzi Premium nebo počkejte na dokončení aktuálního stahování.
 Switch Download Engine=Přepnout stahovací engine
 Failed to switch download engine, cannot find {rpcAlias}.=Nepodařilo se přepnout stahovací engine, nelze najít {{rpcAlias}}.
 Access Denied!=Přístup byl odepřen!
@@ -353,6 +360,7 @@ Torrent Name=Název torrentu
 Open download folder=Otevřít složku stahování
 Compact Mode=Kompaktní režim
 Download Folder Open Handler URL=URL pro obsluhu otevírání složky stahování
+Prefill=Předvyplnit
 Customize the URL of Download Folder Open Handler=Přizpůsobit URL pro obsluhu otevírání složky stahování
 Download Dir Absolute Path=Absolutní cesta ke složce stahování
 Download Dir Relative Path=Relativní cesta ke složce stahování
@@ -494,11 +502,13 @@ port=Port
 prealloc=Předalokace
 random=Náhodný
 select=Vybrat
+libuv=libuv
 trunc=Zkrátit
 SSLv3=SSLv3
 TLSv1=TLSv1
 TLSv1.1=TLSv1.1
 TLSv1.2=TLSv1.2
+TLSv1.3=TLSv1.3
 disabled=Zakázáno
 auto=Auto
 prefer-mp4=Preferovat MP4
@@ -515,107 +525,107 @@ jitter=Inteligentní kolísání
 dir.name=Stahování cesta
 dir.description=Udává ředitelství, do kterého budou stažené soubory uloženy.
 log.name=Soubor logu
-log.description=Název souboru logu. Pokud je zadáno "-", log se zapisuje na standardní výstup. Pokud je zadán prázdný řetězec (""), nebo pokud je tato volba vynechána, log se vůbec nezapisuje na disk.
+log.description=<p>Určuje cestu k souboru logu.</p><ul><li><code>-</code>: zapisuje log na <code>stdout</code></li><li>Prázdný řetězec (<code>""</code>) nebo vynecháno: nezapisuje log na disk</li></ul>
 max-concurrent-downloads.name=Maximální počet současných stahování
 max-concurrent-downloads.description=Nastavuje maximální počet souborů, které bude aria2 stahovat najednou.
 check-integrity.name=Kontrola integrity
-check-integrity.description=Ověřuje integritu souboru validací hashů částí nebo celého souboru. Tato volba má účinek pouze u stahování BitTorrent, Metalink s kontrolními součty nebo u HTTP(S)/FTP stahování s volbou --checksum.
+check-integrity.description=<p>Ověřuje integritu souboru validací hashů částí nebo celého souboru.</p><div class="desc-note">Platí pouze pro stahování BitTorrent, Metalink s kontrolními součty nebo HTTP(S)/FTP s volbou <code>--checksum</code>.</div>
 continue.name=Obnovit stahování
-continue.description=Pokračuje ve stahování částečně staženého souboru. Použijte tuto volbu pro obnovení stahování, které bylo zahájeno webovým prohlížečem nebo jiným programem, který stahuje soubory sekvenčně od začátku. Tato volba je momentálně použitelná pouze pro HTTP(S)/FTP stahování.
+continue.description=<p>Pokračuje ve stahování částečně staženého souboru zahájeného sekvenčně webovým prohlížečem nebo jiným programem.</p><div class="desc-note">Momentálně použitelné pouze pro stahování HTTP(S)/FTP.</div>
 all-proxy.name=Proxy server
-all-proxy.description=Použít proxy server pro všechny protokoly. Také můžete tuto konfiguraci přepsat a specifikovat proxy server pro konkrétní protokol pomocí --http-proxy, --https-proxy a --ftp-proxy. Toto ovlivňuje všechna stahování. Formát PROXY je [http://][UŽIVATEL:HESLO@]HOST[:PORT].
+all-proxy.description=<p>Použít proxy server pro všechny protokoly; ovlivňuje všechna stahování.</p><p><b>Formát:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">Lze přepsat pro konkrétní protokol pomocí <code>--http-proxy</code>, <code>--https-proxy</code> a <code>--ftp-proxy</code>.<br><b>Premium:</b> Proxy SOCKS5/SOCKS5h vyžaduje DownHub Premium (<code>socks5h://</code> překládá domény na straně proxy a brání úniku DNS).</div>
 all-proxy-user.name=Uživatelské jméno proxy
 all-proxy-user.description=Určuje uživatelské jméno pro autentifikace při připojení ke všem proxy serverům.
 all-proxy-passwd.name=Heslo proxy
 all-proxy-passwd.description=Určuje heslo pro autentifikace při připojení ke všem proxy serverům.
 checksum.name=Kontrolní součet
-checksum.description=Nastavit kontrolní součet. Formát hodnoty volby je TYP=DIGEST. TYP je typ hash. Podporované typy hash jsou uvedeny v Hash Algorithms v aria2c -v. DIGEST je hexadecimální digest. Například nastavení sha-1 digestu vypadá takto: sha-1=0192ba11326fe2298c8cb4de616f4d4140213838. Tato volba platí pouze pro HTTP(S)/FTP stahování.
+checksum.description=<p>Nastaví kontrolní součet ve formátu <code>TYP=DIGEST</code>.</p><ul><li><b><code>TYP</code></b>: typ hashe (viz <b>Hash Algorithms</b> v <code>aria2c -v</code>)</li><li><b><code>DIGEST</code></b>: hexadecimální digest</li></ul><div class="desc-note"><b>Příklad:</b> <code>sha-1=0192ba11326fe2298c8cb4de616f4d4140213838</code><br>Platí pouze pro stahování HTTP(S)/FTP.</div>
 connect-timeout.name=Časový limit připojení
-connect-timeout.description=Nastavte časový limit připojení v sekundách pro navázání spojení s HTTP/FTP/proxy serverem. Po navázání spojení tato volba přestane mít účinek a použije se volba --timeout.
+connect-timeout.description=<p>Nastavte časový limit připojení (v sekundách) pro navázání spojení s HTTP/FTP/proxy serverem.</p><div class="desc-note">Po navázání spojení tato volba přestane mít účinek a použije se volba <code>--timeout</code>.</div>
 dry-run.name=Zkušební start
-dry-run.description=Pokud je zadáno "Pravda", aria2 pouze zkontroluje, zda je vzdálený soubor dostupný, a nestahuje žádná data. Tato volba má účinek pouze u HTTP/FTP stahování. Stahování BitTorrentu se zruší, pokud je zadáno "Pravda".
+dry-run.description=<p>Pokud je zadáno <b>Pravda</b>, aria2 pouze zkontroluje, zda je vzdálený soubor dostupný, a nestahuje žádná data.</p><div class="desc-note">Platí pro stahování HTTP/FTP; stahování BitTorrentu se při zapnutí zruší.</div>
 lowest-speed-limit.name=Nejnižší rychlost stahování
-lowest-speed-limit.description=Ukončit spojení, pokud je rychlost stahování nižší nebo rovna této hodnotě (bajty za sekundu). 0 znamená, že aria2 nemá žádný limit na nejnižší rychlost. Můžete připojit K nebo M (1K = 1024, 1M = 1024K). Tato volba neovlivňuje stahování BitTorrentu.
+lowest-speed-limit.description=<p>Ukončí spojení, pokud je rychlost stahování nižší nebo rovna této hodnotě (bajty za sekundu). <code>0</code> znamená bez limitu.</p><div class="desc-note">Podporuje příponu <code>K</code> nebo <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>). Neovlivňuje stahování BitTorrentu.</div>
 max-connection-per-server.name=Maximální počet připojení na server
-max-connection-per-server.description=aria2 omezuje maximální počet spojení na server na 16. Chcete-li použít vyšší počet spojení, musíte aria2 sami upravit, přičemž maximální počet spojení nesmí překročit 32.
+max-connection-per-server.description=<p>Maximální počet současných spojení na server, ve výchozím aria2 omezeno na <code>16</code>.</p><div class="desc-note">Vyšší hodnoty vyžadují vlastní sestavení aria2 a nesmí překročit <code>32</code>.</div>
 max-file-not-found.name=Maximální počet pokusů o nalezení souboru
-max-file-not-found.description=Pokud aria2 obdrží stav "soubor nenalezen" od vzdálených HTTP/FTP serverů NUM krát bez získání jediného bajtu, vynutí selhání stahování. Zadejte 0 pro deaktivaci této volby. Tato volba je účinná pouze při použití HTTP/FTP serverů. Počet pokusů se počítá do --max-tries, takže by měla být také nastavena.
+max-file-not-found.description=<p>Vynutí selhání stahování po obdržení stavu „soubor nenalezen“ od HTTP/FTP serverů <code>NUM</code> krát bez získání jediného bajtu. Zadejte <code>0</code> pro deaktivaci.</p><div class="desc-note">Platí pouze pro HTTP/FTP servery; pokusy se započítávají také do <code>--max-tries</code>.</div>
 max-tries.name=Maximální počet pokusů
-max-tries.description=Nastavit počet pokusů. 0 znamená neomezený počet.
+max-tries.description=Nastaví maximální počet pokusů. <code>0</code> znamená neomezený počet.
 min-split-size.name=Minimální velikost části
-min-split-size.description=aria2 nerozdělí méně než 2*SIZE bajtů. Například, pokud stahujete 20MiB soubor a SIZE je 10M, aria2 může rozdělit soubor na 2 rozsahy [0-10MiB) a [10MiB-20MiB) a stáhnout je pomocí 2 zdrojů (pokud --split >= 2, samozřejmě). Pokud je SIZE 15M, protože 2*15M > 20MiB, aria2 nerozdělí soubor a stáhne ho pomocí 1 zdroje. Můžete připojit K nebo M (1K = 1024, 1M = 1024K). Možné hodnoty: 1M-1024M.
+min-split-size.description=<p>aria2 nerozdělí soubory menší než <code>2 * SIZE</code> bajtů.</p><ul><li><b>Příklad (20MiB soubor, <code>--split &gt;= 2</code>):</b> <code>10M</code> rozdělí soubor na <code>[0-10MiB)</code> a <code>[10MiB-20MiB)</code> pomocí 2 zdrojů; <code>15M</code> soubor nerozdělí, protože <code>2 * 15M &gt; 20MiB</code></li></ul><div class="desc-note">Podporuje <code>K</code> nebo <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>). Možné hodnoty: <code>1M-1024M</code>.</div>
 netrc-path.name=Cesta k .netrc
 netrc-path.description=Udává cestu k souboru .netrc, který bude použit pro autentifikaci při připojení k serveru.
 no-netrc.name=Zakázat netrc
 no-netrc.description=Vypíná použití souboru .netrc pro autentifikaci. Pokud je instalováno, aria2 nebude vyhledávat a používat tento soubor k autentifikaci.
 no-proxy.name=Seznam bez proxy
-no-proxy.description=Specifikujte seznam názvů hostitelů, domén a síťových adres oddělených čárkami s nebo bez masky podsítě, kde se proxy nemá používat.
+no-proxy.description=<p>Názvy hostitelů, domény nebo síťové adresy (s maskou podsítě nebo bez ní), kde se proxy nemá používat.</p><div class="desc-note">Více položek oddělte čárkou (<code>,</code>).</div>
 out.name=Název souboru
-out.description=Název staženého souboru. Vždy je relativní k adresáři uvedenému v možnosti --dir. Při použití možnosti --force-sequential je tato možnost ignorována.
+out.description=<p>Název staženého souboru, vždy relativní k adresáři zadanému v <code>--dir</code>.</p><div class="desc-note">Při použití možnosti <code>--force-sequential</code> je ignorováno.</div>
 proxy-method.name=Metoda proxy
-proxy-method.description=Nastavte metodu použitou v proxy požadavku. Metoda je buď "GET" nebo "Tunel". Stahování přes HTTPS vždy používá "Tunel" bez ohledu na tuto možnost.
+proxy-method.description=<p>Metoda použitá v proxy požadavku: <code>GET</code> nebo <code>TUNNEL</code>.</p><div class="desc-note">Stahování přes HTTPS vždy používá <code>TUNNEL</code> bez ohledu na tuto možnost.</div>
 remote-time.name=Časová značka vzdáleného souboru
-remote-time.description=Získá časovou značku vzdáleného souboru z HTTP/FTP serveru a pokud je dostupné, aplikuje ji na místní soubor.
+remote-time.description=Získá časovou značku vzdáleného souboru z HTTP/FTP serveru a pokud je dostupná, aplikuje ji na místní soubor.
 reuse-uri.name=Znovu použít URI
 reuse-uri.description=Znovu použít již použitá URI, pokud nezbývají žádná nepoužitá URI.
 retry-wait.name=Čekání na opakování
-retry-wait.description=Nastavte počet sekund čekání mezi opakováními. Pokud je SEC > 0, aria2 znovu zkouší stahování, když HTTP server vrátí odpověď 503.
+retry-wait.description=<p>Nastaví počet sekund čekání mezi opakováními.</p><div class="desc-note">Pokud je <code>SEC &gt; 0</code>, aria2 opakuje stahování i při odpovědi HTTP <code>503</code>.</div>
 server-stat-of.name=Výstup statistiky serveru
-server-stat-of.description=Určete název souboru, do kterého se uloží profil výkonu serverů. Uložená data můžete načíst pomocí možnosti --server-stat-if.
+server-stat-of.description=<p>Název souboru pro uložení profilu výkonu serverů.</p><div class="desc-note">Uložená data lze načíst pomocí možnosti <code>--server-stat-if</code>.</div>
 server-stat-timeout.name=Timeout statistiky serveru
 server-stat-timeout.description=Určuje timeout v sekundách pro zneplatnění profilu výkonu serverů od posledního kontaktu s nimi.
 split.name=Počet rozdělení
-split.description=Stáhněte soubor pomocí N připojení. Pokud je zadáno více než N URI, prvních N URI je použito a zbývající URI slouží jako záložní. Pokud je zadáno méně než N URI, tato URI se použijí vícekrát, aby bylo současně vytvořeno celkem N připojení. Počet připojení ke stejnému hostiteli je omezen možností --max-connection-per-server.
+split.description=<p>Stáhne soubor pomocí <code>N</code> souběžných připojení.</p><ul><li>Více než <code>N</code> URI: použije prvních <code>N</code> a zbývající slouží jako záložní</li><li>Méně než <code>N</code> URI: použije URI vícekrát k udržení <code>N</code> současných připojení</li></ul><div class="desc-note">Počet připojení ke stejnému hostiteli zůstává omezen možností <code>--max-connection-per-server</code>.</div>
 stream-piece-selector.name=Algoritmus výběru částí
-stream-piece-selector.description=Určete algoritmus výběru částí použitý při stahování HTTP/FTP. Část znamená segment s pevnou délkou, který se stahuje paralelně při segmentovaném stahování. Pokud je zadán výchozí algoritmus, aria2 vybírá části tak, aby snížila počet vytváření připojení. To je rozumné výchozí chování, protože vytváření připojení je nákladná operace. Pokud je zadán "V pořadí", aria2 vybírá část s minimálním indexem. Index=0 znamená začátek souboru. To může být užitečné pro sledování filmu při stahování. Možnost --enable-http-pipelining může být užitečná pro snížení režijních nákladů na opakované připojení. Pamatujte, že aria2 respektuje možnost --min-split-size, takže bude nutné nastavit rozumnou hodnotu pro možnost --min-split-size. Pokud je zadán "Náhodný", aria2 vybírá části náhodně. Stejně jako u "V pořadí" se respektuje možnost --min-split-size. Pokud je zadán geom, na začátku aria2 vybírá část s minimálním indexem jako u "V pořadí", ale exponenciálně zvyšuje vzdálenost od dříve vybrané části. To sníží počet vytváření připojení a zároveň stáhne začátek souboru jako první. To bude užitečné pro sledování filmu při stahování.
+stream-piece-selector.description=<p>Algoritmus pro výběr částí pevné délky při segmentovaném stahování HTTP/FTP:</p><ul><li><b>Výchozí</b>: minimalizuje režii vytváření nových připojení (doporučené výchozí)</li><li><b>V pořadí</b>: vybírá část s nejnižším indexem (<code>0</code> = začátek souboru), užitečné pro sledování videa při stahování</li><li><b>Náhodný</b>: vybírá části náhodně</li><li><b>geom</b>: začíná od nejnižšího indexu jako <b>V pořadí</b> a exponenciálně zvětšuje rozestup dalších částí, čímž vyvažuje streamování a počet připojení</li></ul><div class="desc-note"><b>V pořadí</b> a <b>Náhodný</b> respektují <code>--min-split-size</code>; <code>--enable-http-pipelining</code> pomáhá snížit režii opakovaných připojení.</div>
 timeout.name=Timeout
 timeout.description=Určuje timeout pro všechny webové transakce. Pokud se operace během uvedené doby nedokončí, bude přerušena. Hodnota je uvedena ve vteřinách.
 uri-selector.name=Algoritmus výběru URI
-uri-selector.description=Určete algoritmus výběru URI. Možné hodnoty jsou "V pořadí", "Zpětná vazba" a "Adaptivní". Pokud je zadán "V pořadí", URI se zkouší v pořadí, ve kterém se objevily v seznamu URI. Pokud je zadán "Zpětná vazba", aria2 používá rychlost stahování pozorovanou v předchozích stahováních a vybírá nejrychlejší server v seznamu URI. To také efektivně přeskočí nefunkční zrcadla. Pozorovaná rychlost stahování je součástí výkonového profilu serverů uvedeného v --server-stat-of a --server-stat-if. Pokud je zadán "Adaptivní", vybere jedno z nejlepších zrcadel pro první a rezervované připojení. Pro doplňková připojení vrací zrcadla, která ještě nebyla testována, a pokud byla všechna již testována, vrací zrcadla, která je třeba znovu otestovat. Jinak již nevybírá žádná další zrcadla. Stejně jako "Zpětná vazba" používá výkonový profil serverů.
+uri-selector.description=<p>Strategie výběru zrcadel ze seznamu URI:</p><ul><li><b>V pořadí</b>: zkouší URI postupně v uvedeném pořadí</li><li><b>Zpětná vazba</b>: vybírá nejrychlejší server podle předchozích rychlostí a přeskakuje nefunkční zrcadla</li><li><b>Adaptivní</b>: používá nejlepší zrcadla pro primární/rezervovaná připojení a testuje dosud neotestovaná či zastaralá zrcadla pro doplňková připojení</li></ul><div class="desc-note"><b>Zpětná vazba</b> a <b>Adaptivní</b> využívají profil výkonu serverů (viz <code>--server-stat-of</code> a <code>--server-stat-if</code>).</div>
 check-certificate.name=Kontrola certifikátu
 check-certificate.description=Definuje, zda bude aria2 ověřovat SSL certifikáty při spojení s HTTPS servery. Pokud je nastaveno "Pravda", bude aria2 ověřovat certifikáty, pokud "Nepravda" - bude je ignorovat.
 http-accept-gzip.name=Akceptovat GZip
-http-accept-gzip.description=Odesílá hlavičku požadavku Accept: deflate, gzip a dekomprimuje odpověď, pokud vzdálený server odpoví s Content-Encoding: gzip nebo Content-Encoding: deflate.
+http-accept-gzip.description=Odesílá hlavičku <code>Accept: deflate, gzip</code> a automaticky dekomprimuje odpovědi s <code>Content-Encoding: gzip</code> nebo <code>deflate</code>.
 http-auth-challenge.name=Autentizační výzva
-http-auth-challenge.description=Odesílá hlavičku HTTP autorizace pouze tehdy, pokud je požadována serverem. Pokud je nastaveno false, hlavička autorizace je vždy odesílána na server. Výjimkou je, pokud je uživatelské jméno a heslo vloženo do URI, hlavička autorizace je vždy odeslána na server bez ohledu na tuto možnost.
+http-auth-challenge.description=<p>Odesílá hlavičku HTTP autorizace pouze tehdy, pokud ji vyžaduje server. Pokud je <b>Nepravda</b>, odesílá se u každého požadavku.</p><div class="desc-note"><b>Výjimka:</b> pokud jsou přihlašovací údaje vloženy přímo v URI, hlavička autorizace se odesílá vždy bez ohledu na tuto možnost.</div>
 http-no-cache.name=Bez cache
-http-no-cache.description=Odesílá hlavičky Cache-Control: no-cache a Pragma: no-cache, aby se předešlo uloženému obsahu. Pokud je zadáno false, tyto hlavičky nejsou odesílány a můžete přidat hlavičku Cache-Control s libovolnou direktivou pomocí možnosti --header.
+http-no-cache.description=<p>Odesílá hlavičky <code>Cache-Control: no-cache</code> a <code>Pragma: no-cache</code> k obejití uloženého obsahu.</p><div class="desc-note">Pokud je <b>Nepravda</b>, tyto hlavičky se neodesílají a vlastní <code>Cache-Control</code> lze přidat pomocí <code>--header</code>.</div>
 http-user.name=Výchozí uživatelské jméno HTTP
 http-user.description=Určuje uživatelské jméno pro autentifikace při připojení k HTTP serveru.
 http-passwd.name=Výchozí heslo HTTP
 http-passwd.description=Určuje heslo pro autentifikace při připojení k HTTP serveru.
 http-proxy.name=HTTP proxy server
-http-proxy.description=Instaluje proxy server pro HTTP připojení. Zadejte adresu proxy serveru, přes kterou budou HTTP dotazy procházet.
+http-proxy.description=<p>Použít proxy server pro HTTP. Ponechte prázdné (<code>""</code>) pro přepsání dříve definovaného globálního proxy.</p><p><b>Formát:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> Proxy SOCKS5/SOCKS5h vyžaduje DownHub Premium (<code>socks5h://</code> překládá domény na straně proxy).</div>
 http-proxy-user.name=Uživatelské jméno pro HTTP proxy
 http-proxy-user.description=Určuje uživatelské jméno pro autentifikace při připojení k HTTP proxy serveru.
 http-proxy-passwd.name=Heslo pro HTTP proxy
 http-proxy-passwd.description=Určuje heslo pro autentifikace při připojení k HTTP proxy serveru.
 https-proxy.name=HTTPS proxy server
-https-proxy.description=Určuje proxy server pro HTTPS připojení. Zadejte adresu proxy serveru, přes kterou budou HTTPS dotazy procházet.
+https-proxy.description=<p>Použít proxy server pro HTTPS. Ponechte prázdné (<code>""</code>) pro přepsání dříve definovaného globálního proxy.</p><p><b>Formát:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> Proxy SOCKS5/SOCKS5h vyžaduje DownHub Premium (<code>socks5h://</code> překládá domény na straně proxy).</div>
 https-proxy-user.name=Uživatelské jméno pro HTTPS proxy
 https-proxy-user.description=Určuje uživatelské jméno pro autentifikace při připojení k HTTPS proxy serveru.
 https-proxy-passwd.name=Heslo pro HTTPS proxy
 https-proxy-passwd.description=Určuje heslo pro autentifikace při připojení k HTTPS proxy serveru.
 referer.name=Odkazující stránka
-referer.description=Nastavte HTTP odkazující stránku (Referer). Toto ovlivňuje všechna HTTP/HTTPS stahování. Pokud je zadána *, adresa URI stahování se také používá jako odkazující stránka. To může být užitečné při použití společně s možností --parameterized-uri.
+referer.description=<p>Nastaví hlavičku HTTP <code>Referer</code> pro všechna stahování HTTP/HTTPS.</p><div class="desc-note">Použijte <code>*</code> pro odeslání samotné adresy URI stahování jako odkazující stránky (užitečné s <code>--parameterized-uri</code>).</div>
 enable-http-keep-alive.name=Povolit přetrvávající připojení
 enable-http-keep-alive.description=Povolit přetrvávající připojení HTTP/1.1.
 enable-http-pipelining.name=Povolit HTTP pipelining
 enable-http-pipelining.description=Povolit HTTP/1.1 pipelining.
 header.name=Vlastní záhlaví
-header.description=Připojit záhlaví k HTTP požadavkovému záhlaví. Uveďte jednu položku na řádek, každá položka obsahuje "název záhlaví: hodnota záhlaví".
+header.description=<p>Připojí vlastní hlavičky k HTTP požadavkům.</p><div class="desc-note">Jedna položka na řádek ve formátu <code>název záhlaví: hodnota</code>.</div>
 save-cookies.name=Cesta k souboru Cookies
-save-cookies.description=Uložit cookies do SOUBORU ve formátu Mozilla/Firefox(1.x/2.x)/Netscape. Pokud SOUBOR již existuje, bude přepsán. Session cookies jsou také uloženy a jejich hodnoty vypršení platnosti jsou považovány za 0.
+save-cookies.description=<p>Uloží cookies do souboru ve formátu Mozilla/Firefox(1.x/2.x)/Netscape.</p><div class="desc-note">Přepíše existující soubor. Session cookies jsou také uloženy s platností nastavenou na <code>0</code>.</div>
 use-head.name=Použít metodu HEAD
-use-head.description=Použít metodu HEAD pro první požadavek na HTTP server.
+use-head.description=Použít metodu <code>HEAD</code> pro první požadavek na HTTP server.
 user-agent.name=Uživatelský agent
 user-agent.description=Určuje řetězec uživatelského agentu (User-Agent), který bude aria2 používat při komunikaci s webovými servery.
 ftp-user.name=Výchozí uživatelské jméno FTP
 ftp-user.description=Nastavuje uživatelské jméno, které bude standardně používáno pro ověřování při připojování k serverům FTP.
 ftp-passwd.name=Výchozí heslo FTP
-ftp-passwd.description=Pokud je uživatelské jméno vloženo, ale heslo v URI chybí, aria2 se pokusí získat heslo z .netrc. Pokud je heslo nalezeno v .netrc, použije jej jako heslo. Pokud ne, použije heslo zadané v této možnosti.
+ftp-passwd.description=<p>Záložní heslo použité, pokud je v URI uvedeno uživatelské jméno bez hesla.</p><div class="desc-note">aria2 nejprve zkontroluje <code>.netrc</code> a pokud heslo nenajde, použije tuto hodnotu.</div>
 ftp-pasv.name=Pasivní režim
-ftp-pasv.description=Použít pasivní režim v FTP. Pokud je zadáno false, bude použit aktivní režim. Tato možnost je ignorována pro přenos SFTP.
+ftp-pasv.description=<p>Použije pasivní režim FTP; pokud je <b>Nepravda</b>, použije se aktivní režim.</p><div class="desc-note">Ignorováno pro přenosy SFTP.</div>
 ftp-proxy.name=FTP Proxy Server
 ftp-proxy.description=Nastaví proxy server pro připojení FTP. Zadejte adresu proxy serveru, přes který budou procházet požadavky FTP.
 ftp-proxy-user.name=Uživatelské jméno pro FTP proxy
@@ -627,241 +637,254 @@ ftp-type.description=Nastavuje typ přenosu pro připojení FTP. Možné hodnoty
 ftp-reuse-connection.name=Znovu použít připojení
 ftp-reuse-connection.description=Umožňuje opětovné použití jediného FTP připojení pro více stahování nebo odesílání, čímž se zvyšuje výkon.
 ssh-host-key-md.name=Kontrolní součet veřejného SSH klíče
-ssh-host-key-md.description=Nastavte kontrolní součet veřejného SSH klíče. Formát hodnoty možnosti je TYPE=DIGEST. TYPE je typ hash. Podporované typy hash jsou sha-1 nebo md5. DIGEST je hexadecimální digest. Například: sha-1=b030503d4de4539dc7885e6f0f5e256704edf4c3. Tato možnost může být použita k ověření veřejného klíče serveru při použití SFTP. Pokud tato možnost není nastavena (což je výchozí), ověřování neprobíhá.
+ssh-host-key-md.description=<p>Nastaví kontrolní součet veřejného SSH klíče pro ověření SFTP ve formátu <code>TYPE=DIGEST</code>.</p><ul><li><b><code>TYPE</code></b>: <code>sha-1</code> nebo <code>md5</code></li><li><b><code>DIGEST</code></b>: hexadecimální digest</li></ul><div class="desc-note"><b>Příklad:</b> <code>sha-1=b030503d4de4539dc7885e6f0f5e256704edf4c3</code><br>Pokud není nastaveno (výchozí), ověřování klíče neprobíhá.</div>
 bt-detach-seed-only.name=Vyloučit pouze seedy
-bt-detach-seed-only.description=Vyloučit pouze seedy při počítání současných aktivních stahování (viz možnost -j). To znamená, že pokud je zadáno -j3, tato možnost je zapnuta a 3 stahování jsou aktivní a jedno z nich přejde do režimu seeding, pak je vyňato z počtu aktivních stahování (tím se počet stane 2) a další stahování čekající ve frontě se spustí. Upozorňujeme však, že seeding položka je stále považována za aktivní stahování v metodě RPC.
+bt-detach-seed-only.description=<p>Vyloučí pouze seedy při počítání současných aktivních stahování (viz <code>-j</code>), čímž umožní spuštění další úlohy ve frontě.</p><div class="desc-note"><b>Příklad:</b> při <code>-j3</code> a 3 aktivních úlohách, z nichž 1 přejde do režimu seedování, klesne počet aktivních na <code>2</code> a spustí se další čekající úloha.<br>Poznámka: seedující úlohy jsou v metodách RPC stále považovány za aktivní.</div>
 bt-enable-hook-after-hash-check.name=Povolit hook po kontrolě hash
-bt-enable-hook-after-hash-check.description=Povolit spuštění příkazu hook po kontrole hash (viz možnost -V) v BitTorrent stahování. Ve výchozím nastavení, když kontrola hash uspěje, se spustí příkaz zadaný pomocí --on-bt-download-complete. Chcete-li tuto akci zakázat, zadejte false do této možnosti.
+bt-enable-hook-after-hash-check.description=<p>Povolí spuštění příkazu hook po kontrole hashe BitTorrentu (viz <code>-V</code>).</p><div class="desc-note">Ve výchozím nastavení se při úspěšné kontrole spustí <code>--on-bt-download-complete</code>; pro zakázání nastavte <b>Nepravda</b>.</div>
 bt-enable-lpd.name=Povolit lokální vyhledávání peerů (LPD)
-bt-enable-lpd.description=Povolit lokální vyhledávání peerů. Pokud je v torrentu nastaven příznak private, aria2 tuto funkci pro toto stahování nepoužívá, i když je zadáno "Pravda".
+bt-enable-lpd.description=<p>Povolí lokální vyhledávání peerů v místní síti.</p><div class="desc-note">U privátních torrentů je automaticky vypnuto, i když je zadáno <b>Pravda</b>.</div>
 bt-exclude-tracker.name=BitTorrent vyloučení trackerů
-bt-exclude-tracker.description=Čárkou oddělený seznam URI trackerů BitTorrentu, které mají být odstraněny. Můžete použít speciální hodnotu *, která odpovídá všem URI a tím odstraní všechny URI pro oznamování. Při zadávání * v příkazovém řádku shellu nezapomeňte jej escapovat nebo uzavřít do uvozovek.
+bt-exclude-tracker.description=<p>Čárkou oddělený seznam URI trackerů BitTorrentu, které mají být vyloučeny.</p><div class="desc-note">Použijte <code>*</code> pro vyloučení všech trackerů (v příkazovém řádku shellu jej escapujte nebo uzavřete do uvozovek).</div>
 bt-external-ip.name=Externí IP
-bt-external-ip.description=Zadejte externí IP adresu, která se má použít při stahování pomocí BitTorrentu a DHT. Může být odeslána trackeru BitTorrentu. U DHT by měla být tato možnost nastavena pro oznámení, že lokální uzel stahuje konkrétní torrent. To je důležité při použití DHT v privátní síti. Ačkoliv je tato funkce označena jako externí, může přijímat jakýkoliv typ IP adresy.
+bt-external-ip.description=<p>Určuje externí IP adresu používanou při stahování BitTorrentu a DHT.</p><ul><li>Může být odeslána trackerům BitTorrentu</li><li>Oznamuje lokální uzel v DHT (důležité pro DHT v privátní síti)</li></ul><div class="desc-note">Navzdory názvu „externí“ přijímá jakoukoli IP adresu.</div>
 bt-force-encryption.name=Vynutit šifrování
-bt-force-encryption.description=Vyžaduje šifrování datového obsahu zprávy BitTorrent pomocí arc4. Toto je zkratka pro --bt-require-crypto --bt-min-crypto-level=arc4. Tato možnost nemění hodnotu těchto možností. Pokud je zadáno "Pravda", zamítne starší handshake BitTorrent a použije pouze handshake s obfuskováním a vždy šifruje datový obsah zprávy.
+bt-force-encryption.description=<p>Vyžaduje šifrování datového obsahu BitTorrentu pomocí <code>arc4</code>. Zamítá starší handshake a vždy používá obfuskovaný handshake se šifrovaným obsahem.</p><div class="desc-note">Zkratka pro <code>--bt-require-crypto --bt-min-crypto-level=arc4</code> bez přímé změny těchto voleb.</div>
 bt-hash-check-seed.name=Kontrola hash před seedováním
-bt-hash-check-seed.description=Pokud je zadáno "Pravda", po kontrole hash pomocí --check-integrity možnosti a dokončení souboru pokračuje seedování souboru. Pokud chcete zkontrolovat soubor a stáhnout jej pouze v případě, že je poškozený nebo neúplný, nastavte tuto možnost na false. Tato možnost má vliv pouze na stahování BitTorrent.
+bt-hash-check-seed.description=<p>Pokud je <b>Pravda</b>, pokračuje v seedování poté, co <code>--check-integrity</code> potvrdí úplnost souboru. Nastavte <b>Nepravda</b> pro stažení pouze v případě poškození nebo neúplnosti.</p><div class="desc-note">Platí pouze pro stahování BitTorrent.</div>
 bt-load-saved-metadata.name=Načíst uložený soubor metadat
-bt-load-saved-metadata.description=Před získáním torrentových metadat z DHT při stahování pomocí magnetického odkazu se nejdříve pokusí přečíst soubor uložený pomocí možnosti --bt-save-metadata. Pokud je to úspěšné, přeskočí se stahování metadat z DHT.
+bt-load-saved-metadata.description=<p>Při stahování magnetických odkazů se nejprve pokusí načíst místní soubor uložený pomocí <code>--bt-save-metadata</code> před stažením z DHT.</p><div class="desc-note">Při úspěšném načtení přeskočí stahování metadat z DHT.</div>
 bt-max-open-files.name=Maximální počet otevřených souborů
-bt-max-open-files.description=Nastavte maximální počet souborů, které lze otevřít při stahování více souborů pomocí BitTorrent/Metalink globálně.
+bt-max-open-files.description=Maximální počet souborů, které lze globálně otevřít při vícesouborovém stahování BitTorrent/Metalink.
 bt-max-peers.name=Maximální počet peerů
-bt-max-peers.description=Nastavte maximální počet peerů na torrent. 0 znamená neomezeně.
+bt-max-peers.description=Maximální počet peerů na torrent. <code>0</code> znamená neomezeně.
 bt-metadata-only.name=Stáhnout pouze metadata
-bt-metadata-only.description=Stáhněte pouze metadata. Soubory popsané v metadatech nebudou staženy. Tato možnost má vliv pouze při použití BitTorrent Magnet URI.
+bt-metadata-only.description=<p>Stáhne pouze metadata torrentu bez stahování samotných souborů.</p><div class="desc-note">Platí pouze pro BitTorrent Magnet URI.</div>
 bt-min-crypto-level.name=Minimální úroveň šifrování
-bt-min-crypto-level.description=Nastavte minimální úroveň metody šifrování. Pokud peer poskytuje několik metod šifrování, aria2 vybere nejnižší, která splňuje danou úroveň.
+bt-min-crypto-level.description=Nastaví minimální úroveň šifrování. Pokud peer podporuje více metod, aria2 vybere nejnižší splňující danou úroveň.
 bt-prioritize-piece.name=Upřednostnit část
-bt-prioritize-piece.description=Pokuste se nejprve stáhnout první a poslední části každého souboru. To je užitečné pro náhledy souborů. Argument může obsahovat 2 klíčová slova: head a tail. Pro zahrnutí obou klíčových slov musí být oddělena čárkou. Tato klíčová slova mohou mít jeden parametr, SIZE. Například pokud je specifikováno head=SIZE, části v rozsahu prvních SIZE bajtů každého souboru mají vyšší prioritu. tail=SIZE znamená rozsah posledních SIZE bajtů každého souboru. SIZE může obsahovat K nebo M (1K = 1024, 1M = 1024K).
+bt-prioritize-piece.description=<p>Upřednostní první a/nebo poslední části každého souboru pro náhledy. Klíčová slova oddělte čárkou:</p><ul><li><code>head=SIZE</code>: upřednostní prvních <code>SIZE</code> bajtů každého souboru</li><li><code>tail=SIZE</code>: upřednostní posledních <code>SIZE</code> bajtů každého souboru</li></ul><div class="desc-note"><code>SIZE</code> je volitelné a podporuje <code>K</code> nebo <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
+bt-sequential.name=Sekvenční stahování
+bt-sequential.description=<p>Stahuje části BitTorrentu postupně od začátku do konce, ideální pro náhled nebo přehrávání médií.</p><div class="desc-note">Lze kombinovat s <code>--bt-prioritize-piece</code>.</div>
+bt-anti-leech.name=Povolit anti-leech filtr
+bt-anti-leech.description=Povoluje anti-leech filtrování BitTorrent peerů pro automatické blokování známých parazitických klientů a podezřelých peerů pomocí vestavěných signatur a detekce chování.
+bt-peer-blacklist.name=Vlastní černá listina peerů
+bt-peer-blacklist.description=<p>Čárkou oddělený seznam vlastních pravidel černé listiny BitTorrent peerů:</p><ul><li>Začínající <code>-</code>: odpovídá prefixům Peer ID</li><li>Ostatní pravidla: odpovídá názvům klientů nebo podřetězcům Peer ID (nerozlišuje velikost písmen)</li></ul><div class="desc-note"><b>Příklad:</b> <code>-XL,Thunder,BadBot</code><br>Funguje i při vypnutém <code>--bt-anti-leech</code>.</div>
 bt-remove-unselected-file.name=Odstranit nevybrané soubory
-bt-remove-unselected-file.description=Odstraní nevybrané soubory po dokončení stahování v BitTorrent. Pro výběr souborů použijte možnost --select-file. Pokud není použita, všechny soubory se považují za vybrané. Používejte tuto možnost s opatrností, protože skutečně odstraní soubory z vašeho disku.
+bt-remove-unselected-file.description=<p>Odstraní nevybrané soubory po dokončení stahování BitTorrentu (pro výběr použijte <code>--select-file</code>; jinak jsou vybrány všechny soubory).</p><div class="desc-note"><b>Varování:</b> trvale odstraní soubory z disku — používejte s opatrností.</div>
 bt-require-crypto.name=Vyžadovat šifrování
-bt-require-crypto.description=Pokud je zadáno "Pravda", aria2 neakceptuje ani neetabluje spojení se starším handshake BitTorrent (\19BitTorrent protocol). Aria2 tedy vždy používá handshake s obfuskováním.
+bt-require-crypto.description=Pokud je <b>Pravda</b>, odmítá starší BitTorrent handshake (<code>\19BitTorrent protocol</code>) a vždy používá obfuskovaný handshake.
 bt-request-peer-speed-limit.name=Preferovaná rychlost stahování
-bt-request-peer-speed-limit.description=Pokud je celková rychlost stahování u všech torrentů nižší než SPEED, aria2 dočasně zvýší počet peerů, aby dosáhla vyšší rychlosti stahování. Nastavení této možnosti na vaši preferovanou rychlost stahování může v některých případech zvýšit rychlost stahování. Můžete přidat K nebo M (1K = 1024, 1M = 1024K).
+bt-request-peer-speed-limit.description=<p>Pokud celková rychlost stahování BitTorrentu klesne pod tuto hodnotu, aria2 dočasně zvýší počet peerů pro zrychlení.</p><div class="desc-note">Podporuje příponu <code>K</code> nebo <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 bt-save-metadata.name=Uložit metadata
-bt-save-metadata.description=Uložit metadata jako ".torrent" soubor. Tato možnost má vliv pouze při použití BitTorrent Magnet URI. Název souboru je hexadecimálně kódovaný info hash s příponou ".torrent". Adresář, do kterého je uložen, je stejný jako adresář, kde je uložen stažený soubor. Pokud již stejný soubor existuje, metadata se neuloží.
+bt-save-metadata.description=<p>Uloží metadata magnetického odkazu jako soubor <code>.torrent</code> pojmenovaný hexadecimálním info hashem do adresáře pro stahování.</p><div class="desc-note">Platí pouze pro Magnet URI. Pokud soubor se stejným názvem již existuje, neuloží se.</div>
 bt-seed-unverified.name=Neověřovat stažené soubory
-bt-seed-unverified.description=Seedujte dříve stažené soubory bez ověření hash částí.
+bt-seed-unverified.description=Seeduje dříve stažené soubory bez ověření hashů částí.
 bt-stop-timeout.name=Časový limit zastavení
-bt-stop-timeout.description=Zastaví stahování BitTorrent, pokud rychlost stahování je 0 během po sobě jdoucích SEC sekund. Pokud je zadáno 0, tato funkce je deaktivována.
+bt-stop-timeout.description=Zastaví stahování BitTorrentu, pokud rychlost zůstane <code>0</code> po zadaný počet po sobě jdoucích sekund. Zadejte <code>0</code> pro deaktivaci.
 bt-tracker.name=BitTorrent trackery
-bt-tracker.description=Čárkou oddělený seznam dodatečných URI trackerů BitTorrentu. Tyto URI nejsou ovlivněny možností --bt-exclude-tracker, protože jsou přidány po odstranění URI uvedených v možnosti --bt-exclude-tracker.
+bt-tracker.description=<p>Čárkou oddělený seznam dodatečných URI trackerů BitTorrentu.</p><div class="desc-note">Přidávají se až po filtrování <code>--bt-exclude-tracker</code>, takže jím nejsou vyloučeny.</div>
 bt-tracker-connect-timeout.name=Časový limit připojení trackeru
-bt-tracker-connect-timeout.description=Nastavte časový limit připojení k trackeru v sekundách. Po navázání připojení tato možnost již nemá vliv a místo ní se použije možnost --bt-tracker-timeout.
+bt-tracker-connect-timeout.description=<p>Nastaví časový limit připojení k trackeru (v sekundách).</p><div class="desc-note">Po navázání připojení tato možnost již neplatí a použije se <code>--bt-tracker-timeout</code>.</div>
 bt-tracker-interval.name=Interval připojení trackeru
-bt-tracker-interval.description=Nastavte interval v sekundách mezi požadavky trackeru. Tento interval zcela přepisuje hodnotu intervalu a aria2 používá pouze tuto hodnotu, ignoruje minimální interval a hodnotu intervalu v odpovědi trackeru. Pokud je nastavena hodnota 0, aria2 určí interval na základě odpovědi trackeru a pokroku stahování.
+bt-tracker-interval.description=<p>Nastaví pevný interval (v sekundách) mezi požadavky na tracker, čímž přepíše interval i minimální interval vrácený trackerem.</p><div class="desc-note">Zadejte <code>0</code> pro automatické určení intervalu z odpovědi trackeru a průběhu stahování.</div>
 bt-tracker-timeout.name=Časový limit trackeru
 bt-tracker-timeout.description=Nastavuje časový limit pro interakci se sledovači BitTorrent. Určuje dobu čekání na odpověď od sledovače před opakovaným pokusem.
 dht-file-path.name=Soubor DHT (IPv4)
-dht-file-path.description=Změňte soubor směrovací tabulky DHT IPv4 na PATH.
+dht-file-path.description=Cesta k souboru směrovací tabulky DHT IPv4.
 dht-file-path6.name=Soubor DHT (IPv6)
-dht-file-path6.description=Změňte soubor směrovací tabulky DHT IPv6 na PATH.
+dht-file-path6.description=Cesta k souboru směrovací tabulky DHT IPv6.
 dht-listen-port.name=Port pro DHT
-dht-listen-port.description=Nastavte UDP port pro naslouchání používaný DHT (IPv4, IPv6) a UDP trackerem. Více portů lze zadat pomocí "," například: 6881,6885. Můžete také použít "-" pro určení rozsahu: 6881-6999. "," a "-" lze kombinovat.
+dht-listen-port.description=<p>UDP porty pro naslouchání používané DHT (IPv4/IPv6) a UDP trackery.</p><ul><li>Více portů: <code>6881,6885</code></li><li>Rozsah portů: <code>6881-6999</code></li><li>Kombinovaně: <code>6881-6889,6999</code></li></ul>
 dht-message-timeout.name=Časový limit zprávy DHT
 dht-message-timeout.description=Nastavuje časový limit pro zasílání zpráv v DHT (Distributed Hash Table). Určuje dobu čekání na odpověď od kolegů v síti DHT
 enable-dht.name=Povolit DHT (IPv4)
-enable-dht.description=Povolit funkčnost DHT IPv4. Tato možnost také povoluje podporu UDP trackeru. Pokud je v torrentu nastaven příznak privatní, aria2 tuto funkci nepoužije pro dané stahování, i když je zadáno "Pravda".
+enable-dht.description=<p>Povolí funkčnost DHT IPv4 a podporu UDP trackerů.</p><div class="desc-note">U privátních torrentů je automaticky vypnuto, i když je zadáno <b>Pravda</b>.</div>
 enable-dht6.name=Povolit DHT (IPv6)
-enable-dht6.description=Povolit funkčnost DHT IPv6. Pokud je v torrentu nastaven příznak přivatní, aria2 tuto funkci nepoužije pro dané stahování, i když je zadáno "Pravda". Použijte možnost --dht-listen-port pro zadání čísla portu pro naslouchání.
+enable-dht6.description=<p>Povolí funkčnost DHT IPv6 (port pro naslouchání nastavíte pomocí <code>--dht-listen-port</code>).</p><div class="desc-note">U privátních torrentů je automaticky vypnuto, i když je zadáno <b>Pravda</b>.</div>
 enable-peer-exchange.name=Povolit výměnu peerů
-enable-peer-exchange.description=Povolit rozšíření výměny peerů. Pokud je v torrentu nastaven příznak privatní, tato funkce je pro toto stahování deaktivována, i když je zadáno "Pravda".
+enable-peer-exchange.description=<p>Povolí rozšíření výměny peerů (PEX).</p><div class="desc-note">U privátních torrentů je automaticky vypnuto, i když je zadáno <b>Pravda</b>.</div>
 follow-torrent.name=Sledovat torrent
-follow-torrent.description=Pokud je zadáno "Pravda" nebo pouze paměť, při stažení souboru s příponou .torrent nebo s obsahem typu application/x-bittorrent aria2 jej analyzuje jako torrentový soubor a stáhne v něm zmíněné soubory. Pokud je zadáno pouze paměť, torrentový soubor není uložen na disk, ale zůstává pouze v paměti. Pokud je zadáno "Nepravda", .torrent soubor je stažen na disk, ale není analyzován jako torrent a jeho obsah není stažen.
+follow-torrent.description=<p>Akce po stažení souboru <code>.torrent</code> nebo <code>application/x-bittorrent</code>:</p><ul><li><b>Pravda</b>: uloží na disk, analyzuje a stáhne obsažené soubory</li><li><b>Pouze paměť</b>: ponechá v paměti bez uložení na disk a stáhne obsažené soubory</li><li><b>Nepravda</b>: uloží pouze soubor <code>.torrent</code> bez stahování jeho obsahu</li></ul>
 listen-port.name=Port pro naslouchání
-listen-port.description=Nastavte číslo TCP portu pro stahování BitTorrent. Více portů lze zadat pomocí "," například: 6881,6885. Můžete také použít "-" pro určení rozsahu: 6881-6999. "," a "-" lze kombinovat: 6881-6889,6999.
+listen-port.description=<p>TCP porty pro naslouchání při stahování BitTorrentu.</p><ul><li>Více portů: <code>6881,6885</code></li><li>Rozsah portů: <code>6881-6999</code></li><li>Kombinovaně: <code>6881-6889,6999</code></li></ul>
 max-overall-upload-limit.name=Globální maximální limit nahrávání
-max-overall-upload-limit.description=Nastavte maximální celkovou rychlost nahrávání v bajtech za sekundu. 0 znamená neomezeně. Můžete přidat K nebo M (1K = 1024, 1M = 1024K).
+max-overall-upload-limit.description=<p>Nastaví maximální celkovou rychlost nahrávání (bajty za sekundu). <code>0</code> znamená neomezeně.</p><div class="desc-note">Podporuje příponu <code>K</code> nebo <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 max-upload-limit.name=Maximální limit nahrávání
-max-upload-limit.description=Nastavte maximální rychlost nahrávání pro každý torrent v bajtech za sekundu. 0 znamená neomezeně. Můžete přidat K nebo M (1K = 1024, 1M = 1024K).
+max-upload-limit.description=<p>Nastaví maximální rychlost nahrávání pro každý torrent (bajty za sekundu). <code>0</code> znamená neomezeně.</p><div class="desc-note">Podporuje příponu <code>K</code> nebo <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 peer-id-prefix.name=Předpona Peer ID
-peer-id-prefix.description=Zadejte předponu ID peeru. Peer ID v BitTorrentu má délku 20 bajtů. Pokud je zadáno více než 20 bajtů, použije se pouze prvních 20. Pokud je zadáno méně než 20 bajtů, přidají se náhodná data, aby byla délka 20 bajtů.
+peer-id-prefix.description=<p>Určuje předponu <code>20</code>bajtového BitTorrent Peer ID.</p><div class="desc-note">Delší hodnoty jsou zkráceny na 20 bajtů; kratší doplněny náhodnými bajty.</div>
 peer-agent.name=Agent peeru
-peer-agent.description=Zadejte řetězec použitý během rozšířeného handshaku BitTorrent pro verzi klienta peeru.
+peer-agent.description=Řetězec verze klienta odesílaný během rozšířeného handshaku BitTorrent.
 seed-ratio.name=Minimální podíl sdílení
-seed-ratio.description=Nastavte podíl sdílení. Seedujte dokončené torrenty, dokud podíl sdílení nedosáhne RATIO. Důrazně doporučujeme zadat rovno nebo více než 1.0. Zadejte 0.0, pokud máte v úmyslu seedovat bez ohledu na podíl sdílení. Pokud je tato možnost zadána společně s možností --seed-time, seedování skončí, jakmile je splněna alespoň jedna z podmínek.
+seed-ratio.description=<p>Seeduje dokončené torrenty do dosažení zadaného podílu sdílení. Důrazně se doporučuje <code>&gt;= 1.0</code>; zadejte <code>0.0</code> pro neomezené seedování.</p><div class="desc-note">V kombinaci s <code>--seed-time</code> seedování skončí při splnění první z podmínek.</div>
 seed-time.name=Minimální čas seedování
-seed-time.description=Specifikujte dobu sdílení v (desetinných) minutách. Zadání --seed-time=0 zakáže sdílení po dokončení stahování.
+seed-time.description=<p>Určuje dobu seedování v minutách (jsou povoleny desetinné hodnoty).</p><div class="desc-note">Zadání <code>0</code> zakáže seedování po dokončení stahování.</div>
 follow-metalink.name=Sledovat Metalink
-follow-metalink.description=Pokud je nastaveno "Pravda" nebo pouze paměť, při stahování souboru s příponou .meta4 nebo .metalink nebo s typem obsahu application/metalink4+xml nebo application/metalink+xml, aria2 jej interpretuje jako soubor metalink a stáhne soubory v něm uvedené. Pokud je zadáno pouze paměť, soubor metalink se neukládá na disk, ale pouze do paměti. Pokud je zadáno "Nepravda", soubor .metalink se stáhne na disk, ale nebude interpretován jako metalink a jeho obsah se nestáhne.
+follow-metalink.description=<p>Akce po stažení souboru <code>.meta4</code> / <code>.metalink</code> (nebo odpovídajícího MIME typu):</p><ul><li><b>Pravda</b>: uloží na disk, analyzuje a stáhne obsažené soubory</li><li><b>Pouze paměť</b>: ponechá v paměti bez uložení na disk a stáhne obsažené soubory</li><li><b>Nepravda</b>: uloží pouze soubor metalink bez stahování jeho obsahu</li></ul>
 metalink-base-uri.name=Základní URI
-metalink-base-uri.description=Zadejte základní URI pro rozlišení relativního URI v elementech metalink:url a metalink:metaurl v souboru metalink uloženém na lokálním disku. Pokud URI ukazuje na adresář, musí končit znakem /.
+metalink-base-uri.description=<p>Základní URI pro rozlišení relativních URL v elementech <code>metalink:url</code> a <code>metalink:metaurl</code> v místních souborech Metalink.</p><div class="desc-note">Pokud URI ukazuje na adresář, musí končit znakem <code>/</code>.</div>
 metalink-language.name=Jazyk
 metalink-language.description=Nastaví jazyk, který se má použít pro metadata Metalink. Jazyk je specifikován jako kód jazyka, například "en" pro angličtinu.
 metalink-location.name=Preferované umístění serveru
-metalink-location.description=Umístění preferovaného serveru. Je možné zadat seznam umístění oddělený čárkami, například jp,us.
+metalink-location.description=Preferované umístění serveru; přijímá seznam oddělený čárkami (např. <code>jp,us</code>).
 metalink-os.name=Operační systém
 metalink-os.description=Operační systém souboru ke stažení.
 metalink-version.name=Verze
 metalink-version.description=Verze souboru ke stažení.
 metalink-preferred-protocol.name=Preferovaný protokol
-metalink-preferred-protocol.description=Zadejte preferovaný protokol. Možné hodnoty jsou http, https, ftp a "Žadné". Zadejte "Žadné" pro deaktivaci této funkce.
+metalink-preferred-protocol.description=Preferovaný protokol: <code>http</code>, <code>https</code>, <code>ftp</code> nebo <b>Žádné</b> (zakázat).
 metalink-enable-unique-protocol.name=Povolit unikátní protokol
-metalink-enable-unique-protocol.description=Pokud je zadáno "Pravda" a v souboru metalink je pro zrcadlo dostupných několik protokolů, aria2 použije jeden z nich. Pomocí volby --metalink-preferred-protocol můžete specifikovat preferenci protokolu.
+metalink-enable-unique-protocol.description=<p>Pokud zrcadlo v souboru Metalink nabízí více protokolů, použije se pouze jeden z nich.</p><div class="desc-note">Preferenci protokolu lze určit pomocí <code>--metalink-preferred-protocol</code>.</div>
 enable-rpc.name=Povolit JSON-RPC/XML-RPC server
 enable-rpc.description=Umožňuje rozhraní vzdáleného volání procedur (RPC), které umožňuje ovládat aria2 externími aplikacemi.
 pause-metadata.name=Pozastavit po stažení metadat
-pause-metadata.description=Pozastavit stahování vytvořená na základě stažených metadat. V aria2 existují tři typy stahování metadat: (1) stahování souboru .torrent, (2) stahování metadat torrentu pomocí magnetického odkazu, (3) stahování souboru metalink. Tato stahování metadat vytvoří stahování pomocí svých metadat. Tato možnost pozastaví tato následná stahování. Tato možnost je účinná pouze tehdy, když je zadáno --enable-rpc=true.
+pause-metadata.description=<p>Pozastaví následná stahování vytvořená ze stažených metadat (3 typy):</p><ul><li>Stahování souboru <code>.torrent</code></li><li>Získání metadat torrentu pomocí magnetického odkazu</li><li>Stahování souboru Metalink</li></ul><div class="desc-note">Účinné pouze při zapnutém <code>--enable-rpc=true</code>.</div>
 rpc-allow-origin-all.name=Povolit všechny požadavky původu
-rpc-allow-origin-all.description=Přidat pole hlavičky Access-Control-Allow-Origin s hodnotou * do odpovědi RPC.
+rpc-allow-origin-all.description=Přidá hlavičku <code>Access-Control-Allow-Origin: *</code> do odpovědí RPC.
 rpc-listen-all.name=Naslouchat na všech síťových rozhraních
-rpc-listen-all.description=Naslouchat příchozím požadavkům JSON-RPC/XML-RPC na všech síťových rozhraních. Pokud je zadáno "Nepravda", naslouchá pouze na lokálním loopback rozhraní.
+rpc-listen-all.description=Naslouchá příchozím požadavkům JSON-RPC/XML-RPC na všech síťových rozhraních. Pokud je <b>Nepravda</b>, naslouchá pouze na lokálním loopback rozhraní.
 rpc-listen-port.name=Port naslouchání
 rpc-listen-port.description=Nastavuje port, na kterém bude aria2 naslouchat požadavkům RPC. Ve výchozím nastavení se používá port 6800.
 rpc-max-request-size.name=Maximální velikost požadavku
-rpc-max-request-size.description=Nastavte maximální velikost požadavku JSON-RPC/XML-RPC. Pokud aria2 zjistí, že požadavek přesahuje velikost SIZE bajtů, připojení přeruší.
+rpc-max-request-size.description=Maximální velikost požadavku JSON-RPC/XML-RPC v bajtech. Při překročení je připojení přerušeno.
 rpc-save-upload-metadata.name=Uložit metadata nahrávání
-rpc-save-upload-metadata.description=Uložte metadata nahraných torrentů nebo metalinků do adresáře určeného možností --dir. Název souboru se skládá z hexadecimálního řetězce SHA-1 hashe metadat a přípony. Pro torrent je přípona '.torrent'. Pro metalink je to '.meta4'. Pokud je této možnosti zadáno "Nepravda", stahování přidaná aria2.addTorrent() nebo aria2.addMetalink() nebudou uložena pomocí volby --save-session.
+rpc-save-upload-metadata.description=<p>Uloží metadata nahraných torrentů nebo metalinků do <code>--dir</code> jako hexadecimální SHA-1 hash s příponou (<code>.torrent</code> nebo <code>.meta4</code>).</p><div class="desc-note">Pokud je <b>Nepravda</b>, úlohy přidané přes <code>aria2.addTorrent()</code> nebo <code>aria2.addMetalink()</code> nebudou uloženy pomocí <code>--save-session</code>.</div>
 rpc-secure.name=Povolit SSL/TLS
-rpc-secure.description=Přenos RPC bude šifrován pomocí SSL/TLS. Klienti RPC musí používat schéma https pro přístup k serveru. Pro klienta WebSocket použijte schéma wss. K určení certifikátu serveru a soukromého klíče použijte možnosti --rpc-certificate a --rpc-private-key.
+rpc-secure.description=<p>Šifruje přenos RPC pomocí SSL/TLS: klienti musí používat schéma <code>https</code> (nebo <code>wss</code> pro WebSocket).</p><div class="desc-note">Certifikát a soukromý klíč serveru nastavte pomocí <code>--rpc-certificate</code> a <code>--rpc-private-key</code>.</div>
 allow-overwrite.name=Povolit přepsání
-allow-overwrite.description=Restartujte stahování od začátku, pokud neexistuje odpovídající kontrolní soubor. Viz také možnost --auto-file-renaming.
+allow-overwrite.description=<p>Restartuje stahování od začátku a přepíše existující soubory, pokud neexistuje kontrolní soubor.</p><div class="desc-note">Viz také <code>--auto-file-renaming</code>.</div>
 allow-piece-length-change.name=Povolit změnu délky dílku
-allow-piece-length-change.description=Pokud je zadáno "Nepravda", aria2 ukončí stahování, když se délka dílku liší od délky v kontrolním souboru. Pokud je zadáno "Pravda", můžete pokračovat, ale část pokroku stahování bude ztracena.
+allow-piece-length-change.description=<p>Chování při rozdílné délce dílku oproti kontrolnímu souboru:</p><ul><li><b>Nepravda</b>: přeruší stahování</li><li><b>Pravda</b>: pokračuje ve stahování, část pokroku však bude ztracena</li></ul>
 always-resume.name=Vždy obnovit stahování
-always-resume.description=Vždy obnovit stahování. Pokud je zadáno "Pravda", aria2 vždy zkusí obnovit stahování a pokud obnovení není možné, stahování přeruší. Pokud je zadáno "Nepravda", pokud žádné z uvedených URI nepodporuje obnovení nebo aria2 narazí na N URI, které obnovení nepodporují (N je hodnota zadaná pomocí volby --max-resume-failure-tries), aria2 stáhne soubor od začátku. Viz volba --max-resume-failure-tries.
+always-resume.description=<p>Chování, pokud servery nepodporují obnovení stahování:</p><ul><li><b>Pravda</b>: vždy se pokusí obnovit a při neúspěchu stahování přeruší</li><li><b>Nepravda</b>: začne od začátku, jakmile všechna URI nebo <code>N</code> URI nepodporuje obnovení (<code>N</code> nastavuje <code>--max-resume-failure-tries</code>)</li></ul>
 async-dns.name=Asynchronní DNS
 async-dns.description=Umožňuje asynchronní překlad DNS, který může zlepšit výkon při překladu názvů hostitelů.
+doh.name=DNS over HTTPS (DoH)
+doh.description=<p>Určuje URL adresu DoH serveru pro šifrovaný překlad DNS; ponechte prázdné pro systémové/asynchronní DNS.</p><div class="desc-note"><b>Příklad:</b> <code>https://1.1.1.1/dns-query</code> nebo <code>https://8.8.8.8/dns-query</code><br><b>Poznámka:</b> striktně používá DoH bez návratu k nešifrovanému DNS; ujistěte se, že je server dostupný.</div>
+doh-proxy.name=DoH proxy server
+doh-proxy.description=<p>Určuje proxy server pro požadavky DNS over HTTPS (DoH):</p><ul><li><b>Prázdné</b>: přímé připojení</li><li><code>auto</code>: využije <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> a proměnné prostředí proxy</li><li><b>Vyhrazené proxy</b>: formát <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">Vždy ignoruje <code>--no-proxy</code>.</div>
 auto-file-renaming.name=Automatické přejmenování souboru
-auto-file-renaming.description=Přejmenujte název souboru, pokud již existuje stejný soubor. Tato volba funguje pouze při stahování přes HTTP(S)/FTP. Nový název souboru bude obsahovat tečku a číslo (1..9999) připojené za názvem, ale před příponou souboru, pokud existuje.
+auto-file-renaming.description=<p>Automaticky přejmenuje soubor, pokud již existuje, přidáním <code>.1</code> až <code>.9999</code> před příponu souboru.</p><div class="desc-note">Platí pouze pro stahování HTTP(S)/FTP.</div>
 auto-save-interval.name=Interval automatického ukládání
-auto-save-interval.description=Uložte kontrolní soubor (*.aria2) každých SEC sekund. Pokud je zadáno 0, kontrolní soubor se během stahování neukládá. aria2 uloží kontrolní soubor, když se stahování zastaví, bez ohledu na hodnotu. Možné hodnoty jsou mezi 0 a 600.
+auto-save-interval.description=<p>Ukládá kontrolní soubor (<code>*.aria2</code>) každých <code>SEC</code> sekund. Zadejte <code>0</code> pro vypnutí periodického ukládání během stahování.</p><div class="desc-note">aria2 kontrolní soubor uloží při zastavení vždy bez ohledu na hodnotu. Platný rozsah: <code>0-600</code>.</div>
 conditional-get.name=Podmíněné stahování
-conditional-get.description=Stahujte soubor pouze tehdy, když je místní soubor starší než vzdálený soubor. Tato funkce funguje pouze u stahování HTTP(S). Nefunguje, pokud je velikost souboru specifikována v Metalink. Ignoruje také hlavičku Content-Disposition. Pokud existuje kontrolní soubor, tato volba bude ignorována. Tato funkce používá hlavičku If-Modified-Since k podmíněnému stahování novějšího souboru. Při získávání času úpravy místního souboru se používá název souboru zadaný uživatelem (viz volba --out) nebo část názvu souboru v URI, pokud --out není specifikováno. Pro přepsání existujícího souboru je vyžadováno --allow-overwrite.
+conditional-get.description=<p>Stáhne soubor pouze tehdy, když je místní soubor starší než vzdálený pomocí hlavičky <code>If-Modified-Since</code>.</p><div class="desc-note"><b>Omezení:</b> pouze HTTP(S); ignorováno, pokud Metalink určuje velikost souboru nebo existuje kontrolní soubor, a ignoruje <code>Content-Disposition</code>.<br>Pro zjištění času úpravy používá <code>--out</code> nebo název v URI; k přepsání vyžaduje <code>--allow-overwrite</code>.</div>
 conf-path.name=Konfigurační soubor
 conf-path.description=Určuje cestu ke konfiguračnímu souboru, který bude použit při spuštění aria2.
 console-log-level.name=Úroveň konzolového logu
 console-log-level.description=Nastavuje úroveň podrobností pro výstup protokolu konzoly. Dostupné úrovně: ladění, informace, upozornění, varování a chyba.
 content-disposition-default-utf8.name=Použít UTF-8 pro zpracování Content-Disposition
-content-disposition-default-utf8.description=Zpracovávejte řetězce uvedené v hlavičce Content-Disposition jako UTF-8 namísto ISO-8859-1, například parametr filename, ale ne jeho rozšířenou verzi.
+content-disposition-default-utf8.description=<p>Zpracovává řetězce v hlavičce <code>Content-Disposition</code> (např. parametr <code>filename</code>) jako <code>UTF-8</code> namísto <code>ISO-8859-1</code>.</p><div class="desc-note">Nevztahuje se na rozšířený parametr názvu souboru (<code>filename*</code>).</div>
 daemon.name=Povolit Daemon
 daemon.description=Spustí aria2 na pozadí jako Daemona, čímž uvolní terminál pro další úkoly.
 deferred-input.name=Odložené načítání
-deferred-input.description=Pokud je zadáno "Pravda", aria2 nečte všechny URI a možnosti ze souboru zadaného volbou --input-file při spuštění, ale čte je po jednom, když je to potřeba. To může snížit spotřebu paměti, pokud vstupní soubor obsahuje velké množství URI ke stažení. Pokud je zadáno "Nepravda", aria2 čte všechny URI a možnosti při spuštění. Možnost --deferred-input bude deaktivována, když je použita spolu s --save-session.
+deferred-input.description=<p>Řídí, kdy se načítají URI a možnosti ze souboru <code>--input-file</code>:</p><ul><li><b>Pravda</b>: načítá položky postupně podle potřeby, což snižuje spotřebu paměti u velkých vstupních souborů</li><li><b>Nepravda</b>: načte všechny položky při spuštění</li></ul><div class="desc-note">Automaticky deaktivováno při společném použití s <code>--save-session</code>.</div>
 disable-ipv6.name=Deaktivovat IPv6
 disable-ipv6.description=Zakáže použití IPv6 pro všechna síťová připojení.
 disk-cache.name=Cache na disku
-disk-cache.description=Povolit cache na disku. Pokud je velikost SIZE nastavena na 0, cache na disku je deaktivována. Tato funkce ukládá stažená data do paměti, která roste až na velikost SIZE bajtů. Úložný prostor cache je vytvořen pro instanci aria2 a je sdílen mezi všemi stahováními. Výhodou cache na disku je snížení I/O operací na disku, protože data jsou zapisována ve větších blocích a jsou přeorganizována podle offsetu souboru. Pokud je zapojeno kontrolování hashů a data jsou uložena v paměti, není nutné je číst z disku. SIZE může zahrnovat K nebo M (1K = 1024, 1M = 1024K).
+disk-cache.description=<p>Ukládá stažená data do paměti (sdíleno mezi všemi stahováními, až do <code>SIZE</code> bajtů) a zapisuje ve větších blocích seřazených podle offsetu pro snížení I/O na disku. Zadejte <code>0</code> pro vypnutí.</p><div class="desc-note">Při kontrole hashů není nutné číst z disku, pokud jsou data v cache.<br>Podporuje příponu <code>K</code> nebo <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 download-result.name=Výsledek stahování
-download-result.description=Tato volba mění formát výstupu výsledků stahování. Pokud je OPT nastaven na "Výchozí", zobrazí GID, stav, průměrnou rychlost stahování a cestu/URI. Pokud je zapojeno více souborů, je vytištěna cesta/URI prvního požadovaného souboru a ostatní jsou vynechány. Pokud je OPT nastaven na "Úplný", zobrazí GID, stav, průměrnou rychlost stahování, procento pokroku a cestu/URI. Procento pokroku a cesta/URI jsou zobrazeny pro každý požadovaný soubor v každém řádku. Pokud je OPT nastaven na "Skrýt", výsledky stahování jsou skryty.
+download-result.description=<p>Řídí formát výstupu výsledků stahování v konzoli:</p><ul><li><b>Výchozí</b>: zobrazí GID, stav, průměrnou rychlost a cestu/URI prvního souboru</li><li><b>Úplný</b>: přidá procento pokroku a vypíše každý soubor na samostatný řádek</li><li><b>Skrýt</b>: skryje výsledky stahování</li></ul>
 dscp.name=DSCP
-dscp.description=Nastavte hodnotu DSCP v odchozích IP paketech BitTorrent provozu pro QoS. Tento parametr nastaví pouze bity DSCP v poli TOS IP paketů, nikoliv celé pole. Pokud používáte hodnoty z /usr/include/netinet/ip.h, rozdělte je o 4 (jinak by hodnoty byly nesprávné, např. vaše třída CS1 by se změnila na CS4). Pokud používáte běžně používané hodnoty z RFC, dokumentace síťových poskytovatelů, Wikipedie nebo jiných zdrojů, používejte je tak, jak jsou.
+dscp.description=<p>Nastaví bity DSCP v poli TOS odchozích IP paketů BitTorrentu pro QoS (nikoliv celé pole TOS).</p><div class="desc-note">Hodnoty z RFC, dokumentace poskytovatelů nebo Wikipedie používejte přímo; hodnoty z <code>/usr/include/netinet/ip.h</code> vydělte <code>4</code> (jinak se např. CS1 změní na CS4).</div>
 rlimit-nofile.name=Měkký limit otevřených popisovačů souborů
-rlimit-nofile.description=Nastavte měkký limit pro otevřené popisovače souborů. Tento limit bude mít efekt pouze pokud: a. Systém jej podporuje (posix). b. Limit nepřesahuje tvrdý limit. c. Zadaný limit je větší než aktuální měkký limit. Toto je ekvivalentní nastavení nofile pomocí ulimit, s tím rozdílem, že nikdy nezměníte limit na nižší hodnotu. Tato volba je dostupná pouze na systémech podporujících API rlimit.
+rlimit-nofile.description=<p>Zvýší měkký limit otevřených popisovačů souborů (obdobně jako <code>ulimit -n</code>, ale nikdy jej nesnižuje). Účinné pouze pokud:</p><ul><li>Systém podporuje POSIX API <code>rlimit</code></li><li>Hodnota nepřesahuje tvrdý limit</li><li>Hodnota je větší než aktuální měkký limit</li></ul>
 enable-color.name=Povolit barvy v terminálu
 enable-color.description=Povolí nebo zakáže použití barevného stylu ve výstupu konzoly.
 enable-mmap.name=Povolit MMap
-enable-mmap.description=Mapujte soubory do paměti. Tato volba nebude fungovat, pokud není prostor pro soubory předem alokován. Viz --file-allocation.
+enable-mmap.description=<p>Mapuje soubory přímo do paměti.</p><div class="desc-note">Nemusí fungovat, pokud není prostor pro soubory předem alokován (viz <code>--file-allocation</code>).</div>
 event-poll.name=Metoda volení událostí
-event-poll.description=Specifikujte metodu pro volení událostí. Možné hodnoty jsou "Epoll", "Kqueue", "Port", "Poll" a "Vybrat". Pro každou z "Epoll", "Kqueue", "Port" a "Poll", je k dispozici, pokud to systém podporuje. "Epoll" je k dispozici na novějších verzích Linuxu. "Kqueue" je k dispozici na různých systémech *BSD včetně Mac OS X. "Port" je k dispozici na Open Solaris. Výchozí hodnota se může lišit podle použitého systému.
+event-poll.description=<p>Vybere metodu sledování událostí (dostupnost závisí na OS):</p><ul><li><code>epoll</code>: moderní Linux</li><li><code>kqueue</code>: *BSD / macOS</li><li><code>port</code>: Open Solaris</li><li><code>libuv</code>: IOCP ve Windows (výchozí v rozšířených sestaveních pro Windows)</li><li><code>poll</code> / <code>select</code>: přenositelné záložní metody</li></ul><div class="desc-note">Výchozí hodnota závisí na operačním systému.</div>
 file-allocation.name=Metoda alokace souboru
-file-allocation.description=Specifikujte metodu alokace souboru. "Žadné" nealokuje prostor souboru předem. "Předalokace" alokuje prostor souboru před začátkem stahování. To může nějaký čas trvat, v závislosti na velikosti souboru. Pokud používáte novější souborové systémy jako ext4 (s podporou extents), btrfs, xfs nebo NTFS (pouze MinGW verze), "Falloc" je nejlepší volba. Alokuje velké (několik GiB) soubory téměř okamžitě. Nepoužívejte "Falloc" na starších souborových systémech jako ext3 a FAT32, protože to trvá téměř stejně dlouho jako předalokace a zcela zablokuje aria2, dokud alokace neskončí. "Falloc" nemusí být k dispozici, pokud váš systém nemá funkci posix_fallocate(3). "Zkrátit" používá systémový hovor ftruncate(2) nebo platformě specifický ekvivalent pro zkrácení souboru na specifikovanou délku. U multi-souborových torrent stahování jsou alokovány i soubory sousedící vpřed k uvedeným souborům, pokud sdílejí stejný kus.
+file-allocation.description=<p>Určuje způsob alokace místa na disku před stahováním:</p><ul><li><b>Žádné</b>: bez předalokace</li><li><code>prealloc</code>: předalokuje prostor před začátkem stahování (u velkých souborů může trvat déle)</li><li><code>falloc</code>: téměř okamžitá alokace na ext4, btrfs, xfs nebo NTFS (pouze MinGW); nepoužívejte na ext3/FAT32 (blokuje aria2 stejně jako prealloc), vyžaduje <code>posix_fallocate(3)</code></li><li><code>trunc</code>: zkrátí soubor na cílovou délku pomocí <code>ftruncate(2)</code> nebo ekvivalentu platformy</li></ul><div class="desc-note">U vícesouborových torrentů se alokují i sousední soubory sdílející stejnou část.</div>
 force-save.name=Vynutit uložení
-force-save.description=Uloží stahování pomocí volby --save-session, i když je stahování dokončeno nebo odstraněno. Tato volba také uloží kontrolní soubor v těchto situacích. To může být užitečné pro uložení BitTorrent seeding, které je rozpoznáno jako dokončený stav.
+force-save.description=<p>Uloží dokončené nebo odstraněné úlohy (včetně kontrolních souborů) při použití <code>--save-session</code>.</p><div class="desc-note">Užitečné pro zachování dokončených BitTorrent úloh, které stále seedují.</div>
 save-not-found.name=Uložit soubor, který nebyl nalezen
-save-not-found.description=Uloží stahování pomocí volby --save-session, i když soubor nebyl nalezen na serveru. Tato volba také uloží kontrolní soubor v těchto situacích.
+save-not-found.description=Uloží úlohy (včetně kontrolních souborů) pomocí <code>--save-session</code>, i když soubor nebyl na serveru nalezen.
 hash-check-only.name=Kontrola hashů pouze
-hash-check-only.description=Pokud je zadáno"Pravda", po kontrole hashů pomocí volby --check-integrity, přeruší stahování, bez ohledu na to, zda je stahování dokončeno.
+hash-check-only.description=Pokud je <b>Pravda</b>, přeruší stahování ihned po dokončení kontroly <code>--check-integrity</code> bez ohledu na to, zda je soubor úplný.
 human-readable.name=Konzolový výstup ve formátu čitelném pro člověka
-human-readable.description=Tiskněte velikosti a rychlosti ve formátu čitelném pro člověka (např. 1.2Ki, 3.4Mi) v konzolovém výstupu.
+human-readable.description=Vypisuje velikosti a rychlosti v lidsky čitelném formátu (např. <code>1.2Ki</code>, <code>3.4Mi</code>) v konzolovém výstupu.
 keep-unfinished-download-result.name=Udržet nedokončené výsledky stahování
-keep-unfinished-download-result.description=Udržujte nedokončené výsledky stahování, i když tím přesáhnete limit --max-download-result. To je užitečné, pokud musí být všechny nedokončené stahování uloženy v souboru relace (viz volba --save-session). Mějte na paměti, že neexistuje žádný horní limit pro počet nedokončených výsledků stahování, které je třeba uchovat. Pokud to není žádoucí, tuto volbu vypněte.
+keep-unfinished-download-result.description=<p>Uchovává všechny nedokončené výsledky stahování i nad limit <code>--max-download-result</code>, aby mohly být uloženy přes <code>--save-session</code>.</p><div class="desc-note"><b>Poznámka:</b> neexistuje horní limit počtu uchovávaných nedokončených výsledků; pokud to není žádoucí, volbu vypněte.</div>
 max-download-result.name=Maximální počet výsledků stahování
-max-download-result.description=Určuje maximální počet výsledků stahování, které budou uchovávány v paměti. Výsledky stahování zahrnují dokončené/selhané/odstraněné stahování. Výsledky stahování jsou uchovávány v FIFO frontě a může obsahovat maximálně NUM výsledků stahování. Když je fronta plná a je vytvořen nový výsledek stahování, nejstarší výsledek je odstraněn z přední části fronty a nový je přidán na konec. Nastavení vyššího čísla v této volbě může vést k vyšší spotřebě paměti po tisících stahování. Specifikování hodnoty 0 znamená, že výsledky stahování nebudou uchovávány. Nezapomeňte, že neukončené stahování se uchovává v paměti bez ohledu na tuto volbu. Viz také volba --keep-unfinished-download-result.
+max-download-result.description=<p>Maximální počet ukončených (dokončených/selhaných/odstraněných) výsledků uchovávaných v paměti ve frontě FIFO; při naplnění se nejstarší vyřazují. Zadejte <code>0</code> pro neuchovávání žádných.</p><div class="desc-note">Vysoké hodnoty mohou po tisících stahování zvýšit spotřebu paměti. Nedokončené úlohy se uchovávají vždy (viz <code>--keep-unfinished-download-result</code>).</div>
 max-mmap-limit.name=Maximální limit MMap
-max-mmap-limit.description=Určuje maximální velikost souboru pro povolení Mmap (viz volba --enable-mmap). Velikost souboru je určena součtem všech souborů obsažených v jednom stahování. Například pokud stahování obsahuje 5 souborů, celková velikost souborů je součet těchto souborů. Pokud je velikost souboru přísně větší než velikost určená touto volbou, Mmap bude zakázáno.
+max-mmap-limit.description=<p>Maximální celková velikost souboru pro povolení MMap (viz <code>--enable-mmap</code>); u větších úloh je MMap zakázáno.</p><div class="desc-note">Počítá se jako součet všech souborů ve vícesouborovém stahování.</div>
 max-resume-failure-tries.name=Maximální počet pokusů o obnovení po selhání
-max-resume-failure-tries.description=Při použití s volbou --always-resume=false, aria2 stáhne soubor od začátku, když zjistí N URI, které nepodporují obnovení. Pokud je N rovno 0, aria2 stáhne soubor od začátku, když všechny zadané URI nepodporují obnovení. Viz volba --always-resume.
+max-resume-failure-tries.description=<p>Při použití s <code>--always-resume=false</code>: začne od začátku po zjištění <code>N</code> URI nepodporujících obnovení.</p><div class="desc-note">Zadejte <code>0</code> pro restart pouze tehdy, když žádné URI nepodporuje obnovení.</div>
 min-tls-version.name=Minimální verze TLS
 min-tls-version.description=Určuje minimální verzi SSL/TLS pro povolení.
 log-level.name=Úroveň protokolování
 log-level.description=Určuje úroveň protokolování pro aplikaci.
 optimize-concurrent-downloads.name=Optimalizovat souběžné stahování
-optimize-concurrent-downloads.description=Optimalizuje počet souběžných stahování podle dostupné šířky pásma. aria2 používá rychlost stahování pozorovanou v předchozích stahováních k přizpůsobení počtu stahování spuštěných paralelně podle pravidla N = A + B Log10(rýchlost v Mbps). Koeficienty A a B lze přizpůsobit v argumentech volby s oddělením A a B dvojtečkou. Výchozí hodnoty (A=5, B=25) vedou k používání typických 5 paralelních stahování na 1Mbps síťích a více než 50 na 100Mbps sítích. Počet paralelních stahování zůstává omezen maximem definovaným parametrem --max-concurrent-downloads.
+optimize-concurrent-downloads.description=<p>Dynamicky upravuje počet souběžných stahování podle dostupné šířky pásma podle vzorce <code>N = A + B * log10(Mbps)</code>.</p><div class="desc-note">Koeficienty lze přizpůsobit jako <code>A:B</code> (výchozí <code>5:25</code>, tj. ~5 při 1Mbps a 50+ při 100Mbps); stále omezeno parametrem <code>--max-concurrent-downloads</code>.</div>
 piece-length.name=Velikost bloku
-piece-length.description=Určuje velikost bloku pro HTTP/FTP stahování. Toto je hranice, kdy aria2 rozdělí soubor. Všechna dělení probíhají na násobcích této velikosti. Tato volba bude ignorována při BitTorrent stahováních. Bude také ignorována, pokud Metalink soubor obsahuje hashe kousků.
+piece-length.description=<p>Určuje velikost bloku pro stahování HTTP/FTP; všechna dělení probíhají na násobcích této velikosti.</p><div class="desc-note">Ignorováno při stahování BitTorrentu a u souborů Metalink s hashi částí.</div>
 show-console-readout.name=Zobrazit výstup v konzoli
 show-console-readout.description=Určuje, zda se má výstup zobrazit v konzole.
 summary-interval.name=Interval pro výstup souhrnu stahování
-summary-interval.description=Určuje interval v sekundách pro zobrazení souhrnu pokroku stahování. Nastavení na 0 potlačí výstup.
+summary-interval.description=Interval v sekundách pro výpis souhrnu pokroku stahování. Zadejte <code>0</code> pro potlačení výstupu.
 max-overall-download-limit.name=Globální maximální limit stahování
-max-overall-download-limit.description=Určuje maximální celkovou rychlost stahování v bajtech za sekundu. 0 znamená neomezeno. Můžete přidat K nebo M (1K = 1024, 1M = 1024K).
+max-overall-download-limit.description=<p>Určuje maximální celkovou rychlost stahování (bajty za sekundu). <code>0</code> znamená neomezeno.</p><div class="desc-note">Podporuje příponu <code>K</code> nebo <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 max-download-limit.name=Maximální limit stahování
-max-download-limit.description=Určuje maximální rychlost stahování pro každý soubor v bajtech za sekundu. 0 znamená neomezeno. Můžete přidat K nebo M (1K = 1024, 1M = 1024K).
+max-download-limit.description=<p>Určuje maximální rychlost stahování pro každou úlohu (bajty za sekundu). <code>0</code> znamená neomezeno.</p><div class="desc-note">Podporuje příponu <code>K</code> nebo <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 no-conf.name=Zakázat konfigurační soubor
 no-conf.description=Zakáže načítání konfiguračního souboru.
 no-file-allocation-limit.name=Bez limitu alokace souboru
-no-file-allocation-limit.description=Bez alokace souboru pro soubory menší než URČITÁ velikost. Můžete přidat K nebo M (1K = 1024, 1M = 1024K).
+no-file-allocation-limit.description=<p>Přeskočí předalokaci pro soubory menší než <code>SIZE</code>.</p><div class="desc-note">Podporuje příponu <code>K</code> nebo <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 parameterized-uri.name=Povolit parametrizované URI
-parameterized-uri.description=Povolí podporu parametrizovaných URI. Můžete specifikovat sadu částí: http://{sv1,sv2,sv3}/foo.iso. Také můžete specifikovat číselné posloupnosti s krokovým čítačem: http://host/image[000-100:2].img. Krokový čítač může být vynechán. Pokud všechny URI neodkazují na stejný soubor, jako v druhém příkladu výše, je nutná volba -Z.
+parameterized-uri.description=<p>Povolí rozbalení URI pomocí sad nebo číselných posloupností:</p><ul><li><b>Sada:</b> <code>http://{sv1,sv2,sv3}/foo.iso</code></li><li><b>Posloupnost:</b> <code>http://host/image[000-100:2].img</code> (krok je volitelný)</li></ul><div class="desc-note">Pokud rozbalená URI odkazují na různé soubory (jako ve druhém příkladu), je vyžadována volba <code>-Z</code>.</div>
 quiet.name=Zakázat výstup do konzole
 quiet.description=Zakáže všechny výstupy do konzole.
 realtime-chunk-checksum.name=Reálná kontrola součtů datového bloku
-realtime-chunk-checksum.description=Validuje blok dat výpočtem kontrolního součtu během stahování souboru, pokud jsou poskytnuty kontrolní součty bloků.
+realtime-chunk-checksum.description=Validuje datové bloky v reálném čase během stahování, pokud jsou poskytnuty jejich kontrolní součty.
 remove-control-file.name=Odstranit kontrolní soubor
-remove-control-file.description=Odstranit kontrolní soubor před stažením. Použití s volbou --allow-overwrite=true vždy začne stahování od začátku. Tato volba bude užitečná pro uživatele za proxy servery, které zakazují obnovení.
+remove-control-file.description=<p>Odstraní kontrolní soubor před stažením. V kombinaci s <code>--allow-overwrite=true</code> stahování vždy začne od začátku.</p><div class="desc-note">Užitečné za proxy servery, které zakazují obnovení.</div>
 save-session.name=Soubor pro uložení sezení
-save-session.description=Uloží chybné/nehotové stahování do SOUBORU při ukončení. Tento výstupní soubor můžete předat aria2c s volbou --input-file při restartu. Pokud chcete, aby byl soubor uložen v komprimovaném formátu, přidejte příponu .gz.
+save-session.description=<p>Uloží chybné a nedokončené stahování do souboru při ukončení; při restartu lze načíst pomocí <code>--input-file</code>.</p><div class="desc-note">Pro kompresi GZip přidejte příponu <code>.gz</code>.<br><b>Poznámka:</b> úlohy přidané přes <code>aria2.addTorrent()</code> / <code>aria2.addMetalink()</code> bez uložených metadat na disku a úlohy odstraněné přes <code>aria2.remove()</code> / <code>aria2.forceRemove()</code> se neukládají.</div>
+auto-save-session.name=Automatické ukládání relace
+auto-save-session.description=<p>Automaticky ukládá stav úloh do <code>--save-session</code> při změnách (1sekundové sloučení / debounce + SHA-1 deduplikace pro snížení zápisů na disk).</p><div class="desc-note">Pokud je <b>Nepravda</b>, použije se periodické ukládání přes <code>--save-session-interval</code>.</div>
 save-session-interval.name=Interval pro ukládání sezení
-save-session-interval.description=Uloží chybné/nehotové stahování do souboru specifikovaného volbou --save-session každých SEC sekund. Pokud je zadáno 0, soubor se uloží pouze při ukončení aria2.
+save-session-interval.description=<p>Ukládá chybné/nedokončené stahování do <code>--save-session</code> každých <code>SEC</code> sekund. Zadejte <code>0</code> pro uložení pouze při ukončení.</p><div class="desc-note">Uplatní se pouze při vypnutém <code>--auto-save-session</code>.</div>
 socket-recv-buffer-size.name=Velikost přijímacího bufferu socketu
-socket-recv-buffer-size.description=Určuje maximální velikost přijímacího bufferu socketu v bajtech. Pokud zadáte 0, tato volba bude zakázána. Tato hodnota bude nastavena na socket souborového deskriptoru pomocí socketové volby SO_RCVBUF a funkce setsockopt().
+socket-recv-buffer-size.description=<p>Nastaví maximální velikost přijímacího bufferu socketu v bajtech (přes <code>setsockopt()</code> <code>SO_RCVBUF</code>).</p><div class="desc-note">Zadejte <code>0</code> pro vypnutí.</div>
 stop.name=Automatické vypnutí
-stop.description=Zastaví aplikaci po uplynutí SEC sekund. Pokud je zadáno 0, tato funkce je zakázána.
+stop.description=Zastaví aplikaci po uplynutí <code>SEC</code> sekund. Zadejte <code>0</code> pro vypnutí.
 truncate-console-readout.name=Oříznout výstup v konzoli
 truncate-console-readout.description=Ořízne výstup do konzole tak, aby se vešel na jeden řádek.
 
 [options.streamd]
 concurrent.name=Souběžné stahování
-concurrent.description=Počet souběžných připojení pro stahování (doporučeno: 5, maximum: 16. Příliš vysoká souběžnost nemusí stahování zrychlit, ale výrazně zvýší spotřebu prostředků a může způsobit nestabilitu nebo zablokování ze strany serveru.)
+concurrent.description=<p>Počet souběžných připojení pro stahování na úlohu (doporučeno: <code>5</code>, maximum: <code>16</code>).</p><div class="desc-note">Příliš vysoká souběžnost nemusí stahování zrychlit, zvyšuje spotřebu prostředků a může způsobit nestabilitu nebo zablokování ze strany serveru.</div>
 format.name=Formát média
-format.description=Určete preferovaný formát média, pokud je k dispozici více formátů. Auto znamená preferenci nejlepší kvality.
+format.description=Určete preferovaný formát média, pokud je k dispozici více formátů. <b>Auto</b> vybere nejlepší kvalitu.
 video-container.name=Kontejner videa
-video-container.description=V případě potřeby přemuxuje video do jiného kontejneru (vyžaduje FFmpeg).
+video-container.description=V případě potřeby přemuxuje video do zadaného kontejneru.
+merge-live-chunks.name=Automaticky sloučit segmenty živého vysílání
+merge-live-chunks.description=<p>Po ukončení nahrávání živého přenosu automaticky bezeztrátově sloučí více segmentů vzniklých pozastavením/obnovením nebo výpadkem sítě.</p><div class="desc-note"><b>Poznámka:</b> pokud se formát, kodek nebo rozlišení jednotlivých segmentů liší, sloučení se přeskočí a segmenty zůstanou jako samostatné soubory.</div>
 downloader.name=Stahovací program
-downloader.description=Vyberte program pro stahování. Nativní program zvládne většinu případů, ale nepodporuje živé vysílání. FFmpeg podporuje živé vysílání, ale nemusí přesně zobrazovat průběh stahování, nepodporuje souběžné stahování a obnovení stahování. Volba Auto nechá backend rozhodnout, který program použije.
+downloader.description=<p>Vyberte stahovací modul pro mediální úlohy:</p><ul><li><b>Auto</b>: nechá backend rozhodnout automaticky</li><li><b>Nativní</b>: zvládne většinu VOD případů se souběžností a obnovením, ale nepodporuje živé vysílání</li><li><b>FFmpeg</b>: podporuje živé vysílání, ale průběh může být méně přesný a nepodporuje souběžné ani obnovené stahování</li></ul>
 skip-unavailable-fragments.name=Přeskočit nedostupné fragmenty
-skip-unavailable-fragments.description=Přeskočí fragmenty, které nelze stáhnout. (Pokud je nastaveno Ne, výsledek stahování může zůstat úplný, ale celá úloha selže, pokud některý fragment nelze stáhnout ani po dosažení maximálního počtu opakování.)
+skip-unavailable-fragments.description=<p>Přeskočí fragmenty médií, které nelze stáhnout.</p><div class="desc-note">Nastavení <b>Ne</b> zajistí úplnost, ale celá úloha selže, pokud některý fragment selže i po maximálním počtu opakování.</div>
 impersonate.name=Otisk TLS (Impersonate)
-impersonate.description=Imitovat TLS otisk prohlížeče pro lepší průchod bezpečnostními kontrolami na některých webech.
+impersonate.description=Imituje TLS otisk prohlížeče pro lepší průchod bezpečnostními kontrolami na některých webech.
 js-runtimes.name=Prostředí JavaScriptu
-js-runtimes.description=Při automatickém získávání odkazů na streamovaná média z některých webů je vyžadováno běhové prostředí JavaScriptu. (vyžaduje samostatnou instalaci uživatelem, doporučuje se Deno)
+js-runtimes.description=<p>Vyžadováno pro automatické získávání odkazů na streamovaná média z některých webů.</p><div class="desc-note">Vyžaduje samostatnou instalaci; doporučuje se <b>Deno</b>.</div>
 js-runtimes-path.name=Cesta k prostředí JavaScriptu
-js-runtimes-path.description=Cesta k lokálně nainstalovanému spustitelnému souboru prostředí JavaScriptu. Ponechte prázdné pro automatickou detekci ze systémové proměnné PATH.
+js-runtimes-path.description=Cesta k lokálně nainstalovanému spustitelnému souboru prostředí JavaScriptu. Ponechte prázdné pro automatickou detekci ze systémové proměnné <code>PATH</code>.
 retry-wait-strategy.name=Strategie čekání na opakování
-retry-wait-strategy.description=Určuje algoritmus odstupu používaný při opakování. Konstantní: Pevná prodleva. Lineární: Prodleva se zvyšuje lineárně. Inteligentní kolísání: Exponenciální prodleva s náhodným kolísáním pro zamezení přetížení serveru.
+retry-wait-strategy.description=<p>Určuje algoritmus odstupu používaný při opakování:</p><ul><li><b>Konstantní</b>: pevná prodleva mezi pokusy</li><li><b>Lineární</b>: prodleva se s každým pokusem lineárně zvyšuje</li><li><b>Inteligentní kolísání</b>: exponenciální prodleva s náhodným kolísáním proti přetížení serveru</li></ul>
 out.description=Název staženého souboru relativní k adresáři nastavenému v možnosti Adresář pro stahování. Ponechte prázdné pro použití výchozího názvu souboru.
-all-proxy.description=Použít proxy server pro stahování. Formát PROXY je [http|https|socks4|socks5]://[UŽIVATEL:HESLO@]HOST[:PORT].
-referer.description=Nastaví hlavičku HTTP Referer pro stahování.
-retry-wait.description=Nastaví základní dobu čekání (v sekundách) mezi pokusy. Hodnota 0 znamená okamžité opakování bez čekání.
+all-proxy.description=<p>Použít proxy server pro stahování.</p><p><b>Formát:</b> <code>[http|https|socks4|socks5]://[UŽIVATEL:HESLO@]HOST[:PORT]</code></p>
+referer.description=Nastaví hlavičku HTTP <code>Referer</code> pro požadavky stahování.
+retry-wait.description=Základní doba čekání mezi pokusy (v sekundách). Zadejte <code>0</code> pro okamžité opakování.
 allow-overwrite.description=Přepíše existující soubor, pokud již soubor se stejným názvem v adresáři pro stahování existuje.
 force-save.description=Uloží úlohu stahování do souboru relace, i když byla dokončena nebo odstraněna.
-max-download-result.description=Nastaví maximální počet dokončených, neúspěšných nebo odstraněných výsledků stahování uchovávaných v paměti (fronta FIFO). Hodnota 0 neuchovává žádné ukončené výsledky. Nedokončená stahování zůstávají zachována vždy.
-save-session-interval.description=Ukládá úlohy do souboru relace každých zadaných sekund. Pokud je nastaveno 0, relace se uloží pouze při ukončení.
-rpc-listen-all.description=Naslouchat požadavkům JSON-RPC na všech síťových rozhraních. Pokud je zakázáno, naslouchá pouze na místním rozhraní loopback.
+max-download-result.description=<p>Maximální počet dokončených, neúspěšných nebo odstraněných výsledků stahování uchovávaných v paměti (fronta FIFO). Zadejte <code>0</code> pro neuchovávání žádných.</p><div class="desc-note">Nedokončená stahování zůstávají zachována vždy.</div>
+rpc-listen-all.description=Naslouchá požadavkům JSON-RPC na všech síťových rozhraních. Pokud je zakázáno, naslouchá pouze na místním rozhraní loopback.
 save-session.description=Cesta k souboru používanému k ukládání a obnovování relací úloh mezi restarty.
-max-concurrent-downloads.description=Nastaví maximální počet souběžných stahování. Běžní uživatelé jsou omezeni na maximálně 1.
-header.description=Připojit záhlaví k HTTP požadavkovému záhlaví. Uveďte jednu položku na řádek, každá položka obsahuje "název záhlaví: hodnota záhlaví". Předávání cookies je k dispozici pouze pro uživatele Premium.
+max-concurrent-downloads.description=<p>Maximální počet souběžných stahování.</p><div class="desc-note">Běžní uživatelé jsou omezeni na <code>1</code>.</div>
+header.description=<p>Připojí vlastní hlavičky k HTTP požadavkům.</p><div class="desc-note">Jedna položka na řádek ve formátu <code>název záhlaví: hodnota</code>.<br><b>Premium:</b> předávání cookies je k dispozici pouze pro uživatele Premium.</div>
 

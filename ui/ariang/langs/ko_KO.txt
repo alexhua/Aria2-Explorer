@@ -28,6 +28,9 @@ Global=전체
 New=새로 만들기
 Start=작업 시작
 Pause=작업 일시 정지
+Stop Recording=녹화 중지
+Reseed=다시 시딩
+Live=라이브
 Retry=재시도
 Retry Selected Tasks=선택된 작업 재시도
 Delete=작업 삭제
@@ -72,6 +75,8 @@ Filters=필터
 Download=다운로드
 Upload=업로드
 Downloading=다운로드 중
+Recording=녹화 중
+Finalizing=마무리 중
 Pending Verification=검증 대기 중
 Verifying=검증 중
 Seeding=시딩 중
@@ -164,6 +169,7 @@ Speed=속도
 No Data=데이터 없음
 No connected peers=연결된 피어 없음
 Failed to change some tasks state.=일부 작업 상태 변경 실패
+Failed to reseed some tasks.=일부 작업의 다시 시딩에 실패했습니다.
 Confirm Retry=재시도 확인
 Are you sure you want to retry the selected task? AriaNg will create same task after clicking OK.=선택된 작업을 재시도하시겠습니까? "확인"을 클릭하면 클라이언트가 동일한 작업을 생성합니다.
 Failed to retry this task.=이 작업 재시도 실패
@@ -227,6 +233,7 @@ Aria2 RPC Request Headers=Aria2 RPC 요청 헤더
 Support multiple request headers, one header per line, each line containing "header name: header value".=여러 요청 헤더를 지원합니다. 각 헤더는 한 줄로 입력하며, 각 줄에는 "헤더 이름: 헤더 값"이 포함됩니다.
 Aria2 RPC Secret Token=Aria2 RPC 비밀 토큰
 Download Folder Open Handler URL=다운로드 폴더 열기 핸들러 URL
+Prefill=자동 채우기
 Customize the URL of Download Folder Open Handler=다운로드 폴더 열기 핸들러 URL을 사용자화합니다.
 Download Dir Absolute Path=다운로드 디렉토리 절대 경로
 Download Dir Relative Path=다운로드 디렉토리 상대 경로
@@ -364,6 +371,7 @@ URL is not base64 encoded!=지정된 URL은 Base64로 인코딩되지 않았습�
 Tap to configure and get started with AriaNg.=클라이언트를 설정하려면 여기를 클릭하십시오.
 Cannot initialize WebSocket!=WebSocket을 초기화할 수 없습니다!
 Cannot connect to aria2!=다운로드 엔진에 연결할 수 없습니다!
+Download queue is full. Upgrade to premium or wait for current download to complete.=다운로드 대기열이 가득 찼습니다. 프리미엄으로 업그레이드하거나 현재 다운로드가 완료될 때까지 기다려 주세요.
 Switch Download Engine=다운로드 엔진 전환
 Failed to switch download engine, cannot find {rpcAlias}.=다운로드 엔진 전환에 실패했습니다. {{rpcAlias}}을(를) 찾을 수 없습니다.
 Access Denied!=액세스 거부!
@@ -492,11 +500,13 @@ port=port
 prealloc=prealloc
 random=무작위
 select=select
+libuv=libuv
 trunc=trunc
 SSLv3=SSLv3
 TLSv1=TLSv1
 TLSv1.1=TLSv1.1
 TLSv1.2=TLSv1.2
+TLSv1.3=TLSv1.3
 disabled=비활성화됨
 auto=자동
 prefer-mp4=MP4 선호
@@ -513,107 +523,107 @@ jitter=지능형 지터
 dir.name=다운로드 경로
 dir.description=
 log.name=로그 파일
-log.description=로그 파일 경로입니다. "-"로 설정하면 로그는 stdout으로 기록됩니다. 빈 문자열("")로 설정하면 디스크에 로그가 기록되지 않습니다.
+log.description=<p>로그 파일 경로를 지정합니다.</p><ul><li><code>-</code>: <code>stdout</code>으로 로그 출력</li><li>빈 문자열(<code>""</code>) 또는 생략: 디스크에 로그를 기록하지 않음</li></ul>
 max-concurrent-downloads.name=최대 동시 다운로드 수
 max-concurrent-downloads.description=
 check-integrity.name=무결성 확인
-check-integrity.description=파일의 각 블록 또는 전체 파일을 해시 검증하여 무결성을 확인합니다. 이 옵션은 BT, Metalink 및 --checksum 옵션이 설정된 HTTP(S)/FTP 링크에만 적용됩니다.
+check-integrity.description=<p>파일의 각 조각 해시 또는 전체 파일 해시를 검증하여 무결성을 확인합니다.</p><div class="desc-note">BitTorrent, 체크섬이 포함된 Metalink 및 <code>--checksum</code> 옵션이 설정된 HTTP(S)/FTP 다운로드에만 적용됩니다.</div>
 continue.name=이어받기
-continue.description=부분적으로 완료된 파일의 다운로드를 계속합니다. 이 옵션을 활성화하면 브라우저 또는 다른 프로그램에서 순차적으로 다운로드한 파일을 이어받을 수 있습니다. 이 옵션은 현재 HTTP(S)/FTP 다운로드에만 지원됩니다.
+continue.description=<p>브라우저 또는 다른 프로그램에서 순차적으로 다운로드하다 중단된 파일을 이어받습니다.</p><div class="desc-note">현재 HTTP(S)/FTP 다운로드에만 적용됩니다.</div>
 all-proxy.name=프록시 서버
-all-proxy.description=모든 프로토콜에 대해 프록시 서버 주소를 설정합니다. 특정 프로토콜에 대해 이 옵션을 재정의할 수도 있습니다. 예: --http-proxy, --https-proxy, --ftp-proxy 옵션 사용. 이 설정은 모든 다운로드에 영향을 미칩니다. 프록시 서버 주소 형식은 [http://][USER:PASSWORD@]HOST[:PORT]입니다.
+all-proxy.description=<p>모든 프로토콜에 사용할 프록시 서버를 설정하며 모든 다운로드에 영향을 미칩니다.</p><p><b>형식:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><code>--http-proxy</code>, <code>--https-proxy</code>, <code>--ftp-proxy</code> 옵션으로 프로토콜별 재정의가 가능합니다.<br><b>프리미엄:</b> SOCKS5/SOCKS5h는 DownHub 프리미엄이 필요합니다(<code>socks5h://</code>는 프록시 측에서 도메인을 해석하여 DNS 유출을 방지합니다).</div>
 all-proxy-user.name=프록시 서버 사용자 이름
 all-proxy-user.description=
 all-proxy-passwd.name=프록시 서버 비밀번호
 all-proxy-passwd.description=
 checksum.name=체크섬
-checksum.description=체크섬을 설정합니다. 옵션 값 형식은 TYPE=DIGEST입니다. TYPE은 해시 유형입니다. 지원되는 해시 유형은 aria2c -v의 Hash Algorithms에 나열되어 있습니다. DIGEST는 16진수 요약본입니다. 예를 들어 sha-1 요약을 설정하려면 다음과 같이 설정합니다: sha-1=0192ba11326fe2298c8cb4de616f4d4140213838. 이 옵션은 HTTP(S)/FTP 다운로드에만 적용됩니다.
+checksum.description=<p>파일 체크섬을 <code>TYPE=DIGEST</code> 형식으로 설정합니다.</p><ul><li><b><code>TYPE</code></b>: 해시 알고리즘(<code>aria2c -v</code>의 <b>Hash Algorithms</b> 참조)</li><li><b><code>DIGEST</code></b>: 16진수 다이제스트</li></ul><div class="desc-note"><b>예시:</b> <code>sha-1=0192ba11326fe2298c8cb4de616f4d4140213838</code><br>HTTP(S)/FTP 다운로드에만 적용됩니다.</div>
 connect-timeout.name=연결 시간 초과
-connect-timeout.description=HTTP/FTP/프록시 서버 연결을 설정하는 데 필요한 시간 초과(초)를 설정합니다. 연결이 설정된 후 이 옵션은 더 이상 유효하지 않습니다. --timeout 옵션을 사용하세요.
+connect-timeout.description=<p>HTTP/FTP/프록시 서버 연결 시간 초과(초)를 설정합니다.</p><div class="desc-note">연결이 수립된 후에는 이 옵션이 적용되지 않으며 대신 <code>--timeout</code> 옵션이 사용됩니다.</div>
 dry-run.name=모의 실행
-dry-run.description="예"로 설정하면 aria2는 파일 내용을 다운로드하지 않고 원격 파일이 존재하는지만 확인합니다. 이 옵션은 HTTP/FTP 다운로드에만 적용됩니다. true로 설정하면 BT 다운로드는 즉시 취소됩니다.
+dry-run.description=<p><b>예</b>로 설정하면 데이터를 다운로드하지 않고 원격 파일의 존재 여부만 확인합니다.</p><div class="desc-note">HTTP/FTP 다운로드에 적용되며, 활성화 시 BitTorrent 다운로드는 취소됩니다.</div>
 lowest-speed-limit.name=최소 속도 제한
-lowest-speed-limit.description=다운로드 속도가 설정된 값(B/s)보다 낮아지면 연결이 종료됩니다. 0은 최소 속도 제한이 없음을 의미합니다. 값의 단위를 K 또는 M으로 추가할 수 있습니다(1K = 1024, 1M = 1024K). 이 옵션은 BT 다운로드에 영향을 미치지 않습니다.
+lowest-speed-limit.description=<p>다운로드 속도가 이 값(바이트/초) 이하로 떨어지면 연결을 종료합니다. <code>0</code>으로 설정하면 비활성화됩니다.</p><div class="desc-note"><code>K</code> 또는 <code>M</code> 단위 지원(<code>1K = 1024</code>, <code>1M = 1024K</code>). BitTorrent 다운로드에는 영향을 미치지 않습니다.</div>
 max-connection-per-server.name=서버당 최대 연결 수
-max-connection-per-server.description=aria2는 각 서버당 최대 연결 수를 16으로 제한합니다. 더 큰 연결 수를 사용하려면 aria2를 수정해야 하며, 최대 연결 수는 32를 초과할 수 없습니다.
+max-connection-per-server.description=<p>서버당 최대 동시 연결 수로, 기본 aria2에서는 최대 <code>16</code>으로 제한됩니다.</p><div class="desc-note">더 높은 값을 사용하려면 사용자 지정 aria2 빌드가 필요하며 <code>32</code>를 초과할 수 없습니다.</div>
 max-file-not-found.name=파일을 찾을 수 없는 경우 재시도 횟수
-max-file-not-found.description=aria2가 원격 HTTP/FTP 서버에서 "파일을 찾을 수 없음" 상태를 이 옵션에 설정된 횟수만큼 받은 후 다운로드가 실패합니다. 0으로 설정하면 이 옵션이 비활성화됩니다. 이 옵션은 HTTP/FTP 서버에만 영향을 미칩니다. 재시도할 때 재시도 횟수도 기록되므로 --max-tries 옵션도 설정해야 합니다.
+max-file-not-found.description=<p>HTTP/FTP 서버에서 데이터를 전혀 받지 못한 채 "파일을 찾을 수 없음" 응답을 <code>NUM</code>회 받으면 다운로드를 실패 처리합니다. <code>0</code>으로 설정하면 비활성화됩니다.</p><div class="desc-note">HTTP/FTP 서버에만 적용되며 재시도 횟수는 <code>--max-tries</code>에도 합산됩니다.</div>
 max-tries.name=최대 시도 횟수
-max-tries.description=최대 시도 횟수를 설정합니다. 0은 제한이 없음을 의미합니다.
+max-tries.description=최대 시도 횟수를 설정합니다. <code>0</code>은 무제한을 의미합니다.
 min-split-size.name=최소 파일 분할 크기
-min-split-size.description=aria2는 2*SIZE 바이트보다 작은 파일을 분할하지 않습니다. 예를 들어 파일 크기가 20MB이고 SIZE가 10M이면 aria2는 파일을 두 부분으로 나눕니다 [0-10MB) 및 [10MB-20MB), 두 소스를 사용하여 다운로드합니다(--split >= 2인 경우). SIZE가 15M이면 2*15M > 20MB이므로 aria2는 파일을 분할하지 않고 하나의 소스를 사용하여 다운로드합니다. 값의 단위를 K 또는 M으로 추가할 수 있습니다(1K = 1024, 1M = 1024K). 설정 가능한 값: 1M-1024M.
+min-split-size.description=<p>aria2는 <code>2 * SIZE</code> 바이트보다 작은 파일을 분할하지 않습니다.</p><ul><li><b>예시(20MiB 파일, <code>--split &gt;= 2</code>):</b> <code>10M</code>은 2개의 소스를 사용하여 <code>[0-10MiB)</code> 및 <code>[10MiB-20MiB)</code>로 분할하고, <code>15M</code>은 <code>2 * 15M &gt; 20MiB</code>이므로 분할하지 않습니다</li></ul><div class="desc-note"><code>K</code> 또는 <code>M</code> 지원(<code>1K = 1024</code>, <code>1M = 1024K</code>). 유효 범위: <code>1M-1024M</code>.</div>
 netrc-path.name=.netrc 파일 경로
 netrc-path.description=
 no-netrc.name=netrc 비활성화
 no-netrc.description=
 no-proxy.name=프록시 서버를 사용하지 않을 호스트 목록
-no-proxy.description=프록시 서버를 사용하지 않을 호스트 이름, 도메인 이름, 서브넷 마스크 포함 또는 미포함 네트워크 주소를 설정합니다. 여러 개의 항목은 쉼표로 구분합니다.
+no-proxy.description=<p>프록시를 우회할 호스트 이름, 도메인 또는 네트워크 주소(서브넷 마스크 포함/미포함)를 지정합니다.</p><div class="desc-note">여러 항목은 쉼표(<code>,</code>)로 구분합니다.</div>
 out.name=파일 이름
-out.description=다운로드 파일 이름입니다. 이는 항상 --dir 옵션에 설정된 경로를 기준으로 합니다. --force-sequential 옵션을 사용할 경우 이 옵션은 비활성화됩니다.
+out.description=<p>다운로드된 파일 이름으로, 항상 <code>--dir</code> 경로를 기준으로 합니다.</p><div class="desc-note"><code>--force-sequential</code> 옵션이 활성화된 경우 무시됩니다.</div>
 proxy-method.name=프록시 서버 요청 방법
-proxy-method.description=프록시 서버 요청 방법을 설정합니다. GET 또는 TUNNEL로 설정할 수 있습니다. HTTPS 다운로드는 이 옵션을 무시하고 항상 TUNNEL을 사용합니다.
+proxy-method.description=<p>프록시 요청에 사용할 방식입니다: <code>GET</code> 또는 <code>TUNNEL</code>.</p><div class="desc-note">HTTPS 다운로드는 이 옵션과 관계없이 항상 <code>TUNNEL</code>을 사용합니다.</div>
 remote-time.name=서버 파일 시간 가져오기
-remote-time.description=HTTP/FTP 서비스에서 원격 파일의 타임스탬프를 가져와 사용 가능하면 로컬 파일에 설정합니다.
+remote-time.description=HTTP/FTP 서버에서 원격 파일의 타임스탬프를 가져와 사용 가능하면 로컬 파일에 적용합니다.
 reuse-uri.name=URI 재사용
-reuse-uri.description=지정된 URI 주소를 모두 사용한 후 사용된 URI 주소를 계속 재사용합니다.
+reuse-uri.description=사용하지 않은 URI가 없을 때 이미 사용한 URI를 재사용합니다.
 retry-wait.name=재시도 대기 시간
-retry-wait.description=재시도 간격(초)을 설정합니다. 이 옵션 값이 0보다 클 경우 aria2는 HTTP 서버가 503 응답을 반환할 때 재시도합니다.
+retry-wait.description=<p>재시도 사이의 대기 시간(초)을 설정합니다.</p><div class="desc-note"><code>SEC &gt; 0</code>이면 HTTP <code>503</code> 응답 시에도 재시도합니다.</div>
 server-stat-of.name=서버 상태 저장 파일
-server-stat-of.description=서버 상태를 저장할 파일 이름을 지정합니다. --server-stat-if 매개변수를 사용하여 저장된 데이터를 읽을 수 있습니다.
+server-stat-of.description=<p>서버 성능 프로필을 저장할 파일 경로입니다.</p><div class="desc-note">저장된 프로필은 <code>--server-stat-if</code>로 불러올 수 있습니다.</div>
 server-stat-timeout.name=서버 상태 시간 초과
-server-stat-timeout.description=서버 상태의 만료 시간(초 단위)을 지정합니다.
+server-stat-timeout.description=마지막 접속 이후 서버 성능 프로필을 무효화하기까지의 시간 초과(초)를 지정합니다.
 split.name=단일 작업 연결 수
-split.description=다운로드 시 N개의 연결을 사용합니다. N개 이상의 URI 주소가 제공된 경우 처음 N개의 주소가 사용되고 나머지 주소는 백업으로 사용됩니다. 제공된 URI 주소가 N개 미만인 경우 이러한 주소를 여러 번 사용하여 동시에 N개의 연결이 설정되도록 합니다. 동일한 서버의 연결 수는 --max-connection-per-server 옵션에 의해 제한됩니다.
+split.description=<p><code>N</code>개의 동시 연결을 사용하여 파일을 다운로드합니다.</p><ul><li>URI가 <code>N</code>개 초과: 처음 <code>N</code>개를 사용하고 나머지는 백업으로 유지</li><li>URI가 <code>N</code>개 미만: URI를 재사용하여 동시에 <code>N</code>개의 연결 유지</li></ul><div class="desc-note">동일 호스트에 대한 연결 수는 <code>--max-connection-per-server</code>로 제한됩니다.</div>
 stream-piece-selector.name=분할 선택 알고리즘
-stream-piece-selector.description=HTTP/FTP 다운로드에 사용되는 분할 선택 알고리즘을 지정합니다. 분할은 병렬 다운로드 시 고정 길이의 분리된 부분을 나타냅니다. "기본값"으로 설정하면 aria2는 연결 수 감소에 따라 분할을 선택합니다. 연결 작업의 비용이 높기 때문에 이는 합리적인 기본 동작입니다. "순차"로 설정하면 aria2는 인덱스가 가장 작은 분할을 선택합니다. 인덱스가 0이면 파일의 첫 번째 분할을 나타냅니다. 이는 비디오의 부분 다운로드 및 재생에 유용합니다. --enable-http-pipelining 옵션은 재연결 오버헤드를 줄이는 데 도움이 됩니다. aria2는 --min-split-size 옵션에 의존하므로 --min-split-size 옵션에 적절한 값을 설정해야 합니다. "임의"로 설정하면 aria2는 임의로 분할을 선택합니다. "순차"와 마찬가지로 --min-split-size 옵션에 의존합니다. "기하"로 설정하면 aria2는 먼저 인덱스가 가장 작은 분할을 선택한 다음 이전에 선택한 분할에 대해 지수적으로 증가하는 공간을 예약합니다. 이렇게 하면 연결 횟수가 줄어들고 파일의 시작 부분이 먼저 다운로드됩니다. 이는 비디오의 부분 다운로드 및 재생에도 유용합니다.
+stream-piece-selector.description=<p>HTTP/FTP 분할 다운로드에서 고정 길이 조각을 선택하는 알고리즘입니다:</p><ul><li><b>기본값</b>: 새 연결 오버헤드를 최소화합니다(권장 기본값)</li><li><b>순차</b>: 가장 낮은 인덱스 조각부터 선택합니다(<code>0</code> = 파일 시작). 다운로드 중 미디어 스트리밍에 유용합니다</li><li><b>임의</b>: 조각을 무작위로 선택합니다</li><li><b>기하</b>: <b>순차</b>처럼 가장 낮은 인덱스부터 시작하면서 후속 조각 간격을 지수적으로 넓혀 스트리밍과 연결 수의 균형을 맞춥니다</li></ul><div class="desc-note"><b>순차</b> 및 <b>임의</b>는 <code>--min-split-size</code>를 따르며, <code>--enable-http-pipelining</code>은 재연결 오버헤드를 줄이는 데 도움이 됩니다.</div>
 timeout.name=시간 초과
 timeout.description=
 uri-selector.name=URI 선택 알고리즘
-uri-selector.description=URI 선택 알고리즘을 지정합니다. 가능한 값은 "순서대로", "피드백" 및 "적응"입니다. "순서대로"로 설정하면 URI가 목록에 나타나는 순서대로 사용됩니다. "피드백"으로 설정하면 aria2는 이전 다운로드 속도에 따라 URI 목록에서 가장 빠른 다운로드 속도를 가진 서버를 선택합니다. 또한 유효하지 않은 미러를 효과적으로 건너뜁니다. 이전에 통계된 다운로드 속도는 --server-stat-of 및 --server-stat-if 옵션을 참조하여 서버 상태 파일의 일부로 사용됩니다. "적응"으로 설정하면 최상의 미러와 예약된 연결 중에서 하나를 선택합니다. 추가 설명으로 반환된 미러는 테스트되지 않았으며 모든 미러가 이미 테스트된 경우 반환된 미러가 다시 테스트됩니다. 그렇지 않으면 다른 미러를 선택하지 않습니다. 예를 들어 "피드백"은 서버 상태 파일을 사용합니다.
+uri-selector.description=<p>URI 목록에서 미러를 선택하는 전략입니다:</p><ul><li><b>순서대로</b>: 목록에 나열된 순서대로 URI를 시도합니다</li><li><b>피드백</b>: 이전 다운로드 속도를 기반으로 가장 빠른 미러를 선택하고 응답 없는 미러를 건너뜁니다</li><li><b>적응</b>: 기본/예약 연결에는 최상위 미러를 사용하고 보조 연결에는 테스트되지 않았거나 오래된 미러를 탐색합니다</li></ul><div class="desc-note"><b>피드백</b>과 <b>적응</b>은 서버 성능 프로필을 사용합니다(<code>--server-stat-of</code> 및 <code>--server-stat-if</code> 참조).</div>
 check-certificate.name=인증서 확인
 check-certificate.description=
 http-accept-gzip.name=GZip 지원
-http-accept-gzip.description=원격 서버의 응답 헤더에 Content-Encoding: gzip 또는 Content-Encoding: deflate가 포함된 경우 Accept: deflate, gzip이 포함된 요청 헤더를 보내고 응답을 압축 해제합니다.
+http-accept-gzip.description=<code>Accept: deflate, gzip</code> 헤더를 전송하고 <code>Content-Encoding: gzip</code> 또는 <code>deflate</code> 응답을 자동으로 압축 해제합니다.
 http-auth-challenge.name=인증 질의
-http-auth-challenge.description=서버가 필요한 경우에만 HTTP 인증 요청 헤더를 보냅니다. "아니오"로 설정하면 매번 인증 요청 헤더가 전송됩니다. 예외: 사용자 이름과 암호가 URI에 포함된 경우 이 옵션은 무시되고 매번 인증 요청 헤더가 전송됩니다.
+http-auth-challenge.description=<p>서버가 요청할 때만 HTTP 인증 헤더를 전송합니다. <b>아니오</b>로 설정하면 매 요청마다 헤더를 전송합니다.</p><div class="desc-note"><b>예외:</b> URI에 자격 증명이 포함된 경우 이 옵션과 관계없이 항상 인증 헤더를 전송합니다.</div>
 http-no-cache.name=캐시 비활성화
-http-no-cache.description=콘텐츠가 캐시되지 않도록 보내는 요청 헤더에 Cache-Control: no-cache 및 Pragma: no-cache 헤더가 포함됩니다. "아니오"로 설정하면 위의 요청 헤더가 전송되지 않으며 --header 옵션을 사용하여 Cache-Control 요청 헤더를 추가할 수도 있습니다.
+http-no-cache.description=<p>캐시된 응답을 우회하기 위해 <code>Cache-Control: no-cache</code> 및 <code>Pragma: no-cache</code> 헤더를 전송합니다.</p><div class="desc-note"><b>아니오</b>로 설정하면 이 헤더를 생략하며 <code>--header</code>를 통해 <code>Cache-Control</code>을 사용자 지정할 수 있습니다.</div>
 http-user.name=HTTP 기본 사용자 이름
 http-user.description=
 http-passwd.name=HTTP 기본 암호
 http-passwd.description=
 http-proxy.name=HTTP 프록시 서버
-http-proxy.description=
+http-proxy.description=<p>HTTP용 프록시 서버를 사용합니다. 비워 두면(<code>""</code>) 이전에 정의된 전역 프록시를 재정의합니다.</p><p><b>형식:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>프리미엄:</b> SOCKS5/SOCKS5h는 DownHub 프리미엄이 필요합니다(<code>socks5h://</code>는 프록시 측에서 도메인을 해석합니다).</div>
 http-proxy-user.name=HTTP 프록시 서버 사용자 이름
 http-proxy-user.description=
 http-proxy-passwd.name=HTTP 프록시 서버 암호
 http-proxy-passwd.description=
 https-proxy.name=HTTPS 프록시 서버
-https-proxy.description=
+https-proxy.description=<p>HTTPS용 프록시 서버를 사용합니다. 비워 두면(<code>""</code>) 이전에 정의된 전역 프록시를 재정의합니다.</p><p><b>형식:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>프리미엄:</b> SOCKS5/SOCKS5h는 DownHub 프리미엄이 필요합니다(<code>socks5h://</code>는 프록시 측에서 도메인을 해석합니다).</div>
 https-proxy-user.name=HTTPS 프록시 서버 사용자 이름
 https-proxy-user.description=
 https-proxy-passwd.name=HTTPS 프록시 서버 암호
 https-proxy-passwd.description=
 referer.name=요청 출처
-referer.description=HTTP 요청 출처(Referer)를 설정합니다. 이 옵션은 모든 HTTP/HTTPS 다운로드에 영향을 미칩니다. *로 설정하면 요청 출처가 다운로드 링크로 설정됩니다. 이 옵션은 --parameterized-uri 옵션과 함께 사용할 수 있습니다.
+referer.description=<p>모든 HTTP/HTTPS 다운로드에 사용할 HTTP <code>Referer</code> 헤더를 설정합니다.</p><div class="desc-note"><code>*</code>를 사용하면 다운로드 URI 자체를 Referer로 전송합니다(<code>--parameterized-uri</code>와 함께 사용할 때 유용).</div>
 enable-http-keep-alive.name=영구 연결 활성화
 enable-http-keep-alive.description=HTTP/1.1 영구 연결을 활성화합니다.
 enable-http-pipelining.name=HTTP 파이프라이닝 활성화
 enable-http-pipelining.description=HTTP/1.1 파이프라이닝을 활성화합니다.
 header.name=사용자 지정 요청 헤더
-header.description=HTTP 요청 헤더 내용을 추가합니다. 각 줄에 하나씩 배치하고 각 항목에는 "요청 헤더 이름: 요청 헤더 값"이 포함됩니다.
+header.description=<p>HTTP 요청에 사용자 지정 헤더를 추가합니다.</p><div class="desc-note">한 줄에 하나의 항목을 <code>Header-Name: value</code> 형식으로 입력합니다.</div>
 save-cookies.name=쿠키 저장 경로
-save-cookies.description=Mozilla/Firefox(1.x/2.x)/Netscape 형식으로 쿠키를 파일에 저장합니다. 파일이 이미 있는 경우 덮어씁니다. 세션 만료된 쿠키도 저장되며 만료 시간은 0으로 설정됩니다.
+save-cookies.description=<p>Mozilla/Firefox(1.x/2.x)/Netscape 형식으로 쿠키를 파일에 저장합니다.</p><div class="desc-note">기존 파일은 덮어씁니다. 세션 쿠키도 만료 시간이 <code>0</code>으로 설정되어 함께 저장됩니다.</div>
 use-head.name=HEAD 메서드 활성화
-use-head.description=처음 HTTP 서버를 요청할 때 HEAD 메서드를 사용합니다.
+use-head.description=HTTP 서버에 보내는 첫 번째 요청에 <code>HEAD</code> 메서드를 사용합니다.
 user-agent.name=사용자 지정 User Agent
 user-agent.description=
 ftp-user.name=FTP 기본 사용자 이름
 ftp-user.description=
 ftp-passwd.name=FTP 기본 암호
-ftp-passwd.description=URI에 사용자 이름이 포함되어 있고 암호가 포함되어 있지 않은 경우 aria2는 먼저 .netrc 파일에서 암호를 가져옵니다. .netrc 파일에서 암호를 찾으면 해당 암호를 사용합니다. 그렇지 않으면 이 옵션에 설정된 암호를 사용합니다.
+ftp-passwd.description=<p>URI에 사용자 이름만 포함되고 암호가 없을 때 사용되는 대체 암호입니다.</p><div class="desc-note">aria2는 먼저 <code>.netrc</code>를 확인하고 찾을 수 없을 때 이 값을 사용합니다.</div>
 ftp-pasv.name=수동 모드
-ftp-pasv.description=FTP에서 수동 모드를 사용합니다. "아니오"로 설정하면 능동 모드를 사용합니다. 이 옵션은 SFTP 전송에는 적용되지 않습니다.
+ftp-pasv.description=<p>FTP에서 수동 모드를 사용합니다. <b>아니오</b>로 설정하면 능동 모드를 사용합니다.</p><div class="desc-note">SFTP 전송에서는 무시됩니다.</div>
 ftp-proxy.name=FTP 프록시 서버
 ftp-proxy.description=
 ftp-proxy-user.name=FTP 프록시 서버 사용자 이름
@@ -625,243 +635,256 @@ ftp-type.description=
 ftp-reuse-connection.name=연결 재사용
 ftp-reuse-connection.description=
 ssh-host-key-md.name=SSH 공개 키 체크섬
-ssh-host-key-md.description=SSH 호스트 공개 키의 체크섬을 설정합니다. 옵션 값 형식은 TYPE=DIGEST입니다. TYPE은 해시 유형입니다. 지원되는 해시 유형은 sha-1 및 md5입니다. DIGEST는 16진수 다이제스트입니다. 예: sha-1=b030503d4de4539dc7885e6f0f5e256704edf4c3. 이 옵션은 SFTP를 사용할 때 서버의 공개 키를 확인하는 데 사용할 수 있습니다. 이 옵션이 설정되지 않은 경우, 즉 기본값으로 유지되는 경우 어떠한 확인도 수행되지 않습니다.
+ssh-host-key-md.description=<p>SFTP 검증용 SSH 호스트 공개 키 체크섬을 <code>TYPE=DIGEST</code> 형식으로 설정합니다.</p><ul><li><b><code>TYPE</code></b>: <code>sha-1</code> 또는 <code>md5</code></li><li><b><code>DIGEST</code></b>: 16진수 다이제스트</li></ul><div class="desc-note"><b>예시:</b> <code>sha-1=b030503d4de4539dc7885e6f0f5e256704edf4c3</code><br>설정하지 않으면(기본값) 호스트 키 검증을 수행하지 않습니다.</div>
 bt-detach-seed-only.name=시드 전용 작업 분리
-bt-detach-seed-only.description=현재 활성 다운로드 작업(-j 옵션 참조)을 통계할 때 시드 전용 작업을 제외합니다. 즉, 매개변수가 -j3으로 설정된 경우 이 옵션을 켜고 현재 3개의 활성 작업이 있고 그 중 1개가 시드 모드로 들어가면 다운로드 중인 수
+bt-detach-seed-only.description=<p>동시 활성 다운로드 수(<code>-j</code> 참조)를 계산할 때 시드 전용 BitTorrent 작업을 제외하여 대기 중인 다음 작업이 시작되도록 합니다.</p><div class="desc-note"><b>예시:</b> <code>-j3</code>이고 활성 작업 3개 중 1개가 시딩을 시작하면 활성 수가 <code>2</code>로 줄어들고 대기 작업이 시작됩니다.<br>참고: 시딩 작업은 RPC 메서드에서 여전히 활성 상태로 보고됩니다.</div>
 bt-enable-hook-after-hash-check.name=해시 검사 완료 이벤트 활성화
-bt-enable-hook-after-hash-check.description=BT 다운로드 해시 검사(참고: -V 옵션)가 완료된 후 명령을 호출할 수 있게 합니다. 기본적으로 해시 검사가 성공하면 --on-bt-download-complete로 설정된 명령이 실행됩니다. 이 동작을 비활성화하려면 "아니오"로 설정하십시오.
+bt-enable-hook-after-hash-check.description=<p>BitTorrent 해시 검사(<code>-V</code> 참조) 완료 후 훅 명령을 호출할 수 있도록 허용합니다.</p><div class="desc-note">기본적으로 해시 검사가 성공하면 <code>--on-bt-download-complete</code>가 실행됩니다. 비활성화하려면 <b>아니오</b>로 설정하세요.</div>
 bt-enable-lpd.name=로컬 노드 발견 (LPD) 활성화
-bt-enable-lpd.description=로컬 노드 발견 기능을 활성화합니다. 비공개 토렌트 다운로드에서는 이 기능을 활성화해도 aria2는 이 기능을 사용하여 다운로드하지 않습니다.
+bt-enable-lpd.description=<p>로컬 네트워크에서 로컬 노드 발견(LPD)을 활성화합니다.</p><div class="desc-note">비공개 토렌트에서는 <b>예</b>로 설정해도 자동으로 비활성화됩니다.</div>
 bt-exclude-tracker.name=BT 제외 서버 주소
-bt-exclude-tracker.description=쉼표로 구분된 BT 제외 서버 주소입니다. 모든 주소를 제외하려면 *을 사용할 수 있습니다. 셸 명령줄에서 *을 사용할 때는 이스케이프 문자나 따옴표를 사용해야 합니다.
+bt-exclude-tracker.description=<p>제외할 BitTorrent 트래커 알림 URI의 쉼표 구분 목록입니다.</p><div class="desc-note">모든 트래커를 제외하려면 <code>*</code>를 사용하세요(셸 명령줄에서는 이스케이프 또는 따옴표 필요).</div>
 bt-external-ip.name=외부 IP 주소
-bt-external-ip.description=BitTorrent 다운로드와 DHT에서 사용할 외부 IP 주소를 지정합니다. 이는 BitTorrent 서버로 전송될 수 있습니다. DHT의 경우, 이 옵션은 로컬 노드가 특정 토렌트를 다운로드 중임을 보고합니다. 이 옵션은 프라이빗 네트워크에서 DHT를 사용할 때 매우 중요합니다. 외부라고 불리지만 다양한 유형의 IP 주소를 허용할 수 있습니다.
+bt-external-ip.description=<p>BitTorrent 다운로드 및 DHT에서 사용할 외부 IP 주소를 지정합니다.</p><ul><li>BitTorrent 트래커에 보고될 수 있습니다</li><li>DHT에 로컬 노드를 알립니다(프라이빗 네트워크 DHT에 필수)</li></ul><div class="desc-note">"외부"라는 이름과 관계없이 모든 유형의 IP 주소를 허용합니다.</div>
 bt-force-encryption.name=암호화 강제 적용
-bt-force-encryption.description=BT 메시지 내용이 arc4 암호화를 사용해야 합니다. 이 옵션은 --bt-require-crypto --bt-min-crypto-level=arc4 두 옵션의 단축키입니다. 이 옵션은 위 두 옵션의 값을 변경하지 않습니다. "예"로 설정하면 이전 BT 핸드셰이크를 거부하고, 모호한 핸드셰이크와 암호화된 메시지만 사용합니다.
+bt-force-encryption.description=<p><code>arc4</code> BitTorrent 페이로드 암호화를 필수로 요구합니다. 기존 핸드셰이크를 거부하고 항상 암호화된 페이로드와 난독화 핸드셰이크를 사용합니다.</p><div class="desc-note"><code>--bt-require-crypto --bt-min-crypto-level=arc4</code>의 단축 옵션이며 해당 옵션 값을 직접 변경하지 않습니다.</div>
 bt-hash-check-seed.name=해시 확인 후 시드
-bt-hash-check-seed.description="예"로 설정하면 --check-integrity 옵션을 사용해 해시 검사와 파일이 완료된 후에만 시드를 계속 진행합니다. 파일이 손상되었거나 완료되지 않은 경우에만 파일을 검사하고 싶으면 "아니오"로 설정하십시오. 이 옵션은 BT 다운로드에만 유효합니다.
+bt-hash-check-seed.description=<p><b>예</b>로 설정하면 <code>--check-integrity</code>로 파일이 완전함을 확인한 후 시딩을 계속합니다. 파일이 손상되었거나 불완전할 때만 검사하고 다운로드하려면 <b>아니오</b>로 설정하세요.</p><div class="desc-note">BitTorrent 다운로드에만 적용됩니다.</div>
 bt-load-saved-metadata.name=저장된 메타데이터 파일 로드
-bt-load-saved-metadata.description=마그넷 링크 다운로드 시 --bt-save-metadata 옵션으로 저장된 파일을 DHT에서 토렌트 메타데이터를 가져오기 전에 먼저 시도하여 로드합니다. 파일이 성공적으로 로드되면 DHT에서 메타데이터를 다운로드하지 않습니다.
+bt-load-saved-metadata.description=<p>마그넷 링크 다운로드 시 DHT에서 가져오기 전에 <code>--bt-save-metadata</code>로 저장된 로컬 파일을 먼저 로드해 봅니다.</p><div class="desc-note">성공적으로 로드되면 DHT 메타데이터 가져오기를 건너뜁니다.</div>
 bt-max-open-files.name=최대 열기 파일 수
-bt-max-open-files.description=BT/Metalink 다운로드에서 전역적으로 열 수 있는 최대 파일 수를 설정합니다.
+bt-max-open-files.description=다중 파일 BitTorrent/Metalink 다운로드에서 전역적으로 열 수 있는 최대 파일 수입니다.
 bt-max-peers.name=최대 연결 노드 수
-bt-max-peers.description=각 BT 다운로드에서 최대 연결할 수 있는 노드 수를 설정합니다. 0은 제한이 없음을 의미합니다.
+bt-max-peers.description=토렌트당 최대 피어 수입니다. <code>0</code>은 무제한을 의미합니다.
 bt-metadata-only.name=메타데이터만 다운로드
-bt-metadata-only.description=메타데이터만 다운로드합니다. 토렌트 파일에 설명된 파일은 다운로드되지 않습니다. 이 옵션은 마그넷 링크에만 유효합니다.
+bt-metadata-only.description=<p>내부 파일은 다운로드하지 않고 토렌트 메타데이터만 다운로드합니다.</p><div class="desc-note">BitTorrent 마그넷 URI에만 적용됩니다.</div>
 bt-min-crypto-level.name=최소 암호화 수준
-bt-min-crypto-level.description=암호화 방법의 최소 수준을 설정합니다. 노드가 여러 암호화 방법을 제공할 경우, aria2는 주어진 수준을 충족하는 최소 수준을 선택합니다.
+bt-min-crypto-level.description=필수 최소 암호화 수준입니다. 피어가 여러 방식을 지원할 때 aria2는 이 수준을 충족하는 가장 낮은 방식을 선택합니다.
 bt-prioritize-piece.name=우선 다운로드
-bt-prioritize-piece.description=각 파일의 시작 또는 끝 부분을 우선적으로 다운로드하려고 시도합니다. 이 옵션은 파일 미리보기에 유용합니다. 매개변수에는 head와 tail 두 가지 키워드를 포함할 수 있습니다. 두 키워드를 모두 포함하면 쉼표로 구분해야 합니다. 각 키워드는 SIZE 매개변수를 포함할 수 있습니다. 예를 들어 head=SIZE로 지정하면 각 파일의 앞 SIZE 데이터에 더 높은 우선순위가 부여됩니다. tail=SIZE는 각 파일의 마지막 SIZE 데이터를 의미합니다. SIZE는 K 또는 M을 포함할 수 있습니다 (1K = 1024, 1M = 1024K).
+bt-prioritize-piece.description=<p>미리보기를 위해 각 파일의 처음 및/또는 마지막 조각을 우선 다운로드합니다. 키워드는 쉼표로 구분합니다:</p><ul><li><code>head=SIZE</code>: 각 파일의 처음 <code>SIZE</code> 바이트를 우선 다운로드</li><li><code>tail=SIZE</code>: 각 파일의 마지막 <code>SIZE</code> 바이트를 우선 다운로드</li></ul><div class="desc-note"><code>SIZE</code>는 선택 사항이며 <code>K</code> 또는 <code>M</code>을 지원합니다(<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
+bt-sequential.name=순차 다운로드
+bt-sequential.description=<p>BitTorrent 조각을 처음부터 끝까지 순차적으로 다운로드하며, 미디어 미리보기나 스트리밍에 적합합니다.</p><div class="desc-note"><code>--bt-prioritize-piece</code>와 함께 사용할 수 있습니다.</div>
+bt-anti-leech.name=안티 리치 필터 사용
+bt-anti-leech.description=BitTorrent 안티 리치 필터링을 활성화하여 내장 시그니처와 동작 감지를 통해 알려진 리칭 클라이언트와 비정상 피어를 자동으로 차단합니다.
+bt-peer-blacklist.name=사용자 지정 피어 블랙리스트
+bt-peer-blacklist.description=<p>쉼표로 구분된 사용자 지정 BitTorrent 피어 블랙리스트 규칙입니다:</p><ul><li><code>-</code>로 시작: Peer ID 접두사와 일치</li><li>기타 규칙: 클라이언트 이름 또는 Peer ID 부분 문자열과 일치(대소문자 무시)</li></ul><div class="desc-note"><b>예시:</b> <code>-XL,Thunder,BadBot</code><br><code>--bt-anti-leech</code>가 비활성화되어 있어도 적용됩니다.</div>
 bt-remove-unselected-file.name=선택되지 않은 파일 삭제
-bt-remove-unselected-file.description=BT 작업이 완료된 후 선택되지 않은 파일을 삭제합니다. 다운로드할 파일을 선택하려면 --select-file 옵션을 사용하십시오. 선택하지 않으면 모든 파일이 기본적으로 다운로드 대상으로 간주됩니다. 이 옵션은 파일을 디스크에서 직접 삭제하므로 주의해서 사용하십시오.
+bt-remove-unselected-file.description=<p>BitTorrent 다운로드 완료 후 선택되지 않은 파일을 삭제합니다(<code>--select-file</code>로 파일을 선택하며, 미지정 시 모든 파일이 선택됨).</p><div class="desc-note"><b>경고:</b> 디스크에서 파일을 영구 삭제하므로 주의해서 사용하세요.</div>
 bt-require-crypto.name=암호화 요구
-bt-require-crypto.description="예"로 설정하면 aria2는 이전 BitTorrent 핸드셰이크 프로토콜 (\19BitTorrent 프로토콜)을 수락하지 않고 연결을 설정하지 않습니다. 따라서 aria2는 항상 모호한 핸드셰이크를 사용합니다.
+bt-require-crypto.description=<b>예</b>로 설정하면 기존 BitTorrent 핸드셰이크(<code>\19BitTorrent protocol</code>)를 거부하고 항상 난독화 핸드셰이크를 사용합니다.
 bt-request-peer-speed-limit.name=기대 다운로드 속도
-bt-request-peer-speed-limit.description=BT 다운로드의 전체 다운로드 속도가 이 옵션에 설정된 값보다 낮으면 aria2는 다운로드 속도를 높이기 위해 연결 수를 임시로 증가시킵니다. 경우에 따라 기대 다운로드 속도를 설정하면 다운로드 속도가 향상될 수 있습니다. K 또는 M 단위를 추가하여 숫자를 늘릴 수 있습니다 (1K = 1024, 1M = 1024K).
+bt-request-peer-speed-limit.description=<p>전체 BitTorrent 다운로드 속도가 이 값보다 낮으면 aria2가 속도를 높이기 위해 임시로 피어를 추가합니다.</p><div class="desc-note"><code>K</code> 또는 <code>M</code> 단위 지원(<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 bt-save-metadata.name=토렌트 파일 저장
-bt-save-metadata.description=".torrent" 파일로 토렌트 파일을 저장합니다. 이 옵션은 마그넷 링크에만 유효합니다. 파일 이름은 16진수로 인코딩된 해시 값과 ".torrent" 확장자를 가집니다. 저장된 디렉토리는 다운로드 파일과 동일합니다. 동일한 파일이 이미 존재하면 토렌트 파일은 저장되지 않습니다.
+bt-save-metadata.description=<p>마그넷 메타데이터를 16진수 인코딩된 정보 해시 이름의 <code>.torrent</code> 파일로 다운로드 디렉터리에 저장합니다.</p><div class="desc-note">마그넷 URI에만 적용됩니다. 같은 이름의 파일이 이미 있으면 건너뜁니다.</div>
 bt-seed-unverified.name=이미 다운로드한 파일 검증 안 함
-bt-seed-unverified.description=이전에 다운로드한 파일의 각 조각의 해시 값을 확인하지 않습니다.
+bt-seed-unverified.description=조각 해시를 검증하지 않고 이전에 다운로드한 파일을 시딩합니다.
 bt-stop-timeout.name=속도 0일 때 자동 정지 시간
-bt-stop-timeout.description=BT 작업의 다운로드 속도가 지속적으로 0일 경우, 이 옵션에서 설정된 시간이 지나면 다운로드가 중지됩니다. 0으로 설정하면 이 기능이 비활성화됩니다.
+bt-stop-timeout.description=연속 지정 초 동안 속도가 <code>0</code>으로 유지되면 BitTorrent 다운로드를 중지합니다. <code>0</code>으로 설정하면 비활성화됩니다.
 bt-tracker.name=BT 서버 주소
-bt-tracker.description=쉼표로 구분된 BT 서버 주소입니다. 이 주소들은 --bt-exclude-tracker 옵션의 영향을 받지 않으며, 이 옵션으로 다른 주소가 제외된 후에 추가됩니다.
+bt-tracker.description=<p>추가할 BitTorrent 트래커 알림 URI의 쉼표 구분 목록입니다.</p><div class="desc-note"><code>--bt-exclude-tracker</code> 필터링 이후에 추가되므로 제외 목록의 영향을 받지 않습니다.</div>
 bt-tracker-connect-timeout.name=BT 서버 연결 타임아웃
-bt-tracker-connect-timeout.description=BT 서버의 연결 타임아웃 시간을 설정합니다 (초 단위). 연결이 설정된 후에는 이 옵션이 더 이상 적용되지 않으며, --bt-tracker-timeout 옵션을 사용해야 합니다.
+bt-tracker-connect-timeout.description=<p>트래커 연결 시간 초과(초)를 설정합니다.</p><div class="desc-note">연결이 수립된 후에는 이 옵션이 적용되지 않으며 대신 <code>--bt-tracker-timeout</code>이 사용됩니다.</div>
 bt-tracker-interval.name=BT 서버 요청 간격 시간
-bt-tracker-interval.description=BT 서버에 요청을 보낼 간격 시간을 설정합니다 (초 단위). 이 옵션은 서버가 반환하는 최소 간격 시간과 간격 시간을 완전히 덮어씁니다. 0으로 설정하면 aria2는 서버의 응답과 다운로드 진행 상황에 따라 간격 시간을 결정합니다.
+bt-tracker-interval.description=<p>트래커 요청 간의 고정 간격(초)을 설정하며, 트래커가 반환한 간격과 최소 간격을 모두 재정의합니다.</p><div class="desc-note"><code>0</code>으로 설정하면 트래커 응답과 진행 상황에 따라 aria2가 자동으로 간격을 결정합니다.</div>
 bt-tracker-timeout.name=BT 서버 타임아웃 시간
 bt-tracker-timeout.description=설명 미제공.
 dht-file-path.name=DHT (IPv4) 파일
-dht-file-path.description=IPv4 DHT 라우팅 테이블 파일 경로를 수정합니다.
+dht-file-path.description=IPv4 DHT 라우팅 테이블 파일 경로입니다.
 dht-file-path6.name=DHT (IPv6) 파일
-dht-file-path6.description=IPv6 DHT 라우팅 테이블 파일 경로를 수정합니다.
+dht-file-path6.description=IPv6 DHT 라우팅 테이블 파일 경로입니다.
 dht-listen-port.name=DHT 수신 포트
-dht-listen-port.description=DHT (IPv4, IPv6) 및 UDP 서버에서 사용할 UDP 포트를 설정합니다. 여러 포트는 쉼표 ","로 구분할 수 있습니다, 예: 6881,6885. 범위를 표시하려면 하이픈 "-"을 사용할 수 있습니다: 6881-6999, 또는 함께 사용할 수 있습니다: 6881-6889, 6999.
+dht-listen-port.description=<p>DHT(IPv4/IPv6) 및 UDP 트래커가 사용하는 UDP 수신 포트입니다.</p><ul><li>다중 포트: <code>6881,6885</code></li><li>포트 범위: <code>6881-6999</code></li><li>혼합 사용: <code>6881-6889,6999</code></li></ul>
 dht-message-timeout.name=DHT 메시지 시간 초과
 dht-message-timeout.description=
 enable-dht.name=DHT (IPv4) 활성화
-enable-dht.description=IPv4 DHT 기능을 활성화합니다. 이 옵션은 UDP 서버 지원도 활성화합니다. 만약 토렌트가 비공개로 설정되어 있으면, 이 옵션이 "예"로 설정되어도 aria2는 DHT를 활성화하지 않습니다.
+enable-dht.description=<p>IPv4 DHT 및 UDP 트래커 지원을 활성화합니다.</p><div class="desc-note">비공개 토렌트에서는 <b>예</b>로 설정해도 자동으로 비활성화됩니다.</div>
 enable-dht6.name=DHT (IPv6) 활성화
-enable-dht6.description=IPv6 DHT 기능을 활성화합니다. 토렌트가 비공개로 설정되어 있으면, 이 옵션이 "예"로 설정되어도 aria2는 DHT를 활성화하지 않습니다. --dht-listen-port 옵션을 사용하여 수신 포트를 설정할 수 있습니다.
+enable-dht6.description=<p>IPv6 DHT를 활성화합니다(수신 포트는 <code>--dht-listen-port</code>로 설정).</p><div class="desc-note">비공개 토렌트에서는 <b>예</b>로 설정해도 자동으로 비활성화됩니다.</div>
 enable-peer-exchange.name=피어 교환 활성화
-enable-peer-exchange.description=피어 교환 확장을 활성화합니다. 토렌트가 비공개로 설정되어 있으면, 이 옵션이 "예"로 설정되어도 aria2는 이 기능을 활성화하지 않습니다.
+enable-peer-exchange.description=<p>피어 교환(PEX) 확장을 활성화합니다.</p><div class="desc-note">비공개 토렌트에서는 <b>예</b>로 설정해도 자동으로 비활성화됩니다.</div>
 follow-torrent.name=토렌트 파일 내용 따라 다운로드
-follow-torrent.description="예" 또는 "메모리 전용"으로 설정되면, .torrent 확장자나 content-type이 application/x-bittorrent인 파일이 다운로드 완료되었을 때, aria2는 해당 토렌트 파일을 읽고 그 안에 언급된 파일들을 다운로드합니다. "메모리 전용"으로 설정하면, 해당 토렌트 파일은 디스크에 저장되지 않고 메모리에만 저장됩니다. "아니오"로 설정하면, .torrent 파일은 디스크에 다운로드되지만 토렌트 파일을 읽고 그 안의 파일들은 다운로드하지 않습니다.
+follow-torrent.description=<p><code>.torrent</code> 또는 <code>application/x-bittorrent</code> 파일 다운로드 후의 동작입니다:</p><ul><li><b>예</b>: 디스크에 저장한 뒤 파싱하여 내부 파일을 다운로드</li><li><b>메모리 전용</b>: 디스크에 저장하지 않고 메모리에 유지한 채 내부 파일을 다운로드</li><li><b>아니오</b>: <code>.torrent</code> 파일만 저장하고 내부 파일은 다운로드하지 않음</li></ul>
 listen-port.name=BT 수신 포트
-listen-port.description=BT 다운로드에 사용할 TCP 포트를 설정합니다. 여러 포트는 쉼표 ","로 구분할 수 있습니다, 예: 6881,6885. 범위를 표시하려면 하이픈 "-"을 사용할 수 있습니다: 6881-6999, 또는 함께 사용할 수 있습니다: 6881-6889, 6999.
+listen-port.description=<p>BitTorrent 다운로드용 TCP 수신 포트입니다.</p><ul><li>다중 포트: <code>6881,6885</code></li><li>포트 범위: <code>6881-6999</code></li><li>혼합 사용: <code>6881-6889,6999</code></li></ul>
 enable-pmap.name=UPnP 포트 매핑 활성화
-enable-pmap.description=BT 다운로드 및 DHT 프로토콜에 대해 UPnP 자동 포트 매핑을 활성화하고, 외부 IP 주소(bt-external-ip)를 자동으로 설정하여 BT 연결성 및 피어 발견 능력을 향상시킵니다. (LAN 게이트웨이에서 UPnP 기능을 활성화해야 합니다)
+enable-pmap.description=<p>BT 및 DHT에 대한 자동 UPnP 포트 매핑을 활성화하고 외부 IP(<code>bt-external-ip</code>)를 업데이트하여 연결성과 피어 발견 능력을 향상시킵니다.</p><div class="desc-note">LAN 라우터/게이트웨이에서 UPnP가 활성화되어 있어야 합니다.</div>
 max-overall-upload-limit.name=전체 최대 업로드 속도
-max-overall-upload-limit.description=전체 최대 업로드 속도(바이트/초)를 설정합니다. 0은 제한 없음으로 설정됩니다. K 또는 M 단위를 추가할 수 있습니다 (1K = 1024, 1M = 1024K).
+max-overall-upload-limit.description=<p>전체 최대 업로드 속도(바이트/초)를 설정합니다. <code>0</code>은 제한 없음을 의미합니다.</p><div class="desc-note"><code>K</code> 또는 <code>M</code> 단위를 추가할 수 있습니다 (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 max-upload-limit.name=최대 업로드 속도
-max-upload-limit.description=각 작업의 최대 업로드 속도(바이트/초)를 설정합니다. 0은 제한 없음으로 설정됩니다. K 또는 M 단위를 추가할 수 있습니다 (1K = 1024, 1M = 1024K).
+max-upload-limit.description=<p>각 작업의 최대 업로드 속도(바이트/초)를 설정합니다. <code>0</code>은 제한 없음을 의미합니다.</p><div class="desc-note"><code>K</code> 또는 <code>M</code> 단위를 추가할 수 있습니다 (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 peer-id-prefix.name=피어 ID 접두사
-peer-id-prefix.description=피어 ID의 접두사를 지정합니다. BT에서 피어 ID의 길이는 20바이트입니다. 20바이트를 초과하면 앞의 20바이트만 사용되고, 20바이트 미만이면 부족한 부분을 랜덤 데이터로 채워 20바이트를 맞춥니다.
+peer-id-prefix.description=<p><code>20</code>바이트 BitTorrent 피어 ID의 접두사를 지정합니다.</p><div class="desc-note">20바이트를 초과하면 앞의 20바이트만 사용되고, 20바이트 미만이면 부족한 부분을 랜덤 데이터로 채워 20바이트를 맞춥니다.</div>
 peer-agent.name=피어 에이전트
 peer-agent.description=BT 확장 핸드쉐이크 중에 피어 클라이언트 버전 정보를 나타내는 문자열을 지정합니다.
 seed-ratio.name=최소 공유 비율
-seed-ratio.description=공유 비율을 지정합니다. 이 비율에 도달하면 씨딩을 완료합니다. 이 옵션은 1.0 이상으로 설정하는 것이 좋습니다. 공유 비율을 제한하지 않으려면 0.0으로 설정할 수 있습니다. --seed-time 옵션을 설정한 경우, 둘 중 하나가 만족되면 씨딩을 중지합니다.
+seed-ratio.description=<p>완료된 토렌트가 이 공유 비율에 도달할 때까지 시딩합니다. <code>&gt;= 1.0</code> 이상으로 설정하는 것이 좋으며, 공유 비율을 제한하지 않으려면 <code>0.0</code>으로 설정할 수 있습니다.</p><div class="desc-note"><code>--seed-time</code> 옵션과 함께 설정한 경우, 둘 중 하나가 만족되면 시딩을 중지합니다.</div>
 seed-time.name=최소 씨딩 시간
-seed-time.description=씨딩 시간을 (소수점 형태의) 분으로 지정합니다. 이 옵션이 0으로 설정되면, BT 작업 다운로드가 완료된 후 씨딩을 하지 않습니다.
+seed-time.description=<p>시딩 시간을 분 단위로 지정합니다(소수점 허용).</p><div class="desc-note"><code>0</code>으로 설정하면 다운로드 완료 후 시딩을 하지 않습니다.</div>
 follow-metalink.name=Metalink에서 파일 다운로드
-follow-metalink.description="예" 또는 "메모리 전용"으로 설정되면, .meta4, .metalink 확장자 또는 content-type이 application/metalink4+xml, application/metalink+xml인 파일이 다운로드 완료되었을 때, aria2는 해당 Metalink 파일을 읽고 그 안에 언급된 파일들을 다운로드합니다. "메모리 전용"으로 설정하면, 해당 Metalink 파일은 디스크에 저장되지 않고 메모리에만 저장됩니다. "아니오"로 설정하면, .metalink 파일은 디스크에 다운로드되지만 Metalink 파일을 읽고 그 안의 파일들은 다운로드하지 않습니다.
+follow-metalink.description=<p><code>.meta4</code> / <code>.metalink</code>(또는 해당 MIME 타입) 파일 다운로드 완료 후 동작:</p><ul><li><b>예</b>: 디스크에 저장한 뒤 파일을 파싱하여 내부 파일을 다운로드합니다</li><li><b>메모리 전용</b>: 디스크에 저장하지 않고 메모리에만 유지한 뒤 내부 파일을 다운로드합니다</li><li><b>아니오</b>: Metalink 파일만 디스크에 저장하고 내부 파일은 다운로드하지 않습니다</li></ul>
 metalink-base-uri.name=기본 URI
-metalink-base-uri.description=Metalink 파일 내의 metalink:url 및 metalink:metaurl에서 상대 URI 주소를解析할 수 있도록 기본 URI를 지정합니다. URI가 디렉토리를 나타내면, 마지막에 /로 끝나야 합니다.
+metalink-base-uri.description=<p>로컬 Metalink 파일의 <code>metalink:url</code> 및 <code>metalink:metaurl</code> 요소에서 상대 URI 주소를 해석하기 위한 기본 URI를 지정합니다.</p><div class="desc-note">URI가 디렉토리를 나타내면 마지막에 <code>/</code>로 끝나야 합니다.</div>
 metalink-language.name=언어
 metalink-language.description=
 metalink-location.name=우선 서버 위치
-metalink-location.description=우선 서버의 위치를 지정합니다. 쉼표로 구분된 목록을 사용할 수 있습니다, 예: jp,us.
+metalink-location.description=우선 서버의 위치를 지정합니다. 쉼표로 구분된 목록을 사용할 수 있습니다(예: <code>jp,us</code>).
 metalink-os.name=운영 체제
 metalink-os.description=파일을 다운로드할 운영 체제를 지정합니다.
 metalink-version.name=버전 번호
 metalink-version.description=다운로드 파일의 버전 번호를 지정합니다.
 metalink-preferred-protocol.name=우선 사용 프로토콜
-metalink-preferred-protocol.description=우선 사용하고자 하는 프로토콜을 지정합니다. http, https, ftp 또는 "없음"으로 설정할 수 있습니다. "없음"으로 설정하면 이 옵션이 비활성화됩니다.
+metalink-preferred-protocol.description=우선 사용할 프로토콜: <code>http</code>, <code>https</code>, <code>ftp</code> 또는 <b>없음</b>(비활성화).
 metalink-enable-unique-protocol.name=유일 프로토콜만 사용
-metalink-enable-unique-protocol.description=하나의 Metalink 파일에 여러 프로토콜이 있을 경우, 이 옵션이 "예"로 설정되면 aria2는 하나의 프로토콜만 사용합니다. --metalink-preferred-protocol 옵션을 사용하여 선호하는 프로토콜을 지정합니다.
+metalink-enable-unique-protocol.description=<p>하나의 Metalink 미러가 여러 프로토콜을 제공할 경우 하나의 프로토콜만 사용합니다.</p><div class="desc-note"><code>--metalink-preferred-protocol</code> 옵션으로 선호하는 프로토콜을 지정합니다.</div>
 enable-rpc.name=JSON-RPC/XML-RPC 서버 활성화
 enable-rpc.description=
 pause-metadata.name=토렌트 파일 다운로드 후 일시 정지
-pause-metadata.description=토렌트 파일 다운로드가 완료되면 후속 다운로드를 일시 정지합니다. aria2에는 세 가지 유형의 토렌트 파일 다운로드가 있습니다: (1) .torrent 파일 다운로드, (2) 마그넷 링크를 통해 다운로드한 토렌트 파일, (3) Metalink 파일 다운로드. 이러한 토렌트 파일은 다운로드가 완료된 후 파일 내용에 따라 추가 다운로드가 진행됩니다. 이 옵션은 후속 다운로드를 일시 정지시킵니다. 이 옵션은 --enable-rpc 옵션이 활성화된 경우에만 효과가 있습니다.
+pause-metadata.description=<p>메타데이터 다운로드 완료 후 생성되는 후속 다운로드를 일시 정지합니다(다음 3가지 유형):</p><ul><li><code>.torrent</code> 파일 다운로드</li><li>마그넷 링크를 통한 토렌트 메타데이터 가져오기</li><li>Metalink 파일 다운로드</li></ul><div class="desc-note"><code>--enable-rpc=true</code> 옵션이 활성화된 경우에만 적용됩니다.</div>
 rpc-allow-origin-all.name=모든 원격 요청 허용
-rpc-allow-origin-all.description=RPC 응답 헤더에 Access-Control-Allow-Origin 필드를 추가하고 값은 *로 설정합니다.
+rpc-allow-origin-all.description=RPC 응답 헤더에 <code>Access-Control-Allow-Origin: *</code> 필드를 추가합니다.
 rpc-listen-all.name=모든 네트워크 카드에서 수신
-rpc-listen-all.description=모든 네트워크 어댑터에서 JSON-RPC/XML-RPC 요청을 수신합니다. "아니오"로 설정하면 로컬 네트워크에서만 요청을 수신합니다.
+rpc-listen-all.description=모든 네트워크 어댑터에서 JSON-RPC/XML-RPC 요청을 수신합니다. <b>아니오</b>로 설정하면 로컬 루프백에서만 요청을 수신합니다.
 rpc-listen-port.name=수신 포트
 rpc-listen-port.description=
 rpc-max-request-size.name=최대 요청 크기
 rpc-max-request-size.description=JSON-RPC/XML-RPC 요청의 최대 크기를 설정합니다. aria2가 요청 크기가 설정된 바이트수를 초과하는 것을 감지하면 연결을 취소합니다.
 rpc-save-upload-metadata.name=업로드된 토렌트 파일 저장
-rpc-save-upload-metadata.description=dir 옵션으로 지정된 디렉토리에 업로드된 토렌트 파일이나 Metalink 파일을 저장합니다. 파일 이름은 SHA-1 해시된 메타데이터와 확장명 두 부분으로 구성됩니다. 토렌트 파일의 확장자는 '.torrent'이고, Metalink 파일의 확장자는 '.meta4'입니다. 이 옵션을 "아니오"로 설정하면 aria2.addTorrent() 또는 aria2.addMetalink() 메서드를 사용하여 추가된 다운로드는 --save-session 옵션으로 저장되지 않습니다.
+rpc-save-upload-metadata.description=<p>업로드된 토렌트 또는 Metalink 메타데이터를 <code>--dir</code> 디렉토리에 SHA-1 16진수 해시와 확장자(<code>.torrent</code> 또는 <code>.meta4</code>) 형식으로 저장합니다.</p><div class="desc-note"><b>아니오</b>로 설정하면 <code>aria2.addTorrent()</code> 또는 <code>aria2.addMetalink()</code> 메서드로 추가된 작업은 <code>--save-session</code>으로 저장되지 않습니다.</div>
 rpc-secure.name=SSL/TLS 활성화
-rpc-secure.description=RPC는 SSL/TLS로 암호화된 전송을 사용합니다. RPC 클라이언트는 https 프로토콜을 사용하여 서버에 연결해야 합니다. WebSocket 클라이언트는 wss 프로토콜을 사용합니다. --rpc-certificate 및 --rpc-private-key 옵션을 사용하여 서버의 인증서와 개인 키를 설정합니다.
+rpc-secure.description=<p>RPC 전송을 SSL/TLS로 암호화합니다. 클라이언트는 <code>https</code>(WebSocket은 <code>wss</code>) 프로토콜로 연결해야 합니다.</p><div class="desc-note"><code>--rpc-certificate</code> 및 <code>--rpc-private-key</code> 옵션으로 서버 인증서와 개인 키를 설정합니다.</div>
 allow-overwrite.name=덮어쓰기 허용
-allow-overwrite.description=해당 제어 파일이 존재하지 않으면 파일을 처음부터 다시 다운로드합니다. --auto-file-renaming 옵션 참조.
+allow-overwrite.description=<p>해당 제어 파일이 존재하지 않으면 기존 파일을 덮어쓰고 처음부터 다시 다운로드합니다.</p><div class="desc-note"><code>--auto-file-renaming</code> 옵션도 참조하세요.</div>
 allow-piece-length-change.name=조각 크기 변경 허용
-allow-piece-length-change.description=설정을 "아니요"로 하면, 분할 길이가 컨트롤 파일의 길이와 다를 경우 aria2가 다운로드를 중단합니다. "예"로 설정하면 다운로드를 계속할 수 있지만 일부 진행 상황이 손실됩니다.
+allow-piece-length-change.description=<p>분할 길이가 컨트롤 파일과 다를 때의 동작:</p><ul><li><b>아니요</b>: 다운로드를 중단합니다</li><li><b>예</b>: 다운로드를 계속하지만 일부 진행 상황이 손실됩니다</li></ul>
 always-resume.name=항상 재개
-always-resume.description=항상 재개. "예"로 설정하면 aria2는 항상 다운로드를 재개하려고 시도하며, 실패 시 다운로드를 중단합니다. "아니요"로 설정하면 URI가 재개를 지원하지 않거나, aria2가 재개를 지원하지 않는 URI N개를 만나면(N은 --max-resume-failure-tries 값), 다운로드를 처음부터 다시 시작합니다. --max-resume-failure-tries 옵션을 참조하세요.
+always-resume.description=<p>서버가 재개를 지원하지 않을 때의 동작:</p><ul><li><b>예</b>: 항상 재개를 시도하며, 불가능하면 다운로드를 중단합니다</li><li><b>아니요</b>: 모든 URI 또는 <code>N</code>개의 URI가 재개를 지원하지 않으면 처음부터 다시 시작합니다(<code>N</code>은 <code>--max-resume-failure-tries</code> 값)</li></ul>
 async-dns.name=비동기 DNS
 async-dns.description=
+doh.name=DNS over HTTPS (DoH)
+doh.description=<p>암호화된 DNS 해석을 위한 DoH 서버 URL을 지정합니다. 비워 두면 시스템/비동기 DNS를 사용합니다.</p><div class="desc-note"><b>예시:</b> <code>https://1.1.1.1/dns-query</code> 또는 <code>https://8.8.8.8/dns-query</code><br><b>참고:</b> 설정 시 일반 DNS로 폴백하지 않고 DoH를 강제하므로 현재 네트워크에서 접근 가능한 서버를 선택하세요.</div>
+doh-proxy.name=DoH 프록시 서버
+doh-proxy.description=<p>DNS over HTTPS (DoH) 요청에 사용할 프록시 서버를 지정합니다:</p><ul><li><b>비어 있음</b>: 직접 연결</li><li><code>auto</code>: <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> 및 프록시 환경 변수를 자동으로 재사용</li><li><b>전용 프록시</b>: <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code> 형식</li></ul><div class="desc-note">항상 <code>--no-proxy</code>를 무시합니다.</div>
 auto-file-renaming.name=파일 자동 이름 변경
-auto-file-renaming.description=이미 존재하는 파일의 이름을 변경합니다. 이 옵션은 HTTP(S)/FTP 다운로드에만 유효합니다. 새 파일 이름은 기존 이름 뒤, 확장자(있는 경우) 앞에 점과 숫자(1..9999)를 추가합니다.
+auto-file-renaming.description=<p>이미 존재하는 파일이 있으면 확장자 앞에 <code>.1</code>부터 <code>.9999</code>까지 붙여 이름을 자동으로 변경합니다.</p><div class="desc-note">HTTP(S)/FTP 다운로드에만 적용됩니다.</div>
 auto-save-interval.name=자동 저장 간격
-auto-save-interval.description=설정된 초마다 컨트롤 파일(*.aria2)을 자동으로 저장합니다. 0으로 설정하면 다운로드 중 컨트롤 파일을 자동으로 저장하지 않습니다. 어떤 값을 설정하든, aria2는 작업 종료 시 컨트롤 파일을 저장합니다. 설정 가능한 값은 0에서 600 사이입니다.
+auto-save-interval.description=<p><code>SEC</code>초마다 컨트롤 파일(<code>*.aria2</code>)을 자동으로 저장합니다. <code>0</code>으로 설정하면 다운로드 중 주기적 저장을 건너뜁니다.</p><div class="desc-note">설정값과 관계없이 작업 종료 시에는 항상 컨트롤 파일을 저장합니다. 유효 범위: <code>0-600</code>.</div>
 conditional-get.name=조건부 다운로드
-conditional-get.description=로컬 파일이 원격 파일보다 오래된 경우에만 다운로드를 수행합니다. 이 기능은 HTTP(S) 다운로드에만 적용됩니다. Metalink 파일에서 파일 크기가 이미 지정된 경우 이 기능은 작동하지 않습니다. 이 기능은 Content-Disposition 헤더를 무시합니다. 컨트롤 파일이 존재하면 이 옵션이 무시됩니다. If-Modified-Since 요청 헤더를 통해 최신 파일을 가져옵니다. 로컬 파일의 수정 시간을 얻을 때 사용자 제공 파일명(--out 옵션 참조)을 사용하며, --out 옵션이 지정되지 않은 경우 URI의 파일명을 사용합니다. 이미 존재하는 파일을 덮어쓰려면 --allow-overwrite 옵션을 사용해야 합니다.
+conditional-get.description=<p><code>If-Modified-Since</code> 요청 헤더를 사용하여 로컬 파일이 원격 파일보다 오래된 경우에만 다운로드합니다.</p><div class="desc-note"><b>제한 사항:</b> HTTP(S) 전용이며, Metalink에 파일 크기가 지정되어 있거나 컨트롤 파일이 존재하면 무시되고, <code>Content-Disposition</code> 헤더를 무시합니다.<br>로컬 수정 시간 확인 시 <code>--out</code> 또는 URI 파일명을 사용하며, 덮어쓰려면 <code>--allow-overwrite</code>가 필요합니다.</div>
 conf-path.name=설정 파일 경로
 conf-path.description=
 console-log-level.name=콘솔 로그 수준
 console-log-level.description=
 content-disposition-default-utf8.name=Content-Disposition에 UTF-8 사용
-content-disposition-default-utf8.description=Content-Disposition 헤더의 문자열(예: 파일명)을 처리할 때 ISO-8859-1 대신 UTF-8 문자셋을 사용합니다. 확장 파일명은 포함되지 않습니다.
+content-disposition-default-utf8.description=<p><code>Content-Disposition</code> 헤더의 따옴표 문자열(예: <code>filename</code>)을 <code>ISO-8859-1</code> 대신 <code>UTF-8</code> 문자셋으로 디코딩합니다.</p><div class="desc-note">확장 파일명 매개변수(<code>filename*</code>)에는 적용되지 않습니다.</div>
 daemon.name=데몬 활성화
 daemon.description=
 deferred-input.name=지연 로드
-deferred-input.description="예"로 설정하면 aria2는 시작 시 --input-file 옵션에 설정된 파일의 URI를 모두 읽지 않고 필요할 때 동적으로 로드합니다. 입력 파일에 많은 URI가 포함된 경우 메모리 사용량을 줄일 수 있습니다. "아니요"로 설정하면 aria2는 시작 시 모든 URI를 읽습니다. -save-session 옵션 사용 시 --deferred-input 옵션이 비활성화됩니다.
+deferred-input.description=<p><code>--input-file</code>에서 URI와 옵션을 읽는 시점을 제어합니다:</p><ul><li><b>예</b>: 필요할 때 동적으로 로드하여 대용량 입력 파일의 메모리 사용량을 줄입니다</li><li><b>아니요</b>: 시작 시 모든 항목을 읽습니다</li></ul><div class="desc-note"><code>--save-session</code> 옵션과 함께 사용하면 자동으로 비활성화됩니다.</div>
 disable-ipv6.name=IPv6 비활성화
 disable-ipv6.description=
 disk-cache.name=디스크 캐시
-disk-cache.description=디스크 캐시를 활성화합니다. 0으로 설정하면 디스크 캐시가 비활성화됩니다. 다운로드 데이터를 메모리에 캐시하여 설정된 바이트 수만큼 저장합니다. 캐시는 aria2 인스턴스에서 생성되며 모든 다운로드에서 공유됩니다. 디스크 캐시의 이점은 디스크 I/O 감소입니다. 해시 검사를 호출할 때 데이터가 메모리에 있으면 디스크에서 읽을 필요가 없습니다. 크기 설정은 K 또는 M 단위를 포함할 수 있습니다(1K=1024, 1M=1024K).
+disk-cache.description=<p>다운로드 데이터를 메모리에 캐시하여(모든 다운로드에서 공유, 최대 <code>SIZE</code>바이트) 더 큰 청크로 기록해 디스크 I/O를 줄입니다. <code>0</code>으로 설정하면 비활성화됩니다.</p><div class="desc-note">데이터가 캐시에 있으면 해시 검사 시 디스크에서 읽을 필요가 없습니다.<br><code>K</code> 또는 <code>M</code> 단위를 지원합니다 (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 download-result.name=다운로드 결과
-download-result.description=다운로드 결과의 형식을 변경합니다. "기본값"으로 설정하면 GID, 상태, 평균 다운로드 속도 및 경로/URI를 출력합니다. 여러 파일이 포함된 경우 첫 번째 요청 파일의 경로/URI만 출력됩니다. "전체"로 설정하면 GID, 상태, 평균 다운로드 속도, 다운로드 진행률 및 경로/URI를 출력합니다. 각 파일에 대해 한 줄씩 출력됩니다. "숨김"으로 설정하면 다운로드 결과가 숨겨집니다.
+download-result.description=<p>콘솔 출력에서 다운로드 결과의 형식을 제어합니다:</p><ul><li><b>기본값</b>: GID, 상태, 평균 다운로드 속도 및 첫 번째 파일 경로/URI 출력</li><li><b>전체</b>: 진행률(%)을 추가하고 각 파일을 별도 줄에 출력</li><li><b>숨김</b>: 다운로드 결과를 숨깁니다</li></ul>
 dscp.name=DSCP
-dscp.description=QoS를 위해 BT 업스트림 IP 패킷의 DSCP 값을 설정합니다. 이 매개변수는 IP 패킷의 TOS 필드의 DSCP 비트만 설정하며, 전체 필드는 설정하지 않습니다. /usr/include/netinet/ip.h에서 값을 가져오는 경우, 4로 나누어야 합니다(그렇지 않으면 값이 올바르지 않습니다. 예를 들어, CS1 클래스는 CS4로 변환됩니다). RFC, 네트워크 공급업체의 문서, 위키백과 또는 다른 출처에서 일반적으로 사용하는 값을 가져오는 경우, 값을 그대로 사용할 수 있습니다.
+dscp.description=<p>QoS를 위해 송신 BitTorrent IP 패킷의 TOS 필드 중 DSCP 비트만 설정합니다(전체 TOS 필드는 설정하지 않음).</p><div class="desc-note">RFC, 네트워크 공급업체 문서 또는 위키백과의 값은 그대로 사용하고, <code>/usr/include/netinet/ip.h</code>의 값은 <code>4</code>로 나누어야 합니다(그렇지 않으면 예: CS1이 CS4로 변환됨).</div>
 rlimit-nofile.name=최대 열린 파일 설명자
-rlimit-nofile.description=열린 파일 설명자의 소프트 제한(soft limit)을 설정합니다. 이 옵션은 다음 조건을 충족하는 경우에만 활성화됩니다: a. 시스템에서 이를 지원해야 함(posix). b. 제한이 하드 제한(hard limit)을 초과하지 않음. c. 지정된 제한이 현재 소프트 제한보다 높음. 이는 ulimit을 설정하는 것과 유사하지만 제한을 낮출 수는 없습니다. 이 옵션은 시스템이 rlimit API를 지원할 때만 유효합니다.
+rlimit-nofile.description=<p>열린 파일 설명자의 소프트 제한을 높입니다(<code>ulimit -n</code>과 유사하지만 낮출 수는 없음). 다음 조건을 모두 충족할 때만 적용됩니다:</p><ul><li>시스템이 POSIX <code>rlimit</code> API를 지원해야 함</li><li>지정한 값이 하드 제한을 초과하지 않아야 함</li><li>지정한 값이 현재 소프트 제한보다 커야 함</li></ul>
 enable-color.name=터미널 출력 색상 사용
 enable-color.description=
 enable-mmap.name=MMap 활성화
-enable-mmap.description=파일을 메모리에 매핑합니다. 파일 공간 사전 할당이 활성화되지 않으면 이 옵션은 무효입니다. --file-allocation 참조.
+enable-mmap.description=<p>파일을 메모리에 직접 매핑합니다.</p><div class="desc-note">파일 공간 사전 할당이 활성화되지 않으면 작동하지 않을 수 있습니다(<code>--file-allocation</code> 참조).</div>
 event-poll.name=이벤트 폴링 방법
-event-poll.description=이벤트 폴링 방법을 설정합니다. 선택 가능한 값은 epoll, kqueue, port, poll 및 select입니다. epoll, kqueue, port 및 poll은 시스템에서 지원하는 경우에만 사용할 수 있습니다. 최신 리눅스는 epoll을 지원하며, 다양한 BSD 시스템(예: Mac OS X)은 kqueue를 지원합니다. Open Solaris는 port를 지원합니다. 기본값은 사용 중인 운영 체제에 따라 다릅니다.
+event-poll.description=<p>이벤트 폴링 방식을 선택합니다(지원 여부는 OS에 따라 다름):</p><ul><li><code>epoll</code>: 최신 Linux</li><li><code>kqueue</code>: *BSD / macOS</li><li><code>port</code>: Open Solaris</li><li><code>libuv</code>: Windows의 IOCP(향상된 Windows 빌드 기본값)</li><li><code>poll</code> / <code>select</code>: 범용 폴백</li></ul><div class="desc-note">기본값은 사용 중인 운영체제에 따라 다릅니다.</div>
 file-allocation.name=파일 할당 방법
-file-allocation.description=파일 할당 방법을 지정합니다. "없음"은 파일 공간을 사전 할당하지 않습니다. "prealloc"은 다운로드 시작 전에 공간을 미리 할당합니다. 이는 파일 크기에 따라 일정 시간이 소요될 수 있습니다. 최신 파일 시스템(예: ext4, btrfs, xfs 또는 NTFS(MinGW 빌드만 해당))에서는 "falloc"이 가장 좋습니다. "falloc"은 수 GB 크기의 파일을 거의 즉시 할당할 수 있습니다. 오래된 파일 시스템(예: ext3, FAT32)에서는 falloc을 사용하지 않는 것이 좋습니다. prealloc이 소요되는 시간과 동일하고, aria2가 할당이 완료될 때까지 차단됩니다. 시스템이 posix_fallocate(3) 함수를 지원하지 않는 경우 falloc을 사용할 수 없습니다. "trunc"는 ftruncate(2) 시스템 호출 또는 플랫폼 특정 구현을 사용하여 파일을 특정 길이로 잘라냅니다. 여러 파일을 포함한 BitTorrent 다운로드에서 인접한 파일들이 동일한 조각을 공유하는 경우, 해당 파일도 할당됩니다.
+file-allocation.description=<p>다운로드 시작 전 디스크 공간 할당 방법을 지정합니다:</p><ul><li><b>없음</b>: 파일 공간을 사전 할당하지 않음</li><li><code>prealloc</code>: 다운로드 시작 전에 공간을 미리 할당(대용량 파일은 시간이 걸릴 수 있음)</li><li><code>falloc</code>: ext4, btrfs, xfs 또는 NTFS(MinGW 빌드만 해당)에서 거의 즉시 할당; ext3/FAT32에서는 피하는 것이 좋음(prealloc처럼 차단됨), <code>posix_fallocate(3)</code> 필요</li><li><code>trunc</code>: <code>ftruncate(2)</code> 또는 플랫폼 구현으로 파일을 대상 길이로 자름</li></ul><div class="desc-note">다중 파일 BitTorrent 다운로드에서는 동일한 조각을 공유하는 인접 파일도 함께 할당됩니다.</div>
 force-save.name=다운로드 기록 저장
-force-save.description=작업이 완료되거나 삭제되었을 때 --save-session 옵션을 사용해도 해당 작업을 저장합니다. 이 옵션은 이 경우에도 컨트롤 파일을 저장합니다. 완료된 것으로 간주되지만 여전히 씨앗을 제공하는 BT 작업도 저장할 수 있습니다.
+force-save.description=<p><code>--save-session</code> 사용 시 완료되거나 삭제된 작업(및 컨트롤 파일)도 저장합니다.</p><div class="desc-note">완료되었지만 여전히 시딩 중인 BitTorrent 작업을 보존할 때 유용합니다.</div>
 save-not-found.name=파일이 없을 경우 저장
-save-not-found.description=--save-session 옵션을 사용하여 작업 파일이 존재하지 않더라도 다운로드 작업을 저장합니다. 이 옵션은 해당 상태를 컨트롤 파일에 기록합니다.
+save-not-found.description=서버에서 파일을 찾지 못한 경우에도 <code>--save-session</code>으로 작업(및 컨트롤 파일)을 저장합니다.
 hash-check-only.name=해시 검사만 수행
-hash-check-only.description="예"로 설정하면 --check-integrity 옵션을 사용하여 해시 검사를 마친 후 다운로드 완료 여부에 따라 다운로드를 중지합니다.
+hash-check-only.description=<b>예</b>로 설정하면 <code>--check-integrity</code> 해시 검사가 끝난 직후 파일 완료 여부와 관계없이 다운로드를 중지합니다.
 human-readable.name=콘솔에서 읽을 수 있는 출력
-human-readable.description=콘솔에 읽을 수 있는 형식으로 크기와 속도를 출력합니다(예: 1.2Ki, 3.4Mi).
+human-readable.description=콘솔에 읽기 쉬운 형식으로 크기와 속도를 출력합니다(예: <code>1.2Ki</code>, <code>3.4Mi</code>).
 keep-unfinished-download-result.name=미완료된 작업 보존
-keep-unfinished-download-result.description=미완료된 모든 다운로드 결과를 보존합니다. --max-download-result 옵션으로 설정된 수량을 초과해도 저장됩니다. 이는 세션 파일에서 모든 미완료된 다운로드를 보존하는 데 유용합니다(--save-session 옵션 참조). 미완료된 작업의 수에는 제한이 없습니다. 원하지 않으면 이 옵션을 비활성화하십시오.
+keep-unfinished-download-result.description=<p><code>--max-download-result</code> 한도를 초과하더라도 모든 미완료 다운로드 결과를 보존하여 <code>--save-session</code>으로 저장할 수 있게 합니다.</p><div class="desc-note"><b>참고:</b> 보존되는 미완료 결과 수에는 상한이 없으므로 원하지 않으면 비활성화하세요.</div>
 max-download-result.name=최대 다운로드 결과
-max-download-result.description=메모리에서 저장할 최대 다운로드 결과 수를 설정합니다. 다운로드 결과에는 완료/오류/삭제된 다운로드가 포함됩니다. 다운로드 결과는 FIFO 큐에 저장되며, 새 다운로드 결과가 생성될 때 가장 오래된 결과는 큐에서 제거되고 새 결과는 마지막에 추가됩니다. 이 옵션의 값을 크게 설정하면 수천 번의 다운로드 후 더 높은 메모리 사용량을 초래할 수 있습니다. 0으로 설정하면 다운로드 결과가 저장되지 않습니다. 미완료된 다운로드는 항상 메모리에 보존됩니다(이 설정은 적용되지 않습니다). --keep-unfinished-download-result 옵션을 참조하십시오.
+max-download-result.description=<p>메모리의 FIFO 큐에 보관할 완료/오류/삭제된 다운로드 결과의 최대 개수입니다. 가득 차면 가장 오래된 항목이 제거됩니다. <code>0</code>으로 설정하면 보관하지 않습니다.</p><div class="desc-note">값을 크게 설정하면 수천 번의 다운로드 후 메모리 사용량이 증가할 수 있습니다. 미완료 작업은 항상 보존됩니다(<code>--keep-unfinished-download-result</code> 참조).</div>
 max-mmap-limit.name=MMap 최대 제한
-max-mmap-limit.description=MMap(참고: --enable-mmap 옵션)을 활성화할 수 있는 최대 파일 크기를 설정합니다. 파일 크기는 다운로드 작업에서 모든 파일 크기의 합으로 계산됩니다. 예를 들어, 다운로드에 5개의 파일이 포함된 경우 파일 크기는 이들 파일의 총합입니다. 파일 크기가 이 설정된 값을 초과하면 MMap이 비활성화됩니다.
+max-mmap-limit.description=<p>mmap을 활성화할 수 있는 최대 총 파일 크기입니다(<code>--enable-mmap</code> 참조). 이를 초과하면 mmap이 비활성화됩니다.</p><div class="desc-note">다중 파일 다운로드에서는 모든 파일 크기의 합으로 계산됩니다.</div>
 max-resume-failure-tries.name=최대 재개 실패 시도 횟수
-max-resume-failure-tries.description=--always-resume 옵션이 "아니요"로 설정되어 있을 때, aria2가 N개의 URI에서 재개를 지원하지 않는 경우 파일을 처음부터 다시 다운로드합니다. N이 0이면, 모든 URI가 재개를 지원하지 않을 때만 처음부터 다운로드합니다. --always-resume 옵션을 참조하십시오.
+max-resume-failure-tries.description=<p><code>--always-resume=false</code>와 함께 사용되며, 재개를 지원하지 않는 URI를 <code>N</code>개 감지하면 파일을 처음부터 다시 다운로드합니다.</p><div class="desc-note"><code>0</code>으로 설정하면 모든 URI가 재개를 지원하지 않을 때만 처음부터 다시 시작합니다.</div>
 min-tls-version.name=최소 TLS 버전
 min-tls-version.description=활성화할 최소 SSL/TLS 버전을 지정합니다.
 log-level.name=로그 수준
 log-level.description=
 optimize-concurrent-downloads.name=동시 다운로드 최적화
-optimize-concurrent-downloads.description=사용 가능한 대역폭에 따라 동시 다운로드 수를 최적화합니다. aria2는 이전 다운로드 속도를 사용하여 규칙 N = A + B Log10(속도 단위는 Mbps)로 동시 다운로드 수를 계산합니다. 여기서 A와 B 계수는 옵션에서 콜론으로 구분하여 사용자 정의할 수 있습니다. 기본값(A=5, B=25)은 1Mbps 네트워크에서 보통 5개의 동시 다운로드를 사용할 수 있으며, 100Mbps 네트워크에서는 50개를 지원합니다. 동시 다운로드 수는 --max-concurrent-downloads 옵션으로 정의된 최대값 이하로 유지됩니다.
+optimize-concurrent-downloads.description=<p>관측된 대역폭에 따라 <code>N = A + B * log10(Mbps)</code> 공식으로 동시 다운로드 수를 동적으로 최적화합니다.</p><div class="desc-note">계수는 <code>A:B</code> 형식으로 사용자 지정할 수 있으며(기본값 <code>5:25</code>, 1Mbps에서 약 5개, 100Mbps에서 50개 이상), <code>--max-concurrent-downloads</code> 상한을 넘지 않습니다.</div>
 piece-length.name=파일 분할 크기
-piece-length.description=HTTP/FTP 다운로드의 분할 크기를 설정합니다. aria2는 이 경계를 기준으로 파일을 분할합니다. 모든 분할은 이 길이의 배수입니다. 이 옵션은 BitTorrent 다운로드에 적용되지 않습니다. Metalink 파일에 조각 해시 결과가 포함된 경우에도 이 옵션은 적용되지 않습니다.
+piece-length.description=<p>HTTP/FTP 다운로드의 조각 경계 길이를 설정합니다. 모든 분할은 이 길이의 배수에서 이루어집니다.</p><div class="desc-note">BitTorrent 다운로드와 조각 해시가 포함된 Metalink 파일에는 적용되지 않습니다.</div>
 show-console-readout.name=콘솔 출력 표시
 show-console-readout.description=
 summary-interval.name=다운로드 요약 출력 간격
-summary-interval.description=다운로드 진행 요약의 출력 간격(초)을 설정합니다. 0으로 설정하면 출력을 금지합니다.
+summary-interval.description=다운로드 진행 요약의 출력 간격(초)을 설정합니다. <code>0</code>으로 설정하면 출력을 숨깁니다.
 max-overall-download-limit.name=전역 최대 다운로드 속도
-max-overall-download-limit.description=전역 최대 다운로드 속도(바이트/초)를 설정합니다. 0은 제한이 없음을 의미합니다. 숫자 뒤에 K 또는 M 단위(K=1024, M=1024K)를 추가할 수 있습니다.
+max-overall-download-limit.description=<p>전역 최대 다운로드 속도(바이트/초)를 설정합니다. <code>0</code>은 제한 없음을 의미합니다.</p><div class="desc-note"><code>K</code> 또는 <code>M</code> 단위를 추가할 수 있습니다 (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 max-download-limit.name=최대 다운로드 속도
-max-download-limit.description=각 작업의 최대 다운로드 속도(바이트/초)를 설정합니다. 0은 제한이 없음을 의미합니다. 숫자 뒤에 K 또는 M 단위(K=1024, M=1024K)를 추가할 수 있습니다.
+max-download-limit.description=<p>각 작업의 최대 다운로드 속도(바이트/초)를 설정합니다. <code>0</code>은 제한 없음을 의미합니다.</p><div class="desc-note"><code>K</code> 또는 <code>M</code> 단위를 추가할 수 있습니다 (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 no-conf.name=설정 파일 비활성화
 no-conf.description=
 no-file-allocation-limit.name=파일 할당 제한
-no-file-allocation-limit.description=이 매개변수로 설정된 크기보다 작은 파일 할당에 대해서는 비교하지 않습니다. 숫자 뒤에 K 또는 M 단위(K=1024, M=1024K)를 추가할 수 있습니다.
+no-file-allocation-limit.description=<p><code>SIZE</code>보다 작은 파일에 대해서는 파일 사전 할당을 건너뜁니다.</p><div class="desc-note"><code>K</code> 또는 <code>M</code> 단위를 추가할 수 있습니다 (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 parameterized-uri.name=파라미터화된 URI 지원 활성화
-parameterized-uri.description=파라미터화된 URI 지원을 활성화합니다. URI 집합을 지정할 수 있습니다: http://{sv1,sv2,sv3}/foo.iso. 또한 숫자 범위 또는 보폭을 지정하여 수열을 생성할 수 있습니다: http://host/image[000-100:2]. 보폭은 생략할 수 있습니다. 모든 URI 주소가 동일한 파일을 가리키지 않는 경우(예: 두 번째 예시)는 -Z 옵션을 사용해야 합니다.
+parameterized-uri.description=<p>집합 또는 숫자 수열을 사용한 파라미터화 URI 확장을 활성화합니다:</p><ul><li><b>집합:</b> <code>http://{sv1,sv2,sv3}/foo.iso</code></li><li><b>수열:</b> <code>http://host/image[000-100:2].img</code> (보폭 생략 가능)</li></ul><div class="desc-note">확장된 URI들이 서로 다른 파일을 가리키는 경우(두 번째 예시처럼) <code>-Z</code> 옵션이 필요합니다.</div>
 quiet.name=콘솔 출력 비활성화
 quiet.description=
 realtime-chunk-checksum.name=실시간 데이터 블록 검증
 realtime-chunk-checksum.description=데이터 블록의 체크섬이 제공된 경우 다운로드 중 해당 블록을 체크섬으로 검증합니다.
 remove-control-file.name=제어 파일 삭제
-remove-control-file.description=다운로드 전에 제어 파일을 삭제합니다. --allow-overwrite=true 옵션을 사용할 때 항상 처음부터 파일을 다운로드합니다. 이 옵션은 재개를 지원하지 않는 프록시 서버 사용자가 유용하게 사용할 수 있습니다.
+remove-control-file.description=<p>다운로드 전에 제어 파일을 삭제합니다. <code>--allow-overwrite=true</code>와 함께 사용하면 항상 처음부터 다운로드합니다.</p><div class="desc-note">재개를 지원하지 않는 프록시 환경에서 유용합니다.</div>
 save-session.name=상태 저장 파일
-save-session.description=종료 시 오류 및 미완료된 작업을 지정된 파일에 저장합니다. aria2를 재시작할 때 --input-file 옵션을 사용하여 이를 다시 로드할 수 있습니다. 출력 내용에 GZip 압축을 사용하려면
+save-session.description=<p>종료 시 오류 및 미완료된 작업을 지정된 파일에 저장합니다. aria2 재시작 시 <code>--input-file</code> 옵션으로 다시 로드할 수 있습니다.</p><div class="desc-note">GZip 압축을 사용하려면 파일명에 <code>.gz</code>를 붙이세요.<br><b>참고:</b> 메타데이터가 디스크에 저장되지 않은 <code>aria2.addTorrent()</code> / <code>aria2.addMetalink()</code> 작업과 <code>aria2.remove()</code> / <code>aria2.forceRemove()</code>로 제거된 작업은 저장되지 않습니다.</div>
+auto-save-session.name=세션 자동 저장
+auto-save-session.description=<p>작업 상태가 변경될 때 이벤트 기반 1초 디바운스 병합 및 SHA-1 중복 제거를 통해 <code>--save-session</code> 파일에 자동으로 저장합니다.</p><div class="desc-note"><b>아니요</b>로 설정하면 <code>--save-session-interval</code> 주기적 저장 방식으로 전환됩니다.</div>
 save-session-interval.name=상태 저장 간격
-save-session-interval.description=이 옵션으로 설정된 시간(초)마다 오류나 미완료된 작업을 --save-session 옵션으로 지정된 파일에 저장합니다. 0으로 설정하면 aria2가 종료될 때만 저장됩니다.
+save-session-interval.description=<p><code>SEC</code>초마다 오류/미완료 다운로드를 <code>--save-session</code> 파일에 저장합니다. <code>0</code>이면 종료 시에만 저장됩니다.</p><div class="desc-note"><code>--auto-save-session</code>이 비활성화된 경우에만 적용됩니다.</div>
 socket-recv-buffer-size.name=소켓 수신 버퍼 크기
-socket-recv-buffer-size.description=소켓 수신 버퍼의 최대 바이트 수를 설정합니다. 0으로 지정하면 이 옵션이 비활성화됩니다. setsockopt()를 사용하여 SO_RCVBUF 옵션을 호출할 때 이 옵션의 값은 소켓 파일 설명자에 설정됩니다.
+socket-recv-buffer-size.description=<p>소켓 수신 버퍼의 최대 바이트 수를 설정합니다(<code>setsockopt()</code> <code>SO_RCVBUF</code> 사용).</p><div class="desc-note"><code>0</code>으로 설정하면 비활성화됩니다.</div>
 stop.name=자동 종료 시간
-stop.description=이 옵션으로 설정된 시간(초) 후에 애플리케이션을 종료합니다. 0으로 설정하면 이 기능이 비활성화됩니다.
+stop.description=<code>SEC</code>초 후에 애플리케이션을 종료합니다. <code>0</code>으로 설정하면 비활성화됩니다.
 truncate-console-readout.name=콘솔 출력 내용 축소
 truncate-console-readout.description=콘솔 출력의 내용을 한 줄로 축소합니다.
 
 [options.streamd]
 concurrent.name=동시 다운로드 수
-concurrent.description=동시 다운로드 연결 수 (권장값 5, 최대 16. 지나치게 높은 동시 연결 수는 다운로드 속도를 반드시 높여주지 않으며, 리소스 소비를 크게 증가시키고 잠재적인 불안정성이나 서버 차단을 유발할 수 있습니다.)
+concurrent.description=<p>작업당 동시 다운로드 연결 수입니다(권장값: <code>5</code>, 최대: <code>16</code>).</p><div class="desc-note">지나치게 높은 동시 연결 수는 다운로드 속도를 반드시 높여주지 않으며, 리소스 소비를 크게 증가시키고 불안정성이나 서버 차단을 유발할 수 있습니다.</div>
 format.name=미디어 형식
-format.description=여러 형식이 제공될 때 선호하는 미디어 형식을 지정합니다. '자동'은 최고 화질을 우선합니다.
+format.description=여러 형식이 제공될 때 선호하는 미디어 형식을 지정합니다. <b>자동</b>은 최고 화질을 우선합니다.
 video-container.name=비디오 컨테이너
-video-container.description=필요한 경우 비디오를 다른 컨테이너로 리먹싱합니다(FFmpeg 필요).
+video-container.description=필요한 경우 비디오를 다른 컨테이너로 리먹싱합니다.
+merge-live-chunks.name=라이브 녹화 조각 자동 병합
+merge-live-chunks.description=<p>라이브 녹화가 종료되거나 중지될 때 일시 정지/재개 또는 네트워크 끊김으로 생성된 여러 조각을 재인코딩 없이 자동으로 병합합니다.</p><div class="desc-note"><b>참고:</b> 조각 간 원본 형식, 코덱 또는 해상도가 다르면 병합을 건너뛰고 개별 파일로 유지됩니다.</div>
 downloader.name=다운로더
-downloader.description=다운로드에 사용할 엔진을 선택합니다. Native는 대부분의 경우를 처리하지만 라이브 스트림은 지원하지 않습니다. FFmpeg는 라이브 스트림을 지원하지만 진행률이 정확하지 않을 수 있으며, 동시 다운로드 및 이어받기를 지원하지 않습니다. '자동'을 선택하면 백엔드가 자동으로 결정합니다.
+downloader.description=<p>미디어 작업에 사용할 다운로드 엔진을 선택합니다:</p><ul><li><b>자동</b>: 백엔드가 자동으로 결정합니다</li><li><b>Native</b>: 대부분의 VOD에서 동시 다운로드 및 이어받기를 지원하지만 라이브 스트림은 지원하지 않습니다</li><li><b>FFmpeg</b>: 라이브 스트림을 지원하지만 진행률이 정확하지 않을 수 있으며 동시 다운로드 및 이어받기를 지원하지 않습니다</li></ul>
 skip-unavailable-fragments.name=사용할 수 없는 조각 건너뛰기
-skip-unavailable-fragments.description=다운로드할 수 없는 조각을 건너뜁니다. (아니요로 설정하면 다운로드 결과의 완전성을 유지할 수 있지만, 어떤 조각이 최대 재시도 횟수에 도달한 후에도 다운로드되지 않으면 전체 작업이 오류 처리됩니다.)
+skip-unavailable-fragments.description=<p>다운로드할 수 없는 미디어 조각을 건너뜁니다.</p><div class="desc-note"><b>아니요</b>로 설정하면 결과의 완전성을 유지할 수 있지만, 최대 재시도 후에도 다운로드되지 않는 조각이 있으면 전체 작업이 실패합니다.</div>
 impersonate.name=TLS 지문 위장
 impersonate.description=브라우저의 TLS 지문을 위장하여 일부 웹사이트의 보안 검사를 더 잘 통과할 수 있습니다.
 js-runtimes.name=JavaScript 런타임
-js-runtimes.description=일부 웹사이트에서 스트리밍 미디어 링크를 자동으로 추출할 때 JavaScript 런타임이 필요합니다. (사용자가 직접 설치해야 함, Deno 사용 권장)
+js-runtimes.description=<p>일부 웹사이트에서 스트리밍 미디어 링크를 자동으로 추출할 때 필요합니다.</p><div class="desc-note">별도로 설치해야 하며 <b>Deno</b> 사용을 권장합니다.</div>
 js-runtimes-path.name=JavaScript 런타임 경로
-js-runtimes-path.description=로컬에 설치된 JavaScript 런타임 실행 파일 경로입니다. 비워 두면 시스템 환경 변수 PATH에서 자동으로 감지합니다.
+js-runtimes-path.description=로컬에 설치된 JavaScript 런타임 실행 파일 경로입니다. 비워 두면 시스템 환경 변수 <code>PATH</code>에서 자동으로 감지합니다.
 retry-wait-strategy.name=재시도 대기 전략
-retry-wait-strategy.description=재시도 시 사용되는 백오프 알고리즘을 지정합니다. 고정: 고정된 지연 시간. 선형 증가: 지연 시간이 선형으로 증가합니다. 지능형 지터: 서버 혼잡을 방지하기 위해 랜덤 지터가 포함된 지수형 지연 시간.
+retry-wait-strategy.description=<p>재시도 시 사용되는 백오프 알고리즘을 지정합니다:</p><ul><li><b>고정</b>: 재시도 간 고정된 지연 시간</li><li><b>선형 증가</b>: 재시도마다 지연 시간이 선형으로 증가</li><li><b>지능형 지터</b>: 서버 혼잡을 방지하기 위해 랜덤 지터가 포함된 지수형 백오프</li></ul>
 out.description=다운로드할 파일 이름(다운로드 폴더 기준 상대 경로). 비워 두면 기본 파일 이름을 사용합니다.
-all-proxy.description=다운로드에 사용할 프록시 서버 주소를 설정합니다. 형식은 [http|https|socks4|socks5]://[USER:PASSWORD@]HOST[:PORT]입니다.
-referer.description=다운로드 요청에 사용할 HTTP Referer 헤더를 설정합니다.
-retry-wait.description=재시도 사이의 기본 대기 시간(초)을 설정합니다. 0으로 설정하면 대기하지 않고 즉시 재시도합니다.
+all-proxy.description=<p>다운로드에 사용할 프록시 서버를 설정합니다.</p><p><b>형식:</b> <code>[http|https|socks4|socks5]://[USER:PASSWORD@]HOST[:PORT]</code></p>
+referer.description=다운로드 요청에 사용할 HTTP <code>Referer</code> 헤더를 설정합니다.
+retry-wait.description=재시도 사이의 기본 대기 시간(초)을 설정합니다. <code>0</code>으로 설정하면 대기하지 않고 즉시 재시도합니다.
 allow-overwrite.description=다운로드 폴더에 같은 이름의 파일이 이미 존재하는 경우 기존 파일을 덮어씁니다.
 force-save.description=작업이 완료되었거나 제거된 경우에도 세션 파일에 해당 작업 기록을 저장합니다.
-max-download-result.description=메모리에 보관할 완료/오류/삭제된 다운로드 결과의 최대 개수(FIFO 큐)를 설정합니다. 0으로 설정하면 종료된 결과를 보관하지 않습니다. 미완료 작업은 항상 보관됩니다.
-save-session-interval.description=지정된 초마다 작업 상태를 세션 파일에 저장합니다. 0으로 설정하면 종료 시에만 저장됩니다.
+max-download-result.description=<p>메모리에 보관할 완료/오류/삭제된 다운로드 결과의 최대 개수(FIFO 큐)를 설정합니다. <code>0</code>으로 설정하면 보관하지 않습니다.</p><div class="desc-note">미완료 작업은 항상 보관됩니다.</div>
 rpc-listen-all.description=모든 네트워크 인터페이스에서 JSON-RPC 요청을 수신 대기합니다. 비활성화하면 로컬 루프백 인터페이스에서만 수신 대기합니다.
 save-session.description=재시작 후 작업 세션을 저장하고 복원하는 데 사용되는 파일 경로입니다.
-max-concurrent-downloads.description=최대 동시 다운로드 수를 설정합니다. 일반 사용자는 최대 1개로 제한됩니다.
-header.description=HTTP 요청 헤더 내용을 추가합니다. 각 줄에 하나씩 배치하고 각 항목에는 "요청 헤더 이름: 요청 헤더 값"이 포함됩니다. 쿠키 전달은 프리미엄 사용자 전용입니다.
+max-concurrent-downloads.description=<p>최대 동시 다운로드 작업 수를 설정합니다.</p><div class="desc-note">일반 사용자는 최대 <code>1</code>개로 제한됩니다.</div>
+header.description=<p>HTTP 요청에 사용자 지정 헤더를 추가합니다.</p><div class="desc-note">각 줄에 하나씩 <code>Header-Name: value</code> 형식으로 입력합니다.<br><b>프리미엄:</b> 쿠키 전달은 프리미엄 사용자 전용입니다.</div>
 

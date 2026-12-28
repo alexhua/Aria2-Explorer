@@ -28,6 +28,9 @@ Global=全局
 New=新建
 Start=开始任务
 Pause=暂停任务
+Stop Recording=停止录制
+Reseed=重新做种
+Live=直播
 Retry=重试
 Retry Selected Tasks=重试选中的任务
 Delete=删除任务
@@ -72,6 +75,8 @@ Filters=过滤器
 Download=下载
 Upload=上传
 Downloading=正在下载
+Recording=正在录制
+Finalizing=正在封装
 Pending Verification=等待验证
 Verifying=正在验证
 Seeding=正在做种
@@ -164,6 +169,7 @@ Speed=速度
 No Data=无数据
 No connected peers=没有连接到其他节点
 Failed to change some tasks state.=修改一些任务状态时失败.
+Failed to reseed some tasks.=重新做种部分任务失败.
 Confirm Retry=确认重试
 Are you sure you want to retry the selected task? AriaNg will create same task after clicking OK.=您是否要重试选中的任务? 点击 "确定" 后, 将会创建相同的任务.
 Failed to retry this task.=该任务重试失败.
@@ -229,6 +235,7 @@ Aria2 RPC Request Headers=Aria2 RPC 请求头
 Support multiple request headers, one header per line, each line containing "header name: header value".=支持多个请求头, 每个请求头占一行, 每行包含 "请求头名: 请求头值".
 Aria2 RPC Secret Token=Aria2 RPC 密钥
 Download Folder Open Handler URL=下载目录打开程序 URL
+Prefill=预填
 Customize the URL of Download Folder Open Handler=自定义下载目录打开程序 URL
 Download Dir Absolute Path=下载目录绝对路径
 Download Dir Relative Path=下载目录相对路径
@@ -366,6 +373,7 @@ URL is not base64 encoded!=指定 URL 不是 Base64 编码后的字符串!
 Tap to configure and get started with AriaNg.=您还没有进行过设置, 点击这里进行设置.
 Cannot initialize WebSocket!=无法初始化 WebSocket!
 Cannot connect to aria2!=无法连接到下载引擎!
+Download queue is full. Upgrade to premium or wait for current download to complete.=下载队列已满，建议升级高级版或者等待当前下载完成。
 Switch Download Engine=切换下载引擎
 Failed to switch download engine, cannot find {rpcAlias}.=切换下载引擎失败, 无法找到 {{rpcAlias}}
 Access Denied!=拒绝访问!
@@ -495,11 +503,13 @@ port=port
 prealloc=prealloc
 random=随机
 select=select
+libuv=libuv
 trunc=trunc
 SSLv3=SSLv3
 TLSv1=TLSv1
 TLSv1.1=TLSv1.1
 TLSv1.2=TLSv1.2
+TLSv1.3=TLSv1.3
 disabled=禁用
 auto=自动
 prefer-mp4=MP4 优先
@@ -516,107 +526,107 @@ jitter=智能抖动
 dir.name=下载路径
 dir.description=
 log.name=日志文件
-log.description=日志文件的路径. 如果设置为 "-", 日志则写入到 stdout. 如果设置为空字符串(""), 日志将不会记录到磁盘上.
+log.description=<p>指定日志文件的保存路径。</p><ul><li><code>-</code>：日志输出到标准输出 (stdout)</li><li>留空 (<code>""</code>)：不记录日志到磁盘</li></ul>
 max-concurrent-downloads.name=最大同时下载数
 max-concurrent-downloads.description=
 check-integrity.name=检查完整性
-check-integrity.description=通过对文件的每个分块或整个文件进行哈希验证来检查文件的完整性. 此选项仅对BT、Metalink及设置了 --checksum 选项的 HTTP(S)/FTP 链接生效.
+check-integrity.description=<p>通过对文件的每个分块或整个文件进行哈希验证来检查完整性。</p><div class="desc-note">仅对 BT、Metalink 及设置了 <code>--checksum</code> 的 HTTP(S)/FTP 下载生效。</div>
 continue.name=断点续传
-continue.description=继续下载部分完成的文件. 启用此选项可以继续下载从浏览器或其他程序按顺序下载的文件. 此选项目前只支持 HTTP(S)/FTP 下载的文件.
+continue.description=<p>继续下载部分完成的文件，可接续由浏览器或其他程序按顺序下载的文件。</p><div class="desc-note">目前仅适用于 HTTP(S)/FTP 下载。</div>
 all-proxy.name=代理服务器
-all-proxy.description=设置所有协议的代理服务器地址. 您还可以针对特定的协议覆盖此选项, 即使用 --http-proxy, --https-proxy 和 --ftp-proxy 选项. 此设置将会影响所有下载. 代理服务器地址的格式为 [http://][USER:PASSWORD@]HOST[:PORT].
+all-proxy.description=<p>设置所有协议的全局代理服务器地址，影响所有下载任务。</p><p><b>格式：</b><code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">可使用 <code>--http-proxy</code>、<code>--https-proxy</code>、<code>--ftp-proxy</code> 针对特定协议覆盖。<br><b>高级版提示：</b>SOCKS5/SOCKS5h 代理需要 DownHub 高级版（推荐 <code>socks5h://</code>，由代理端解析域名以防止 DNS 泄漏）。</div>
 all-proxy-user.name=代理服务器用户名
 all-proxy-user.description=
 all-proxy-passwd.name=代理服务器密码
 all-proxy-passwd.description=
 checksum.name=校验和
-checksum.description=设置校验和. 选项值格式为 TYPE=DIGEST. TYPE 为哈希类型. 支持的哈希类型列在 aria2c -v 的 Hash Algorithms 中. DIGEST 是十六进制摘要. 例如, 设置 sha-1 摘要如同这样: sha-1=0192ba11326fe2298c8cb4de616f4d4140213838 此选项仅对 HTTP(S)/FTP 下载生效.
+checksum.description=<p>设置下载文件的校验和，格式为 <code>TYPE=DIGEST</code>。</p><ul><li><b><code>TYPE</code></b>：哈希算法类型（可用 <code>aria2c -v</code> 查看 <b>Hash Algorithms</b>）</li><li><b><code>DIGEST</code></b>：十六进制摘要值</li></ul><div class="desc-note"><b>示例：</b><code>sha-1=0192ba11326fe2298c8cb4de616f4d4140213838</code><br>仅对 HTTP(S)/FTP 下载生效。</div>
 connect-timeout.name=连接超时时间
-connect-timeout.description=设置建立 HTTP/FTP/代理服务器 连接的超时时间(秒). 当连接建立后, 此选项不再生效, 请使用 --timeout 选项.
+connect-timeout.description=<p>设置建立 HTTP/FTP/代理服务器连接的超时时间（秒）。</p><div class="desc-note">连接建立后此选项不再生效，改由 <code>--timeout</code> 控制。</div>
 dry-run.name=模拟运行
-dry-run.description=如果设置为"是", aria2 将仅检查远程文件是否存在而不会下载文件内容. 此选项仅对 HTTP/FTP 下载生效. 如果设置为 true, BT 下载将会直接取消.
+dry-run.description=<p>设置为<b>是</b>时，仅检查远程文件是否存在而不下载实际内容。</p><div class="desc-note">仅对 HTTP(S)/FTP 下载生效；启用后 BT 下载会被直接取消。</div>
 lowest-speed-limit.name=最小速度限制
-lowest-speed-limit.description=当下载速度低于此选项设置的值(B/s) 时将会关闭连接. 0 表示不设置最小速度限制. 您可以增加数值的单位 K 或 M (1K = 1024, 1M = 1024K). 此选项不会影响 BT 下载.
+lowest-speed-limit.description=<p>下载速度低于此阈值（字节/秒）时自动关闭连接，<code>0</code> 表示不限制。</p><div class="desc-note">可附加单位 <code>K</code> 或 <code>M</code>（<code>1K = 1024</code>，<code>1M = 1024K</code>）。不影响 BT 下载。</div>
 max-connection-per-server.name=单服务器最大连接数
-max-connection-per-server.description=aria2 限制每个服务器的最大连接数为16, 想要使用更大的连接数需要自行改编 aria2，最大连接数不超过32.
+max-connection-per-server.description=<p>限制对同一服务器同时建立的最大连接数，默认上限为 <code>16</code>。</p><div class="desc-note">如需使用更高连接数需自行编译修改 aria2，最大不超过 <code>32</code>。</div>
 max-file-not-found.name=文件未找到重试次数
-max-file-not-found.description=如果 aria2 从远程 HTTP/FTP 服务器收到 "文件未找到" 的状态超过此选项设置的次数后下载将会失败. 设置为 0 将会禁用此选项. 此选项仅影响 HTTP/FTP 服务器. 重试时同时会记录重试次数, 所以也需要设置 --max-tries 这个选项.
+max-file-not-found.description=<p>从 HTTP/FTP 服务器连续收到“文件未找到”达到此次数且未收到任何字节时，直接判定下载失败。设为 <code>0</code> 禁用。</p><div class="desc-note">仅影响 HTTP/FTP 服务器；重试次数同时计入 <code>--max-tries</code>，请一并配置。</div>
 max-tries.name=最大尝试次数
-max-tries.description=设置最大尝试次数. 0 表示不限制.
+max-tries.description=设置最大尝试次数，<code>0</code> 表示不限制。
 min-split-size.name=最小文件分片大小
-min-split-size.description=aria2 不会分割小于 2*SIZE 字节的文件. 例如, 文件大小为 20MB, 如果 SIZE 为 10M, aria2 会把文件分成 2 段 [0-10MB) 和 [10MB-20MB), 并且使用 2 个源进行下载 (如果 --split >= 2). 如果 SIZE 为 15M, 由于 2*15M > 20MB, 因此 aria2 不会分割文件并使用 1 个源进行下载. 您可以增加数值的单位 K 或 M (1K = 1024, 1M = 1024K). 可以设置的值为: 1M-1024M.
+min-split-size.description=<p>aria2 不会分割小于 <code>2 * SIZE</code> 字节的文件。</p><ul><li><b>示例（20MB 文件，<code>--split &gt;= 2</code>）：</b>设为 <code>10M</code> 会分为 2 段 <code>[0-10MB)</code>、<code>[10MB-20MB)</code> 并行下载；设为 <code>15M</code> 因 <code>2 * 15M &gt; 20MB</code> 将不分割，仅用 1 个源下载</li></ul><div class="desc-note">可附加单位 <code>K</code> 或 <code>M</code>（<code>1K = 1024</code>，<code>1M = 1024K</code>），有效范围 <code>1M-1024M</code>。</div>
 netrc-path.name=.netrc 文件路径
 netrc-path.description=
 no-netrc.name=禁用 netrc
 no-netrc.description=
 no-proxy.name=不使用代理服务器列表
-no-proxy.description=设置不使用代理服务器的主机名, 域名, 包含或不包含子网掩码的网络地址, 多个使用逗号分隔.
+no-proxy.description=<p>设置不使用代理的主机名、域名或网络地址（可含子网掩码）。</p><div class="desc-note">多个条目之间使用逗号 <code>,</code> 分隔。</div>
 out.name=文件名
-out.description=下载文件的文件名. 其总是相对于 --dir 选项中设置的路径. 当使用 --force-sequential 参数时此选项无效.
+out.description=<p>指定下载文件的文件名，路径始终相对于 <code>--dir</code>。</p><div class="desc-note">启用 <code>--force-sequential</code> 时此选项无效。</div>
 proxy-method.name=代理服务器请求方法
-proxy-method.description=设置用来请求代理服务器的方法. 方法可设置为 GET 或 TUNNEL. HTTPS 下载将忽略此选项并总是使用 TUNNEL.
+proxy-method.description=<p>设置请求代理服务器时使用的方法，可选 <code>GET</code> 或 <code>TUNNEL</code>。</p><div class="desc-note">HTTPS 下载会忽略此选项，始终使用 <code>TUNNEL</code>。</div>
 remote-time.name=获取服务器文件时间
-remote-time.description=从 HTTP/FTP 服务获取远程文件的时间戳, 如果可用将设置到本地文件
+remote-time.description=从 HTTP/FTP 服务器获取远程文件时间戳，若可用则同步到本地文件。
 reuse-uri.name=URI 复用
-reuse-uri.description=当所有给定的 URI 地址都已使用, 继续使用已经使用过的 URI 地址.
+reuse-uri.description=当所有给定的 URI 地址都已使用后，继续复用已使用过的 URI 地址。
 retry-wait.name=重试等待时间
-retry-wait.description=设置重试间隔时间(秒). 当此选项的值大于 0 时, aria2 在 HTTP 服务器返回 503 响应时将会重试.
+retry-wait.description=<p>设置每次重试之间的间隔时间（秒）。</p><div class="desc-note">值大于 <code>0</code> 时，收到 HTTP <code>503</code> 响应也会触发重试。</div>
 server-stat-of.name=服务器状态保存文件
-server-stat-of.description=指定用来保存服务器状态的文件名. 您可以使用 --server-stat-if 参数读取保存的数据.
+server-stat-of.description=<p>指定用于保存服务器性能统计状态的文件名。</p><div class="desc-note">可通过 <code>--server-stat-if</code> 读取已保存的数据。</div>
 server-stat-timeout.name=服务器状态超时
-server-stat-timeout.description=指定服务器状态的过期时间 (单位为秒).
+server-stat-timeout.description=指定服务器性能统计状态的过期时间（秒）。
 split.name=单任务连接数
-split.description=下载时使用 N 个连接. 如果提供超过 N 个 URI 地址, 则使用前 N 个地址, 剩余的地址将作为备用. 如果提供的 URI 地址不足 N 个, 这些地址多次使用以保证同时建立 N 个连接. 同一服务器的连接数会被 --max-connection-per-server 选项限制.
+split.description=<p>使用 <code>N</code> 个连接并行下载单个文件。</p><ul><li>提供超过 <code>N</code> 个 URI 时，优先使用前 <code>N</code> 个，其余作为备用</li><li>提供不足 <code>N</code> 个 URI 时，将复用已有地址以建立 <code>N</code> 个并发连接</li></ul><div class="desc-note">同一服务器的最大连接数仍受 <code>--max-connection-per-server</code> 限制。</div>
 stream-piece-selector.name=分片选择算法
-stream-piece-selector.description=指定 HTTP/FTP 下载使用的分片选择算法. 分片表示的是并行下载时固定长度的分隔段. 如果设置为"默认", aria2 将会按减少建立连接数选择分片. 由于建立连接操作的成本较高, 因此这是合理的默认行为. 如果设置为"顺序", aria2 将选择索引最小的分片. 索引为 0 时表示为文件的第一个分片. 这将有助于视频的边下边播. --enable-http-pipelining 选项有助于减少重连接的开销. 请注意, aria2 依赖于 --min-split-size 选项, 所以有必要对 --min-split-size 选项设置一个合理的值. 如果设置为"随机", aria2 将随机选择一个分片. 就像"顺序"一样, 依赖于 --min-split-size 选项. 如果设置为"几何", aria2 会先选择索引最小的分片, 然后会为之前选择的分片保留指数增长的空间. 这将减少建立连接的次数, 同时文件开始部分将会先行下载. 这也有助于视频的边下边播.
+stream-piece-selector.description=<p>指定 HTTP/FTP 并行下载时的分片（固定长度分隔段）选择策略：</p><ul><li><b>默认</b>：优先减少新建连接次数，适合作为通用默认策略</li><li><b>顺序</b>：优先选择索引最小的分片（<code>0</code> 为文件开头），利于视频边下边播</li><li><b>随机</b>：随机选择分片</li><li><b>几何</b>：先选索引最小的分片，同时为已选分片保留指数递增间隔，兼顾边下边播与减少建连开销</li></ul><div class="desc-note"><b>顺序</b>与<b>随机</b>模式依赖 <code>--min-split-size</code>，请设置合理值；配合 <code>--enable-http-pipelining</code> 可降低重连开销。</div>
 timeout.name=超时时间
 timeout.description=
 uri-selector.name=URI 选择算法
-uri-selector.description=指定 URI 选择的算法. 可选的值包括 "按顺序", "反馈" 和 "自适应". 如果设置为"按顺序", URI 将按列表中出现的顺序使用. 如果设置为"反馈", aria2 将根据之前的下载速度选择 URI 列表中下载速度最快的服务器. 同时也将有效跳过无效镜像. 之前统计的下载速度将作为服务器状态文件的一部分, 参见 --server-stat-of 和 --server-stat-if 选项. 如果设置为"自适应", 将从最好的镜像和保留的连接里选择一项. 补充说明, 其返回的镜像没有被测试过, 同时如果每个镜像都已经被测试过时, 返回的镜像还会被重新测试. 否则, 其将不会选择其他镜像. 例如"反馈", 其使用服务器状态文件.
+uri-selector.description=<p>指定多镜像下载时的 URI 选择策略：</p><ul><li><b>按顺序</b>：按列表中出现的顺序依次使用 URI</li><li><b>反馈</b>：依据历史下载速度选择最快的服务器，并有效跳过失效镜像</li><li><b>自适应</b>：首连与保留连接选最优镜像，补充连接优先尝试未测试镜像，均已测试则重新探测</li></ul><div class="desc-note"><b>反馈</b>与<b>自适应</b>均依赖服务器状态文件（参见 <code>--server-stat-of</code> 与 <code>--server-stat-if</code>）。</div>
 check-certificate.name=检查证书
 check-certificate.description=
 http-accept-gzip.name=支持 GZip
-http-accept-gzip.description=如果远程服务器的响应头中包含 Content-Encoding: gzip 或 Content-Encoding: deflate , 将发送包含 Accept: deflate, gzip 的请求头并解压缩响应.
+http-accept-gzip.description=发送 <code>Accept: deflate, gzip</code> 请求头；若服务器返回 <code>Content-Encoding: gzip</code> 或 <code>deflate</code>，则自动解压缩响应。
 http-auth-challenge.name=认证质询
-http-auth-challenge.description=仅当服务器需要时才发送 HTTP 认证请求头. 如果设置为"否", 每次都会发送认证请求头. 例外: 如果用户名和密码包含在 URI 中, 将忽略此选项并且每次都会发送认证请求头.
+http-auth-challenge.description=<p>仅在服务器明确要求时才发送 HTTP 认证请求头；设为<b>否</b>则每次请求都直接发送。</p><div class="desc-note"><b>例外：</b>若 URI 中已嵌入用户名和密码，将忽略此选项并始终发送认证头。</div>
 http-no-cache.name=禁用缓存
-http-no-cache.description=发送的请求头中将包含 Cache-Control: no-cache 和 Pragma: no-cache header 以避免内容被缓存. 如果设置为"否", 上述请求头将不会发送, 同时您也可以使用 --header 选项将 Cache-Control 请求头添加进去.
+http-no-cache.description=<p>发送 <code>Cache-Control: no-cache</code> 和 <code>Pragma: no-cache</code> 请求头以避免命中缓存。</p><div class="desc-note">设为<b>否</b>时不发送上述头，可通过 <code>--header</code> 自行添加 <code>Cache-Control</code>。</div>
 http-user.name=HTTP 默认用户名
 http-user.description=
 http-passwd.name=HTTP 默认密码
 http-passwd.description=
 http-proxy.name=HTTP 代理服务器
-http-proxy.description=
+http-proxy.description=<p>设置 HTTP 协议的专属代理服务器地址，留空可覆盖先前定义的全局代理。</p><p><b>格式：</b><code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>高级版提示：</b>SOCKS5/SOCKS5h 代理需要 DownHub 高级版（<code>socks5h://</code> 由代理端解析域名）。</div>
 http-proxy-user.name=HTTP 代理服务器用户名
 http-proxy-user.description=
 http-proxy-passwd.name=HTTP 代理服务器密码
 http-proxy-passwd.description=
 https-proxy.name=HTTPS 代理服务器
-https-proxy.description=
+https-proxy.description=<p>设置 HTTPS 协议的专属代理服务器地址，留空可覆盖先前定义的全局代理。</p><p><b>格式：</b><code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>高级版提示：</b>SOCKS5/SOCKS5h 代理需要 DownHub 高级版（<code>socks5h://</code> 由代理端解析域名）。</div>
 https-proxy-user.name=HTTPS 代理服务器用户名
 https-proxy-user.description=
 https-proxy-passwd.name=HTTPS 代理服务器密码
 https-proxy-passwd.description=
 referer.name=请求来源
-referer.description=设置 HTTP 请求来源 (Referer). 此选项将影响所有 HTTP/HTTPS 下载. 如果设置为 *, 请求来源将设置为下载链接. 此选项可以配合 --parameterized-uri 选项使用.
+referer.description=<p>设置所有 HTTP/HTTPS 下载使用的 <code>Referer</code> 请求头。</p><div class="desc-note">设为 <code>*</code> 时将直接使用下载链接作为请求来源，适合配合 <code>--parameterized-uri</code> 使用。</div>
 enable-http-keep-alive.name=启用持久连接
-enable-http-keep-alive.description=启用 HTTP/1.1 持久连接.
+enable-http-keep-alive.description=启用 HTTP/1.1 持久连接。
 enable-http-pipelining.name=启用 HTTP 管线化
-enable-http-pipelining.description=启用 HTTP/1.1 管线化.
+enable-http-pipelining.description=启用 HTTP/1.1 管线化。
 header.name=自定义请求头
-header.description=增加 HTTP 请求头内容. 每行放置一项, 每项包含 "请求头名: 请求头值".
+header.description=<p>向 HTTP 请求附加自定义请求头。</p><div class="desc-note">每行填写一项，格式为 <code>请求头名: 请求头值</code>。</div>
 save-cookies.name=Cookies 保存路径
-save-cookies.description=以 Mozilla/Firefox(1.x/2.x)/Netscape 格式将 Cookies 保存到文件中. 如果文件已经存在, 将被覆盖. 会话过期的 Cookies 也将会保存, 其过期时间将会设置为 0.
+save-cookies.description=<p>以 Mozilla/Firefox(1.x/2.x)/Netscape 格式将 Cookies 保存到指定文件。</p><div class="desc-note">目标文件已存在时会直接覆盖；会话期 Cookies 也会一并保存（过期时间记为 <code>0</code>）。</div>
 use-head.name=启用 HEAD 方法
-use-head.description=第一次请求 HTTP 服务器时使用 HEAD 方法.
+use-head.description=首次请求 HTTP 服务器时使用 <code>HEAD</code> 方法。
 user-agent.name=自定义 User Agent
 user-agent.description=
 ftp-user.name=FTP 默认用户名
 ftp-user.description=
 ftp-passwd.name=FTP 默认密码
-ftp-passwd.description=如果 URI 中包含用户名单不包含密码, aria2 首先会从 .netrc 文件中获取密码. 如果在 .netrc 文件中找到密码, 则使用该密码. 否则, 使用此选项设置的密码.
+ftp-passwd.description=<p>当 URI 包含用户名但未包含密码时使用的默认密码。</p><div class="desc-note">aria2 会优先从 <code>.netrc</code> 查找密码，未找到时才回退为此选项值。</div>
 ftp-pasv.name=被动模式
-ftp-pasv.description=在 FTP 中使用被动模式. 如果设置为"否", 则使用主动模式. 此选项不适用于 SFTP 传输.
+ftp-pasv.description=<p>在 FTP 传输中使用被动模式；设为<b>否</b>时使用主动模式。</p><div class="desc-note">此选项对 SFTP 传输无效。</div>
 ftp-proxy.name=FTP 代理服务器
 ftp-proxy.description=
 ftp-proxy-user.name=FTP 代理服务器用户名
@@ -628,245 +638,258 @@ ftp-type.description=
 ftp-reuse-connection.name=连接复用
 ftp-reuse-connection.description=
 ssh-host-key-md.name=SSH 公钥校验和
-ssh-host-key-md.description=设置 SSH 主机公钥的校验和. 选项值格式为 TYPE=DIGEST. TYPE 为哈希类型. 支持的哈希类型为 sha-1 和 md5. DIGEST 是十六进制摘要. 例如: sha-1=b030503d4de4539dc7885e6f0f5e256704edf4c3. 此选项可以在使用 SFTP 时用来验证服务器的公钥. 如果此选项不设置, 即保留默认, 不会进行任何验证。
+ssh-host-key-md.description=<p>设置 SFTP 服务器主机公钥的校验和，格式为 <code>TYPE=DIGEST</code>。</p><ul><li><b><code>TYPE</code></b>：支持的哈希类型为 <code>sha-1</code> 或 <code>md5</code></li><li><b><code>DIGEST</code></b>：十六进制摘要值</li></ul><div class="desc-note"><b>示例：</b><code>sha-1=b030503d4de4539dc7885e6f0f5e256704edf4c3</code><br>留空（默认）时不验证服务器公钥。</div>
 bt-detach-seed-only.name=分离仅做种任务
-bt-detach-seed-only.description=统计当前活动下载任务(参见 -j 选项) 时排除仅做种的任务. 这意味着, 如果参数设置为 -j3, 此选项打开并且当前有 3 个正在活动的任务, 并且其中有 1 个进入做种模式, 那么其会从正在下载的数量中排除(即数量会变为 2), 在队列中等待的下一个任务将会开始执行. 但要知道, 在 RPC 方法中, 做种的任务仍然被认为是活动的下载任务.
+bt-detach-seed-only.description=<p>统计当前活动下载数（参见 <code>-j</code>）时排除仅在做种的 BT 任务，让队列中的下一个任务得以启动。</p><div class="desc-note"><b>示例：</b>若设为 <code>-j3</code> 且当前 3 个活动任务中有 1 个进入做种，计数将降为 <code>2</code> 并启动排队任务。<br>注意：在 RPC 接口中，做种任务仍计为活动下载任务。</div>
 bt-enable-hook-after-hash-check.name=启用哈希检查完成事件
-bt-enable-hook-after-hash-check.description=允许 BT 下载哈希检查(参见 -V 选项) 完成后调用命令. 默认情况下, 当哈希检查成功后, 通过 --on-bt-download-complete 设置的命令将会被执行. 如果要禁用此行为, 请设置为"否".
+bt-enable-hook-after-hash-check.description=<p>允许 BT 下载完成哈希检查（参见 <code>-V</code>）后触发钩子命令。</p><div class="desc-note">默认校验成功后会执行 <code>--on-bt-download-complete</code> 指定的命令；设为<b>否</b>可禁用。</div>
 bt-enable-lpd.name=启用本地节点发现 (LPD)
-bt-enable-lpd.description=启用本地节点发现功能. 如果是私有 torrent 下载, 即使启用，aria2 也不会使用此功能进行下载.
+bt-enable-lpd.description=<p>启用局域网本地节点发现功能。</p><div class="desc-note">对于私有种子（Private Torrent），即使启用也不会使用此功能。</div>
 bt-exclude-tracker.name=BT 排除服务器地址
-bt-exclude-tracker.description=逗号分隔的 BT 排除服务器地址. 您可以使用 * 匹配所有地址, 因此将排除所有服务器地址. 当在 shell 命令行使用 * 时, 需要使用转义符或引号.
+bt-exclude-tracker.description=<p>逗号分隔的 BT 排除 Tracker 地址列表。</p><div class="desc-note">使用 <code>*</code> 可匹配并排除全部 Tracker（在命令行使用时需加引号或转义）。</div>
 bt-external-ip.name=外部 IP 地址
-bt-external-ip.description=指定用在 BitTorrent 下载和 DHT 中的外部 IP 地址. 它可能被发送到 BitTorrent 服务器. 对于 DHT, 此选项将会报告本地节点正在下载特定的种子. 这对于在私有网络中使用 DHT 非常关键. 虽然这个方法叫外部, 但其可以接受各种类型的 IP 地址.
+bt-external-ip.description=<p>指定用于 BitTorrent 下载和 DHT 的外部 IP 地址。</p><ul><li>可能会发送给 BitTorrent Tracker</li><li>在 DHT 中用于向网络宣告本地节点正在下载特定种子，在私有网络中使用 DHT 时尤为关键</li></ul><div class="desc-note">尽管名称为“外部 IP”，实际可接受任意类型的 IP 地址。</div>
 bt-force-encryption.name=强制加密
-bt-force-encryption.description=BT 消息中的内容需要使用 arc4 加密. 此选项是设置 --bt-require-crypto --bt-min-crypto-level=arc4 这两个选项的快捷方式. 此选项不会修改上述两个选项的内容. 如果设置为"是", 将拒绝以前的 BT 握手, 并仅使用模糊握手及加密消息.
+bt-force-encryption.description=<p>强制要求使用 <code>arc4</code> 加密 BT 消息载荷；启用后将拒绝旧版握手，仅使用模糊握手并加密所有消息。</p><div class="desc-note">等效于同时设置 <code>--bt-require-crypto</code> 与 <code>--bt-min-crypto-level=arc4</code>，但不会修改这两个选项本身的值。</div>
 bt-hash-check-seed.name=做种前检查文件哈希
-bt-hash-check-seed.description=如果设置为"是", 当使用 --check-integrity 选项完成哈希检查及文件完成后才继续做种. 如果您希望仅当文件损坏或未完成时检查文件, 请设置为"否". 此选项仅对 BT 下载有效
+bt-hash-check-seed.description=<p>设为<b>是</b>时，经 <code>--check-integrity</code> 哈希检查确认文件完整后继续做种；若希望仅在文件损坏或未完成时再检查，请设为<b>否</b>。</p><div class="desc-note">仅对 BT 下载生效。</div>
 bt-load-saved-metadata.name=加载已保存的元数据文件
-bt-load-saved-metadata.description=当使用磁链下载时, 在从 DHT 获取种子元数据之前, 首先尝试加载使用 --bt-save-metadata 选项保存的文件. 如果文件加载成功, 则不会从 DHT 下载元数据.
+bt-load-saved-metadata.description=<p>使用磁力链接下载时，先尝试读取由 <code>--bt-save-metadata</code> 保存的本地元数据文件。</p><div class="desc-note">加载成功时将跳过从 DHT 获取元数据的步骤。</div>
 bt-max-open-files.name=最多打开文件数
-bt-max-open-files.description=设置 BT/Metalink 下载全局打开的最大文件数.
+bt-max-open-files.description=设置多文件 BT/Metalink 下载全局同时打开的最大文件数。
 bt-max-peers.name=最大连接节点数
-bt-max-peers.description=设置每个 BT 下载的最大连接节点数. 0 表示不限制.
+bt-max-peers.description=设置每个 BT 任务的最大连接节点数，<code>0</code> 表示不限制。
 bt-metadata-only.name=仅下载种子文件
-bt-metadata-only.description=仅下载种子文件. 种子文件中描述的文件将不会下载. 此选项仅对磁链生效.
+bt-metadata-only.description=<p>仅下载种子元数据，不下载种子中包含的实际文件。</p><div class="desc-note">仅对磁力链接生效。</div>
 bt-min-crypto-level.name=最低加密级别
-bt-min-crypto-level.description=设置加密方法的最小级别. 如果节点提供多种加密方法, aria2 将选择满足给定级别的最低级别.
+bt-min-crypto-level.description=设置加密方法的最低级别；若节点支持多种方式，aria2 会选择满足该级别的最低加密方式。
 bt-prioritize-piece.name=优先下载
-bt-prioritize-piece.description=尝试先下载每个文件开头或结尾的分片. 此选项有助于预览文件. 参数可以包括两个关键词: head 和 tail. 如果包含两个关键词, 需要使用逗号分隔. 每个关键词可以包含一个参数, SIZE. 例如, 如果指定 head=SIZE, 每个文件的最前 SIZE 数据将会获得更高的优先级. tail=SIZE 表示每个文件的最后 SIZE 数据. SIZE 可以包含 K 或 M (1K = 1024, 1M = 1024K).
+bt-prioritize-piece.description=<p>优先下载每个文件开头或结尾的分片，适合下载时提前预览文件。关键词以逗号分隔：</p><ul><li><code>head=SIZE</code>：优先下载每个文件最前 <code>SIZE</code> 字节</li><li><code>tail=SIZE</code>：优先下载每个文件最后 <code>SIZE</code> 字节</li></ul><div class="desc-note"><code>SIZE</code> 可省略，支持单位 <code>K</code> 或 <code>M</code>（<code>1K = 1024</code>，<code>1M = 1024K</code>）。</div>
+bt-sequential.name=顺序下载
+bt-sequential.description=<p>按从头到尾的顺序下载 BitTorrent 分片，适合媒体文件边下边播。</p><div class="desc-note">可与 <code>--bt-prioritize-piece</code> 配合使用。</div>
+bt-anti-leech.name=启用反吸血过滤
+bt-anti-leech.description=启用 BitTorrent 反吸血节点过滤，通过内置特征列表与行为检测自动拦截并封禁已知吸血客户端及异常节点。
+bt-peer-blacklist.name=自定义节点黑名单
+bt-peer-blacklist.description=<p>逗号分隔的自定义 BitTorrent 节点黑名单规则：</p><ul><li>以 <code>-</code> 开头：匹配 Peer ID 前缀</li><li>其他规则：匹配客户端名称或 Peer ID 子串（不区分大小写）</li></ul><div class="desc-note"><b>示例：</b><code>-XL,Thunder,BadBot</code><br>即使关闭 <code>--bt-anti-leech</code> 也会单独生效。</div>
 bt-remove-unselected-file.name=删除未选择的文件
-bt-remove-unselected-file.description=当 BT 任务完成后删除未选择的文件. 要选择需要下载的文件, 请使用 --select-file 选项. 如果没有选择, 则所有文件都默认为需要下载. 此选项会从磁盘上直接删除文件, 请谨慎使用此选项.
+bt-remove-unselected-file.description=<p>BT 任务完成后自动删除未选择下载的文件（通过 <code>--select-file</code> 选择；未指定则默认全选）。</p><div class="desc-note"><b>注意：</b>此选项会直接从磁盘删除文件，请谨慎启用。</div>
 bt-require-crypto.name=需要加密
-bt-require-crypto.description=如果设置为"是", aria 将不会接受以前的 BitTorrent 握手协议(\19BitTorrent 协议)并建立连接. 因此 aria2 总是模糊握手.
+bt-require-crypto.description=设为<b>是</b>时，aria2 拒绝旧版 BitTorrent 握手协议（<code>\19BitTorrent protocol</code>），始终使用模糊握手建立连接。
 bt-request-peer-speed-limit.name=期望下载速度
-bt-request-peer-speed-limit.description=如果一个 BT 下载的整体下载速度低于此选项设置的值, aria2 会临时提高连接数以提高下载速度. 在某些情况下, 设置期望下载速度可以提高您的下载速度. 您可以增加数值的单位 K 或 M (1K = 1024, 1M = 1024K).
+bt-request-peer-speed-limit.description=<p>当 BT 任务整体下载速度低于此值时，aria2 会临时增加连接节点数以提升速度。</p><div class="desc-note">可附加单位 <code>K</code> 或 <code>M</code>（<code>1K = 1024</code>，<code>1M = 1024K</code>）。</div>
 bt-save-metadata.name=保存种子文件
-bt-save-metadata.description=保存种子文件为 ".torrent" 文件. 此选项仅对磁链生效. 文件名为十六进制编码后的哈希值及 ".torrent"后缀. 保存的目录与下载文件的目录相同. 如果相同的文件已存在, 种子文件将不会保存.
+bt-save-metadata.description=<p>将磁力链接获取的元数据保存为 <code>.torrent</code> 文件，文件名格式为“十六进制 Info Hash + <code>.torrent</code>”，保存于下载目录中。</p><div class="desc-note">仅对磁力链接生效；若同名文件已存在则不会覆盖保存。</div>
 bt-seed-unverified.name=不检查已经下载的文件
-bt-seed-unverified.description=不检查之前下载文件中每个分片的哈希值.
+bt-seed-unverified.description=直接对已下载文件做种，不校验各分片哈希值。
 bt-stop-timeout.name=无速度时自动停止时间
-bt-stop-timeout.description=当 BT 任务下载速度持续为 0, 达到此选项设置的时间后停止下载. 如果设置为 0, 此功能将禁用.
+bt-stop-timeout.description=BT 任务下载速度持续为 <code>0</code> 达到此秒数后自动停止下载，设为 <code>0</code> 禁用。
 bt-tracker.name=BT 服务器地址
-bt-tracker.description=逗号分隔的 BT 服务器地址. 这些地址不受 --bt-exclude-tracker 选项的影响, 因为这些地址在 --bt-exclude-tracker 选项排除掉其他地址之后才会添加.
+bt-tracker.description=<p>逗号分隔的额外 BT Tracker 地址列表。</p><div class="desc-note">此列表在 <code>--bt-exclude-tracker</code> 过滤之后才追加，因此不受其排除影响。</div>
 bt-tracker-connect-timeout.name=BT 服务器连接超时时间
-bt-tracker-connect-timeout.description=设置 BT 服务器的连接超时时间 (秒). 当连接建立后, 此选项不再生效, 请使用 --bt-tracker-timeout 选项.
+bt-tracker-connect-timeout.description=<p>设置连接 BT Tracker 的超时时间（秒）。</p><div class="desc-note">连接建立后此选项不再生效，改由 <code>--bt-tracker-timeout</code> 控制。</div>
 bt-tracker-interval.name=BT 服务器连接间隔时间
-bt-tracker-interval.description=设置请求 BT 服务器的间隔时间 (秒). 此选项将完全覆盖服务器返回的最小间隔时间和间隔时间, aria2 仅使用此选项的值.如果设置为 0, aria2 将根据服务器的响应情况和下载进程决定时间间隔.
+bt-tracker-interval.description=<p>设置请求 BT Tracker 的固定间隔（秒），会完全覆盖 Tracker 返回的间隔与最小间隔。</p><div class="desc-note">设为 <code>0</code> 时由 aria2 根据服务器响应和下载进度自动决定。</div>
 bt-tracker-timeout.name=BT 服务器超时时间
 bt-tracker-timeout.description=
 dht-file-path.name=DHT (IPv4) 文件
-dht-file-path.description=修改 IPv4 DHT 路由表文件路径.
+dht-file-path.description=修改 IPv4 DHT 路由表文件路径。
 dht-file-path6.name=DHT (IPv6) 文件
-dht-file-path6.description=修改 IPv6 DHT 路由表文件路径.
+dht-file-path6.description=修改 IPv6 DHT 路由表文件路径。
 dht-listen-port.name=DHT 监听端口
-dht-listen-port.description=设置 DHT (IPv4, IPv6) 和 UDP 服务器使用的 UDP 端口. 多个端口可以使用逗号 "," 分隔, 例如: 6881,6885. 您还可以使用短横线 "-" 表示范围: 6881-6999, 或可以一起使用: 6881-6889, 6999.
+dht-listen-port.description=<p>设置 DHT（IPv4/IPv6）与 UDP Tracker 使用的 UDP 端口。</p><ul><li>多端口用逗号分隔：<code>6881,6885</code></li><li>范围用短横线表示：<code>6881-6999</code></li><li>支持组合使用：<code>6881-6889,6999</code></li></ul>
 dht-message-timeout.name=DHT 消息超时时间
 dht-message-timeout.description=
 enable-dht.name=启用 DHT (IPv4)
-enable-dht.description=启用 IPv4 DHT 功能. 此选项同时会启用 UDP 服务器支持. 如果种子设置为私有, 即使此选项设置为"是", aria2 也不会启用 DHT.
+enable-dht.description=<p>启用 IPv4 DHT 功能，并同时启用 UDP Tracker 支持。</p><div class="desc-note">对于私有种子（Private Torrent），即使启用也不会使用 DHT。</div>
 enable-dht6.name=启用 DHT (IPv6)
-enable-dht6.description=启用 IPv6 DHT 功能. 如果种子设置为私有, 即使此选项设置为"是", aria2 也不会启用 DHT. 使用 --dht-listen-port 选项设置监听的端口.
+enable-dht6.description=<p>启用 IPv6 DHT 功能，端口由 <code>--dht-listen-port</code> 指定。</p><div class="desc-note">对于私有种子（Private Torrent），即使启用也不会使用 DHT。</div>
 enable-peer-exchange.name=启用节点交换
-enable-peer-exchange.description=启用节点交换扩展. 如果种子设置为私有, 即使此选项设置为"是", aria2 也不会启用此功能.
+enable-peer-exchange.description=<p>启用节点交换（PEX）扩展。</p><div class="desc-note">对于私有种子（Private Torrent），即使启用也不会使用此功能。</div>
 follow-torrent.name=跟随下载种子文件内容
-follow-torrent.description=如果设置为"是"或"仅内存", 当后缀为 .torrent 或内容类型为 application/x-bittorrent 的文件下载完成时, aria2 将按种子文件读取并下载该文件中提到的文件. 如果设置为"仅内存", 该种子文件将不会写入到磁盘中, 而仅会存储在内存中. 如果设置为"否", 则 .torrent 文件会下载到磁盘中, 但不会按种子文件读取并且其中的文件不会进行下载.
+follow-torrent.description=<p>下载完成 <code>.torrent</code> 或 <code>application/x-bittorrent</code> 文件后的处理方式：</p><ul><li><b>是</b>：保存到磁盘并自动解析下载其中的文件</li><li><b>仅内存</b>：不写入磁盘，仅在内存中解析并下载其中的文件</li><li><b>否</b>：仅下载 <code>.torrent</code> 文件到磁盘，不解析后续内容</li></ul>
 listen-port.name=BT 监听端口
-listen-port.description=设置 BT 下载的 TCP 端口. 多个端口可以使用逗号 "," 分隔, 例如: 6881,6885. 您还可以使用短横线 "-" 表示范围: 6881-6999, 或可以一起使用: 6881-6889, 6999.
+listen-port.description=<p>设置 BT 下载使用的 TCP 监听端口。</p><ul><li>多端口用逗号分隔：<code>6881,6885</code></li><li>范围用短横线表示：<code>6881-6999</code></li><li>支持组合使用：<code>6881-6889,6999</code></li></ul>
 enable-pmap.name=启用 UPnP 端口映射
-enable-pmap.description=为 BT 下载 和 DHT 协议启用 UPnP 自动端口映射, 同时自动设置外部 IP 地址 (bt-external-ip), 以提升 BT 连通性和节点发现能力. (需要局域网网关开启 UPnP 功能)
+enable-pmap.description=<p>为 BT 和 DHT 自动启用 UPnP 端口映射，并自动更新外部 IP（<code>bt-external-ip</code>），提升连通性与节点发现能力。</p><div class="desc-note">需要局域网路由器/网关开启 UPnP 功能。</div>
 max-overall-upload-limit.name=全局最大上传速度
-max-overall-upload-limit.description=设置全局最大上传速度 (字节/秒). 0 表示不限制. 您可以增加数值的单位 K 或 M (1K = 1024, 1M = 1024K).
+max-overall-upload-limit.description=<p>设置全局最大上传速度（字节/秒），<code>0</code> 表示不限制。</p><div class="desc-note">可附加单位 <code>K</code> 或 <code>M</code>（<code>1K = 1024</code>，<code>1M = 1024K</code>）。</div>
 max-upload-limit.name=最大上传速度
-max-upload-limit.description=设置每个任务的最大上传速度 (字节/秒). 0 表示不限制. 您可以增加数值的单位 K 或 M (1K = 1024, 1M = 1024K).
+max-upload-limit.description=<p>设置每个任务的最大上传速度（字节/秒），<code>0</code> 表示不限制。</p><div class="desc-note">可附加单位 <code>K</code> 或 <code>M</code>（<code>1K = 1024</code>，<code>1M = 1024K</code>）。</div>
 peer-id-prefix.name=节点 ID 前缀
-peer-id-prefix.description=指定节点 ID 的前缀. BT 中节点 ID 长度为 20 字节. 如果超过 20 字节, 将仅使用前 20 字节. 如果少于 20 字节, 将在其后不足随机的数据保证为 20 字节.
+peer-id-prefix.description=<p>指定 BitTorrent 节点 ID（总长 <code>20</code> 字节）的前缀。</p><div class="desc-note">超过 20 字节时截取前 20 字节；不足 20 字节时在末尾补足随机字节。</div>
 peer-agent.name=Peer Agent
-peer-agent.description=指定 BT 扩展握手期间用于节点客户端版本的字符串.
+peer-agent.description=指定 BT 扩展握手期间发送的客户端版本标识字符串。
 seed-ratio.name=最小分享率
-seed-ratio.description=指定分享率. 当分享率达到此选项设置的值时会完成做种. 强烈建议您将此选项设置为大于等于 1.0. 如果您想不限制分享比率, 可以设置为 0.0. 如果同时设置了 --seed-time 选项, 当任意一个条件满足时将停止做种.
+seed-ratio.description=<p>达到指定分享率后停止做种，强烈建议设为 <code>&gt;= 1.0</code>；设为 <code>0.0</code> 表示不按分享率限制。</p><div class="desc-note">同时设置 <code>--seed-time</code> 时，满足任一条件即停止做种。</div>
 seed-time.name=最小做种时间
-seed-time.description=以 (小数形式的) 分钟指定做种时间. 此选项设置为 0 时, 将在 BT 任务下载完成后不进行做种.
+seed-time.description=<p>指定做种时长（分钟，支持小数）。</p><div class="desc-note">设为 <code>0</code> 时，BT 任务下载完成后不进行做种。</div>
 follow-metalink.name=下载 Metalink 中的文件
-follow-metalink.description=如果设置为"是"或"仅内存", 当后缀为 .meta4 或 .metalink 或内容类型为 application/metalink4+xml 或 application/metalink+xml 的文件下载完成时, aria2 将按 Metalink 文件读取并下载该文件中提到的文件. 如果设置为"仅内存", 该 Metalink 文件将不会写入到磁盘中, 而仅会存储在内存中. 如果设置为"否", 则 .metalink 文件会下载到磁盘中, 但不会按 Metalink 文件读取并且其中的文件不会进行下载.
+follow-metalink.description=<p>下载完成 <code>.meta4</code> / <code>.metalink</code>（或对应 MIME 类型）文件后的处理方式：</p><ul><li><b>是</b>：保存到磁盘并自动解析下载其中的文件</li><li><b>仅内存</b>：不写入磁盘，仅在内存中解析并下载其中的文件</li><li><b>否</b>：仅下载 Metalink 文件到磁盘，不解析后续内容</li></ul>
 metalink-base-uri.name=基础 URI
-metalink-base-uri.description=指定基础 URI 以便解析本地磁盘中存储的 Metalink 文件里 metalink:url 和 metalink:metaurl 中的相对 URI 地址. 如果 URI 表示的为目录, 最后需要以 / 结尾.
+metalink-base-uri.description=<p>指定基础 URI，用于解析本地 Metalink 文件中 <code>metalink:url</code> 和 <code>metalink:metaurl</code> 的相对地址。</p><div class="desc-note">若基础 URI 指向目录，末尾必须以 <code>/</code> 结尾。</div>
 metalink-language.name=语言
 metalink-language.description=
 metalink-location.name=首选服务器位置
-metalink-location.description=首选服务器所在的位置. 可以使用逗号分隔的列表, 例如: jp,us.
+metalink-location.description=首选服务器所在地区，支持逗号分隔列表（例如 <code>jp,us</code>）。
 metalink-os.name=操作系统
-metalink-os.description=下载文件的操作系统.
+metalink-os.description=下载文件的操作系统。
 metalink-version.name=版本号
-metalink-version.description=下载文件的版本号.
+metalink-version.description=下载文件的版本号。
 metalink-preferred-protocol.name=首选使用协议
-metalink-preferred-protocol.description=指定首选使用的协议. 可以设置为 http, https, ftp 或"无". 设置为"无"时禁用此选项.
+metalink-preferred-protocol.description=指定首选协议，可选 <code>http</code>、<code>https</code>、<code>ftp</code> 或<b>无</b>（禁用）。
 metalink-enable-unique-protocol.name=仅使用唯一协议
-metalink-enable-unique-protocol.description=如果一个 Metalink 文件可用多种协议, 并且此选项设置为"是", aria2 将只会使用其中一种. 使用 --metalink-preferred-protocol 参数指定首选的协议.
+metalink-enable-unique-protocol.description=<p>当 Metalink 镜像同时提供多种协议时，仅选用其中一种协议下载。</p><div class="desc-note">可通过 <code>--metalink-preferred-protocol</code> 指定首选协议。</div>
 enable-rpc.name=启用 JSON-RPC/XML-RPC 服务器
 enable-rpc.description=
 pause-metadata.name=种子文件下载完后暂停
-pause-metadata.description=当种子文件下载完成后暂停后续的下载. 在 aria2 中有 3 种种子文件的下载类型: (1) 下载 .torrent 文件. (2) 通过磁链下载的种子文件. (3) 下载 Metalink 文件. 这些种子文件下载完后会根据文件内容继续进行下载. 此选项会暂停这些后续的下载. 此选项仅当 --enable-rpc 选项启用时生效.
+pause-metadata.description=<p>在元数据下载完成后自动暂停由其派生的后续下载任务，涵盖 3 类元数据下载：</p><ul><li>下载 <code>.torrent</code> 文件</li><li>通过磁力链接获取种子元数据</li><li>下载 Metalink 文件</li></ul><div class="desc-note">仅在启用 <code>--enable-rpc</code> 时生效。</div>
 rpc-allow-origin-all.name=接受所有远程请求
-rpc-allow-origin-all.description=在 RPC 响应头增加 Access-Control-Allow-Origin 字段, 值为 * .
+rpc-allow-origin-all.description=在 RPC 响应头中添加 <code>Access-Control-Allow-Origin: *</code>。
 rpc-listen-all.name=在所有网卡上监听
-rpc-listen-all.description=在所有网络适配器上监听 JSON-RPC/XML-RPC 的请求, 如果设置为"否", 仅监听本地网络的请求.
+rpc-listen-all.description=在所有网络接口上监听 JSON-RPC/XML-RPC 请求；设为<b>否</b>时仅监听本地回环接口。
 rpc-listen-port.name=监听端口
 rpc-listen-port.description=
 rpc-max-request-size.name=最大请求大小
-rpc-max-request-size.description=设置 JSON-RPC/XML-RPC 最大的请求大小. 如果 aria2 检测到请求超过设定的字节数, 会直接取消连接.
+rpc-max-request-size.description=设置 JSON-RPC/XML-RPC 请求的最大字节数，超过该大小将直接断开连接。
 rpc-save-upload-metadata.name=保存上传的种子文件
-rpc-save-upload-metadata.description=在 dir 选项设置的目录中保存上传的种子文件或 Metalink 文件. 文件名包括 SHA-1 哈希后的元数据和扩展名两部分. 对于种子文件, 扩展名为 '.torrent'. 对于 Metalink 为 '.meta4'. 如果此选项设置为"否", 通过 aria2.addTorrent() 或 aria2.addMetalink() 方法添加的下载将无法通过 --save-session 选项保存.
+rpc-save-upload-metadata.description=<p>将上传的种子或 Metalink 元数据保存到 <code>--dir</code> 目录，文件名为“元数据 SHA-1 哈希 + 扩展名”（种子为 <code>.torrent</code>，Metalink 为 <code>.meta4</code>）。</p><div class="desc-note">设为<b>否</b>时，通过 <code>aria2.addTorrent()</code> 或 <code>aria2.addMetalink()</code> 添加的任务无法通过 <code>--save-session</code> 保存。</div>
 rpc-secure.name=启用 SSL/TLS
-rpc-secure.description=RPC 将通过 SSL/TLS 加密传输. RPC 客户端需要使用 https 协议连接服务器. 对于 WebSocket 客户端, 使用 wss 协议. 使用 --rpc-certificate 和 --rpc-private-key 选项设置服务器的证书和私钥.
+rpc-secure.description=<p>使用 SSL/TLS 加密 RPC 传输：HTTP 客户端需改用 <code>https</code>，WebSocket 客户端需改用 <code>wss</code>。</p><div class="desc-note">需配合 <code>--rpc-certificate</code> 和 <code>--rpc-private-key</code> 配置证书与私钥。</div>
 allow-overwrite.name=允许覆盖
-allow-overwrite.description=如果相应的控制文件不存在时从头重新下载文件. 参见 --auto-file-renaming 选项.
+allow-overwrite.description=<p>当对应控制文件不存在时，覆盖同名文件并从头重新下载。</p><div class="desc-note">另见 <code>--auto-file-renaming</code>。</div>
 allow-piece-length-change.name=允许分片大小变化
-allow-piece-length-change.description=如果设置为"否", 当分片长度与控制文件中的不同时, aria2 将会中止下载. 如果设置为"是", 您可以继续, 但部分下载进度将会丢失.
+allow-piece-length-change.description=<p>当分片长度与控制文件不一致时的处理策略：</p><ul><li><b>否</b>：直接中止下载</li><li><b>是</b>：允许继续，但部分已下载进度将会丢失</li></ul>
 always-resume.name=始终断点续传
-always-resume.description=始终断点续传. 如果设置为"是", aria2 始终尝试断点续传, 如果无法恢复, 则中止下载. 如果设置为"否", 对于不支持断点续传的 URI 或 aria2 遇到 N 个不支持断点续传的 URI (N 为 --max-resume-failure-tries 选项设置的值), aria2 会从头下载文件. 参见 --max-resume-failure-tries 参数.
+always-resume.description=<p>控制遇到不支持断点续传的服务器时的行为：</p><ul><li><b>是</b>：始终尝试续传，无法恢复则中止下载</li><li><b>否</b>：当全部 URI 或连续 <code>N</code> 个 URI 不支持续传时，自动从头下载（<code>N</code> 由 <code>--max-resume-failure-tries</code> 指定）</li></ul>
 async-dns.name=异步 DNS
 async-dns.description=
+doh.name=DNS over HTTPS (DoH) 服务器
+doh.description=<p>设置用于加密域名解析的 DoH 服务器地址；留空则使用系统/异步 DNS。</p><div class="desc-note"><b>示例：</b><code>https://223.5.5.5/dns-query</code> 或 <code>https://1.1.1.1/dns-query</code><br><b>注意：</b>配置后将严格走 DoH，不会静默降级为明文 DNS，请确保所选地址当前网络可达。</div>
+doh-proxy.name=DoH 代理服务器
+doh-proxy.description=<p>设置 DNS over HTTPS (DoH) 请求使用的代理服务器：</p><ul><li><b>留空</b>：直连</li><li><code>auto</code>：按顺序自动复用 <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> 及代理环境变量</li><li><b>专属代理</b>：格式 <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">注意：无论 <code>auto</code> 或专属代理均忽略 <code>--no-proxy</code>。</div>
 auto-file-renaming.name=文件自动重命名
-auto-file-renaming.description=重新命名已经存在的文件. 此选项仅对 HTTP(S)/FTP 下载有效. 新的文件名后会在文件名后、扩展名 (如果有) 前追加句点和数字(1..9999).
+auto-file-renaming.description=<p>目标文件已存在时自动重命名，在文件名后、扩展名前追加 <code>.1</code> 至 <code>.9999</code>。</p><div class="desc-note">仅对 HTTP(S)/FTP 下载生效。</div>
 auto-save-interval.name=自动保存间隔
-auto-save-interval.description=每隔设置的秒数自动保存控制文件(*.aria2). 如果设置为 0, 下载期间控制文件不会自动保存. 不论设置的值为多少, aria2 会在任务结束时保存控制文件. 可以设置的值为 0 到 600.
+auto-save-interval.description=<p>每隔指定秒数自动保存控制文件（<code>*.aria2</code>），设为 <code>0</code> 则下载期间不自动保存。</p><div class="desc-note">无论设为多少，任务结束时都会保存控制文件；有效范围 <code>0-600</code>。</div>
 conditional-get.name=条件下载
-conditional-get.description=仅当本地文件比远程文件旧时才进行下载. 此功能仅适用于 HTTP(S) 下载. 如果在 Metalink 中文件大小已经被指定则功能无法生效. 同时此功能还将忽略 Content-Disposition 响应头. 如果存在控制文件, 此选项将被忽略. 此功能通过 If-Modified-Since 请求头获取较新的文件. 当获取到本地文件的修改时间时, 此功能将使用用户提供的文件名 (参见 --out 选项), 如果没有指定 --out 选项则使用 URI 中的文件名. 为了覆盖已经存在的文件, 需要使用 --allow-overwrite 参数.
+conditional-get.description=<p>通过 <code>If-Modified-Since</code> 请求头检查时间，仅在本地文件比远程文件更旧时才下载。</p><div class="desc-note"><b>限制：</b>仅适用 HTTP(S)；Metalink 指定了文件大小或存在控制文件时不生效，且会忽略 <code>Content-Disposition</code>。<br>本地文件名优先取 <code>--out</code>，否则取 URI 中的文件名；覆盖旧文件需同时开启 <code>--allow-overwrite</code>。</div>
 conf-path.name=配置文件路径
 conf-path.description=
 console-log-level.name=控制台日志级别
 console-log-level.description=
 content-disposition-default-utf8.name=使用 UTF-8 处理 Content-Disposition
-content-disposition-default-utf8.description=处理 "Content-Disposition" 头中的字符串时使用 UTF-8 字符集来代替 ISO-8859-1, 例如, 文件名参数, 但不是扩展版本的文件名.
+content-disposition-default-utf8.description=<p>按 <code>UTF-8</code> 而非 <code>ISO-8859-1</code> 解析 <code>Content-Disposition</code> 响应头中带引号的字符串（如 <code>filename</code> 参数）。</p><div class="desc-note">不影响扩展格式文件名（<code>filename*</code>）。</div>
 daemon.name=启用后台进程
 daemon.description=
 deferred-input.name=延迟加载
-deferred-input.description=如果设置为"是", aria2 在启动时不会读取 --input-file 选项设置的文件中的所有 URI 地址, 而是会在之后需要时按需读取. 如果输入文件中包含大量要下载的 URI, 此选项可以减少内存的使用. 如果设置为"否", aria2 会在启动时读取所有的 URI. 当 -save-session 使用时将会禁用 --deferred-input 选项.
+deferred-input.description=<p>控制从 <code>--input-file</code> 读取 URI 的时机：</p><ul><li><b>是</b>：按需逐条读取，输入文件包含大量 URI 时可显著降低内存占用</li><li><b>否</b>：启动时一次性读取全部 URI</li></ul><div class="desc-note">与 <code>--save-session</code> 同时使用时，此选项会被自动禁用。</div>
 disable-ipv6.name=禁用 IPv6
 disable-ipv6.description=
 disk-cache.name=磁盘缓存
-disk-cache.description=启用磁盘缓存. 如果设置为 0, 将禁用磁盘缓存. 此功能将下载的数据缓存在内存中, 最多占用此选项设置的字节数. 缓存存储由 aria2 实例创建并对所有下载共享. 由于数据以较大的单位写入并按文件的偏移重新排序, 所以磁盘缓存的一个优点是减少磁盘的 I/O. 如果调用哈希检查时并且数据缓存在内存中时, 将不需要从磁盘中读取. 大小可以包含 K 或 M (1K = 1024, 1M = 1024K).
+disk-cache.description=<p>将数据暂存于内存（所有任务共享，上限为设定字节数），按偏移重排后以较大块写入磁盘以减少 I/O，设为 <code>0</code> 禁用。</p><div class="desc-note">哈希检查若命中内存缓存，将无需重复读取磁盘。<br>可附加单位 <code>K</code> 或 <code>M</code>（<code>1K = 1024</code>，<code>1M = 1024K</code>）。</div>
 download-result.name=下载结果
-download-result.description=此选项将修改下载结果的格式. 如果设置为"默认", 将打印 GID, 状态, 平均下载速度和路径/URI. 如果涉及多个文件, 仅打印第一个请求文件的路径/URI, 其余的将被忽略. 如果设置为"完整", 将打印 GID, 状态, 平均下载速度, 下载进度和路径/URI. 其中, 下载进度和路径/URI 将会每个文件打印一行. 如果设置为"隐藏", 下载结果将会隐藏.
+download-result.description=<p>设置控制台下载结果的输出格式：</p><ul><li><b>默认</b>：显示 GID、状态、平均速度和路径/URI（多文件时仅显示首个文件）</li><li><b>完整</b>：增加下载进度，且每个文件各占一行</li><li><b>隐藏</b>：不输出下载结果</li></ul>
 dscp.name=DSCP
-dscp.description=为 QoS 设置 BT 上行 IP 包的 DSCP 值. 此参数仅设置 IP 包中 TOS 字段的 DSCP 位, 而不是整个字段. 如果您从 /usr/include/netinet/ip.h 得到的值, 需要除以 4 (否则值将不正确, 例如您的 CS1 类将会转为 CS4). 如果您从 RFC, 网络供应商的文档, 维基百科或其他来源采取常用的值, 可以直接使用.
+dscp.description=<p>为 QoS 设置 BT 上行 IP 包 TOS 字段中的 DSCP 位（非整个 TOS 字段）。</p><div class="desc-note">来自 RFC、厂商文档或维基百科的常用值可直接使用；若取自 <code>/usr/include/netinet/ip.h</code> 则需除以 <code>4</code>（否则例如 CS1 会误变成 CS4）。</div>
 rlimit-nofile.name=最多打开的文件描述符
-rlimit-nofile.description=设置打开的文件描述符的软限制 (soft limit). 此选项仅当满足如下条件时开放: a. 系统支持它 (posix). b. 限制没有超过硬限制 (hard limit). c. 指定的限制比当前的软限制高. 这相当于设置 ulimit, 除了其不能降低限制. 此选项仅当系统支持 rlimit API 时有效.
+rlimit-nofile.description=<p>设置打开文件描述符的软限制（类似 <code>ulimit</code>，但仅允许调高而不能降低）。需同时满足：</p><ul><li>系统支持 POSIX <code>rlimit</code> API</li><li>目标值不超过硬限制（hard limit）</li><li>目标值高于当前软限制（soft limit）</li></ul>
 enable-color.name=终端输出使用颜色
 enable-color.description=
 enable-mmap.name=启用 MMap
-enable-mmap.description=映射文件至内存. 当没有开启文件空间预分配时, 此选项无效. 参见 --file-allocation.
+enable-mmap.description=<p>将文件映射到内存进行读写。</p><div class="desc-note">未开启文件空间预分配时可能无效，参见 <code>--file-allocation</code>。</div>
 event-poll.name=事件轮询方法
-event-poll.description=设置事件轮询的方法. 可选的值包括 epoll, kqueue, port, poll 和 select. 对于 epoll, kqueue, port 和 poll, 只有系统支持时才可用. 最新的 Linux 支持 epoll. 各种 *BSD 系统包括 Mac OS X 支持 kqueue. Open Solaris 支持 port. 默认值根据您使用的操作系统不同而不同.
+event-poll.description=<p>设置底层事件轮询机制，可选值取决于系统支持情况：</p><ul><li><code>epoll</code>：现代 Linux</li><li><code>kqueue</code>：*BSD / macOS</li><li><code>port</code>：Open Solaris</li><li><code>libuv</code>：Windows 下基于 IOCP（增强版 Windows 构建默认）</li><li><code>poll</code> / <code>select</code>：通用回退方案</li></ul><div class="desc-note">默认值随操作系统而异。</div>
 file-allocation.name=文件分配方法
-file-allocation.description=指定文件分配方法. "无" 不会预先分配文件空间. "prealloc"会在下载开始前预先分配空间. 这将会根据文件的大小需要一定的时间. 如果您使用的是较新的文件系统, 例如 ext4 (带扩展支持), btrfs, xfs 或 NTFS (仅 MinGW 构建), "falloc" 是最好的选择. 其几乎可以瞬间分配大(数 GiB)文件. 不要在旧的文件系统, 例如 ext3 和 FAT32 上使用 falloc, 因为与 prealloc 花费的时间相同, 并且其会阻塞 aria2 直到分配完成. 当您的系统不支持 posix_fallocate(3) 函数时, falloc 可能无法使用. "trunc" 使用 ftruncate(2) 系统调用或平台特定的实现将文件截取到特定的长度. 在多文件的 BitTorrent 下载中, 若某文件与其相邻的文件共享相同的分片时, 则相邻的文件也会被分配.
+file-allocation.description=<p>指定下载前的文件空间分配策略：</p><ul><li><b>无</b>：不预先分配空间</li><li><code>prealloc</code>：开始前预分配空间，大文件耗时较长</li><li><code>falloc</code>：在 ext4、btrfs、xfs 或 NTFS（仅 MinGW 构建）等现代文件系统上几乎瞬间分配大文件；请勿用于 ext3/FAT32（与 prealloc 一样慢且会阻塞 aria2），且依赖系统 <code>posix_fallocate(3)</code></li><li><code>trunc</code>：通过 <code>ftruncate(2)</code> 等系统调用将文件截断到指定长度</li></ul><div class="desc-note">多文件 BT 下载中，若相邻文件共享同一分片，也会一并分配空间。</div>
 force-save.name=保存下载记录
-force-save.description=即使任务完成或删除时使用 --save-session 选项时也保存该任务. 此选项在这种情况下还会保存控制文件. 此选项可以保存被认为已经完成但正在做种的 BT 任务.
+force-save.description=<p>使用 <code>--save-session</code> 时，即使任务已完成或已删除仍保留其记录及控制文件。</p><div class="desc-note">适合保留已完成但仍在做种的 BT 任务。</div>
 save-not-found.name=保存未找到的文件
-save-not-found.description=当使用 --save-session 选项时, 即使当任务中的文件不存在时也保存该下载任务. 此选项同时会将这种情况保存到控制文件中.
+save-not-found.description=使用 <code>--save-session</code> 时，即使远程文件未找到也保留该下载任务及其控制文件。
 hash-check-only.name=仅哈希检查
-hash-check-only.description=如果设置为"是", 哈希检查完使用 --check-integrity 选项, 根据是否下载完成决定是否终止下载.
+hash-check-only.description=设为<b>是</b>时，使用 <code>--check-integrity</code> 完成哈希检查后，无论文件是否下载完成均终止下载。
 human-readable.name=控制台可读输出
-human-readable.description=在控制台输出可读格式的大小和速度 (例如, 1.2Ki, 3.4Mi).
+human-readable.description=在控制台以易读格式输出大小与速度（例如 <code>1.2Ki</code>、<code>3.4Mi</code>）。
 keep-unfinished-download-result.name=保留未完成的任务
-keep-unfinished-download-result.description=保留所有未完成的下载结果, 即使超过了 --max-download-result 选项设置的数量. 这将有助于在会话文件中保存所有的未完成的下载 (参考 --save-session 选项). 需要注意的是, 未完成任务的数量没有上限. 如果不希望这样, 请关闭此选项.
+keep-unfinished-download-result.description=<p>即使超出 <code>--max-download-result</code> 上限，也保留所有未完成的下载结果，便于全部写入会话文件（参见 <code>--save-session</code>）。</p><div class="desc-note"><b>注意：</b>保留数量没有上限，如不希望占用过多内存请关闭此项。</div>
 max-download-result.name=最多下载结果
-max-download-result.description=设置内存中存储最多的下载结果数量. 下载结果包括已完成/错误/已删除的下载. 下载结果存储在一个先进先出的队列中, 因此其可以存储最多指定的下载结果的数量. 当队列已满且有新的下载结果创建时, 最老的下载结果将从队列的最前部移除, 新的将放在最后. 此选项设置较大的值后如果经过几千次的下载将导致较高的内存消耗. 设置为 0 表示不存储下载结果. 注意, 未完成的下载将始终保存在内存中, 不考虑该选项的设置. 参考 --keep-unfinished-download-result 选项.
+max-download-result.description=<p>设置内存中最多保留的已结束（已完成/错误/已删除）下载结果数，采用先进先出队列，满后淘汰最旧记录。设为 <code>0</code> 不保留。</p><div class="desc-note">设得过大在经历数千次下载后会增加内存占用；未完成的任务始终保留（参见 <code>--keep-unfinished-download-result</code>）。</div>
 max-mmap-limit.name=MMap 最大限制
-max-mmap-limit.description=设置启用 MMap (参见 --enable-mmap 选项) 最大的文件大小. 文件大小由一个下载任务中所有文件大小的和决定. 例如, 如果一个下载包含 5 个文件, 那么文件大小就是这些文件的总大小. 如果文件大小超过此选项设置的大小时, MMap 将会禁用.
+max-mmap-limit.description=<p>设置允许启用 MMap（参见 <code>--enable-mmap</code>）的最大任务总大小，超出时自动禁用 MMap。</p><div class="desc-note">多文件任务按全部文件大小之和计算。</div>
 max-resume-failure-tries.name=最大断点续传尝试次数
-max-resume-failure-tries.description=当 --always-resume 选项设置为"否"时, 如果 aria2 检测到有 N 个 URI 不支持断点续传时, 将从头开始下载文件. 如果 N 设置为 0, 当所有 URI 都不支持断点续传时才会从头下载文件. 参见 --always-resume 选项.
+max-resume-failure-tries.description=<p>配合 <code>--always-resume=false</code> 使用：检测到 <code>N</code> 个 URI 不支持断点续传时，改为从头下载。</p><div class="desc-note">设为 <code>0</code> 时，仅当所有 URI 均不支持续传才从头下载。</div>
 min-tls-version.name=最低 TLS 版本
-min-tls-version.description=指定启用的最低 SSL/TLS 版本.
+min-tls-version.description=指定允许启用的最低 SSL/TLS 协议版本。
 log-level.name=日志级别
 log-level.description=
 optimize-concurrent-downloads.name=优化并发下载
-optimize-concurrent-downloads.description=根据可用带宽优化并发下载的数量. aria2 使用之前统计的下载速度通过规则 N = A + B Log10 (速度单位为 Mbps) 得到并发下载的数量. 其中系数 A 和 B 可以在参数中以冒号分隔自定义. 默认值 (A=5, B=25) 可以在 1Mbps 网络上使用通常 5 个并发下载, 在 100Mbps 网络上为 50 个. 并发下载的数量保持在 --max-concurrent-downloads 参数定义的最大之下.
+optimize-concurrent-downloads.description=<p>根据历史下载速度按公式 <code>N = A + B * log10(Mbps)</code> 动态调整并发下载数。</p><div class="desc-note">系数可用冒号自定义（<code>A:B</code>），默认 <code>5:25</code>（1Mbps 约 5 并发，100Mbps 约 50 并发）；最终仍受 <code>--max-concurrent-downloads</code> 上限约束。</div>
 piece-length.name=文件分片大小
-piece-length.description=设置 HTTP/FTP 下载的分配大小. aria2 根据这个边界分割文件. 所有的分割都是这个长度的倍数. 此选项不适用于 BitTorrent 下载. 如果 Metalink 文件中包含分片哈希的结果此选项也不适用.
+piece-length.description=<p>设置 HTTP/FTP 下载的分片边界大小，所有分割均按此长度的整数倍进行。</p><div class="desc-note">不适用于 BT 下载，以及已包含分片哈希的 Metalink 文件。</div>
 show-console-readout.name=显示控制台输出
 show-console-readout.description=
 summary-interval.name=下载摘要输出间隔
-summary-interval.description=设置下载进度摘要的输出间隔(秒). 设置为 0 禁止输出.
+summary-interval.description=设置控制台输出下载进度摘要的间隔（秒），设为 <code>0</code> 禁止输出。
 max-overall-download-limit.name=全局最大下载速度
-max-overall-download-limit.description=设置全局最大下载速度 (字节/秒). 0 表示不限制. 您可以增加数值的单位 K 或 M (1K = 1024, 1M = 1024K).
+max-overall-download-limit.description=<p>设置全局最大下载速度（字节/秒），<code>0</code> 表示不限制。</p><div class="desc-note">可附加单位 <code>K</code> 或 <code>M</code>（<code>1K = 1024</code>，<code>1M = 1024K</code>）。</div>
 max-download-limit.name=最大下载速度
-max-download-limit.description=设置每个任务的最大下载速度 (字节/秒). 0 表示不限制. 您可以增加数值的单位 K 或 M (1K = 1024, 1M = 1024K).
+max-download-limit.description=<p>设置每个任务的最大下载速度（字节/秒），<code>0</code> 表示不限制。</p><div class="desc-note">可附加单位 <code>K</code> 或 <code>M</code>（<code>1K = 1024</code>，<code>1M = 1024K</code>）。</div>
 no-conf.name=禁用配置文件
 no-conf.description=
 no-file-allocation-limit.name=文件分配限制
-no-file-allocation-limit.description=不对比此参数设置大小小的分配文件. 您可以增加数值的单位 K 或 M (1K = 1024, 1M = 1024K).
+no-file-allocation-limit.description=<p>不对小于此大小的文件进行空间预分配。</p><div class="desc-note">可附加单位 <code>K</code> 或 <code>M</code>（<code>1K = 1024</code>，<code>1M = 1024K</code>）。</div>
 parameterized-uri.name=启用参数化 URI 支持
-parameterized-uri.description=启用参数化 URI 支持. 您可以指定部分的集合: http://{sv1,sv2,sv3}/foo.iso. 同时您也可以使用步进计数器指定数字化的序列: http://host/image[000-100:2].img. 步进计数器可以省略. 如果所有 URI 地址不指向同样的文件, 例如上述第二个示例, 需要使用 -Z 选项.
+parameterized-uri.description=<p>允许在 URI 中使用集合或数字序列展开多个地址：</p><ul><li><b>集合：</b><code>http://{sv1,sv2,sv3}/foo.iso</code></li><li><b>步进序列：</b><code>http://host/image[000-100:2].img</code>（步长可省略）</li></ul><div class="desc-note">若展开后的 URI 不指向同一文件（如第二个示例），需配合 <code>-Z</code> 选项使用。</div>
 quiet.name=禁用控制台输出
 quiet.description=
 realtime-chunk-checksum.name=实时数据块验证
-realtime-chunk-checksum.description=如果提供了数据块的校验和, 将在下载过程中通过校验和验证数据块.
+realtime-chunk-checksum.description=若提供了数据块校验和，在下载过程中实时校验每个数据块。
 remove-control-file.name=删除控制文件
-remove-control-file.description=在下载前删除控制文件. 使用 --allow-overwrite=true 选项时, 总是从头开始下载文件. 此选项将有助于使用不支持断点续传代理服务器的用户.
+remove-control-file.description=<p>开始下载前删除控制文件；配合 <code>--allow-overwrite=true</code> 可确保每次都从头下载。</p><div class="desc-note">适用于处于不支持断点续传的代理服务器之后的环境。</div>
 save-session.name=状态保存文件
-save-session.description=当退出时保存错误及未完成的任务到指定的文件中. 您可以在重启 aria2 时使用 --input-file 选项重新加载. 如果您希望输出的内容使用 GZip 压缩, 您可以在文件名后增加 .gz 扩展名. 请注意, 通过 aria2.addTorrent() 和 aria2.addMetalink() RPC 方法添加的下载, 其元数据没有保存到文件的将不会保存. 通过 aria2.remove() 和 aria2.forceRemove() 删除的下载将不会保存.
+save-session.description=<p>退出时将出错及未完成的任务保存到指定文件，重启时可通过 <code>--input-file</code> 重新加载。</p><div class="desc-note">文件名以 <code>.gz</code> 结尾将自动启用 GZip 压缩。<br><b>注意：</b>经 <code>aria2.addTorrent()</code> / <code>aria2.addMetalink()</code> 添加且元数据未落盘的任务，以及经 <code>aria2.remove()</code> / <code>aria2.forceRemove()</code> 删除的任务不会被保存。</div>
+auto-save-session.name=自动保存会话
+auto-save-session.description=<p>任务状态变更时，以事件驱动方式自动保存会话到 <code>--save-session</code>（1 秒防抖合并 + 内容去重，减少无效磁盘写入）。</p><div class="desc-note">设为<b>否</b>时回退为 <code>--save-session-interval</code> 定时保存。</div>
 save-session-interval.name=保存状态间隔
-save-session-interval.description=每隔此选项设置的时间(秒)后会保存错误或未完成的任务到 --save-session 选项指定的文件中. 如果设置为 0, 仅当 aria2 退出时才会保存.
+save-session-interval.description=<p>每隔指定秒数将出错或未完成的任务保存到 <code>--save-session</code> 文件，设为 <code>0</code> 则仅在退出时保存。</p><div class="desc-note">启用 <code>--auto-save-session</code> 时改由事件驱动保存，关闭该项后此定时间隔才生效。</div>
 socket-recv-buffer-size.name=Socket 接收缓冲区大小
-socket-recv-buffer-size.description=设置 Socket 接收缓冲区最大的字节数. 指定为 0 时将禁用此选项. 当使用 SO_RCVBUF 选项调用 setsockopt() 时此选项的值将设置到 Socket 的文件描述符中.
+socket-recv-buffer-size.description=<p>设置 Socket 接收缓冲区的最大字节数（通过 <code>setsockopt()</code> 设置 <code>SO_RCVBUF</code>）。</p><div class="desc-note">设为 <code>0</code> 禁用此项。</div>
 stop.name=自动关闭时间
-stop.description=在此选项设置的时间(秒)后关闭应用. 如果设置为 0, 此功能将禁用.
+stop.description=运行达到指定秒数后自动关闭应用，设为 <code>0</code> 禁用。
 truncate-console-readout.name=缩短控制台输出内容
-truncate-console-readout.description=缩短控制台输出的内容在一行中.
+truncate-console-readout.description=将控制台输出内容缩短为单行显示。
 
 [options.streamd]
 concurrent.name=并发数
-concurrent.description=并发下载连接数 (推荐数值5, 最高16. 过高的并发数不一定能加快下载, 但是会明显增加资源消耗, 并可能引发潜在的不稳定性和被服务器封锁的可能.)
+concurrent.description=<p>设置单个任务的并发下载连接数（推荐 <code>5</code>，上限 <code>16</code>）。</p><div class="desc-note">过高的并发不一定能提速，反而会显著增加资源消耗，并可能引发不稳定或被服务器封禁。</div>
 format.name=媒体格式
-format.description=当有多种格式提供时, 指定优先选择的媒体格式. 自动则会选择最佳画质.
+format.description=当有多种格式可选时指定优先下载的媒体格式；设为<b>自动</b>则优先选择最佳画质。
 video-container.name=封装格式
-video-container.description=需要时将视频重新封装到指定的容器格式中 (需要调用 FFmpeg 工具).
+video-container.description=需要时将视频无损重新封装为指定的容器格式。
+merge-live-chunks.name=自动合并直播片段
+merge-live-chunks.description=<p>直播录制结束或停止时，自动无损合并因暂停续录、断网重连产生的多个片段。</p><div class="desc-note"><b>注意：</b>若各片段的原始格式、编码参数或分辨率不一致则无法合并，此时会自动回退为保留独立分段文件。</div>
 downloader.name=下载引擎
-downloader.description=选择用于下载任务的引擎. Native 能应对大部分情况但无法支持直播流下载. FFmpeg 可支持直播流下载, 但可能无法准确显示下载进度, 且无法支持并发下载和断点续传. 选择自动则由后端自己决定使用哪个下载引擎.
+downloader.description=<p>选择用于下载流媒体的引擎：</p><ul><li><b>自动</b>：由后端自动选择合适引擎</li><li><b>Native</b>：适合大多数点播场景，支持并发与续传，但不支持直播流</li><li><b>FFmpeg</b>：支持直播流下载，但进度显示可能不够精确，且不支持并发下载与断点续传</li></ul>
 skip-unavailable-fragments.name=跳过不可用片段
-skip-unavailable-fragments.description=跳过无法下载的片段. (如果设为否, 可以保证下载结果的完整性, 但某个片段达到最大重试次数后仍无法下载时, 整个任务将出错.)
+skip-unavailable-fragments.description=<p>自动跳过无法下载的媒体分片。</p><div class="desc-note">设为<b>否</b>可确保下载完整，但任一分片达到最大重试次数仍失败时，整个任务将报错终止。</div>
 impersonate.name=TLS 指纹模拟
-impersonate.description=模拟浏览器的 TLS 指纹, 可以更好地通过某些网站的安全检查.
+impersonate.description=模拟主流浏览器的 TLS 指纹，帮助通过部分网站的安全风控检查。
 js-runtimes.name=JavaScript 运行时
-js-runtimes.description=自动提取某些网站的流媒体链接时需要 JavaScript 运行时. (需用户自行安装, 推荐使用 Deno)
+js-runtimes.description=<p>提取部分网站的流媒体链接时需要本机 JavaScript 运行时支持。</p><div class="desc-note">需自行安装，推荐使用 <b>Deno</b>。</div>
 js-runtimes-path.name=JavaScript 运行时路径
-js-runtimes-path.description=本机安装的 JavaScript 运行时可执行文件路径. 留空则自动从系统环境变量中检测.
+js-runtimes-path.description=本机 JavaScript 运行时可执行文件的路径；留空则自动从系统环境变量中检测。
 retry-wait-strategy.name=重试等待策略
-retry-wait-strategy.description=设置重试时的退避算法. 固定间隔: 每次重试等待固定秒数; 线性递增: 等待时间随重试次数线性增长; 智能抖动: 等待时间指数增长并加入随机抖动, 以优化重试机制防封锁.
-out.description=下载文件的文件名, 相对于下载目录设置. 留空则使用默认文件名.
-all-proxy.description=设置下载使用的代理服务器地址, 格式为 [http|https|socks4|socks5]://[USER:PASSWORD@]HOST[:PORT].
-referer.description=设置下载请求使用的 HTTP 来源 (Referer).
-retry-wait.description=设置重试之间的基础等待时间 (秒). 设置为 0 表示不等待直接重试.
-allow-overwrite.description=当下载目录中已存在同名文件时, 直接覆盖原文件.
-force-save.description=即使任务已完成或被移除, 也在保存会话时保留该任务记录.
-max-download-result.description=设置内存中保留的已完成/出错/已删除下载结果的最大数量 (先进先出队列). 设置为 0 表示不保留已结束的结果. 未完成的任务始终保留.
-save-session-interval.description=每隔指定秒数保存一次任务状态到会话文件. 设置为 0 表示仅在退出时保存.
-rpc-listen-all.description=在所有网络接口上监听 JSON-RPC 请求. 关闭时仅监听本地回环地址.
-save-session.description=用于保存并在重启后恢复任务状态的会话文件路径.
-max-concurrent-downloads.description=设置最大同时下载任务数. 普通用户最大任务数限制为 1.
-header.description=增加 HTTP 请求头内容. 每行放置一项, 每项包含 "请求头名: 请求头值". 传递 Cookies 信息仅限高级版.
+retry-wait-strategy.description=<p>设置重试时的退避等待算法：</p><ul><li><b>固定间隔</b>：每次重试等待固定秒数</li><li><b>线性递增</b>：等待时间随重试次数线性增长</li><li><b>智能抖动</b>：等待时间指数增长并加入随机抖动，降低触发风控的概率</li></ul>
+out.description=下载文件的文件名（相对于下载目录）；留空则使用默认文件名。
+all-proxy.description=<p>设置下载使用的代理服务器地址。</p><p><b>格式：</b><code>[http|https|socks4|socks5]://[USER:PASSWORD@]HOST[:PORT]</code></p>
+referer.description=设置下载请求使用的 HTTP 来源（<code>Referer</code>）。
+retry-wait.description=设置重试之间的基础等待时间（秒），设为 <code>0</code> 表示不等待直接重试。
+allow-overwrite.description=当下载目录中已存在同名文件时，直接覆盖原文件。
+force-save.description=即使任务已完成或被移除，也在保存会话时保留该任务记录。
+max-download-result.description=<p>设置内存中保留的已结束（已完成/出错/已删除）下载结果最大数量（先进先出队列），设为 <code>0</code> 不保留。</p><div class="desc-note">未完成的任务始终保留。</div>
+rpc-listen-all.description=在所有网络接口上监听 JSON-RPC 请求；关闭时仅监听本地回环地址。
+save-session.description=用于保存并在重启后恢复任务状态的会话文件路径。
+max-concurrent-downloads.description=<p>设置最大同时下载任务数。</p><div class="desc-note">普通用户最大任务数限制为 <code>1</code>。</div>
+header.description=<p>向 HTTP 请求附加自定义请求头。</p><div class="desc-note">每行填写一项，格式为 <code>请求头名: 请求头值</code>。<br><b>高级版提示：</b>传递 Cookies 信息仅限高级版。</div>
 
 [theme.desc]
 skyblue=晴霄高远，素净清朗

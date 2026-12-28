@@ -28,6 +28,9 @@ Global=Глобальний
 New=Новий
 Start=Розпочати завдання
 Pause=Пауза
+Stop Recording=Зупинити запис
+Reseed=Відновити роздачу
+Live=Ефір
 Retry=Повторити
 Retry Selected Tasks=Повторити вибрані завдання
 Delete=Видалити завдання
@@ -72,6 +75,8 @@ Filters=Фільтри
 Download=Завантажити
 Upload=Завантажити
 Downloading=Завантажується
+Recording=Запис
+Finalizing=Завершення
 Pending Verification=Очікує перевірки
 Verifying=Перевіряється
 Seeding=Роздача
@@ -164,6 +169,7 @@ Speed=Швидкість
 No Data=Немає даних
 No connected peers=Немає підключених пірінгів
 Failed to change some tasks state.=Не вдалося змінити деякі стани завдань.
+Failed to reseed some tasks.=Не вдалося відновити роздачу деяких завдань.
 Confirm Retry=Підтвердити повтор
 Are you sure you want to retry the selected task? AriaNg will create same task after clicking OK.=Ви впевнені, що хочете повторити вибране завдання? Клієнт створить таке ж завдання після натискання OK.
 Failed to retry this task.=Не вдалося повторити це завдання.
@@ -227,6 +233,7 @@ Aria2 RPC Request Headers=Заголовки запиту Aria2 RPC
 Support multiple request headers, one header per line, each line containing "header name: header value".=Підтримка кількох заголовків запиту, кожен заголовок в окремому рядку, кожен рядок містить "назва заголовка: значення заголовка".
 Aria2 RPC Secret Token=Токен RPC секрету Aria2
 Download Folder Open Handler URL=URL обробника для відкриття папки завантаження
+Prefill=Заповнити
 Customize the URL of Download Folder Open Handler=Налаштувати URL обробника для відкриття папки завантаження
 Download Dir Absolute Path=Абсолютний шлях до директорії завантаження
 Download Dir Relative Path=Відносний шлях до директорії завантаження
@@ -364,6 +371,7 @@ URL is not base64 encoded!=Вказане URL не є рядком, закодо
 Tap to configure and get started with AriaNg.=Ви ще не налаштували клієнта, натисніть тут для налаштування.
 Cannot initialize WebSocket!=Неможливо ініціалізувати WebSocket!
 Cannot connect to aria2!=Неможливо підключитися до двигуна завантаження!
+Download queue is full. Upgrade to premium or wait for current download to complete.=Черга завантажень заповнена. Оновіться до версії Premium або дочекайтеся завершення поточного завантаження.
 Switch Download Engine=Переключити двигун завантаження
 Failed to switch download engine, cannot find {rpcAlias}.=Не вдалося переключити двигун завантаження, не вдається знайти {{rpcAlias}}.
 Access Denied!=Доступ заборонено!
@@ -492,11 +500,13 @@ port=порт
 prealloc=попереднє виділення
 random=випадковий
 select=select
+libuv=libuv
 trunc=trunc
 SSLv3=SSLv3
 TLSv1=TLSv1
 TLSv1.1=TLSv1.1
 TLSv1.2=TLSv1.2
+TLSv1.3=TLSv1.3
 disabled=Вимкнено
 auto=Авто
 prefer-mp4=Віддавати перевагу MP4
@@ -513,107 +523,107 @@ jitter=Інтелектуальний джиттер
 dir.name=шлях для завантаження
 dir.description=
 log.name=файл журналу
-log.description=шлях до файлу журналу. Якщо встановлено "-", журнал буде записуватися в stdout. Якщо встановлено порожнє значення (""), журнал не буде записуватися на диск.
+log.description=<p>Шлях до файлу журналу.</p><ul><li><code>-</code>: записувати журнал у <code>stdout</code></li><li>Порожнє значення (<code>""</code>) або не задано: не записувати журнал на диск</li></ul>
 max-concurrent-downloads.name=макс. кількість одночасних завантажень
 max-concurrent-downloads.description=
 check-integrity.name=перевірка цілісності
-check-integrity.description=перевірка цілісності файлів шляхом хешування кожного блоку або всього файлу. Ця опція працює тільки для BT, Metalink або HTTP(S)/FTP посилань з параметром --checksum.
+check-integrity.description=<p>Перевірка цілісності файлів шляхом хешування кожного блоку або всього файлу.</p><div class="desc-note">Ця опція працює тільки для BT, Metalink або HTTP(S)/FTP завантажень із параметром <code>--checksum</code>.</div>
 continue.name=відновлення завантаження
-continue.description=продовжити завантаження частково завершених файлів. Увімкнення цієї опції дозволяє продовжити завантаження файлів, що були завантажені браузером чи іншими програмами. Ця опція наразі підтримує лише HTTP(S)/FTP завантаження.
+continue.description=<p>Продовжити завантаження частково завершених файлів, що були завантажені браузером чи іншими програмами.</p><div class="desc-note">Наразі підтримує лише HTTP(S)/FTP завантаження.</div>
 all-proxy.name=проксі сервер
-all-proxy.description=встановіть адресу проксі сервера для всіх протоколів. Ви також можете перекрити це налаштування для конкретного протоколу, використовуючи --http-proxy, --https-proxy та --ftp-proxy. Це налаштування впливає на всі завантаження. Формат адреси проксі: [http://][USER:PASSWORD@]HOST[:PORT].
+all-proxy.description=<p>Використовувати проксі-сервер для всіх протоколів. Впливає на всі завантаження.</p><p><b>Формат:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">Можна перевизначити для окремого протоколу за допомогою <code>--http-proxy</code>, <code>--https-proxy</code> та <code>--ftp-proxy</code>.<br><b>Premium:</b> проксі SOCKS5/SOCKS5h потребує DownHub Premium (<code>socks5h://</code> розв'язує домени на боці проксі для запобігання витоку DNS).</div>
 all-proxy-user.name=ім'я користувача проксі
 all-proxy-user.description=
 all-proxy-passwd.name=пароль проксі
 all-proxy-passwd.description=
 checksum.name=контрольна сума
-checksum.description=встановіть контрольну суму. Формат значення: TYPE=DIGEST. TYPE — це тип хешу. Підтримувані типи хешів можна знайти в aria2c -v у розділі Hash Algorithms. DIGEST — це шістнадцяткове значення хешу. Наприклад, для sha-1: sha-1=0192ba11326fe2298c8cb4de616f4d4140213838. Ця опція працює лише для HTTP(S)/FTP завантажень.
+checksum.description=<p>Встановіть контрольну суму файлу у форматі <code>TYPE=DIGEST</code>.</p><ul><li><b><code>TYPE</code></b>: тип хешу (підтримувані типи можна знайти в <b>Hash Algorithms</b> у виводі <code>aria2c -v</code>)</li><li><b><code>DIGEST</code></b>: шістнадцяткове значення хешу</li></ul><div class="desc-note"><b>Приклад:</b> <code>sha-1=0192ba11326fe2298c8cb4de616f4d4140213838</code><br>Працює лише для HTTP(S)/FTP завантажень.</div>
 connect-timeout.name=тайм-аут на підключення
-connect-timeout.description=встановіть тайм-аут для підключення до HTTP/FTP/проксі сервера (в секундах). Після встановлення з'єднання, ця опція більше не діє, використовуйте параметр --timeout.
+connect-timeout.description=<p>Встановіть тайм-аут для підключення до HTTP/FTP/проксі сервера (в секундах).</p><div class="desc-note">Після встановлення з'єднання ця опція більше не діє — використовуйте параметр <code>--timeout</code>.</div>
 dry-run.name=імітація
-dry-run.description=якщо встановлено "так", aria2 лише перевірить наявність файлів на віддаленому сервері, але не завантажить вміст файлів. Ця опція працює лише для HTTP/FTP завантажень. Якщо встановлено true, BT завантаження буде скасовано.
+dry-run.description=<p>Якщо встановлено <b>так</b>, aria2 лише перевірить наявність файлів на віддаленому сервері без завантаження вмісту.</p><div class="desc-note">Працює лише для HTTP/FTP завантажень; якщо увімкнено, BT завантаження буде скасовано.</div>
 lowest-speed-limit.name=мінімальна швидкість
-lowest-speed-limit.description=якщо швидкість завантаження падає нижче цієї величини (B/s), з'єднання буде закрито. 0 означає відсутність обмеження швидкості. Ви можете вказати одиниці K або M (1K = 1024, 1M = 1024K). Ця опція не впливає на BT завантаження.
+lowest-speed-limit.description=<p>Якщо швидкість завантаження падає нижче цієї величини (байт/с), з'єднання буде закрито. <code>0</code> означає відсутність обмеження.</p><div class="desc-note">Можна вказати одиниці <code>K</code> або <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>). Не впливає на BT завантаження.</div>
 max-connection-per-server.name=макс. кількість з'єднань на сервер
-max-connection-per-server.description=aria2 обмежує максимальну кількість з'єднань на кожен сервер до 16. Якщо ви хочете використовувати більше з'єднань, вам потрібно адаптувати aria2, при цьому максимальна кількість з'єднань не повинна перевищувати 32.
+max-connection-per-server.description=<p>Максимальна кількість з'єднань на один сервер (у стандартному aria2 обмежена до <code>16</code>).</p><div class="desc-note">Для більшої кількості з'єднань потрібна адаптована збірка aria2, але не більше <code>32</code>.</div>
 max-file-not-found.name=макс. спроб у разі відсутності файлу
-max-file-not-found.description=якщо aria2 отримує статус "файл не знайдений" від віддаленого HTTP/FTP сервера більше кількості разів, вказаної в цій опції, завантаження завершиться помилкою. Значення 0 вимикає цю опцію. Ця опція працює лише для HTTP/FTP серверів. Під час повторних спроб також записується кількість спроб, тому потрібно також налаштувати опцію --max-tries.
+max-file-not-found.description=<p>Якщо aria2 отримує статус «файл не знайдено» від віддаленого HTTP/FTP сервера <code>NUM</code> разів без отримання даних, завантаження завершиться помилкою. Значення <code>0</code> вимикає цю опцію.</p><div class="desc-note">Працює лише для HTTP/FTP серверів; повторні спроби також враховуються у <code>--max-tries</code>.</div>
 max-tries.name=макс. кількість спроб
-max-tries.description=встановіть максимальну кількість спроб. 0 означає без обмежень.
+max-tries.description=Встановіть максимальну кількість спроб. <code>0</code> означає без обмежень.
 min-split-size.name=мінімальний розмір файлу для розбиття
-min-split-size.description=aria2 не буде розбивати файли, розмір яких менший за 2*SIZE байт. Наприклад, якщо розмір файлу 20 МБ, а SIZE дорівнює 10 МБ, aria2 розіб'є файл на 2 частини [0-10 МБ) і [10 МБ-20 МБ] і використовуватиме 2 джерела для завантаження (якщо --split >= 2). Якщо SIZE дорівнює 15 МБ, оскільки 2*15 МБ > 20 МБ, aria2 не розіб'є файл і використовуватиме 1 джерело для завантаження. Ви можете вказувати одиниці K або M (1K = 1024, 1M = 1024K). Допустимі значення: 1M-1024M.
+min-split-size.description=<p>aria2 не розбиває файли, розмір яких менший за <code>2 * SIZE</code> байт.</p><ul><li><b>Приклад (файл 20 МБ, <code>--split &gt;= 2</code>):</b> при <code>10M</code> файл розіб'ється на <code>[0-10 МБ)</code> і <code>[10 МБ-20 МБ)</code> з 2 джерелами; при <code>15M</code> не розбиватиметься, оскільки <code>2 * 15M &gt; 20 МБ</code></li></ul><div class="desc-note">Підтримуються одиниці <code>K</code> або <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>). Допустимі значення: <code>1M-1024M</code>.</div>
 netrc-path.name=шлях до файлу .netrc
 netrc-path.description=
 no-netrc.name=вимкнути netrc
 no-netrc.description=
 no-proxy.name=не використовувати список проксі
-no-proxy.description=встановіть хости або мережеві адреси, для яких не використовуватиметься проксі сервер. Можна вказати кілька значень, розділених комами.
+no-proxy.description=<p>Встановіть хости або мережеві адреси, для яких не використовуватиметься проксі-сервер.</p><div class="desc-note">Кілька значень розділяйте комами (<code>,</code>).</div>
 out.name=ім'я файлу
-out.description=ім'я файлу для завантаження. Воно завжди відносне до шляху, вказаного за допомогою параметра --dir. Коли використовується параметр --force-sequential, ця опція не діє.
+out.description=<p>Ім'я файлу для завантаження, завжди відносне до шляху <code>--dir</code>.</p><div class="desc-note">Ігнорується, коли увімкнено <code>--force-sequential</code>.</div>
 proxy-method.name=метод запиту до проксі сервера
-proxy-method.description=встановіть метод для запиту до проксі. Можливі значення: GET або TUNNEL. Для завантажень HTTPS цей параметр ігнорується, і завжди використовується TUNNEL.
+proxy-method.description=<p>Метод запиту до проксі-сервера: <code>GET</code> або <code>TUNNEL</code>.</p><div class="desc-note">Для завантажень HTTPS цей параметр ігнорується і завжди використовується <code>TUNNEL</code>.</div>
 remote-time.name=отримати час файлу на сервері
 remote-time.description=отримати віддалений час файлу з HTTP/FTP сервера, якщо це можливо, і встановити цей час на локальний файл
 reuse-uri.name=повторне використання URI
 reuse-uri.description=коли всі надані URI адреси використані, продовжуйте використовувати вже використані URI адреси.
 retry-wait.name=час очікування між спробами
-retry-wait.description=встановіть інтервал часу (в секундах) для повторних спроб. Якщо значення більше за 0, aria2 буде робити повторні спроби після того, як сервер HTTP поверне відповідь 503.
+retry-wait.description=<p>Встановіть інтервал часу (в секундах) для повторних спроб.</p><div class="desc-note">Якщо <code>SEC &gt; 0</code>, aria2 також повторює спроби після відповіді HTTP <code>503</code>.</div>
 server-stat-of.name=файл для збереження статусу сервера
-server-stat-of.description=вказує ім'я файлу, в якому буде збережено статус сервера. Ви можете використовувати параметр --server-stat-if для читання збережених даних.
+server-stat-of.description=<p>Вказує ім'я файлу, в якому буде збережено статус сервера.</p><div class="desc-note">Використовуйте параметр <code>--server-stat-if</code> для читання збережених даних.</div>
 server-stat-timeout.name=тайм-аут статусу сервера
 server-stat-timeout.description=вказує час закінчення терміну дії статусу сервера (в секундах).
 split.name=кількість з'єднань на завдання
-split.description=кількість з'єднань для завантаження. Якщо надано більше URI адрес, ніж N, використовуються лише перші N адрес, інші використовуються як резервні. Якщо URI адреси менше за N, ці адреси будуть використовуватись багато разів, щоб утримувати N одночасних з'єднань. Кількість з'єднань для одного сервера обмежена параметром --max-connection-per-server.
+split.description=<p>Завантажувати файл за допомогою <code>N</code> одночасних з'єднань.</p><ul><li>Більше ніж <code>N</code> URI: використовуються перші <code>N</code>, інші залишаються як резервні</li><li>Менше ніж <code>N</code> URI: адреси використовуються повторно для підтримання <code>N</code> з'єднань</li></ul><div class="desc-note">Кількість з'єднань до одного сервера обмежена параметром <code>--max-connection-per-server</code>.</div>
 stream-piece-selector.name=алгоритм вибору частини потоку
-stream-piece-selector.description=встановлює алгоритм вибору частин для HTTP/FTP завантажень. Частини — це фіксовані сегменти для паралельного завантаження.
+stream-piece-selector.description=<p>Встановлює алгоритм вибору фіксованих сегментів для паралельних HTTP/FTP завантажень:</p><ul><li><b>default</b>: мінімізує витрати на нові з'єднання (рекомендовано)</li><li><b>inorder</b>: обирає сегменти з найменшим індексом (<code>0</code> = початок файлу), корисно для перегляду медіа під час завантаження</li><li><b>random</b>: обирає сегменти випадковим чином</li><li><b>geom</b>: починає з найменшого індексу, як <b>inorder</b>, але експоненційно розподіляє наступні сегменти, балансуючи потокове відтворення та кількість з'єднань</li></ul><div class="desc-note"><b>inorder</b> та <b>random</b> враховують <code>--min-split-size</code>; <code>--enable-http-pipelining</code> допомагає зменшити витрати на перепідключення.</div>
 timeout.name=тайм-аут
 timeout.description=
 uri-selector.name=алгоритм вибору URI
-uri-selector.description=встановлює алгоритм вибору URI. Доступні значення: "по черзі", "зворотний зв'язок" і "адаптивний". Якщо встановлено "по черзі", URI використовуються в порядку їхнього появи. Якщо встановлено "зворотний зв'язок", aria2 вибирає сервер з найкращою швидкістю завантаження серед доступних URI.
+uri-selector.description=<p>Встановлює алгоритм вибору дзеркал зі списку URI:</p><ul><li><b>inorder</b>: URI використовуються послідовно в порядку їх появи</li><li><b>feedback</b>: обирає найшвидший сервер на основі попередньої швидкості завантаження та пропускає недоступні</li><li><b>adaptive</b>: використовує найкращі дзеркала для основних з'єднань і перевіряє неперевірені або застарілі для додаткових</li></ul><div class="desc-note"><b>feedback</b> і <b>adaptive</b> використовують профілі продуктивності серверів (див. <code>--server-stat-of</code> та <code>--server-stat-if</code>).</div>
 check-certificate.name=перевірка сертифіката
 check-certificate.description=
 http-accept-gzip.name=підтримка GZip
-http-accept-gzip.description=якщо відповідь від сервера містить Content-Encoding: gzip або Content-Encoding: deflate, буде надіслано заголовок Accept: deflate, gzip для розпакування відповіді.
+http-accept-gzip.description=Надсилає заголовок <code>Accept: deflate, gzip</code> та автоматично розпаковує відповіді з <code>Content-Encoding: gzip</code> або <code>deflate</code>.
 http-auth-challenge.name=автентифікація
-http-auth-challenge.description=автентифікаційний запит HTTP відправляється лише тоді, коли сервер вимагає цього. Якщо встановлено "ні", запит буде надсилатися завжди.
+http-auth-challenge.description=<p>Автентифікаційний запит HTTP надсилається лише тоді, коли сервер вимагає цього. Якщо встановлено <b>ні</b>, запит надсилатиметься завжди.</p><div class="desc-note"><b>Виняток:</b> якщо облікові дані вказано безпосередньо в URI, заголовки автентифікації надсилаються завжди незалежно від цієї опції.</div>
 http-no-cache.name=вимкнути кешування
-http-no-cache.description=додано заголовок Cache-Control: no-cache і Pragma: no-cache, щоб уникнути кешування контенту.
+http-no-cache.description=<p>Додає заголовки <code>Cache-Control: no-cache</code> і <code>Pragma: no-cache</code>, щоб уникнути кешування контенту.</p><div class="desc-note">Якщо встановлено <b>ні</b>, ці заголовки не додаються, і ви можете налаштувати <code>Cache-Control</code> через <code>--header</code>.</div>
 http-user.name=HTTP стандартне ім'я користувача
 http-user.description=
 http-passwd.name=HTTP стандартний пароль
 http-passwd.description=
 http-proxy.name=HTTP проксі сервер
-http-proxy.description=
+http-proxy.description=<p>Використовувати проксі-сервер для HTTP. Залиште порожнім (<code>""</code>), щоб перевизначити раніше заданий глобальний проксі.</p><p><b>Формат:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> проксі SOCKS5/SOCKS5h потребує DownHub Premium (<code>socks5h://</code> розв'язує домени на боці проксі).</div>
 http-proxy-user.name=ім'я користувача HTTP проксі
 http-proxy-user.description=
 http-proxy-passwd.name=пароль HTTP проксі
 http-proxy-passwd.description=
 https-proxy.name=HTTPS проксі сервер
-https-proxy.description=
+https-proxy.description=<p>Використовувати проксі-сервер для HTTPS. Залиште порожнім (<code>""</code>), щоб перевизначити раніше заданий глобальний проксі.</p><p><b>Формат:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> проксі SOCKS5/SOCKS5h потребує DownHub Premium (<code>socks5h://</code> розв'язує домени на боці проксі).</div>
 https-proxy-user.name=ім'я користувача HTTPS проксі
 https-proxy-user.description=
 https-proxy-passwd.name=пароль HTTPS проксі
 https-proxy-passwd.description=
 referer.name=джерело запиту
-referer.description=встановлює джерело HTTP запиту (Referer). Цей параметр впливає на всі HTTP/HTTPS завантаження. Якщо встановлено *, джерело запиту буде дорівнювати посиланню для завантаження. Цей параметр можна використовувати разом з параметром --parameterized-uri.
+referer.description=<p>Встановлює заголовок HTTP <code>Referer</code> для всіх HTTP/HTTPS завантажень.</p><div class="desc-note">Якщо встановлено <code>*</code>, джерелом запиту буде саме посилання для завантаження (корисно з <code>--parameterized-uri</code>).</div>
 enable-http-keep-alive.name=включити постійне з'єднання
 enable-http-keep-alive.description=включає HTTP/1.1 постійне з'єднання.
 enable-http-pipelining.name=включити HTTP конвеєризацію
 enable-http-pipelining.description=включає HTTP/1.1 конвеєризацію.
 header.name=кастомні заголовки запиту
-header.description=додає кастомні заголовки HTTP запиту. Кожен заголовок має бути записаний в окремому рядку як "назва заголовка: значення".
+header.description=<p>Додає кастомні заголовки HTTP запиту.</p><div class="desc-note">Кожен заголовок в окремому рядку у форматі <code>Header-Name: value</code>.</div>
 save-cookies.name=шлях для збереження cookies
-save-cookies.description=зберігає cookies у форматі Mozilla/Firefox (1.x/2.x)/Netscape. Якщо файл вже існує, він буде перезаписаний. Також будуть збережені cookies з терміном дії "0", що вказує на закінчення сесії.
+save-cookies.description=<p>Зберігає cookies у форматі Mozilla/Firefox(1.x/2.x)/Netscape.</p><div class="desc-note">Перезаписує наявні файли. Також зберігаються cookies сесії з терміном дії <code>0</code>.</div>
 use-head.name=використовувати метод HEAD
-use-head.description=використовує метод HEAD при першому запиті до HTTP сервера.
+use-head.description=Використовує метод <code>HEAD</code> при першому запиті до HTTP сервера.
 user-agent.name=кастомний User Agent
 user-agent.description=
 ftp-user.name=FTP за замовчуванням ім'я користувача
 ftp-user.description=
 ftp-passwd.name=FTP за замовчуванням пароль
-ftp-passwd.description=Якщо URI містить ім'я користувача без пароля, aria2 спочатку отримає пароль з файлу .netrc. Якщо пароль знайдений у файлі .netrc, буде використано цей пароль. В іншому випадку буде використано пароль, заданий у цьому параметрі.
+ftp-passwd.description=<p>Резервний пароль, якщо URI містить ім'я користувача без пароля.</p><div class="desc-note">aria2 спочатку шукає пароль у файлі <code>.netrc</code> і використовує це значення, якщо його не знайдено.</div>
 ftp-pasv.name=Режим пасивного підключення
-ftp-pasv.description=Використовувати пасивний режим у FTP. Якщо встановлено "Ні", буде використовуватися активний режим. Цей параметр не застосовується до SFTP.
+ftp-pasv.description=<p>Використовувати пасивний режим у FTP; якщо встановлено <b>Ні</b>, використовується активний режим.</p><div class="desc-note">Не застосовується до SFTP.</div>
 ftp-proxy.name=FTP проксі сервер
 ftp-proxy.description=
 ftp-proxy-user.name=Ім'я користувача FTP проксі
@@ -625,51 +635,57 @@ ftp-type.description=
 ftp-reuse-connection.name=Повторне використання з'єднання
 ftp-reuse-connection.description=
 ssh-host-key-md.name=Контрольна сума SSH публічного ключа
-ssh-host-key-md.description=Встановіть контрольну суму для публічного ключа SSH хоста. Формат параметра: TYPE=DIGEST. TYPE — це тип хешу. Підтримуються типи sha-1 і md5. DIGEST — це шістнадцяткове значення. Наприклад: sha-1=b030503d4de4539dc7885e6f0f5e256704edf4c3. Цей параметр можна використовувати для перевірки публічного ключа сервера під час використання SFTP. Якщо цей параметр не встановлений, перевірка не проводиться.
+ssh-host-key-md.description=<p>Встановіть контрольну суму для публічного ключа SSH хоста для перевірки SFTP у форматі <code>TYPE=DIGEST</code>.</p><ul><li><b><code>TYPE</code></b>: <code>sha-1</code> або <code>md5</code></li><li><b><code>DIGEST</code></b>: шістнадцяткове значення хешу</li></ul><div class="desc-note"><b>Приклад:</b> <code>sha-1=b030503d4de4539dc7885e6f0f5e256704edf4c3</code><br>Якщо не встановлено (за замовчуванням), перевірка ключа хоста не проводиться.</div>
 bt-detach-seed-only.name=Відокремити лише завдання роздачі
-bt-detach-seed-only.description=Виключати завдання роздачі при обчисленні поточних активних завантажень (див. параметр -j). Це означає, що якщо параметр встановлений на -j3, цей параметр включений, і є 3 активних завдання, і одне з них переходить в режим роздачі, то воно буде виключено з кількості завантажуваних (кількість стане 2), і наступне завдання в черзі розпочнеться.
+bt-detach-seed-only.description=<p>Виключати завдання роздачі при підрахунку поточних активних завантажень (див. <code>-j</code>), дозволяючи запуститися наступному завданню в черзі.</p><div class="desc-note"><b>Приклад:</b> якщо задано <code>-j3</code> і є 3 активних завдання, а одне з них переходить у режим роздачі, кількість активних стане <code>2</code> і розпочнеться наступне завдання.<br>Примітка: завдання роздачі все одно відображаються як активні в методах RPC.</div>
 bt-enable-hook-after-hash-check.name=Увімкнути подію після перевірки хешу
-bt-enable-hook-after-hash-check.description=Дозволяє виконати команду після завершення перевірки хешу завантаження BT (див. параметр -V). За замовчуванням після успішної перевірки хешу буде виконана команда, встановлена через --on-bt-download-complete. Щоб вимкнути цю поведінку, встановіть "Ні".
+bt-enable-hook-after-hash-check.description=<p>Дозволяє виконати команду після завершення перевірки хешу завантаження BT (див. <code>-V</code>).</p><div class="desc-note">За замовчуванням після успішної перевірки хешу виконується команда <code>--on-bt-download-complete</code>; встановіть <b>Ні</b>, щоб вимкнути.</div>
 bt-enable-lpd.name=Увімкнути локальне виявлення вузлів (LPD)
-bt-enable-lpd.description=Увімкнути функцію локального виявлення вузлів. Якщо завантаження є приватним torrent, навіть якщо цей параметр увімкнено, aria2 не використовуватиме цю функцію.
+bt-enable-lpd.description=<p>Увімкнути локальне виявлення вузлів (LPD) у локальній мережі.</p><div class="desc-note">Автоматично вимикається для приватних торрентів, навіть якщо встановлено <b>Так</b>.</div>
 bt-exclude-tracker.name=Виключити сервери BT
-bt-exclude-tracker.description=Список адрес серверів BT, розділений комами. Ви можете використовувати * для відповідності всім адресам, таким чином виключаючи всі сервери.
+bt-exclude-tracker.description=<p>Список адрес трекерів BT для виключення, розділений комами.</p><div class="desc-note">Використовуйте <code>*</code> для виключення всіх трекерів (екрануйте або беріть у лапки в командному рядку).</div>
 bt-external-ip.name=Зовнішня IP-адреса
-bt-external-ip.description=Визначає зовнішню IP-адресу для використання у завантаженнях BitTorrent і DHT. Ця адреса може бути надіслана на сервери BitTorrent. Для DHT цей параметр буде вказувати, що локальний вузол завантажує конкретний торрент. Це критично важливо при використанні DHT у приватних мережах.
+bt-external-ip.description=<p>Визначає зовнішню IP-адресу для використання у завантаженнях BitTorrent і DHT.</p><ul><li>Може надсилатися на трекери BitTorrent</li><li>Оголошує локальний вузол у DHT (критично важливо для DHT у приватних мережах)</li></ul><div class="desc-note">Попри назву «зовнішня», приймає будь-яку IP-адресу.</div>
 bt-force-encryption.name=Примусове шифрування
-bt-force-encryption.description=Вміст повідомлень BT має бути зашифрований за допомогою arc4. Цей параметр є скороченням для встановлення параметрів --bt-require-crypto --bt-min-crypto-level=arc4. Він не змінює значення цих параметрів. Якщо встановлено "Так", буде відхилено старі BT з'єднання і використовуватиметься тільки туманний хеш-рукознач.
+bt-force-encryption.description=<p>Вимагає шифрування корисного навантаження BT за допомогою <code>arc4</code>. Відхиляє застарілі BT-з'єднання і завжди використовує обфусковане рукостискання із шифруванням.</p><div class="desc-note">Скорочення для <code>--bt-require-crypto --bt-min-crypto-level=arc4</code> без прямої зміни цих параметрів.</div>
 bt-hash-check-seed.name=Перевірка хешу файлів перед роздачею
-bt-hash-check-seed.description=Якщо встановлено "Так", перевірка хешу файлів буде проводитися перед початком роздачі, після того як завершиться перевірка цілісності файлів і завантаження. Якщо ви хочете перевіряти файли тільки у разі їх пошкодження або незавершеного завантаження, встановіть "Ні". Цей параметр діє лише для BT-завдань.
+bt-hash-check-seed.description=<p>Якщо встановлено <b>Так</b>, продовжувати роздачу після того, як <code>--check-integrity</code> підтвердить цілісність файлів. Встановіть <b>Ні</b>, щоб перевіряти й довантажувати лише пошкоджені або незавершені файли.</p><div class="desc-note">Діє лише для BT-завдань.</div>
 bt-load-saved-metadata.name=Завантажити збережені метадані
-bt-load-saved-metadata.description=При завантаженні через magnet, спробуйте завантажити файли метаданих, збережені через параметр --bt-save-metadata, перед тим як отримувати метадані торренту через DHT.
+bt-load-saved-metadata.description=<p>При завантаженні через magnet спробувати завантажити локальний файл метаданих, збережений через <code>--bt-save-metadata</code>, перед отриманням із DHT.</p><div class="desc-note">Пропускає отримання метаданих через DHT у разі успішного завантаження.</div>
 bt-max-open-files.name=Максимальна кількість відкритих файлів
 bt-max-open-files.description=Встановлює максимальну кількість файлів, які можна одночасно відкривати при завантаженні через BT/Metalink.
 bt-max-peers.name=Максимальна кількість з'єднаних вузлів
-bt-max-peers.description=Встановлює максимальну кількість з'єднаних вузлів для кожного завантаження BT. 0 означає, що обмежень немає.
+bt-max-peers.description=Встановлює максимальну кількість з'єднаних вузлів для кожного завантаження BT. <code>0</code> означає без обмежень.
 bt-metadata-only.name=Тільки завантажити метадані торренту
-bt-metadata-only.description=Завантажує тільки метадані торренту. Файли, описані у торренті, не будуть завантажуватися. Цей параметр діє тільки для магнітних посилань.
+bt-metadata-only.description=<p>Завантажує тільки метадані торренту без завантаження файлів усередині.</p><div class="desc-note">Діє тільки для магнітних посилань (Magnet URI).</div>
 bt-min-crypto-level.name=Мінімальний рівень шифрування
 bt-min-crypto-level.description=Встановлює мінімальний рівень шифрування для вибору методів шифрування, які відповідають заданому рівню.
 bt-prioritize-piece.name=Пріоритетне завантаження
-bt-prioritize-piece.description=Пробує завантажувати частини файлів з початку або кінця файлів в першу чергу. Це корисно для попереднього перегляду файлів. Можна вказати два ключових слова: head і tail, які слід розділити комою.
+bt-prioritize-piece.description=<p>Надає пріоритет першим і/або останнім частинам кожного файлу для попереднього перегляду. Розділяйте ключові слова комою:</p><ul><li><code>head=SIZE</code>: пріоритет для перших <code>SIZE</code> байт кожного файлу</li><li><code>tail=SIZE</code>: пріоритет для останніх <code>SIZE</code> байт кожного файлу</li></ul><div class="desc-note"><code>SIZE</code> необов'язковий і підтримує <code>K</code> або <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
+bt-sequential.name=Послідовне завантаження
+bt-sequential.description=<p>Завантажувати фрагменти BitTorrent послідовно від початку до кінця. Корисно для перегляду або відтворення медіа під час завантаження.</p><div class="desc-note">Можна поєднувати з <code>--bt-prioritize-piece</code>.</div>
+bt-anti-leech.name=Увімкнути фільтр анти-ліч
+bt-anti-leech.description=Увімкнути фільтрацію недобросовісних пірів BitTorrent для автоматичного блокування відомих лічер-клієнтів і аномальних пірів за вбудованими сигнатурами та аналізом поведінки.
+bt-peer-blacklist.name=Власний чорний список пірів
+bt-peer-blacklist.description=<p>Розділений комами список власних правил блокування пірів BitTorrent:</p><ul><li>З <code>-</code> на початку: перевіряють префікс Peer ID</li><li>Інші правила: перевіряють підрядок назви клієнта або Peer ID (без урахування регістру)</li></ul><div class="desc-note"><b>Приклад:</b> <code>-XL,Thunder,BadBot</code><br>Діє навіть при вимкненому <code>--bt-anti-leech</code>.</div>
 bt-remove-unselected-file.name=Видалити не вибрані файли
-bt-remove-unselected-file.description=Після завершення BT-завдання видаляє з диска файли, які не були вибрані для завантаження. Для вибору файлів використовуйте параметр --select-file.
+bt-remove-unselected-file.description=<p>Після завершення BT-завдання видаляє не вибрані файли (для вибору файлів використовуйте <code>--select-file</code>; інакше вибрані всі файли).</p><div class="desc-note"><b>Увага:</b> файли назавжди видаляються з диска — використовуйте обережно.</div>
 bt-require-crypto.name=Потрібне шифрування
-bt-require-crypto.description=Якщо встановлено "Так", aria2 не прийматиме старі протоколи BitTorrent (\19BitTorrent протокол) і буде використовувати тільки зашифровані з'єднання.
+bt-require-crypto.description=Якщо встановлено <b>Так</b>, aria2 не прийматиме старі протоколи BitTorrent (<code>\19BitTorrent protocol</code>) і завжди використовуватиме обфусковані рукостискання.
 bt-request-peer-speed-limit.name=Очікувана швидкість завантаження
-bt-request-peer-speed-limit.description=Якщо загальна швидкість завантаження BT-завдання нижча за задану, aria2 тимчасово збільшить кількість з'єднань для покращення швидкості.
+bt-request-peer-speed-limit.description=<p>Якщо загальна швидкість завантаження BT-завдання нижча за задану, aria2 тимчасово збільшить кількість з'єднань для прискорення.</p><div class="desc-note">Підтримуються одиниці <code>K</code> або <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 bt-save-metadata.name=Зберегти метадані торренту
-bt-save-metadata.description=Зберігає метадані торренту у файл ".torrent". Цей параметр діє тільки для магнітних посилань.
+bt-save-metadata.description=<p>Зберігає метадані magnet-посилання у файл <code>.torrent</code> з іменем у вигляді шістнадцяткового info hash у каталозі завантаження.</p><div class="desc-note">Діє тільки для магнітних посилань. Пропускається, якщо файл із такою назвою вже існує.</div>
 bt-seed-unverified.name=Не перевіряти файли перед роздачею
 bt-seed-unverified.description=Не перевіряти хеш кожної частини файлів, що були раніше завантажені.
 bt-stop-timeout.name=Автоматичне зупинення при нульовій швидкості
-bt-stop-timeout.description=Зупиняє завантаження, якщо швидкість завантаження залишатиметься 0 протягом встановленого часу.
+bt-stop-timeout.description=Зупиняє завантаження, якщо швидкість залишається <code>0</code> протягом вказаного часу (в секундах). Встановіть <code>0</code>, щоб вимкнути.
 bt-tracker.name=Сервер BT
-bt-tracker.description=Список серверів BT, розділений комами. Ці адреси не будуть виключені за допомогою параметра --bt-exclude-tracker.
+bt-tracker.description=<p>Список додаткових адрес трекерів BT, розділений комами.</p><div class="desc-note">Додаються після фільтрації <code>--bt-exclude-tracker</code>, тому не виключаються цим параметром.</div>
 bt-tracker-connect-timeout.name=Час очікування підключення до сервера BT
-bt-tracker-connect-timeout.description=Встановлює час очікування підключення до сервера BT (в секундах).
+bt-tracker-connect-timeout.description=<p>Встановлює час очікування підключення до трекера BT (в секундах).</p><div class="desc-note">Після підключення цей параметр більше не діє — використовується <code>--bt-tracker-timeout</code>.</div>
 bt-tracker-interval.name=Інтервал між запитами до сервера BT
-bt-tracker-interval.description=Встановлює інтервал між запитами до сервера BT (в секундах).
+bt-tracker-interval.description=<p>Встановлює фіксований інтервал між запитами до трекера BT (в секундах), перевизначаючи інтервал від трекера.</p><div class="desc-note">Встановіть <code>0</code>, щоб aria2 автоматично визначав інтервал за відповідями трекера та прогресом.</div>
 bt-tracker-timeout.name=Час очікування сервера BT
 bt-tracker-timeout.description=
 dht-file-path.name=Файл DHT (IPv4)
@@ -677,191 +693,198 @@ dht-file-path.description=Змінює шлях до файлу маршрути
 dht-file-path6.name=Файл DHT (IPv6)
 dht-file-path6.description=Змінює шлях до файлу маршрутизації DHT для IPv6.
 dht-listen-port.name=Порт прослуховування DHT
-dht-listen-port.description=Встановлює порт для прослуховування DHT (IPv4, IPv6) і UDP серверів.
+dht-listen-port.description=<p>UDP-порти для прослуховування DHT (IPv4, IPv6) і UDP-трекерів.</p><ul><li>Кілька портів: <code>6881,6885</code></li><li>Діапазон портів: <code>6881-6999</code></li><li>Комбіновано: <code>6881-6889,6999</code></li></ul>
 dht-message-timeout.name=Час очікування повідомлень DHT
 dht-message-timeout.description=
 enable-dht.name=Увімкнути DHT (IPv4)
-enable-dht.description=Увімкнути підтримку DHT для IPv4. Цей параметр також увімкне підтримку UDP серверів.
+enable-dht.description=<p>Увімкнути підтримку DHT для IPv4 та UDP-трекерів.</p><div class="desc-note">Автоматично вимикається для приватних торрентів, навіть якщо встановлено <b>Так</b>.</div>
 enable-dht6.name=Увімкнути DHT (IPv6)
-enable-dht6.description=Увімкнути підтримку DHT для IPv6. Якщо торрент приватний, навіть за встановленого параметра "Так", aria2 не увімкне DHT.
+enable-dht6.description=<p>Увімкнути підтримку DHT для IPv6 (порт налаштовується через <code>--dht-listen-port</code>).</p><div class="desc-note">Автоматично вимикається для приватних торрентів, навіть якщо встановлено <b>Так</b>.</div>
 enable-peer-exchange.name=Увімкнути обмін вузлами
-enable-peer-exchange.description=Увімкнути розширення обміну вузлами. Якщо торрент приватний, навіть за встановленого параметра "Так", aria2 не увімкне цю функцію.
+enable-peer-exchange.description=<p>Увімкнути розширення обміну вузлами (PEX).</p><div class="desc-note">Автоматично вимикається для приватних торрентів, навіть якщо встановлено <b>Так</b>.</div>
 follow-torrent.name=Слідувати за вмістом торрент-файлу
-follow-torrent.description=Якщо встановлено "Так" або "Тільки пам'ять", aria2 прочитає та завантажить файли, згадані в торрент-файлі після завершення завантаження торрент-файлу.
+follow-torrent.description=<p>Дія після завантаження файлу <code>.torrent</code> або <code>application/x-bittorrent</code>:</p><ul><li><b>Так</b>: зберігає на диск, потім читає та завантажує його файли</li><li><b>Тільки пам'ять</b>: тримає в пам'яті без запису на диск і завантажує файли</li><li><b>Ні</b>: зберігає лише <code>.torrent</code> без завантаження вмісту</li></ul>
 listen-port.name=Порт прослуховування BT
-listen-port.description=Встановлює TCP порт для прослуховування BT-завдань.
+listen-port.description=<p>TCP-порти для прослуховування BT-завдань.</p><ul><li>Кілька портів: <code>6881,6885</code></li><li>Діапазон портів: <code>6881-6999</code></li><li>Комбіновано: <code>6881-6889,6999</code></li></ul>
 enable-pmap.name=Увімкнути UPnP порт мапінг
-enable-pmap.description=Увімкнути автоматичний UPnP порт мапінг для BT-завдань і DHT.
+enable-pmap.description=<p>Увімкнути автоматичний UPnP порт мапінг для BT-завдань і DHT та оновлення зовнішньої IP-адреси (<code>bt-external-ip</code>) для кращої зв'язності й виявлення пірів.</p><div class="desc-note">Потребує увімкненого UPnP на вашому роутері/шлюзі.</div>
 max-overall-upload-limit.name=Максимальна глобальна швидкість завантаження
-max-overall-upload-limit.description=Встановлює максимальну швидкість глобального завантаження (в байтах на секунду).
+max-overall-upload-limit.description=<p>Встановлює максимальну глобальну швидкість віддачі (байт/с). <code>0</code> означає без обмежень.</p><div class="desc-note">Підтримуються одиниці <code>K</code> або <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 max-upload-limit.name=Максимальна швидкість завантаження
-max-upload-limit.description=Встановлює максимальну швидкість завантаження для кожного завдання.
+max-upload-limit.description=<p>Встановлює максимальну швидкість віддачі для кожного завдання (байт/с). <code>0</code> означає без обмежень.</p><div class="desc-note">Підтримуються одиниці <code>K</code> або <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 peer-id-prefix.name=Префікс ID вузла
-peer-id-prefix.description=Встановлює префікс для ID вузла в BT.
+peer-id-prefix.description=<p>Встановлює префікс для <code>20</code>-байтного ID вузла в BT.</p><div class="desc-note">Обрізається до 20 байт, якщо довший; доповнюється випадковими байтами, якщо коротший.</div>
 peer-agent.name=Агент Peer
 peer-agent.description=Встановлює рядок для версії клієнта при виконанні BT розширеного рукостискання.
 seed-ratio.name=Мінімальне співвідношення поширення
-seed-ratio.description=Встановлює співвідношення поширення. Завершить роздачу, коли співвідношення досягне цього значення.
+seed-ratio.description=<p>Роздавати завершені торренти до досягнення цього співвідношення. Настійно рекомендуються значення <code>&gt;= 1.0</code>; <code>0.0</code> означає без обмежень.</p><div class="desc-note">У поєднанні з <code>--seed-time</code> роздача припиняється щойно виконається будь-яка з умов.</div>
 seed-time.name=Мінімальний час роздачі
-seed-time.description=Встановлює мінімальний час роздачі в хвилинах.
+seed-time.description=<p>Встановлює мінімальний час роздачі в хвилинах (допускаються дробові значення).</p><div class="desc-note">Встановіть <code>0</code>, щоб вимкнути роздачу після завершення завантаження.</div>
 follow-metalink.name=Завантажити файли з Metalink
-follow-metalink.description=Якщо встановлено "Так" або "Тільки пам'ять", aria2 завантажить файли, згадані в Metalink файлі після завершення завантаження цього файлу.
+follow-metalink.description=<p>Дія після завантаження файлу <code>.meta4</code> / <code>.metalink</code> (або відповідного MIME-типу):</p><ul><li><b>Так</b>: зберігає на диск, потім читає та завантажує його файли</li><li><b>Тільки пам'ять</b>: тримає в пам'яті без запису на диск і завантажує файли</li><li><b>Ні</b>: зберігає лише файл Metalink без завантаження вмісту</li></ul>
 metalink-base-uri.name=Основний URI
-metalink-base-uri.description=Встановлює основний URI для розбору відносних URI в Metalink файлі.
+metalink-base-uri.description=<p>Встановлює основний URI для розбору відносних URL в елементах <code>metalink:url</code> і <code>metalink:metaurl</code> локальних файлів Metalink.</p><div class="desc-note">Має закінчуватися на <code>/</code>, якщо URI вказує на каталог.</div>
 metalink-language.name=Мова
 metalink-language.description=
 metalink-location.name=Преферований розташування сервера
-metalink-location.description=Місце розташування преферованого сервера.
+metalink-location.description=Місце розташування переважного сервера; приймає список через кому (наприклад, <code>jp,us</code>).
 metalink-os.name=Операційна система
 metalink-os.description=Операційна система для завантаження файлів.
 metalink-version.name=Номер версії
 metalink-version.description=Номер версії файлу для завантаження.
 metalink-preferred-protocol.name=Переважний протокол
-metalink-preferred-protocol.description=Вказує переважний протокол для використання. Може бути встановлено на http, https, ftp або "none". Якщо встановлено "none", ця опція буде відключена.
+metalink-preferred-protocol.description=Вказує переважний протокол: <code>http</code>, <code>https</code>, <code>ftp</code> або <b>none</b> (вимкнено).
 metalink-enable-unique-protocol.name=Використовувати тільки один протокол
-metalink-enable-unique-protocol.description=Якщо для файлу Metalink доступно кілька протоколів і ця опція встановлена на "так", aria2 буде використовувати тільки один з них. Вкажіть переважний протокол за допомогою параметра --metalink-preferred-protocol.
+metalink-enable-unique-protocol.description=<p>Якщо для дзеркала Metalink доступно кілька протоколів, використовувати тільки один із них.</p><div class="desc-note">Вкажіть переважний протокол за допомогою параметра <code>--metalink-preferred-protocol</code>.</div>
 enable-rpc.name=Увімкнути сервер JSON-RPC/XML-RPC
 enable-rpc.description=
 pause-metadata.name=Припинити після завантаження торрент-файла
-pause-metadata.description=Пауза в завантаженні після завершення завантаження торрент-файлів. В aria2 є 3 типи завантаження торрент-файлів: (1) Завантаження файлу .torrent. (2) Завантаження торрент-файлів через магнітні посилання. (3) Завантаження файлів Metalink. Після завантаження цих файлів завантаження продовжиться згідно з їхнім вмістом. Ця опція припиняє наступні завантаження. Ця опція працює лише тоді, коли увімкнено параметр --enable-rpc.
+pause-metadata.description=<p>Призупиняти подальші завантаження після отримання метаданих (3 типи):</p><ul><li>Завантаження файлу <code>.torrent</code></li><li>Отримання метаданих торренту через магнітне посилання</li><li>Завантаження файлу Metalink</li></ul><div class="desc-note">Працює лише тоді, коли увімкнено <code>--enable-rpc=true</code>.</div>
 rpc-allow-origin-all.name=Приймати всі віддалені запити
-rpc-allow-origin-all.description=Додає в заголовок відповіді RPC поле Access-Control-Allow-Origin зі значенням *.
+rpc-allow-origin-all.description=Додає в заголовок відповіді RPC поле <code>Access-Control-Allow-Origin: *</code>.
 rpc-listen-all.name=Слухати на всіх мережевих інтерфейсах
-rpc-listen-all.description=Слухати запити JSON-RPC/XML-RPC на всіх мережевих інтерфейсах. Якщо встановлено "ні", буде слухатися тільки локальна мережа.
+rpc-listen-all.description=Слухати запити JSON-RPC/XML-RPC на всіх мережевих інтерфейсах. Якщо встановлено <b>ні</b>, прослуховується тільки локальний інтерфейс.
 rpc-listen-port.name=Порт для прослуховування
 rpc-listen-port.description=
 rpc-max-request-size.name=Максимальний розмір запиту
 rpc-max-request-size.description=Встановлює максимальний розмір запиту JSON-RPC/XML-RPC. Якщо aria2 виявить, що запит перевищує вказаний розмір, він автоматично розірве з'єднання.
 rpc-save-upload-metadata.name=Зберігати метадані завантажених торрентів
-rpc-save-upload-metadata.description=Зберігати завантажені торрент-файли або файли Metalink в каталозі, вказаному параметром dir. Ім'я файлу складається з метаданих після хешу SHA-1 та розширення. Для торрент-файлів розширення ".torrent", для Metalink - ".meta4". Якщо ця опція встановлена на "ні", завантаження, додані через aria2.addTorrent() або aria2.addMetalink(), не можна зберегти через параметр --save-session.
+rpc-save-upload-metadata.description=<p>Зберігати завантажені метадані торрентів або Metalink у каталозі <code>--dir</code> з іменем у вигляді SHA-1 хешу та розширення (<code>.torrent</code> або <code>.meta4</code>).</p><div class="desc-note">Якщо встановлено <b>ні</b>, завдання, додані через <code>aria2.addTorrent()</code> або <code>aria2.addMetalink()</code>, не зберігатимуться через <code>--save-session</code>.</div>
 rpc-secure.name=Увімкнути SSL/TLS
-rpc-secure.description=RPC передаватиме дані через SSL/TLS. RPC клієнт повинен підключатися до сервера через протокол https. Для клієнтів WebSocket використовується протокол wss. Використовуйте параметри --rpc-certificate і --rpc-private-key для налаштування сертифіката та приватного ключа сервера.
+rpc-secure.description=<p>Шифрувати транспорт RPC за допомогою SSL/TLS: клієнти мають підключатися через <code>https</code> (або <code>wss</code> для WebSocket).</p><div class="desc-note">Використовуйте параметри <code>--rpc-certificate</code> і <code>--rpc-private-key</code> для налаштування сертифіката та приватного ключа сервера.</div>
 allow-overwrite.name=Дозволити перезапис
-allow-overwrite.description=Перезавантажити файл, якщо відповідний контрольний файл відсутній. Дивіться параметр --auto-file-renaming.
+allow-overwrite.description=<p>Перезавантажити файл із початку та перезаписати наявні файли, якщо відповідний контрольний файл відсутній.</p><div class="desc-note">Дивіться також параметр <code>--auto-file-renaming</code>.</div>
 allow-piece-length-change.name=Дозволити зміну розміру шматка
-allow-piece-length-change.description=Якщо встановлено "ні", при зміні розміру шматка aria2 припинить завантаження. Якщо встановлено "так", завантаження продовжиться, але частина прогресу буде втрачена.
+allow-piece-length-change.description=<p>Поведінка, коли розмір фрагмента відрізняється від контрольного файлу:</p><ul><li><b>ні</b>: припиняє завантаження</li><li><b>так</b>: продовжує завантаження, але частина прогресу буде втрачена</li></ul>
 always-resume.name=Завжди відновлювати завантаження
-always-resume.description=Завжди намагатися відновити завантаження. Якщо встановлено "так", aria2 завжди намагатиметься відновити завантаження, і якщо це не вдасться, завантаження буде припинено. Якщо встановлено "ні", aria2 завантажить файл заново, якщо URI не підтримує відновлення або при досягненні максимального числа спроб відновлення.
+always-resume.description=<p>Поведінка, коли сервери не підтримують відновлення:</p><ul><li><b>так</b>: завжди намагається відновити завантаження і припиняє його в разі невдачі</li><li><b>ні</b>: перезапускає з початку, якщо всі URI або <code>N</code> URI не підтримують відновлення (<code>N</code> задається через <code>--max-resume-failure-tries</code>)</li></ul>
 async-dns.name=Асинхронний DNS
 async-dns.description=
+doh.name=DNS over HTTPS (DoH)
+doh.description=<p>Вказує URL сервера DNS over HTTPS (DoH) для шифрованого розв'язання DNS; залиште порожнім для системного/асинхронного DNS.</p><div class="desc-note"><b>Приклад:</b> <code>https://1.1.1.1/dns-query</code> або <code>https://8.8.8.8/dns-query</code><br><b>Примітка:</b> aria2 суворо використовує DoH без повернення до відкритого DNS; переконайтеся, що сервер доступний.</div>
+doh-proxy.name=Проксі-сервер DoH
+doh-proxy.description=<p>Вказує проксі-сервер для запитів DNS over HTTPS (DoH):</p><ul><li><b>Порожнє</b>: пряме з'єднання</li><li><code>auto</code>: автоматично використовує <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> та змінні середовища проксі</li><li><b>Окремий проксі</b>: формат <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">Завжди ігнорує <code>--no-proxy</code>.</div>
 auto-file-renaming.name=Автоматичне перейменування файлів
-auto-file-renaming.description=Перейменувати існуючі файли. Ця опція діє тільки для завантажень HTTP(S)/FTP. Нові імена файлів отримають число (1..9999) перед розширенням.
+auto-file-renaming.description=<p>Автоматично перейменовувати наявні файли, додаючи <code>.1</code> до <code>.9999</code> перед розширенням.</p><div class="desc-note">Діє тільки для завантажень HTTP(S)/FTP.</div>
 auto-save-interval.name=Інтервал автоматичного збереження
-auto-save-interval.description=Автоматично зберігати контрольні файли (*.aria2) через вказаний інтервал часу в секундах. Якщо встановлено 0, файли не зберігаються автоматично під час завантаження, але зберігаються після завершення.
+auto-save-interval.description=<p>Автоматично зберігати контрольний файл (<code>*.aria2</code>) кожні <code>SEC</code> секунд. Встановіть <code>0</code>, щоб не зберігати періодично під час завантаження.</p><div class="desc-note">aria2 завжди зберігає контрольний файл при зупинці незалежно від значення. Допустимий діапазон: <code>0-600</code>.</div>
 conditional-get.name=Умовне завантаження
-conditional-get.description=Завантажувати файл лише тоді, коли локальний файл є застарілим порівняно з віддаленим. Ця опція працює лише для завантажень HTTP(S). Якщо в Metalink вказано розмір файлу, функція не працюватиме.
+conditional-get.description=<p>Завантажувати файл лише тоді, коли локальний файл старіший за віддалений, використовуючи заголовок <code>If-Modified-Since</code>.</p><div class="desc-note"><b>Обмеження:</b> лише HTTP(S); ігнорується, якщо в Metalink вказано розмір файлу або існує контрольний файл, і ігнорує <code>Content-Disposition</code>.<br>Використовує <code>--out</code> або ім'я з URI для перевірки часу модифікації; потребує <code>--allow-overwrite</code> для перезапису.</div>
 conf-path.name=Шлях до файлу конфігурації
 conf-path.description=
 console-log-level.name=Рівень журналу консолі
 console-log-level.description=
 content-disposition-default-utf8.name=Використовувати UTF-8 для обробки Content-Disposition
-content-disposition-default-utf8.description=Обробляти рядки в заголовку "Content-Disposition" за допомогою кодування UTF-8 замість ISO-8859-1, наприклад, для імен файлів, але не для розширених імен файлів.
+content-disposition-default-utf8.description=<p>Обробляти рядки в лапках у заголовку <code>Content-Disposition</code> (наприклад, <code>filename</code>) у кодуванні <code>UTF-8</code> замість <code>ISO-8859-1</code>.</p><div class="desc-note">Не застосовується до розширених параметрів імені файлу (<code>filename*</code>).</div>
 daemon.name=Увімкнути фоновий процес
 daemon.description=
 deferred-input.name=Відкладене завантаження
-deferred-input.description=Якщо встановлено "так", aria2 не буде читати всі URI з файлу, вказаного параметром --input-file, при старті, а буде завантажувати їх по мірі необхідності. Це зменшує використання пам'яті при наявності великої кількості URI в файлі. Якщо встановлено "ні", всі URI будуть прочитані при старті. Параметр --deferred-input буде відключений при використанні -save-session.
+deferred-input.description=<p>Керує тим, коли URI та параметри читаються з файлу <code>--input-file</code>:</p><ul><li><b>так</b>: читає записи за потреби, зменшуючи використання пам'яті для великих файлів</li><li><b>ні</b>: читає всі записи при старті</li></ul><div class="desc-note">Автоматично вимикається при використанні разом із <code>--save-session</code>.</div>
 disable-ipv6.name=Вимкнути IPv6
 disable-ipv6.description=
 disk-cache.name=Кеш на диску
-disk-cache.description=Увімкнути кешування на диску. Якщо встановлено 0, кеш буде вимкнено. Дані завантаження зберігаються в пам'яті та кешуються на диск, що зменшує кількість операцій введення-виведення на диску. Розмір кешу можна вказати в байтах, включаючи K або M (1K = 1024, 1M = 1024K).
+disk-cache.description=<p>Кешувати завантажені дані в пам'яті (спільно для всіх завантажень, до <code>SIZE</code> байт) і записувати на диск більшими блоками для зменшення операцій введення-виведення. Встановіть <code>0</code>, щоб вимкнути.</p><div class="desc-note">Дозволяє уникати читання з диска під час перевірки хешів, коли дані в кеші.<br>Підтримуються одиниці <code>K</code> або <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 download-result.name=Результат завантаження
-download-result.description=Ця опція змінює формат виведення результату завантаження. Якщо встановлено "за замовчуванням", виводиться GID, статус, середня швидкість завантаження та шлях/URI. Якщо є кілька файлів, виводиться тільки шлях/URI першого файлу. Якщо встановлено "повний", виводяться GID, статус, середня швидкість завантаження, прогрес і шлях/URI для кожного файлу.
+download-result.description=<p>Змінює формат виведення результатів завантаження в консолі:</p><ul><li><b>default</b>: виводить GID, статус, середню швидкість і шлях/URI першого файлу</li><li><b>full</b>: додає відсоток прогресу та виводить кожен файл в окремому рядку</li><li><b>hide</b>: приховує результати завантаження</li></ul>
 dscp.name=DSCP
-dscp.description=Налаштування значення DSCP для пакунків BT у QoS. Цей параметр встановлює лише біт DSCP в полі TOS пакунка IP.
+dscp.description=<p>Встановлює біти DSCP у полі TOS вихідних IP-пакетів BitTorrent для QoS (не все поле TOS).</p><div class="desc-note">Значення з RFC, документації або Wikipedia використовуйте як є; значення з <code>/usr/include/netinet/ip.h</code> діліть на <code>4</code> (інакше, наприклад, CS1 стане CS4).</div>
 rlimit-nofile.name=Максимальна кількість відкритих дескрипторів файлів
-rlimit-nofile.description=Встановіть м'яке обмеження для кількості відкритих дескрипторів файлів. Ця опція активується лише за таких умов: а. система підтримує це (posix). б. обмеження не перевищує жорстке обмеження (hard limit). в. вказане обмеження вище поточного м'якого обмеження. Це еквівалентно встановленню ulimit, за винятком того, що воно не може знижувати обмеження. Ця опція доступна лише в системах, які підтримують API rlimit.
+rlimit-nofile.description=<p>Підвищує м'яке обмеження кількості відкритих дескрипторів файлів (як <code>ulimit -n</code>, але не знижує його). Активується лише за таких умов:</p><ul><li>Система підтримує POSIX API <code>rlimit</code></li><li>Значення не перевищує жорстке обмеження (hard limit)</li><li>Значення вище поточного м'якого обмеження</li></ul>
 enable-color.name=Використовувати кольори в терміналі
 enable-color.description=
 enable-mmap.name=Увімкнути MMap
-enable-mmap.description=Мапувати файли в пам'ять. Ця опція не діє, якщо не включено попереднє виділення простору для файлів. Див. --file-allocation.
+enable-mmap.description=<p>Мапувати файли безпосередньо в пам'ять.</p><div class="desc-note">Може не працювати, якщо не увімкнено попереднє виділення простору (див. <code>--file-allocation</code>).</div>
 event-poll.name=Метод опитування подій
-event-poll.description=Встановіть метод опитування подій. Доступні варіанти включають epoll, kqueue, port, poll та select. Для epoll, kqueue, port і poll доступні лише за умови підтримки системою. Останні версії Linux підтримують epoll. Різні *BSD системи, включаючи Mac OS X, підтримують kqueue. Open Solaris підтримує port. Значення за замовчуванням залежить від вашої операційної системи.
+event-poll.description=<p>Задає метод опитування подій (доступність залежить від ОС):</p><ul><li><code>epoll</code>: сучасний Linux</li><li><code>kqueue</code>: *BSD / macOS</li><li><code>port</code>: Open Solaris</li><li><code>libuv</code>: IOCP у Windows (типовий для розширених збірок Windows)</li><li><code>poll</code> / <code>select</code>: портативні варіанти</li></ul><div class="desc-note">Типове значення залежить від операційної системи.</div>
 file-allocation.name=Метод виділення файлів
-file-allocation.description=Визначає метод виділення файлів. "none" не виділяє місце для файлів заздалегідь. "prealloc" виділяє місце перед початком завантаження. Це займе певний час в залежності від розміру файлу. Якщо ви використовуєте нові файлові системи, такі як ext4 (з підтримкою розширень), btrfs, xfs або NTFS (тільки для MinGW), "falloc" є найкращим варіантом. Він майже миттєво виділяє місце для великих файлів (сотні GiB). Не використовуйте falloc на старих файлових системах, таких як ext3 та FAT32, оскільки це займає стільки ж часу, що й prealloc, і буде блокувати aria2 до завершення виділення. Якщо ваша система не підтримує функцію posix_fallocate(3), falloc може бути недоступним. "trunc" використовує системний виклик ftruncate(2) або специфічну для платформи реалізацію для обрізання файлів до певної довжини. В завантаженнях BitTorrent з кількома файлами, якщо один файл має спільні фрагменти з іншими файлами, то ці файли також будуть виділені.
+file-allocation.description=<p>Визначає метод попереднього виділення місця на диску перед завантаженням:</p><ul><li><b>none</b>: не виділяє місце заздалегідь</li><li><code>prealloc</code>: виділяє місце перед початком завантаження (може тривати довго для великих файлів)</li><li><code>falloc</code>: майже миттєве виділення на ext4, btrfs, xfs або NTFS (тільки збірки MinGW); не використовуйте на ext3/FAT32 (блокує aria2 як prealloc), потребує <code>posix_fallocate(3)</code></li><li><code>trunc</code>: обрізає файли до потрібної довжини через <code>ftruncate(2)</code> або платформений аналог</li></ul><div class="desc-note">У багатофайлових торрентах сусідні файли зі спільними фрагментами також виділяються.</div>
 force-save.name=Зберегти запис завантаження
-force-save.description=Зберігати завдання, навіть якщо воно завершене або видалене, при використанні параметра --save-session. Ця опція також збереже контрольні файли в таких випадках. Вона може зберігати BT завдання, які вважаються завершеними, але ще продовжують роздачу.
+force-save.description=<p>Зберігати завершені або видалені завдання (разом із контрольними файлами) при використанні <code>--save-session</code>.</p><div class="desc-note">Корисно для збереження завершених BT-завдань, які ще продовжують роздачу.</div>
 save-not-found.name=Зберігати файли, які не знайдені
-save-not-found.description=При використанні параметра --save-session, навіть якщо файли в завданні не існують, зберігати це завантаження. Ця опція також збереже таку ситуацію в контрольних файлах.
+save-not-found.description=Зберігати завдання (та їх контрольні файли) через <code>--save-session</code>, навіть якщо файл не знайдено на сервері.
 hash-check-only.name=Перевірка тільки хешів
-hash-check-only.description=Якщо встановлено "так", після перевірки хешу, використовуючи опцію --check-integrity, завантаження буде припинено в залежності від того, чи завершено завантаження.
+hash-check-only.description=Якщо встановлено <b>так</b>, після завершення перевірки хешу за допомогою <code>--check-integrity</code> завантаження буде припинено незалежно від того, чи завершено файл.
 human-readable.name=Читабельний вивід в консолі
-human-readable.description=Виводити розміри та швидкість у форматі, зручному для людини (наприклад, 1.2Ki, 3.4Mi).
+human-readable.description=Виводити розміри та швидкість у форматі, зручному для людини (наприклад, <code>1.2Ki</code>, <code>3.4Mi</code>) у консолі.
 keep-unfinished-download-result.name=Зберігати незавершені завантаження
-keep-unfinished-download-result.description=Зберігати всі незавершені результати завантаження, навіть якщо їх кількість перевищує встановлену за допомогою --max-download-result. Це допоможе зберігати всі незавершені завантаження у файлі сесії (див. опцію --save-session). Важливо, що кількість незавершених завдань не обмежена. Якщо ви не хочете цього, вимкніть опцію.
+keep-unfinished-download-result.description=<p>Зберігати всі незавершені результати завантаження навіть понад ліміт <code>--max-download-result</code>, щоб їх можна було зберегти через <code>--save-session</code>.</p><div class="desc-note"><b>Примітка:</b> кількість збережених незавершених результатів не обмежена; вимкніть опцію, якщо це небажано.</div>
 max-download-result.name=Максимальна кількість результатів завантаження
-max-download-result.description=Встановіть максимальну кількість результатів завантаження, які можуть зберігатися в пам'яті. Результати завантаження включають завершені/помилкові/видалені завантаження. Результати зберігаються в черзі з принципом FIFO, тому в черзі може зберігатися тільки вказана кількість результатів. Коли черга заповнена і створюється новий результат, найстаріший буде видалений, а новий буде додано в кінець. Якщо встановити значення на 0, результати не зберігаються. Зауважте, що незавершені завантаження завжди зберігаються в пам'яті, незалежно від цієї опції. Див. опцію --keep-unfinished-download-result.
+max-download-result.description=<p>Максимальна кількість завершених (виконаних/помилкових/видалених) результатів у пам'яті в черзі FIFO; найстаріші видаляються при переповненні. Значення <code>0</code> не зберігає результати.</p><div class="desc-note">Великі значення можуть збільшити використання пам'яті після тисяч завантажень. Незавершені завдання зберігаються завжди (див. <code>--keep-unfinished-download-result</code>).</div>
 max-mmap-limit.name=Максимальний ліміт MMap
-max-mmap-limit.description=Встановіть максимальний розмір файлу, при якому дозволяється використовувати MMap (див. опцію --enable-mmap). Розмір файлу визначається сумою всіх файлів в завданні. Наприклад, якщо завантаження містить 5 файлів, то розмір файлу — це їх загальний розмір. Якщо розмір файлу перевищує цей ліміт, MMap буде вимкнено.
+max-mmap-limit.description=<p>Максимальний загальний розмір файлів для використання MMap (див. <code>--enable-mmap</code>); для більших завдань MMap вимикається.</p><div class="desc-note">Визначається як сума всіх файлів у багатофайловому завантаженні.</div>
 max-resume-failure-tries.name=Максимальна кількість спроб відновлення
-max-resume-failure-tries.description=Якщо опція --always-resume встановлена в "ні", aria2 почне завантаження з початку, якщо виявить N URI, які не підтримують відновлення. Якщо N встановлено в 0, завантаження з початку буде здійснено лише у разі, коли жоден URI не підтримує відновлення. Див. опцію --always-resume.
+max-resume-failure-tries.description=<p>Використовується з <code>--always-resume=false</code>: перезапускає завантаження з початку після виявлення <code>N</code> URI, що не підтримують відновлення.</p><div class="desc-note">Встановіть <code>0</code>, щоб починати заново лише коли жоден URI не підтримує відновлення.</div>
 min-tls-version.name=Мінімальна версія TLS
 min-tls-version.description=Встановіть мінімальну підтримувану версію SSL/TLS.
 log-level.name=Рівень журналу
 log-level.description=
 optimize-concurrent-downloads.name=Оптимізувати кількість одночасних завантажень
-optimize-concurrent-downloads.description=Оптимізує кількість одночасних завантажень залежно від доступної пропускної здатності. aria2 використовує раніше обчислену швидкість завантаження через правило N = A + B Log10 (швидкість у Мбіт/с), щоб визначити кількість одночасних завантажень. Параметри A і B можна змінювати через параметри, розділяючи їх двокрапкою. Значення за замовчуванням (A=5, B=25) дозволяють здійснювати зазвичай 5 одночасних завантажень на мережі 1Mbps, і 50 на мережі 100Mbps. Кількість одночасних завантажень не може перевищувати максимальне значення, визначене параметром --max-concurrent-downloads.
+optimize-concurrent-downloads.description=<p>Динамічно оптимізує кількість одночасних завантажень залежно від доступної пропускної здатності за формулою <code>N = A + B * log10(Mbps)</code>.</p><div class="desc-note">Коефіцієнти задаються як <code>A:B</code> (за замовчуванням <code>5:25</code> — ~5 при 1Mbps і 50+ при 100Mbps); все одно обмежено параметром <code>--max-concurrent-downloads</code>.</div>
 piece-length.name=Розмір фрагмента файлу
-piece-length.description=Встановіть розмір фрагментів файлів для HTTP/FTP завантажень. aria2 розділяє файли за цим розміром. Усі розділи будуть кратні цьому розміру. Ця опція не застосовується до BitTorrent завантажень. Якщо в Metalink файлі містяться результати хешування фрагментів, ця опція також не застосовується.
+piece-length.description=<p>Встановіть розмір фрагментів файлів для HTTP/FTP завантажень; усі розділення будуть кратні цьому розміру.</p><div class="desc-note">Не застосовується до BitTorrent та файлів Metalink із хешами фрагментів.</div>
 show-console-readout.name=Показати вивід на консоль
 show-console-readout.description=
 summary-interval.name=Інтервал виводу зведення
-summary-interval.description=Встановіть інтервал виведення зведення прогресу завантаження (в секундах). Якщо встановити в 0, виведення буде вимкнено.
+summary-interval.description=Встановіть інтервал виведення зведення прогресу завантаження (в секундах). Значення <code>0</code> вимикає виведення.
 max-overall-download-limit.name=Максимальна глобальна швидкість завантаження
-max-overall-download-limit.description=Встановіть максимальну глобальну швидкість завантаження (байт/сек). 0 означає без обмежень. Ви можете використовувати одиниці K або M (1K = 1024, 1M = 1024K).
+max-overall-download-limit.description=<p>Встановіть максимальну глобальну швидкість завантаження (байт/с). <code>0</code> означає без обмежень.</p><div class="desc-note">Підтримуються одиниці <code>K</code> або <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 max-download-limit.name=Максимальна швидкість завантаження для завдання
-max-download-limit.description=Встановіть максимальну швидкість завантаження для кожного завдання (байт/сек). 0 означає без обмежень. Ви можете використовувати одиниці K або M (1K = 1024, 1M = 1024K).
+max-download-limit.description=<p>Встановіть максимальну швидкість завантаження для кожного завдання (байт/с). <code>0</code> означає без обмежень.</p><div class="desc-note">Підтримуються одиниці <code>K</code> або <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 no-conf.name=Вимкнути конфігураційний файл
 no-conf.description=
 no-file-allocation-limit.name=Обмеження на виділення файлів
-no-file-allocation-limit.description=Не порівнювати з цим параметром для файлів меншого розміру. Ви можете використовувати одиниці K або M (1K = 1024, 1M = 1024K).
+no-file-allocation-limit.description=<p>Не виконувати попереднє виділення місця для файлів, менших за <code>SIZE</code>.</p><div class="desc-note">Підтримуються одиниці <code>K</code> або <code>M</code> (<code>1K = 1024</code>, <code>1M = 1024K</code>).</div>
 parameterized-uri.name=Увімкнути підтримку параметризованих URI
-parameterized-uri.description=Увімкнути підтримку параметризованих URI. Ви можете вказати набір частин: http://{sv1,sv2,sv3}/foo.iso. Ви також можете використовувати лічильник кроків для вказівки числової послідовності: http://host/image[000-100:2].img. Лічильник можна пропустити. Якщо всі URI не вказують на той самий файл, наприклад в другому прикладі, потрібно використовувати опцію -Z.
+parameterized-uri.description=<p>Увімкнути розгортання параметризованих URI за наборами або числовими послідовностями:</p><ul><li><b>Набір:</b> <code>http://{sv1,sv2,sv3}/foo.iso</code></li><li><b>Послідовність:</b> <code>http://host/image[000-100:2].img</code> (крок необов'язковий)</li></ul><div class="desc-note">Якщо розгорнуті URI вказують на різні файли (як у другому прикладі), потрібна опція <code>-Z</code>.</div>
 quiet.name=Вимкнути вивід на консоль
 quiet.description=
 realtime-chunk-checksum.name=Перевірка контрольної суми фрагментів в реальному часі
 realtime-chunk-checksum.description=Якщо надано контрольну суму для фрагментів, перевірка контрольної суми фрагментів буде здійснюватися під час завантаження.
 remove-control-file.name=Видалити контрольний файл
-remove-control-file.description=Видаляти контрольний файл перед завантаженням. При використанні опції --allow-overwrite=true завжди починайте завантаження з початку. Ця опція допомагає користувачам з проксі-серверами, які не підтримують відновлення.
+remove-control-file.description=<p>Видаляти контрольний файл перед завантаженням. Разом із <code>--allow-overwrite=true</code> завантаження завжди починається з початку.</p><div class="desc-note">Корисно за проксі-серверами, які не підтримують відновлення.</div>
 save-session.name=Файл для збереження стану
-save-session.description=Зберігати помилки та незавершені завдання в зазначений файл при виході. Ви можете повторно завантажити його за допомогою опції --input-file під час перезапуску aria2. Якщо ви хочете, щоб виведення було стиснуте в GZip, додайте розширення .gz до імені файлу. Зверніть увагу, що метадані завантажень, доданих за допомогою RPC методів aria2.addTorrent() та aria2.addMetalink(), не будуть збережені в файлі.
+save-session.description=<p>Зберігати помилкові та незавершені завантаження у вказаний файл при виході; повторно завантажуйте при старті через <code>--input-file</code>.</p><div class="desc-note">Додайте <code>.gz</code> для стиснення GZip.<br><b>Примітка:</b> завдання, додані через <code>aria2.addTorrent()</code> / <code>aria2.addMetalink()</code> без збережених на диску метаданих, а також видалені через <code>aria2.remove()</code> / <code>aria2.forceRemove()</code>, не зберігаються.</div>
+auto-save-session.name=Автозбереження сесії
+auto-save-session.description=<p>Автоматично зберігає стан завдань у файл <code>--save-session</code> за подіями (1-секундне об'єднання та SHA-1 дедуплікація для зменшення записів на диск).</p><div class="desc-note">Якщо встановлено <b>ні</b>, повертається періодичне збереження через <code>--save-session-interval</code>.</div>
 save-session-interval.name=Інтервал збереження стану
-save-session-interval.description=Зберігати помилки або незавершені завдання в файл, зазначений за допомогою опції --save-session, через вказаний час (в секундах). Якщо встановити в 0, збереження відбуватиметься лише при виході з aria2.
+save-session-interval.description=<p>Зберігати помилкові/незавершені завантаження у файл <code>--save-session</code> кожні <code>SEC</code> секунд. Значення <code>0</code> зберігає лише при виході.</p><div class="desc-note">Діє лише тоді, коли вимкнено <code>--auto-save-session</code>.</div>
 socket-recv-buffer-size.name=Розмір буфера прийому сокета
-socket-recv-buffer-size.description=Встановіть максимальний розмір буфера прийому сокета в байтах. Якщо встановити в 0, ця опція буде вимкнена. Значення буде встановлено в дескриптор сокета за допомогою виклику setsockopt() з опцією SO_RCVBUF.
+socket-recv-buffer-size.description=<p>Встановіть максимальний розмір буфера прийому сокета в байтах (через <code>setsockopt()</code> <code>SO_RCVBUF</code>).</p><div class="desc-note">Встановіть <code>0</code>, щоб вимкнути.</div>
 stop.name=Час автоматичного завершення
-stop.description=Завершити програму через вказаний час (в секундах). Якщо встановити в 0, ця опція буде вимкнена.
+stop.description=Завершити програму через <code>SEC</code> секунд. Встановіть <code>0</code>, щоб вимкнути.
 truncate-console-readout.name=Обрізати вивід на консоль
 truncate-console-readout.description=Обрізати вивід на консоль в одну стрічку.
 
 [options.streamd]
 concurrent.name=Одночасні завантаження
-concurrent.description=Кількість одночасних підключень для завантаження (рекомендовано: 5, максимум: 16. Надто висока паралельність не обов'язково прискорить завантаження, але помітно збільшить споживання ресурсів і може спричинити нестабільність або блокування з боку сервера.)
+concurrent.description=<p>Кількість одночасних підключень для завантаження (рекомендовано: <code>5</code>, максимум: <code>16</code>).</p><div class="desc-note">Надто висока паралельність не обов'язково прискорить завантаження, помітно збільшить споживання ресурсів і може спричинити нестабільність або блокування з боку сервера.</div>
 format.name=Формат медіа
-format.description=Вкажіть бажаний формат медіа, якщо є декілька варіантів. «Авто» означає вибір найкращої якості.
+format.description=Вкажіть бажаний формат медіа, якщо є декілька варіантів. <b>Авто</b> означає вибір найкращої якості.
 video-container.name=Контейнер відео
-video-container.description=За необхідності ремультиплексувати відео в інший контейнер (потрібен FFmpeg).
+video-container.description=За необхідності ремультиплексувати відео в інший контейнер.
+merge-live-chunks.name=Автооб'єднання фрагментів трансляції
+merge-live-chunks.description=<p>Після завершення або зупинки запису прямого ефіру автоматично об'єднує без перекодування фрагменти, створені після паузи/відновлення чи обриву мережі.</p><div class="desc-note"><b>Примітка:</b> якщо вихідний формат, кодек або роздільна здатність фрагментів відрізняються, об'єднання неможливе і фрагменти збережуться як окремі файли.</div>
 downloader.name=Завантажувач
-downloader.description=Оберіть завантажувач. Нативний справляється з більшістю випадків, але не підтримує прямі трансляції. FFmpeg підтримує трансляції, але може неточно відображати прогрес, не підтримує одночасні завантаження та відновлення. Вибір «Авто» дозволяє бекенду вирішувати, який завантажувач використовувати.
+downloader.description=<p>Оберіть завантажувач для медіазавдань:</p><ul><li><b>Авто</b>: дозволяє бекенду автоматично обрати завантажувач</li><li><b>Нативний</b>: справляється з більшістю VOD-завдань із паралелізмом і відновленням, але не підтримує прямі трансляції</li><li><b>FFmpeg</b>: підтримує прямі трансляції, але прогрес може бути менш точним, без підтримки паралельних завантажень і відновлення</li></ul>
 skip-unavailable-fragments.name=Пропускати недоступні фрагменти
-skip-unavailable-fragments.description=Пропускати фрагменти, які неможливо завантажити. (Якщо встановлено Ні, результат завантаження може залишатися повним, але все завдання завершиться помилкою, якщо будь-який фрагмент не вдасться завантажити після досягнення максимальної кількості повторних спроб.)
+skip-unavailable-fragments.description=<p>Пропускати фрагменти медіа, які неможливо завантажити.</p><div class="desc-note">Встановлення <b>Ні</b> забезпечує повноту, але все завдання завершиться помилкою, якщо будь-який фрагмент не вдасться завантажити після максимальної кількості повторних спроб.</div>
 impersonate.name=Відбиток TLS (Impersonate)
 impersonate.description=Імітувати TLS-відбиток браузера, щоб краще проходити перевірки безпеки на деяких сайтах.
 js-runtimes.name=Середовище виконання JavaScript
-js-runtimes.description=Під час автоматичного отримання посилань на потокове медіа з деяких сайтів потрібне середовище виконання JavaScript. (користувач має встановити самостійно, рекомендується Deno)
+js-runtimes.description=<p>Потрібно для автоматичного отримання посилань на потокове медіа з деяких сайтів.</p><div class="desc-note">Користувач має встановити самостійно; рекомендується <b>Deno</b>.</div>
 js-runtimes-path.name=Шлях до середовища JavaScript
-js-runtimes-path.description=Шлях до локально встановленого виконуваного файлу середовища JavaScript. Залиште порожнім для автоматичного виявлення в системній змінній PATH.
+js-runtimes-path.description=Шлях до локально встановленого виконуваного файлу середовища JavaScript. Залиште порожнім для автоматичного виявлення в системній змінній <code>PATH</code>.
 retry-wait-strategy.name=Стратегія очікування повтору
-retry-wait-strategy.description=Визначає алгоритм затримки при повторних спробах. Постійний: Фіксована затримка. Лінійний: Затримка зростає лінійно. Інтелектуальний джиттер: Експоненціальна затримка з випадковим джиттером для запобігання перевантаженню сервера.
+retry-wait-strategy.description=<p>Визначає алгоритм затримки при повторних спробах:</p><ul><li><b>Постійний</b>: фіксована затримка між спробами</li><li><b>Лінійний</b>: затримка зростає лінійно з кожною спробою</li><li><b>Інтелектуальний джиттер</b>: експоненціальна затримка з випадковим джиттером для запобігання перевантаженню сервера</li></ul>
 out.description=Ім'я завантажуваного файлу відносно заданої папки завантаження. Залиште порожнім, щоб використовувати ім'я за замовчуванням.
-all-proxy.description=Встановлює адресу проксі-сервера для завантажень. Формат PROXY: [http|https|socks4|socks5]://[USER:PASSWORD@]HOST[:PORT].
-referer.description=Встановлює заголовок HTTP Referer для завантажень.
-retry-wait.description=Встановлює базовий час очікування (у секундах) між повторними спробами. Вкажіть 0 для негайної повторної спроби без очікування.
+all-proxy.description=<p>Встановлює адресу проксі-сервера для завантажень.</p><p><b>Формат:</b> <code>[http|https|socks4|socks5]://[USER:PASSWORD@]HOST[:PORT]</code></p>
+referer.description=Встановлює заголовок HTTP <code>Referer</code> для завантажень.
+retry-wait.description=Встановлює базовий час очікування (у секундах) між повторними спробами. Вкажіть <code>0</code> для негайної повторної спроби.
 allow-overwrite.description=Перезаписувати наявний файл, якщо файл із такою самою назвою вже існує в папці завантаження.
 force-save.description=Зберігати завдання завантаження у файлі сесії, навіть якщо воно завершено або видалено.
-max-download-result.description=Встановлює максимальну кількість завершених, помилкових або видалених результатів завантаження в пам'яті (черга FIFO). Значення 0 не зберігає завершені результати. Незавершені завантаження зберігаються завжди.
-save-session-interval.description=Зберігає завдання у файл сесії кожні вказані секунди. Якщо встановлено 0, сесія зберігається лише під час виходу.
+max-download-result.description=<p>Максимальна кількість завершених (виконаних/помилкових/видалених) результатів у пам'яті (черга FIFO). Значення <code>0</code> не зберігає завершені результати.</p><div class="desc-note">Незавершені завантаження зберігаються завжди.</div>
 rpc-listen-all.description=Приймати запити JSON-RPC на всіх мережевих інтерфейсах. Якщо вимкнено, прослуховується лише локальний інтерфейс (loopback).
 save-session.description=Шлях до файлу для збереження та відновлення сесій завдань між перезапусками.
-max-concurrent-downloads.description=Встановлює максимальну кількість одночасних завантажень. Для звичайних користувачів обмежено 1.
-header.description=Додає кастомні заголовки HTTP запиту. Кожен заголовок має бути записаний в окремому рядку як "назва заголовка: значення". Передача файлів cookie доступна лише для користувачів Premium.
+max-concurrent-downloads.description=<p>Встановлює максимальну кількість одночасних завантажень.</p><div class="desc-note">Для звичайних користувачів обмежено <code>1</code>.</div>
+header.description=<p>Додає кастомні заголовки HTTP запиту.</p><div class="desc-note">Кожен заголовок в окремому рядку у форматі <code>Header-Name: value</code>.<br><b>Premium:</b> передача файлів cookie доступна лише для користувачів Premium.</div>
 
