@@ -173,8 +173,8 @@ Drop files or links here to add download=Upuść pliki lub linki tutaj, aby doda
 Unsupported file type=Nieobsługiwany typ pliku
 Your browser does not support loading file!=Twoja przeglądarka nie obsługuje ładowania plików!
 The selected file type is invalid!=Wybrany typ pliku jest nieprawidłowy!
-Current server mode only supports URLs.=Bieżący tryb serwera obsługuje tylko adresy URL.
-Torrent or Metalink files are not supported in the current server mode.=Pliki Torrent lub Metalink nie są obsługiwane w bieżącym trybie serwera.
+Current server mode only supports URLs.=Bieżący silnik pobierania obsługuje tylko adresy URL.
+Torrent or Metalink files are not supported in the current server mode.=Pliki Torrent lub Metalink nie są obsługiwane przez bieżący silnik pobierania.
 Failed to load file!=Nie udało się załadować pliku!
 Download Completed=Pobieranie zakończone
 BT Download Completed=Pobieranie BT zakończone
@@ -207,23 +207,24 @@ High (Up to 10 Notifications / 1 Minute)=Wysoka (do 10 powiadomień / 1 minuta)
 Middle (Up to 1 Notification / 1 Minute)=Średnia (do 1 powiadomienia / 1 minuta)
 Low (Up to 1 Notification / 5 Minutes)=Niska (do 1 powiadomienia / 5 minut)
 WebSocket Auto Reconnect Interval=Interwał automatycznego ponownego łączenia WebSocket
-Aria2 RPC Alias=Alias RPC Aria2
-Aria2 RPC Address=Adres RPC Aria2
-Aria2 RPC Protocol=Protokół RPC Aria2
-Aria2 RPC Http Request Method=Metoda żądania HTTP RPC Aria2
+Aria2 RPC Alias=Nazwa silnika
+Engine=Silnik
+Aria2 RPC Address=Adres połączenia
+Aria2 RPC Protocol=Protokół połączenia
+Aria2 RPC Http Request Method=Metoda żądania HTTP
 POST method only supports aria2 v1.15.2 and above.=Metoda POST obsługuje tylko aria2 w wersji 1.15.2 i nowszej.
-Aria2 RPC Request Headers=Nagłówki żądania RPC Aria2
+Aria2 RPC Request Headers=Niestandardowe nagłówki żądań
 Support multiple request headers, one header per line, each line containing "header name: header value".=Obsługuj wiele nagłówków żądania, jeden nagłówek na linię, każda linia zawiera "nazwa nagłówka: wartość nagłówka".
-Aria2 RPC Secret Token=Tajny token RPC Aria2
+Aria2 RPC Secret Token=Tajny token
 Activate=Aktywuj
 Reset Settings=Resetuj ustawienia
 Confirm Reset=Potwierdź reset
 Are you sure you want to reset all settings?=Czy na pewno chcesz zresetować wszystkie ustawienia?
 Clear Settings History=Wyczyść historię ustawień
 Are you sure you want to clear all settings history?=Czy na pewno chcesz wyczyścić całą historię ustawień?
-Delete RPC Setting=Usuń ustawienie RPC
-Add New RPC Setting=Dodaj nowe ustawienie RPC
-Are you sure you want to remove rpc setting "{rpcName}"?=Czy na pewno chcesz usunąć ustawienie RPC "{{rpcName}}"?
+Delete RPC Setting=Usuń silnik pobierania
+Add New RPC Setting=Dodaj silnik pobierania i konfigurację
+Are you sure you want to remove rpc setting "{rpcName}"?=Czy na pewno chcesz usunąć silnik pobierania "{{rpcName}}"?
 Updating Global Stat Interval=Interwał aktualizacji statystyk globalnych
 Updating Task Information Interval=Interwał aktualizacji informacji o zadaniach
 Keyboard Shortcuts=Skróty klawiszowe
@@ -243,10 +244,10 @@ Confirm Task Removal=Potwierdź usunięcie zadania
 Include Prefix When Copying From Task Details=Uwzględnij prefiks podczas kopiowania ze szczegółów zadania
 Show Pieces Info In Task Detail Page=Pokaż informacje o fragmentach na stronie szczegółów zadania
 Pieces Amount is Less than or Equal to {value}=Liczba fragmentów jest mniejsza lub równa {{value}}
-RPC List Display Order=Kolejność wyświetlania listy RPC
+RPC List Display Order=Kolejność wyświetlania listy silników
 Each Task List Page Uses Independent Display Order=Każda strona listy zadań używa niezależnej kolejności wyświetlania
 Recently Used=Ostatnio używane
-RPC Alias=Alias RPC
+RPC Alias=Nazwa silnika
 Save Aria2 Settings to Local=Zapisz ustawienia Aria2 lokalnie
 Save Aria2 settings to local and sync these settings every time when connecting to Aria2.=Zapisz ustawienia Aria2 lokalnie i zastosuj te ustawienia za każdym razem podczas łączenia z Aria2. (Wersja rozszerzona już obsługuje bezpośrednie zapisywanie zmian ustawień do pliku konfiguracyjnego, dlatego włączanie tej opcji nie jest zalecane)
 Import / Export AriaNg Settings=Importuj / Eksportuj ustawienia klienta
@@ -259,7 +260,7 @@ Invalid settings data format!=Nieprawidłowy format danych ustawień!
 Data has been copied to clipboard.=Dane zostały skopiowane do schowka.
 Supported Placeholder=Obsługiwany zastępczy
 AriaNg Title=Tytuł klienta
-Current RPC Alias=Bieżący alias RPC
+Current RPC Alias=Bieżąca nazwa silnika
 Downloading Count=Liczba pobieranych
 Waiting Count=Liczba oczekujących
 Stopped Count=Liczba zatrzymanych
@@ -337,6 +338,7 @@ Cannot initialize WebSocket!=Nie można zainicjować WebSocket!
 Cannot connect to aria2!=Nie można połączyć się z silnikiem pobierania!
 Download queue is full. Upgrade to premium or wait for current download to complete.=Kolejka pobierania jest pełna. Zaktualizuj do wersji Premium lub poczekaj na zakończenie bieżącego pobierania.
 Switch Download Engine=Przełącz silnik pobierania
+Switch to {rpcAlias}=Przełącz na {{rpcAlias}}
 Failed to switch download engine, cannot find {rpcAlias}.=Nie udało się przełączyć silnika pobierania, nie można znaleźć {{rpcAlias}}.
 Access Denied!=Odmowa dostępu!
 You cannot use AriaNg because this browser does not meet the minimum requirements for data storage.=Nie możesz używać klienta, ponieważ ta przeglądarka nie spełnia minimalnych wymagań dotyczących przechowywania danych.
@@ -457,7 +459,7 @@ task.new.urls-placeholder.streamd=Obsługuje adresy URL wideo i mediów strumien
 task.new.drop-hint.aria2=Obsługuje BitTorrent, Metalink, pliki tekstowe lub URL
 task.new.drop-hint.streamd=Obsługuje adresy URL wideo lub mediów strumieniowych
 task.new.drop-invalid-hint.aria2=Obsługiwane są tylko pliki BitTorrent, Metalink, tekstowe lub URL
-task.new.drop-invalid-hint.streamd=W bieżącym trybie serwera obsługiwane są tylko adresy URL
+task.new.drop-invalid-hint.streamd=Bieżący silnik pobierania obsługuje tylko adresy URL
 task.pieceinfo=Ukończono: {{completed}}, Łącznie: {{total}}
 task.error-occurred=Wystąpił błąd ({{errorcode}})
 task.verifying-percent=Weryfikacja ({{verifiedPercent}}%)
@@ -533,7 +535,7 @@ check-integrity.description=<p>Sprawdź integralność pliku, weryfikując hashe
 continue.name=Wznów pobieranie
 continue.description=<p>Kontynuuj pobieranie częściowo pobranego pliku rozpoczętego sekwencyjnie przez przeglądarkę lub inny program.</p><div class="desc-note">Obecnie dotyczy tylko pobrań HTTP(S)/FTP.</div>
 all-proxy.name=Serwer proxy
-all-proxy.description=<p>Użyj serwera proxy dla wszystkich protokołów, co dotyczy wszystkich pobrań.</p><p><b>Format:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">Można nadpisać dla poszczególnych protokołów za pomocą <code>--http-proxy</code>, <code>--https-proxy</code> i <code>--ftp-proxy</code>.<br><b>Premium:</b> SOCKS5/SOCKS5h wymaga DownHub Premium (<code>socks5h://</code> rozwiązuje domeny po stronie proxy, zapobiegając wyciekom DNS).</div>
+all-proxy.description=<p>Użyj serwera proxy dla wszystkich protokołów, co dotyczy wszystkich pobrań.</p><p><b>Format:</b> <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">Można nadpisać dla poszczególnych protokołów za pomocą <code>--http-proxy</code>, <code>--https-proxy</code> i <code>--ftp-proxy</code>.<br><b>Premium:</b> SOCKS5/SOCKS5h wymaga DownHub Premium (<code>socks5h://</code> rozwiązuje domeny po stronie proxy, zapobiegając wyciekom DNS).</div>
 all-proxy-user.name=Nazwa użytkownika proxy
 all-proxy-user.description=
 all-proxy-passwd.name=Hasło proxy
@@ -595,13 +597,13 @@ http-user.description=
 http-passwd.name=Domyślne hasło HTTP
 http-passwd.description=
 http-proxy.name=Serwer proxy HTTP
-http-proxy.description=<p>Użyj serwera proxy dla HTTP. Pozostaw puste (<code>""</code>), aby nadpisać wcześniej zdefiniowane globalne proxy.</p><p><b>Format:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> SOCKS5/SOCKS5h wymaga DownHub Premium (<code>socks5h://</code> rozwiązuje domeny po stronie proxy).</div>
+http-proxy.description=<p>Użyj serwera proxy dla HTTP. Pozostaw puste (<code>""</code>), aby nadpisać wcześniej zdefiniowane globalne proxy.</p><p><b>Format:</b> <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> SOCKS5/SOCKS5h wymaga DownHub Premium (<code>socks5h://</code> rozwiązuje domeny po stronie proxy).</div>
 http-proxy-user.name=Nazwa użytkownika proxy HTTP
 http-proxy-user.description=
 http-proxy-passwd.name=Hasło proxy HTTP
 http-proxy-passwd.description=
 https-proxy.name=Serwer proxy HTTPS
-https-proxy.description=<p>Użyj serwera proxy dla HTTPS. Pozostaw puste (<code>""</code>), aby nadpisać wcześniej zdefiniowane globalne proxy.</p><p><b>Format:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> SOCKS5/SOCKS5h wymaga DownHub Premium (<code>socks5h://</code> rozwiązuje domeny po stronie proxy).</div>
+https-proxy.description=<p>Użyj serwera proxy dla HTTPS. Pozostaw puste (<code>""</code>), aby nadpisać wcześniej zdefiniowane globalne proxy.</p><p><b>Format:</b> <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> SOCKS5/SOCKS5h wymaga DownHub Premium (<code>socks5h://</code> rozwiązuje domeny po stronie proxy).</div>
 https-proxy-user.name=Nazwa użytkownika proxy HTTPS
 https-proxy-user.description=
 https-proxy-passwd.name=Hasło proxy HTTPS
@@ -684,6 +686,8 @@ bt-stop-timeout.name=Czas oczekiwania na zatrzymanie
 bt-stop-timeout.description=Zatrzymaj pobieranie BitTorrent, jeśli prędkość pozostaje na poziomie <code>0</code> przez kolejne sekundy. Ustaw <code>0</code>, aby wyłączyć.
 bt-tracker.name=Trackery BitTorrenta
 bt-tracker.description=<p>Rozdzielona przecinkami lista dodatkowych adresów announce URI trackerów BitTorrent.</p><div class="desc-note">Dodawane po filtrowaniu przez <code>--bt-exclude-tracker</code>, więc te URI nie są przez nie wykluczane.</div>
+bt-tracker-proxy.name=Serwer proxy trackerów BT
+bt-tracker-proxy.description=<p>Określ serwer proxy dla zapytań do trackerów HTTP/HTTPS BitTorrent:</p><ul><li><b>Puste</b>: połączenie bezpośrednie</li><li><code>auto</code>: automatycznie używa <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> oraz zmiennych środowiskowych proxy</li><li><b>Dedykowane proxy</b>: format <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">Dotyczy wyłącznie trackerów HTTP/HTTPS i zawsze ignoruje <code>--no-proxy</code>.</div>
 bt-tracker-connect-timeout.name=Czas oczekiwania na połączenie z trackerem
 bt-tracker-connect-timeout.description=<p>Ustaw limit czasu połączenia (w sekundach) dla trackerów.</p><div class="desc-note">Po nawiązaniu połączenia ta opcja przestaje obowiązywać i używana jest <code>--bt-tracker-timeout</code>.</div>
 bt-tracker-interval.name=Interwał połączeń z trackerem
@@ -760,10 +764,10 @@ always-resume.name=Zawsze Wznawiaj Pobieranie
 always-resume.description=<p>Zachowanie, gdy serwery nie obsługują wznawiania:</p><ul><li><b>true</b>: zawsze próbuje wznowić i przerywa, jeśli to niemożliwe</li><li><b>false</b>: rozpoczyna od początku po tym, jak wszystkie URI lub <code>N</code> URI nie obsłużą wznawiania (<code>N</code> ustawiane przez <code>--max-resume-failure-tries</code>)</li></ul>
 async-dns.name=Asynchroniczny DNS
 async-dns.description=
-doh.name=DNS over HTTPS (DoH)
-doh.description=<p>Określ adres URL serwera DoH do szyfrowanego rozwiązywania DNS; pozostaw puste, aby użyć systemowego/asynchronicznego DNS.</p><div class="desc-note"><b>Przykład:</b> <code>https://1.1.1.1/dns-query</code> lub <code>https://223.5.5.5/dns-query</code><br><b>Uwaga:</b> wymusza DoH bez powrotu do nieszyfrowanego DNS; upewnij się, że wybrany serwer jest dostępny.</div>
+doh.name=Serwer DoH
+doh.description=<p>Określ adres URL serwera DNS over HTTPS (DoH) do szyfrowanego rozwiązywania DNS; pozostaw puste, aby użyć systemowego/asynchronicznego DNS.</p><div class="desc-note"><b>Przykład:</b> <code>https://1.1.1.1/dns-query</code> lub <code>https://223.5.5.5/dns-query</code><br><b>Uwaga:</b> wymusza DoH bez powrotu do nieszyfrowanego DNS; upewnij się, że wybrany serwer jest dostępny.</div>
 doh-proxy.name=Serwer proxy DoH
-doh-proxy.description=<p>Określ serwer proxy dla zapytań DNS over HTTPS (DoH):</p><ul><li><b>Puste</b>: połączenie bezpośrednie</li><li><code>auto</code>: używa <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> oraz zmiennych środowiskowych proxy</li><li><b>Dedykowane proxy</b>: format <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">Zawsze ignoruje <code>--no-proxy</code>.</div>
+doh-proxy.description=<p>Określ serwer proxy dla zapytań DNS over HTTPS (DoH):</p><ul><li><b>Puste</b>: połączenie bezpośrednie</li><li><code>auto</code>: używa <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> oraz zmiennych środowiskowych proxy</li><li><b>Dedykowane proxy</b>: format <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">Zawsze ignoruje <code>--no-proxy</code>.</div>
 auto-file-renaming.name=Automatyczna Zmiana Nazwy Pliku
 auto-file-renaming.description=<p>Automatycznie zmienia nazwę pliku, jeśli już istnieje, dodając od <code>.1</code> do <code>.9999</code> przed rozszerzeniem.</p><div class="desc-note">Dotyczy tylko pobrań HTTP(S)/FTP.</div>
 auto-save-interval.name=Automatyczny Interwał Zapisu
@@ -879,7 +883,7 @@ js-runtimes-path.description=Ścieżka do lokalnie zainstalowanego pliku wykonyw
 retry-wait-strategy.name=Strategia oczekiwania na ponowną próbę
 retry-wait-strategy.description=<p>Określ algorytm wycofywania używany podczas ponownych prób:</p><ul><li><b>Stały</b>: stałe opóźnienie między próbami</li><li><b>Liniowy</b>: opóźnienie rośnie liniowo z każdą próbą</li><li><b>Jitter</b>: wykładnicze wycofywanie z losowym jitterem, aby zapobiec ograniczaniu przez serwer</li></ul>
 out.description=Nazwa pobieranego pliku, względna wobec katalogu pobierania. Pozostaw puste, aby użyć domyślnej nazwy pliku.
-all-proxy.description=<p>Użyj serwera proxy do pobierania.</p><p><b>Format:</b> <code>[http|https|socks4|socks5]://[USER:PASSWORD@]HOST[:PORT]</code></p>
+all-proxy.description=<p>Użyj serwera proxy do pobierania.</p><p><b>Format:</b> <code>[http|https|socks4|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">Zalecane jest <code>socks5h://</code>, które rozwiązuje domeny po stronie proxy i zapobiega wyciekom DNS.<br><b>Uwaga:</b> program pobierający <b>FFmpeg</b> nie obsługuje proxy SOCKS; przy pobieraniu przez FFmpeg (np. transmisje na żywo) użyj proxy HTTP/HTTPS.</div>
 referer.description=Ustaw nagłówek HTTP <code>Referer</code> dla żądań pobierania.
 retry-wait.description=Podstawowy czas oczekiwania między próbami (w sekundach). Ustaw <code>0</code>, aby ponowić natychmiast.
 allow-overwrite.description=Nadpisz istniejący plik, gdy w katalogu pobierania istnieje już plik o tej samej nazwie.

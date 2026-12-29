@@ -189,8 +189,8 @@ Drop files or links here to add download=ダウンロードを追加するには
 Unsupported file type=サポートされていないファイルタイプ
 Your browser does not support loading file!=お使いのブラウザはファイルの読み込みをサポートしていません！
 The selected file type is invalid!=選択されたファイルタイプは無効です！
-Current server mode only supports URLs.=現在のサーバーモードはURLのみをサポートしています。
-Torrent or Metalink files are not supported in the current server mode.=現在のサーバーモードではTorrentまたはMetalinkファイルはサポートされていません。
+Current server mode only supports URLs.=現在のダウンロードエンジンはURLのみをサポートしています。
+Torrent or Metalink files are not supported in the current server mode.=現在のダウンロードエンジンではTorrentまたはMetalinkファイルはサポートされていません。
 Failed to load file!=ファイルの読み込みに失敗しました！
 Download Completed=ダウンロード完了
 BT Download Completed=BTダウンロード完了
@@ -224,14 +224,15 @@ High (Up to 10 Notifications / 1 Minute)=高（最大10件の通知/分）
 Middle (Up to 1 Notification / 1 Minute)=中（最大1件の通知/分）
 Low (Up to 1 Notification / 5 Minutes)=低（最大1件の通知/5分）
 WebSocket Auto Reconnect Interval=WebSocket自動再接続間隔
-Aria2 RPC Alias=Aria2 RPCエイリアス
-Aria2 RPC Address=Aria2 RPCアドレス
-Aria2 RPC Protocol=Aria2 RPCプロトコル
-Aria2 RPC Http Request Method=Aria2 RPC HTTPリクエストメソッド
+Aria2 RPC Alias=エンジン名
+Engine=エンジン
+Aria2 RPC Address=接続アドレス
+Aria2 RPC Protocol=接続プロトコル
+Aria2 RPC Http Request Method=HTTPリクエストメソッド
 POST method only supports aria2 v1.15.2 and above.=POSTメソッドはaria2 v1.15.2以降のみをサポートします。
-Aria2 RPC Request Headers=Aria2 RPCリクエストヘッダー
+Aria2 RPC Request Headers=カスタムリクエストヘッダー
 Support multiple request headers, one header per line, each line containing "header name: header value".=複数のリクエストヘッダーをサポートします。各ヘッダーは1行に記述し、「ヘッダー名：ヘッダー値」の形式で記述します。
-Aria2 RPC Secret Token=Aria2 RPCシークレットトークン
+Aria2 RPC Secret Token=アクセスキー
 Download Folder Open Handler URL=ダウンロードフォルダを開くハンドラーURL
 Prefill=プリフィル
 Customize the URL of Download Folder Open Handler=ダウンロードフォルダを開くハンドラーのURLをカスタマイズ
@@ -249,9 +250,9 @@ Clear Settings History=設定履歴をクリア
 Reset Aria2 Settings=Aria2設定をリセット
 Are you sure you want to clear all settings history?=すべての設定の履歴をクリアしますか？
 Reset the current Aria2 settings (Will take effect after Aria2 restarts)?=現在のAria2設定をリセットします（Aria2再起動後に有効になります）？
-Delete RPC Setting=RPC設定を削除
-Add New RPC Setting=新しいRPC設定を追加
-Are you sure you want to remove rpc setting "{rpcName}"?=RPC設定「{{rpcName}}」を削除しますか？
+Delete RPC Setting=ダウンロードエンジンを削除
+Add New RPC Setting=ダウンロードエンジンと設定を追加
+Are you sure you want to remove rpc setting "{rpcName}"?=ダウンロードエンジン「{{rpcName}}」を削除しますか？
 Updating Global Stat Interval=グローバル統計の更新間隔
 Updating Task Information Interval=タスク情報の更新間隔
 Keyboard Shortcuts=キーボードショートカット
@@ -276,10 +277,10 @@ Remove downloaded file(s) simultaneously=ダウンロードしたファイルを
 Include Prefix When Copying From Task Details=タスク詳細ページからのコピー時にプレフィックスを含める
 Show Pieces Info In Task Detail Page=タスク詳細ページにピース情報を表示
 Pieces Amount is Less than or Equal to {value}=ピース数は{{value}}以下です
-RPC List Display Order=RPCリストの表示順
+RPC List Display Order=エンジンリストの表示順
 Each Task List Page Uses Independent Display Order=各タスクリストページで個別の表示順を使用
 Recently Used=最近使用
-RPC Alias=RPCエイリアス
+RPC Alias=エンジン名
 Default Tasks Page=デフォルトのタスクリストページ
 Notify in page when connected=接続時にページ内で通知
 Save Aria2 Settings to Local=Aria2設定をローカルに保存
@@ -294,7 +295,7 @@ Invalid settings data format!=無効な設定データ形式！
 Data has been copied to clipboard.=データがクリップボードにコピーされました。
 Supported Placeholder=サポートされているプレースホルダー
 AriaNg Title=クライアントタイトル
-Current RPC Alias=現在のRPCエイリアス
+Current RPC Alias=現在のエンジン名
 Downloading Count=ダウンロード数
 Waiting Count=待機数
 Stopped Count=停止数
@@ -373,6 +374,7 @@ Cannot initialize WebSocket!=WebSocketを初期化できません！
 Cannot connect to aria2!=ダウンロードエンジンに接続できません！
 Download queue is full. Upgrade to premium or wait for current download to complete.=ダウンロードキューがいっぱいです。プレミアム版へアップグレードするか、現在のダウンロードが完了するまでお待ちください。
 Switch Download Engine=ダウンロードエンジンを切り替え
+Switch to {rpcAlias}={{rpcAlias}} に切り替え
 Failed to switch download engine, cannot find {rpcAlias}.=ダウンロードエンジンの切り替えに失敗しました。{{rpcAlias}} が見つかりません。
 Access Denied!=アクセスが拒否されました！
 You cannot use AriaNg because this browser does not meet the minimum requirements for data storage.=このブラウザはデータストレージの最小要件を満たしていないため、クライアントを使用できません。
@@ -455,7 +457,7 @@ task.new.urls-placeholder.streamd=主要ウェブサイトの動画ページ URL
 task.new.drop-hint.aria2=BitTorrent、Metalink、テキストファイルまたはURLをサポート
 task.new.drop-hint.streamd=動画またはストリーミングメディアのURLをサポート
 task.new.drop-invalid-hint.aria2=BitTorrent、Metalink、テキストファイルまたはURLのみサポート
-task.new.drop-invalid-hint.streamd=現在のサーバーモードではURLのみサポート
+task.new.drop-invalid-hint.streamd=現在のダウンロードエンジンではURLのみサポート
 task.pieceinfo=完了: {{completed}}, 合計: {{total}} 個
 task.error-occurred=エラーが発生しました ({{errorcode}})
 task.verifying-percent=検証中 ({{verifiedPercent}}%)
@@ -531,7 +533,7 @@ check-integrity.description=<p>ファイルの各ピースまたはファイル�
 continue.name=レジューム
 continue.description=<p>部分的に完了したファイルのダウンロードを継続します。ブラウザや他のプログラムで順次ダウンロードしたファイルにも対応します。</p><div class="desc-note">現在 HTTP(S)/FTP ダウンロードのみ対応しています。</div>
 all-proxy.name=プロキシサーバー
-all-proxy.description=<p>すべてのプロトコルで使用するグローバルプロキシサーバーを指定します。すべてのダウンロードタスクに適用されます。</p><p><b>形式：</b><code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><code>--http-proxy</code>、<code>--https-proxy</code>、<code>--ftp-proxy</code> でプロトコルごとに上書きできます。<br><b>プレミアム版：</b>SOCKS5/SOCKS5h プロキシの利用には DownHub プレミアム版が必要です（DNS リーク防止のためプロキシ側で名前解決を行う <code>socks5h://</code> を推奨）。</div>
+all-proxy.description=<p>すべてのプロトコルで使用するグローバルプロキシサーバーを指定します。すべてのダウンロードタスクに適用されます。</p><p><b>形式：</b><code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><code>--http-proxy</code>、<code>--https-proxy</code>、<code>--ftp-proxy</code> でプロトコルごとに上書きできます。<br><b>プレミアム版：</b>SOCKS5/SOCKS5h プロキシの利用には DownHub プレミアム版が必要です（DNS リーク防止のためプロキシ側で名前解決を行う <code>socks5h://</code> を推奨）。</div>
 all-proxy-user.name=プロキシサーバーのユーザー名
 all-proxy-user.description=プロキシサーバーのユーザー名を設定します。
 all-proxy-passwd.name=プロキシサーバーのパスワード
@@ -593,13 +595,13 @@ http-user.description=
 http-passwd.name=HTTP デフォルトパスワード
 http-passwd.description=
 http-proxy.name=HTTP プロキシサーバ
-http-proxy.description=<p>HTTP 専用のプロキシサーバーを指定します。空欄にすると既存のグローバルプロキシを上書きします。</p><p><b>形式：</b><code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>プレミアム版：</b>SOCKS5/SOCKS5h プロキシの利用には DownHub プレミアム版が必要です（<code>socks5h://</code> はプロキシ側で名前解決を行います）。</div>
+http-proxy.description=<p>HTTP 専用のプロキシサーバーを指定します。空欄にすると既存のグローバルプロキシを上書きします。</p><p><b>形式：</b><code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>プレミアム版：</b>SOCKS5/SOCKS5h プロキシの利用には DownHub プレミアム版が必要です（<code>socks5h://</code> はプロキシ側で名前解決を行います）。</div>
 http-proxy-user.name=HTTP プロキシサーバユーザ名
 http-proxy-user.description=
 http-proxy-passwd.name=HTTP プロキシサーバパスワード
 http-proxy-passwd.description=
 https-proxy.name=HTTPS プロキシサーバ
-https-proxy.description=<p>HTTPS 専用のプロキシサーバーを指定します。空欄にすると既存のグローバルプロキシを上書きします。</p><p><b>形式：</b><code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>プレミアム版：</b>SOCKS5/SOCKS5h プロキシの利用には DownHub プレミアム版が必要です（<code>socks5h://</code> はプロキシ側で名前解決を行います）。</div>
+https-proxy.description=<p>HTTPS 専用のプロキシサーバーを指定します。空欄にすると既存のグローバルプロキシを上書きします。</p><p><b>形式：</b><code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>プレミアム版：</b>SOCKS5/SOCKS5h プロキシの利用には DownHub プレミアム版が必要です（<code>socks5h://</code> はプロキシ側で名前解決を行います）。</div>
 https-proxy-user.name=HTTPS プロキシサーバユーザ名
 https-proxy-user.description=
 https-proxy-passwd.name=HTTPS プロキシサーバパスワード
@@ -682,6 +684,8 @@ bt-stop-timeout.name=無速度時の自動停止時間
 bt-stop-timeout.description=BT タスクのダウンロード速度が連続して <code>0</code> のまま指定秒数経過すると自動停止します。<code>0</code> で無効化します。
 bt-tracker.name=BTトラッカーアドレス
 bt-tracker.description=<p>追加する BT トラッカーアドレスのカンマ区切りリスト。</p><div class="desc-note"><code>--bt-exclude-tracker</code> による除外処理の後に追加されるため、除外の影響を受けません。</div>
+bt-tracker-proxy.name=BT トラッカープロキシサーバー
+bt-tracker-proxy.description=<p>BitTorrent の HTTP/HTTPS トラッカーリクエストに使用するプロキシサーバーを指定します：</p><ul><li><b>空欄</b>：直接接続</li><li><code>auto</code>：<code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> およびプロキシ環境変数を自動的に再利用</li><li><b>専用プロキシ</b>：形式 <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">HTTP/HTTPS トラッカーのみに適用され、常に <code>--no-proxy</code> を無視します。</div>
 bt-tracker-connect-timeout.name=BTトラッカー接続タイムアウト時間
 bt-tracker-connect-timeout.description=<p>BT トラッカーへの接続タイムアウト時間（秒）を設定します。</p><div class="desc-note">接続確立後は適用されず、<code>--bt-tracker-timeout</code> が使用されます。</div>
 bt-tracker-interval.name=BTトラッカー接続間隔時間
@@ -760,10 +764,10 @@ always-resume.name=常にレジューム
 always-resume.description=<p>レジューム非対応サーバーに遭遇した際の動作を制御します：</p><ul><li><b>はい</b>：常にレジュームを試み、復元不可なら中止</li><li><b>いいえ</b>：すべての URI または連続 <code>N</code> 個の URI が非対応の場合に最初からダウンロード（<code>N</code> は <code>--max-resume-failure-tries</code> で指定）</li></ul>
 async-dns.name=非同期DNS
 async-dns.description=
-doh.name=DNS over HTTPS (DoH)
-doh.description=<p>暗号化された名前解決に使用する DoH サーバー URL を指定します。空欄の場合はシステム/非同期 DNS を使用します。</p><div class="desc-note"><b>例：</b><code>https://1.1.1.1/dns-query</code> または <code>https://8.8.8.8/dns-query</code><br><b>注意：</b>設定時は平文 DNS へフォールバックせず DoH を強制するため、現在のネットワークから到達可能なサーバーを指定してください。</div>
+doh.name=DoH サーバー
+doh.description=<p>暗号化された名前解決に使用する DNS over HTTPS (DoH) サーバー URL を指定します。空欄の場合はシステム/非同期 DNS を使用します。</p><div class="desc-note"><b>例：</b><code>https://1.1.1.1/dns-query</code> または <code>https://8.8.8.8/dns-query</code><br><b>注意：</b>設定時は平文 DNS へフォールバックせず DoH を強制するため、現在のネットワークから到達可能なサーバーを指定してください。</div>
 doh-proxy.name=DoH プロキシサーバー
-doh-proxy.description=<p>DNS over HTTPS (DoH) リクエストに使用するプロキシサーバーを指定します：</p><ul><li><b>空欄</b>：直接接続</li><li><code>auto</code>：<code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> およびプロキシ環境変数を順に自動再利用</li><li><b>専用プロキシ</b>：<code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code> 形式</li></ul><div class="desc-note">注意：<code>auto</code>・専用プロキシいずれの場合も <code>--no-proxy</code> は無視されます。</div>
+doh-proxy.description=<p>DNS over HTTPS (DoH) リクエストに使用するプロキシサーバーを指定します：</p><ul><li><b>空欄</b>：直接接続</li><li><code>auto</code>：<code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> およびプロキシ環境変数を順に自動再利用</li><li><b>専用プロキシ</b>：<code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code> 形式</li></ul><div class="desc-note">注意：<code>auto</code>・専用プロキシいずれの場合も <code>--no-proxy</code> は無視されます。</div>
 auto-file-renaming.name=ファイル自動リネーム
 auto-file-renaming.description=<p>同名ファイルが既に存在する場合、ファイル名と拡張子の間に <code>.1</code>〜<code>.9999</code> を追加して自動リネームします。</p><div class="desc-note">HTTP(S)/FTP ダウンロードにのみ有効です。</div>
 auto-save-interval.name=自動保存間隔
@@ -877,7 +881,7 @@ js-runtimes-path.description=ローカルの JavaScript ランタイム実行フ
 retry-wait-strategy.name=再試行待機ストラテジー
 retry-wait-strategy.description=<p>再試行時のバックオフ待機アルゴリズムを設定します：</p><ul><li><b>固定</b>：毎回固定の秒数を待機</li><li><b>線形増加</b>：再試行回数に応じて待機時間が線形に増加</li><li><b>インテリジェントジッター</b>：指数関数的な待機時間にランダムなジッターを加え、ブロックリスクを低減</li></ul>
 out.description=ダウンロードするファイル名（ダウンロード先ディレクトリからの相対パス）。空欄の場合はデフォルトのファイル名が使用されます。
-all-proxy.description=<p>ダウンロードに使用するプロキシサーバーアドレスを設定します。</p><p><b>形式：</b><code>[http|https|socks4|socks5]://[USER:PASSWORD@]HOST[:PORT]</code></p>
+all-proxy.description=<p>ダウンロードに使用するプロキシサーバーアドレスを設定します。</p><p><b>形式：</b><code>[http|https|socks4|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">DNS リークを防ぐため、プロキシ側で名前解決を行う <code>socks5h://</code> を推奨します。<br><b>注意：</b><b>FFmpeg</b> ダウンローダーは SOCKS プロキシに対応していません。FFmpeg（ライブ配信の録画など）を使用する場合は HTTP/HTTPS プロキシをご利用ください。</div>
 referer.description=ダウンロードリクエストで使用する HTTP リファラー（<code>Referer</code>）を設定します。
 retry-wait.description=再試行間の基本待機時間（秒）を設定します。<code>0</code> で待機せず即座に再試行します。
 allow-overwrite.description=ダウンロード先ディレクトリに同名ファイルが既に存在する場合、既存ファイルを上書きします。

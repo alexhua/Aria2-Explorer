@@ -192,8 +192,8 @@ Unsupported file type=不支援的檔案類型
 Only BitTorrent, Metalink, text files or URLs are supported=僅支援 BitTorrent、Metalink、文字檔案或超連結
 Your browser does not support loading file!=您的瀏覽器不支援載入檔案!
 The selected file type is invalid!=選擇的檔案類型無效!
-Current server mode only supports URLs.=當前服務模式僅支援 URL 位址.
-Torrent or Metalink files are not supported in the current server mode.=當前服務模式不支援種子或 Metalink 檔案.
+Current server mode only supports URLs.=目前下載引擎僅支援 URL 位址.
+Torrent or Metalink files are not supported in the current server mode.=目前下載引擎不支援種子或 Metalink 檔案.
 Failed to load file!=載入檔案失敗!
 Download Completed=下載完成
 BT Download Completed=BT 下載完成
@@ -227,14 +227,15 @@ High (Up to 10 Notifications / 1 Minute)=高 (最多 10 條通知 / 每分鐘)
 Middle (Up to 1 Notification / 1 Minute)=中 (最多 1 條通知 / 每分鐘)
 Low (Up to 1 Notification / 5 Minutes)=低 (最多 1 條通知 / 每5分鐘)
 WebSocket Auto Reconnect Interval=WebSocket 自动重連線時間
-Aria2 RPC Alias=Aria2 RPC 別名
-Aria2 RPC Address=Aria2 RPC 位址
-Aria2 RPC Protocol=Aria2 RPC 協定
-Aria2 RPC Http Request Method=Aria2 RPC Http 要求方法
+Aria2 RPC Alias=引擎名稱
+Engine=下載引擎
+Aria2 RPC Address=連線位址
+Aria2 RPC Protocol=連線協定
+Aria2 RPC Http Request Method=HTTP 要求方法
 POST method only supports aria2 v1.15.2 and above.=POST 方法僅支援 aria2 v1.15.2 及以上.
-Aria2 RPC Request Headers=Aria2 RPC 要求標頭
+Aria2 RPC Request Headers=自訂要求標頭
 Support multiple request headers, one header per line, each line containing "header name: header value".=支援多個要求標頭, 每個要求標頭佔一行, 每行包含 "標頭名: 標頭值".
-Aria2 RPC Secret Token=Aria2 RPC 金鑰
+Aria2 RPC Secret Token=存取金鑰
 Download Folder Open Handler URL=下載目錄打開程式 URL
 Prefill=預填
 Customize the URL of Download Folder Open Handler=自定義下載目錄打開程 URL
@@ -252,9 +253,9 @@ Clear Settings History=清除設定歷史
 Reset Aria2 Settings=重設Aria2設定
 Are you sure you want to clear all settings history?=您是否要清除所有設定的歷史紀錄?
 Reset the current Aria2 settings (Will take effect after Aria2 restarts)?=重設當前 Aria2 設定（重啓Aria2后生效）？
-Delete RPC Setting=刪除 RPC 設定
-Add New RPC Setting=加入新 RPC 設定
-Are you sure you want to remove rpc setting "{rpcName}"?=您是否要刪除 RPC 設定 "{{rpcName}}"?
+Delete RPC Setting=刪除下載引擎
+Add New RPC Setting=加入下載引擎及設定
+Are you sure you want to remove rpc setting "{rpcName}"?=您是否要刪除下載引擎 "{{rpcName}}"?
 Updating Global Stat Interval=全域狀態更新間隔
 Updating Task Information Interval=工作資訊更新間隔
 Keyboard Shortcuts=鍵盤快速鍵
@@ -279,10 +280,10 @@ Remove downloaded file(s) simultaneously=同時刪除下載檔案
 Include Prefix When Copying From Task Details=工作詳情頁複製時包括前綴
 Show Pieces Info In Task Detail Page=工作詳情頁顯示區塊資訊
 Pieces Amount is Less than or Equal to {value}=區塊數量小於等於 {{value}}
-RPC List Display Order=RPC 清單顯示順序
+RPC List Display Order=引擎清單顯示順序
 Each Task List Page Uses Independent Display Order=各工作清單頁面獨立排序
 Recently Used=最近使用
-RPC Alias=RPC 別名
+RPC Alias=引擎名稱
 Default Tasks Page=預設工作清單頁面
 Notify in page when connected=頁面內已連接提示
 Save Aria2 Settings to Local=儲存 Aria2 設定到本機
@@ -297,7 +298,7 @@ Invalid settings data format!=無效的設定資料格式!
 Data has been copied to clipboard.=資料已經複製到剪貼簿中.
 Supported Placeholder=支援的預留位置
 AriaNg Title=客戶端標題
-Current RPC Alias=目前 RPC 別名
+Current RPC Alias=目前引擎名稱
 Downloading Count=正在下載數量
 Waiting Count=正在等待數量
 Stopped Count=已停止數量
@@ -320,7 +321,7 @@ Session has been saved successfully.=會話已經成功保存.
 Downloader has been shutdown successfully.=下載引擎已經成功關閉.
 Toggle Navigation=切換導航
 Shortcut=捷徑
-Global Rate Limit=全域速度限制
+Global Rate Limit=全域限速
 Loading=正在載入...
 More Than One Day=超過1天
 Unknown=不詳
@@ -376,6 +377,7 @@ Cannot initialize WebSocket!=無法初始化 WebSocket!
 Cannot connect to aria2!=無法連線到下載引擎!
 Download queue is full. Upgrade to premium or wait for current download to complete.=下載佇列已滿，建議升級進階版或等待目前下載完成。
 Switch Download Engine=切換下載引擎
+Switch to {rpcAlias}=切換到 {{rpcAlias}}
 Failed to switch download engine, cannot find {rpcAlias}.=切換下載引擎失敗, 無法找到 {{rpcAlias}}
 Access Denied!=拒絕訪問!
 You cannot use AriaNg because this browser does not meet the minimum requirements for data storage.=您無法使用此客戶端，因為此瀏覽器不滿足資料儲存的最低要求。
@@ -459,7 +461,7 @@ task.new.urls-placeholder.streamd=支援輸入影片及串流媒體連結, 如�
 task.new.drop-hint.aria2=支援 BitTorrent、Metalink、文字檔案或超連結
 task.new.drop-hint.streamd=支援影片或串流媒體 URL 超連結
 task.new.drop-invalid-hint.aria2=僅支援 BitTorrent、Metalink、文字檔案或超連結
-task.new.drop-invalid-hint.streamd=當前服務模式僅支援 URL 超連結
+task.new.drop-invalid-hint.streamd=目前下載引擎僅支援 URL 超連結
 task.pieceinfo=已完成: {{completed}}, 共計: {{total}} 塊
 task.error-occurred=發生錯誤 ({{errorcode}})
 task.verifying-percent=正在驗證 ({{verifiedPercent}}%)
@@ -535,7 +537,7 @@ check-integrity.description=<p>透過對檔案的每個分塊或整個檔案進�
 continue.name=斷點續傳
 continue.description=<p>繼續下載部分完成的檔案，可接續由瀏覽器或其他程式依順序下載的檔案。</p><div class="desc-note">目前僅適用於 HTTP(S)/FTP 下載。</div>
 all-proxy.name=代理伺服器
-all-proxy.description=<p>設定所有通訊協定的全域代理伺服器位址，影響所有下載任務。</p><p><b>格式：</b><code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">可使用 <code>--http-proxy</code>、<code>--https-proxy</code>、<code>--ftp-proxy</code> 針對特定通訊協定覆寫。<br><b>進階版提示：</b>SOCKS5/SOCKS5h 代理需要 DownHub 進階版（建議使用 <code>socks5h://</code>，由代理端解析網域以防止 DNS 洩漏）。</div>
+all-proxy.description=<p>設定所有通訊協定的全域代理伺服器位址，影響所有下載任務。</p><p><b>格式：</b><code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">可使用 <code>--http-proxy</code>、<code>--https-proxy</code>、<code>--ftp-proxy</code> 針對特定通訊協定覆寫。<br><b>進階版提示：</b>SOCKS5/SOCKS5h 代理需要 DownHub 進階版（建議使用 <code>socks5h://</code>，由代理端解析網域以防止 DNS 洩漏）。</div>
 all-proxy-user.name=代理伺服器使用者名稱
 all-proxy-user.description=
 all-proxy-passwd.name=代理伺服器密碼
@@ -597,13 +599,13 @@ http-user.description=
 http-passwd.name=HTTP 預設密碼
 http-passwd.description=
 http-proxy.name=HTTP 代理伺服器
-http-proxy.description=<p>設定 HTTP 通訊協定的專屬代理伺服器位址，留空可覆寫先前定義的全域代理。</p><p><b>格式：</b><code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>進階版提示：</b>SOCKS5/SOCKS5h 代理需要 DownHub 進階版（<code>socks5h://</code> 由代理端解析網域）。</div>
+http-proxy.description=<p>設定 HTTP 通訊協定的專屬代理伺服器位址，留空可覆寫先前定義的全域代理。</p><p><b>格式：</b><code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>進階版提示：</b>SOCKS5/SOCKS5h 代理需要 DownHub 進階版（<code>socks5h://</code> 由代理端解析網域）。</div>
 http-proxy-user.name=HTTP 代理伺服器使用者名稱
 http-proxy-user.description=
 http-proxy-passwd.name=HTTP 代理伺服器密碼
 http-proxy-passwd.description=
 https-proxy.name=HTTPS 代理伺服器
-https-proxy.description=<p>設定 HTTPS 通訊協定的專屬代理伺服器位址，留空可覆寫先前定義的全域代理。</p><p><b>格式：</b><code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>進階版提示：</b>SOCKS5/SOCKS5h 代理需要 DownHub 進階版（<code>socks5h://</code> 由代理端解析網域）。</div>
+https-proxy.description=<p>設定 HTTPS 通訊協定的專屬代理伺服器位址，留空可覆寫先前定義的全域代理。</p><p><b>格式：</b><code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>進階版提示：</b>SOCKS5/SOCKS5h 代理需要 DownHub 進階版（<code>socks5h://</code> 由代理端解析網域）。</div>
 https-proxy-user.name=HTTPS 代理伺服器使用者名稱
 https-proxy-user.description=
 https-proxy-passwd.name=HTTPS 代理伺服器密碼
@@ -686,6 +688,8 @@ bt-stop-timeout.name=無速度時自動停止時間
 bt-stop-timeout.description=BT 工作下載速度持續為 <code>0</code> 達到此秒數後自動停止下載，設為 <code>0</code> 停用。
 bt-tracker.name=BT 伺服器位址
 bt-tracker.description=<p>逗號分隔的額外 BT Tracker 位址清單。</p><div class="desc-note">此清單在 <code>--bt-exclude-tracker</code> 過濾之後才加入，因此不受其排除影響。</div>
+bt-tracker-proxy.name=BT 伺服器代理
+bt-tracker-proxy.description=<p>設定 BitTorrent HTTP/HTTPS Tracker 請求使用的代理伺服器：</p><ul><li><b>留空</b>：直連</li><li><code>auto</code>：依序自動重用 <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> 及代理環境變數</li><li><b>專屬代理</b>：格式 <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">注意：僅對 HTTP/HTTPS Tracker 生效，且無論 <code>auto</code> 或專屬代理皆忽略 <code>--no-proxy</code>。</div>
 bt-tracker-connect-timeout.name=BT 伺服器連線超時時間
 bt-tracker-connect-timeout.description=<p>設定連線 BT Tracker 的超時時間（秒）。</p><div class="desc-note">連線建立後此選項不再生效，改由 <code>--bt-tracker-timeout</code> 控制。</div>
 bt-tracker-interval.name=BT 伺服器連線間隔時間
@@ -764,10 +768,10 @@ always-resume.name=始終斷點續傳
 always-resume.description=<p>控制遇到不支援斷點續傳的伺服器時的行為：</p><ul><li><b>是</b>：始終嘗試續傳，無法恢復則中止下載</li><li><b>否</b>：當全部 URI 或連續 <code>N</code> 個 URI 不支援續傳時，自動從頭下載（<code>N</code> 由 <code>--max-resume-failure-tries</code> 指定）</li></ul>
 async-dns.name=非同步 DNS
 async-dns.description=
-doh.name=DNS over HTTPS (DoH) 伺服器
-doh.description=<p>設定用於加密網域解析的 DoH 伺服器網址；留空則使用系統/非同步 DNS。</p><div class="desc-note"><b>範例：</b><code>https://1.1.1.1/dns-query</code> 或 <code>https://8.8.8.8/dns-query</code><br><b>注意：</b>設定後將嚴格走 DoH，不會靜默降級回明文 DNS，請確認所選網址目前網路可連線。</div>
+doh.name=DoH 伺服器
+doh.description=<p>設定用於加密網域解析的 DNS over HTTPS (DoH) 伺服器網址；留空則使用系統/非同步 DNS。</p><div class="desc-note"><b>範例：</b><code>https://1.1.1.1/dns-query</code> 或 <code>https://8.8.8.8/dns-query</code><br><b>注意：</b>設定後將嚴格走 DoH，不會靜默降級回明文 DNS，請確認所選網址目前網路可連線。</div>
 doh-proxy.name=DoH 代理伺服器
-doh-proxy.description=<p>設定 DNS over HTTPS (DoH) 請求使用的代理伺服器：</p><ul><li><b>留空</b>：直連</li><li><code>auto</code>：依序自動重用 <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> 及代理環境變數</li><li><b>專屬代理</b>：格式 <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">注意：無論 <code>auto</code> 或專屬代理皆忽略 <code>--no-proxy</code>。</div>
+doh-proxy.description=<p>設定 DNS over HTTPS (DoH) 請求使用的代理伺服器：</p><ul><li><b>留空</b>：直連</li><li><code>auto</code>：依序自動重用 <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> 及代理環境變數</li><li><b>專屬代理</b>：格式 <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">注意：無論 <code>auto</code> 或專屬代理皆忽略 <code>--no-proxy</code>。</div>
 auto-file-renaming.name=檔案自動重命名
 auto-file-renaming.description=<p>目標檔案已存在時自動重命名，在檔名後、副檔名前追加 <code>.1</code> 至 <code>.9999</code>。</p><div class="desc-note">僅對 HTTP(S)/FTP 下載生效。</div>
 auto-save-interval.name=自動儲存間隔
@@ -881,7 +885,7 @@ js-runtimes-path.description=本機 JavaScript 執行階段執行檔的路徑；
 retry-wait-strategy.name=重試等待策略
 retry-wait-strategy.description=<p>設定重試時的退避等待演算法：</p><ul><li><b>固定間隔</b>：每次重試等待固定秒數</li><li><b>線性遞增</b>：等待時間隨重試次數線性增長</li><li><b>智能抖動</b>：等待時間指數增長並加入隨機抖動，降低觸發風控的機率</li></ul>
 out.description=下載檔案的檔案名稱（相對於下載目錄）；留空則使用預設檔案名稱。
-all-proxy.description=<p>設定下載使用的代理伺服器位址。</p><p><b>格式：</b><code>[http|https|socks4|socks5]://[USER:PASSWORD@]HOST[:PORT]</code></p>
+all-proxy.description=<p>設定下載使用的代理伺服器位址。</p><p><b>格式：</b><code>[http|https|socks4|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">推薦使用 <code>socks5h://</code>，由代理端解析網域以防止 DNS 洩漏。<br><b>注意：</b><b>FFmpeg</b> 下載器不支援 SOCKS 代理，使用 FFmpeg（如直播錄製）時請改用 HTTP/HTTPS 代理。</div>
 referer.description=設定下載請求使用的 HTTP 來源（<code>Referer</code>）。
 retry-wait.description=設定重試之間的基礎等待時間（秒），設為 <code>0</code> 表示不等待直接重試。
 allow-overwrite.description=當下載目錄中已存在同名檔案時，直接覆蓋原檔案。

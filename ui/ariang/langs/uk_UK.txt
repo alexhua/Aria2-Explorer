@@ -189,8 +189,8 @@ Drop files or links here to add download=Перетягніть файли аб�
 Unsupported file type=Непідтримуваний тип файлу
 Your browser does not support loading file!=Ваш браузер не підтримує завантаження файлів!
 The selected file type is invalid!=Вибраний тип файлу недійсний!
-Current server mode only supports URLs.=Поточний режим сервера підтримує лише URL.
-Torrent or Metalink files are not supported in the current server mode.=Файли Torrent або Metalink не підтримуються в поточному режимі сервера.
+Current server mode only supports URLs.=Поточний двигун завантаження підтримує лише URL.
+Torrent or Metalink files are not supported in the current server mode.=Файли Torrent або Metalink не підтримуються поточним двигуном завантаження.
 Failed to load file!=Не вдалося завантажити файл!
 Download Completed=Завантаження завершено
 BT Download Completed=BT завантаження завершено
@@ -224,14 +224,15 @@ High (Up to 10 Notifications / 1 Minute)=Високий (до 10 сповіще�
 Middle (Up to 1 Notification / 1 Minute)=Середній (до 1 сповіщення / 1 хвилина)
 Low (Up to 1 Notification / 5 Minutes)=Низький (до 1 сповіщення / 5 хвилин)
 WebSocket Auto Reconnect Interval=Інтервал автоматичного перепідключення WebSocket
-Aria2 RPC Alias=Псевдонім Aria2 RPC
-Aria2 RPC Address=Адреса Aria2 RPC
-Aria2 RPC Protocol=Протокол Aria2 RPC
-Aria2 RPC Http Request Method=Метод HTTP-запиту Aria2 RPC
+Aria2 RPC Alias=Назва двигуна
+Engine=Двигун
+Aria2 RPC Address=Адреса підключення
+Aria2 RPC Protocol=Протокол підключення
+Aria2 RPC Http Request Method=Метод HTTP-запиту
 POST method only supports aria2 v1.15.2 and above.=Метод POST підтримує тільки aria2 версії 1.15.2 і вище.
-Aria2 RPC Request Headers=Заголовки запиту Aria2 RPC
+Aria2 RPC Request Headers=Користувацькі заголовки запитів
 Support multiple request headers, one header per line, each line containing "header name: header value".=Підтримка кількох заголовків запиту, кожен заголовок в окремому рядку, кожен рядок містить "назва заголовка: значення заголовка".
-Aria2 RPC Secret Token=Токен RPC секрету Aria2
+Aria2 RPC Secret Token=Секретний токен
 Download Folder Open Handler URL=URL обробника для відкриття папки завантаження
 Prefill=Заповнити
 Customize the URL of Download Folder Open Handler=Налаштувати URL обробника для відкриття папки завантаження
@@ -249,9 +250,9 @@ Clear Settings History=Очистити історію налаштувань
 Reset Aria2 Settings=Скинути налаштування Aria2
 Are you sure you want to clear all settings history?=Ви впевнені, що хочете очистити всю історію налаштувань?
 Reset the current Aria2 settings (Will take effect after Aria2 restarts)?=Скинути поточні налаштування Aria2 (після перезапуску Aria2 набудуть чинності)?
-Delete RPC Setting=Видалити налаштування RPC
-Add New RPC Setting=Додати нове налаштування RPC
-Are you sure you want to remove rpc setting "{rpcName}"?=Ви впевнені, що хочете видалити налаштування RPC "{{rpcName}}"?
+Delete RPC Setting=Видалити двигун завантаження
+Add New RPC Setting=Додати двигун завантаження та налаштування
+Are you sure you want to remove rpc setting "{rpcName}"?=Ви впевнені, що хочете видалити двигун завантаження "{{rpcName}}"?
 Updating Global Stat Interval=Інтервал оновлення глобальної статистики
 Updating Task Information Interval=Інтервал оновлення інформації про завдання
 Keyboard Shortcuts=Клавіші швидкого доступу
@@ -276,10 +277,10 @@ Remove downloaded file(s) simultaneously=Одночасно видаляти з�
 Include Prefix When Copying From Task Details=Включити префікс при копіюванні з деталей завдання
 Show Pieces Info In Task Detail Page=Показувати інформацію про блоки на сторінці деталей завдання
 Pieces Amount is Less than or Equal to {value}=Кількість блоків менше або дорівнює {{value}}
-RPC List Display Order=Порядок відображення списку RPC
+RPC List Display Order=Порядок відображення списку двигунів
 Each Task List Page Uses Independent Display Order=Кожна сторінка списку завдань має незалежний порядок відображення
 Recently Used=Нещодавно використані
-RPC Alias=Псевдонім RPC
+RPC Alias=Назва двигуна
 Default Tasks Page=Сторінка стандартних завдань
 Notify in page when connected=Повідомляти на сторінці після підключення
 Save Aria2 Settings to Local=Зберегти налаштування Aria2 локально
@@ -294,7 +295,7 @@ Invalid settings data format!=Невірний формат даних нала�
 Data has been copied to clipboard.=Дані були скопійовані до буфера обміну.
 Supported Placeholder=Підтримувані заповнювачі
 AriaNg Title=Заголовок клієнта
-Current RPC Alias=Поточний псевдонім RPC
+Current RPC Alias=Поточна назва двигуна
 Downloading Count=Кількість завантажуваних
 Waiting Count=Кількість тих, що чекають
 Stopped Count=Кількість зупинених
@@ -373,6 +374,7 @@ Cannot initialize WebSocket!=Неможливо ініціалізувати Web
 Cannot connect to aria2!=Неможливо підключитися до двигуна завантаження!
 Download queue is full. Upgrade to premium or wait for current download to complete.=Черга завантажень заповнена. Оновіться до версії Premium або дочекайтеся завершення поточного завантаження.
 Switch Download Engine=Переключити двигун завантаження
+Switch to {rpcAlias}=Переключити на {{rpcAlias}}
 Failed to switch download engine, cannot find {rpcAlias}.=Не вдалося переключити двигун завантаження, не вдається знайти {{rpcAlias}}.
 Access Denied!=Доступ заборонено!
 You cannot use AriaNg because this browser does not meet the minimum requirements for data storage.=Ви не можете використовувати клієнта, оскільки цей браузер не відповідає мінімальним вимогам до зберігання даних.
@@ -455,7 +457,7 @@ task.new.urls-placeholder.streamd=Підтримка введення URL від
 task.new.drop-hint.aria2=Підтримка BitTorrent, Metalink, текстових файлів або URL
 task.new.drop-hint.streamd=Підтримка URL відео або потокового медіа
 task.new.drop-invalid-hint.aria2=Підтримуються лише BitTorrent, Metalink, текстові файли або URL
-task.new.drop-invalid-hint.streamd=У поточному режимі сервера підтримуються лише URL
+task.new.drop-invalid-hint.streamd=Поточний двигун завантаження підтримує лише URL
 task.pieceinfo=завершено: {{completed}}, всього: {{total}} блоків
 task.error-occurred=сталася помилка ({{errorcode}})
 task.verifying-percent=перевірка ({{verifiedPercent}}%)
@@ -531,7 +533,7 @@ check-integrity.description=<p>Перевірка цілісності файл�
 continue.name=відновлення завантаження
 continue.description=<p>Продовжити завантаження частково завершених файлів, що були завантажені браузером чи іншими програмами.</p><div class="desc-note">Наразі підтримує лише HTTP(S)/FTP завантаження.</div>
 all-proxy.name=проксі сервер
-all-proxy.description=<p>Використовувати проксі-сервер для всіх протоколів. Впливає на всі завантаження.</p><p><b>Формат:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">Можна перевизначити для окремого протоколу за допомогою <code>--http-proxy</code>, <code>--https-proxy</code> та <code>--ftp-proxy</code>.<br><b>Premium:</b> проксі SOCKS5/SOCKS5h потребує DownHub Premium (<code>socks5h://</code> розв'язує домени на боці проксі для запобігання витоку DNS).</div>
+all-proxy.description=<p>Використовувати проксі-сервер для всіх протоколів. Впливає на всі завантаження.</p><p><b>Формат:</b> <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">Можна перевизначити для окремого протоколу за допомогою <code>--http-proxy</code>, <code>--https-proxy</code> та <code>--ftp-proxy</code>.<br><b>Premium:</b> проксі SOCKS5/SOCKS5h потребує DownHub Premium (<code>socks5h://</code> розв'язує домени на боці проксі для запобігання витоку DNS).</div>
 all-proxy-user.name=ім'я користувача проксі
 all-proxy-user.description=
 all-proxy-passwd.name=пароль проксі
@@ -593,13 +595,13 @@ http-user.description=
 http-passwd.name=HTTP стандартний пароль
 http-passwd.description=
 http-proxy.name=HTTP проксі сервер
-http-proxy.description=<p>Використовувати проксі-сервер для HTTP. Залиште порожнім (<code>""</code>), щоб перевизначити раніше заданий глобальний проксі.</p><p><b>Формат:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> проксі SOCKS5/SOCKS5h потребує DownHub Premium (<code>socks5h://</code> розв'язує домени на боці проксі).</div>
+http-proxy.description=<p>Використовувати проксі-сервер для HTTP. Залиште порожнім (<code>""</code>), щоб перевизначити раніше заданий глобальний проксі.</p><p><b>Формат:</b> <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> проксі SOCKS5/SOCKS5h потребує DownHub Premium (<code>socks5h://</code> розв'язує домени на боці проксі).</div>
 http-proxy-user.name=ім'я користувача HTTP проксі
 http-proxy-user.description=
 http-proxy-passwd.name=пароль HTTP проксі
 http-proxy-passwd.description=
 https-proxy.name=HTTPS проксі сервер
-https-proxy.description=<p>Використовувати проксі-сервер для HTTPS. Залиште порожнім (<code>""</code>), щоб перевизначити раніше заданий глобальний проксі.</p><p><b>Формат:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> проксі SOCKS5/SOCKS5h потребує DownHub Premium (<code>socks5h://</code> розв'язує домени на боці проксі).</div>
+https-proxy.description=<p>Використовувати проксі-сервер для HTTPS. Залиште порожнім (<code>""</code>), щоб перевизначити раніше заданий глобальний проксі.</p><p><b>Формат:</b> <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> проксі SOCKS5/SOCKS5h потребує DownHub Premium (<code>socks5h://</code> розв'язує домени на боці проксі).</div>
 https-proxy-user.name=ім'я користувача HTTPS проксі
 https-proxy-user.description=
 https-proxy-passwd.name=пароль HTTPS проксі
@@ -682,6 +684,8 @@ bt-stop-timeout.name=Автоматичне зупинення при нульо
 bt-stop-timeout.description=Зупиняє завантаження, якщо швидкість залишається <code>0</code> протягом вказаного часу (в секундах). Встановіть <code>0</code>, щоб вимкнути.
 bt-tracker.name=Сервер BT
 bt-tracker.description=<p>Список додаткових адрес трекерів BT, розділений комами.</p><div class="desc-note">Додаються після фільтрації <code>--bt-exclude-tracker</code>, тому не виключаються цим параметром.</div>
+bt-tracker-proxy.name=Проксі-сервер BT-трекерів
+bt-tracker-proxy.description=<p>Вказує проксі-сервер для запитів до HTTP/HTTPS-трекерів BitTorrent:</p><ul><li><b>Порожнє</b>: пряме з'єднання</li><li><code>auto</code>: автоматично використовує <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> та змінні середовища проксі</li><li><b>Окремий проксі</b>: формат <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">Застосовується лише до HTTP/HTTPS-трекерів і завжди ігнорує <code>--no-proxy</code>.</div>
 bt-tracker-connect-timeout.name=Час очікування підключення до сервера BT
 bt-tracker-connect-timeout.description=<p>Встановлює час очікування підключення до трекера BT (в секундах).</p><div class="desc-note">Після підключення цей параметр більше не діє — використовується <code>--bt-tracker-timeout</code>.</div>
 bt-tracker-interval.name=Інтервал між запитами до сервера BT
@@ -760,10 +764,10 @@ always-resume.name=Завжди відновлювати завантаженн�
 always-resume.description=<p>Поведінка, коли сервери не підтримують відновлення:</p><ul><li><b>так</b>: завжди намагається відновити завантаження і припиняє його в разі невдачі</li><li><b>ні</b>: перезапускає з початку, якщо всі URI або <code>N</code> URI не підтримують відновлення (<code>N</code> задається через <code>--max-resume-failure-tries</code>)</li></ul>
 async-dns.name=Асинхронний DNS
 async-dns.description=
-doh.name=DNS over HTTPS (DoH)
+doh.name=Сервер DoH
 doh.description=<p>Вказує URL сервера DNS over HTTPS (DoH) для шифрованого розв'язання DNS; залиште порожнім для системного/асинхронного DNS.</p><div class="desc-note"><b>Приклад:</b> <code>https://1.1.1.1/dns-query</code> або <code>https://8.8.8.8/dns-query</code><br><b>Примітка:</b> aria2 суворо використовує DoH без повернення до відкритого DNS; переконайтеся, що сервер доступний.</div>
 doh-proxy.name=Проксі-сервер DoH
-doh-proxy.description=<p>Вказує проксі-сервер для запитів DNS over HTTPS (DoH):</p><ul><li><b>Порожнє</b>: пряме з'єднання</li><li><code>auto</code>: автоматично використовує <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> та змінні середовища проксі</li><li><b>Окремий проксі</b>: формат <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">Завжди ігнорує <code>--no-proxy</code>.</div>
+doh-proxy.description=<p>Вказує проксі-сервер для запитів DNS over HTTPS (DoH):</p><ul><li><b>Порожнє</b>: пряме з'єднання</li><li><code>auto</code>: автоматично використовує <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> та змінні середовища проксі</li><li><b>Окремий проксі</b>: формат <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">Завжди ігнорує <code>--no-proxy</code>.</div>
 auto-file-renaming.name=Автоматичне перейменування файлів
 auto-file-renaming.description=<p>Автоматично перейменовувати наявні файли, додаючи <code>.1</code> до <code>.9999</code> перед розширенням.</p><div class="desc-note">Діє тільки для завантажень HTTP(S)/FTP.</div>
 auto-save-interval.name=Інтервал автоматичного збереження
@@ -877,7 +881,7 @@ js-runtimes-path.description=Шлях до локально встановлен
 retry-wait-strategy.name=Стратегія очікування повтору
 retry-wait-strategy.description=<p>Визначає алгоритм затримки при повторних спробах:</p><ul><li><b>Постійний</b>: фіксована затримка між спробами</li><li><b>Лінійний</b>: затримка зростає лінійно з кожною спробою</li><li><b>Інтелектуальний джиттер</b>: експоненціальна затримка з випадковим джиттером для запобігання перевантаженню сервера</li></ul>
 out.description=Ім'я завантажуваного файлу відносно заданої папки завантаження. Залиште порожнім, щоб використовувати ім'я за замовчуванням.
-all-proxy.description=<p>Встановлює адресу проксі-сервера для завантажень.</p><p><b>Формат:</b> <code>[http|https|socks4|socks5]://[USER:PASSWORD@]HOST[:PORT]</code></p>
+all-proxy.description=<p>Встановлює адресу проксі-сервера для завантажень.</p><p><b>Формат:</b> <code>[http|https|socks4|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">Рекомендується <code>socks5h://</code> для розв'язання доменів на боці проксі та запобігання витоку DNS.<br><b>Примітка:</b> завантажувач <b>FFmpeg</b> не підтримує SOCKS-проксі; під час використання FFmpeg (наприклад, для прямих трансляцій) вкажіть HTTP/HTTPS-проксі.</div>
 referer.description=Встановлює заголовок HTTP <code>Referer</code> для завантажень.
 retry-wait.description=Встановлює базовий час очікування (у секундах) між повторними спробами. Вкажіть <code>0</code> для негайної повторної спроби.
 allow-overwrite.description=Перезаписувати наявний файл, якщо файл із такою самою назвою вже існує в папці завантаження.

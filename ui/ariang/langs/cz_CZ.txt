@@ -173,8 +173,8 @@ Drop files or links here to add download=Sem přetáhněte soubory nebo odkazy p
 Unsupported file type=Nepodporovaný typ souboru
 Your browser does not support loading file!=Váš prohlížeč nepodporuje načítání souborů!
 The selected file type is invalid!=Vybraný typ souboru je neplatný!
-Current server mode only supports URLs.=Aktuální režim serveru podporuje pouze adresy URL.
-Torrent or Metalink files are not supported in the current server mode.=Soubory Torrent nebo Metalink nejsou v aktuálním režimu serveru podporovány.
+Current server mode only supports URLs.=Aktuální stahovací engine podporuje pouze adresy URL.
+Torrent or Metalink files are not supported in the current server mode.=Soubory Torrent nebo Metalink nejsou v aktuálním stahovacím enginu podporovány.
 Failed to load file!=Nepodařilo se načíst soubor!
 Download Completed=Stahování dokončeno
 BT Download Completed=BT stahování dokončeno
@@ -207,23 +207,24 @@ High (Up to 10 Notifications / 1 Minute)=Vysoká (až 10 upozornění za 1 minut
 Middle (Up to 1 Notification / 1 Minute)=Střední (až 1 upozornění za 1 minutu)
 Low (Up to 1 Notification / 5 Minutes)=Nízká (až 1 upozornění za 5 minut)
 WebSocket Auto Reconnect Interval=Interval automatického připojení WebSocketu
-Aria2 RPC Alias=Alias Aria2 RPC
-Aria2 RPC Address=Adresa Aria2 RPC
-Aria2 RPC Protocol=Protokol Aria2 RPC
-Aria2 RPC Http Request Method=Metoda HTTP požadavku Aria2 RPC
+Aria2 RPC Alias=Název enginu
+Engine=Engine
+Aria2 RPC Address=Adresa připojení
+Aria2 RPC Protocol=Protokol připojení
+Aria2 RPC Http Request Method=Metoda HTTP požadavku
 POST method only supports aria2 v1.15.2 and above.=Metoda POST podporuje pouze Aria2 v1.15.2 a novější.
-Aria2 RPC Request Headers=Záhlaví požadavků Aria2 RPC
+Aria2 RPC Request Headers=Vlastní záhlaví požadavků
 Support multiple request headers, one header per line, each line containing "header name: header value".=Podporuje více záhlaví požadavků, jedno záhlaví na řádku, každá řádka obsahuje "název záhlaví: hodnota záhlaví".
-Aria2 RPC Secret Token=Tajný token Aria2 RPC
+Aria2 RPC Secret Token=Tajný token
 Activate=Aktivovat
 Reset Settings=Obnovit nastavení
 Confirm Reset=Potvrdit obnovení
 Are you sure you want to reset all settings?=Opravdu chcete obnovit všechna nastavení?
 Clear Settings History=Vymazat historii nastavení
 Are you sure you want to clear all settings history?=Opravdu chcete vymazat celou historii nastavení?
-Delete RPC Setting=Odstranit nastavení RPC
-Add New RPC Setting=Přidat nové nastavení RPC
-Are you sure you want to remove rpc setting "{rpcName}"?=Opravdu chcete odstranit nastavení RPC "{{rpcName}}"?
+Delete RPC Setting=Odstranit stahovací engine
+Add New RPC Setting=Přidat stahovací engine a konfiguraci
+Are you sure you want to remove rpc setting "{rpcName}"?=Opravdu chcete odstranit stahovací engine "{{rpcName}}"?
 Updating Global Stat Interval=Interval aktualizace globální statistiky
 Updating Task Information Interval=Interval aktualizace informací o úloze
 Keyboard Shortcuts=Klávesové zkratky
@@ -243,10 +244,10 @@ Confirm Task Removal=Potvrdit odstranění úlohy
 Include Prefix When Copying From Task Details=Zahrnout předponu při kopírování z detailu úlohy
 Show Pieces Info In Task Detail Page=Zobrazit informace o částech na stránce detailu úlohy
 Pieces Amount is Less than or Equal to {value}=Počet částí je menší nebo roven hodnotě {{value}}
-RPC List Display Order=Pořadí zobrazení seznamu RPC
+RPC List Display Order=Pořadí zobrazení seznamu enginů
 Each Task List Page Uses Independent Display Order=Každá stránka seznamu úloh používá nezávislé pořadí zobrazení
 Recently Used=Nedávno použité
-RPC Alias=Alias RPC
+RPC Alias=Název enginu
 Save Aria2 Settings to Local=Uložit nastavení Aria2 lokálně
 Save Aria2 settings to local and sync these settings every time when connecting to Aria2.=Uložit nastavení Aria2 lokálně a aplikovat tato nastavení při každém připojení k Aria2. (Rozšířená verze již podporuje přímé ukládání změn nastavení do konfiguračního souboru, proto se nedoporučuje tuto možnost zapínat)
 Import / Export AriaNg Settings=Import / Export nastavení klienta
@@ -259,7 +260,7 @@ Invalid settings data format!=Neplatný formát dat nastavení!
 Data has been copied to clipboard.=Data byla zkopírována do schránky.
 Supported Placeholder=Podporovaný zástupný symbol
 AriaNg Title=Titul klienta
-Current RPC Alias=Aktuální alias RPC
+Current RPC Alias=Aktuální název enginu
 Downloading Count=Počet stahování
 Waiting Count=Počet čekajících
 Stopped Count=Počet zastavených
@@ -337,6 +338,7 @@ Cannot initialize WebSocket!=Nelze inicializovat WebSocket!
 Cannot connect to aria2!=Nelze se připojit ke stahovacímu modulu!
 Download queue is full. Upgrade to premium or wait for current download to complete.=Fronta stahování je plná. Upgradujte na verzi Premium nebo počkejte na dokončení aktuálního stahování.
 Switch Download Engine=Přepnout stahovací engine
+Switch to {rpcAlias}=Přepnout na {{rpcAlias}}
 Failed to switch download engine, cannot find {rpcAlias}.=Nepodařilo se přepnout stahovací engine, nelze najít {{rpcAlias}}.
 Access Denied!=Přístup byl odepřen!
 You cannot use AriaNg because this browser does not meet the minimum requirements for data storage.=Nelze používat klienta, protože tento prohlížeč nesplňuje minimální požadavky pro ukládání dat.
@@ -457,7 +459,7 @@ task.new.urls-placeholder.streamd=Podporuje URL videa a streamovaných médií, 
 task.new.drop-hint.aria2=Podporuje BitTorrent, Metalink, textové soubory nebo URL
 task.new.drop-hint.streamd=Podporuje URL videa nebo streamovaných médií
 task.new.drop-invalid-hint.aria2=Podporovány jsou pouze soubory BitTorrent, Metalink, textové soubory nebo URL
-task.new.drop-invalid-hint.streamd=V aktuálním režimu serveru jsou podporovány pouze adresy URL
+task.new.drop-invalid-hint.streamd=V aktuálním stahovacím enginu jsou podporovány pouze adresy URL
 task.pieceinfo=Dokončeno: {{completed}}, Celkem: {{total}}
 task.error-occurred=Došlo k chybě ({{errorcode}})
 task.verifying-percent=Ověřování ({{verifiedPercent}}%)
@@ -533,7 +535,7 @@ check-integrity.description=<p>Ověřuje integritu souboru validací hashů čá
 continue.name=Obnovit stahování
 continue.description=<p>Pokračuje ve stahování částečně staženého souboru zahájeného sekvenčně webovým prohlížečem nebo jiným programem.</p><div class="desc-note">Momentálně použitelné pouze pro stahování HTTP(S)/FTP.</div>
 all-proxy.name=Proxy server
-all-proxy.description=<p>Použít proxy server pro všechny protokoly; ovlivňuje všechna stahování.</p><p><b>Formát:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">Lze přepsat pro konkrétní protokol pomocí <code>--http-proxy</code>, <code>--https-proxy</code> a <code>--ftp-proxy</code>.<br><b>Premium:</b> Proxy SOCKS5/SOCKS5h vyžaduje DownHub Premium (<code>socks5h://</code> překládá domény na straně proxy a brání úniku DNS).</div>
+all-proxy.description=<p>Použít proxy server pro všechny protokoly; ovlivňuje všechna stahování.</p><p><b>Formát:</b> <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">Lze přepsat pro konkrétní protokol pomocí <code>--http-proxy</code>, <code>--https-proxy</code> a <code>--ftp-proxy</code>.<br><b>Premium:</b> Proxy SOCKS5/SOCKS5h vyžaduje DownHub Premium (<code>socks5h://</code> překládá domény na straně proxy a brání úniku DNS).</div>
 all-proxy-user.name=Uživatelské jméno proxy
 all-proxy-user.description=Určuje uživatelské jméno pro autentifikace při připojení ke všem proxy serverům.
 all-proxy-passwd.name=Heslo proxy
@@ -595,13 +597,13 @@ http-user.description=Určuje uživatelské jméno pro autentifikace při připo
 http-passwd.name=Výchozí heslo HTTP
 http-passwd.description=Určuje heslo pro autentifikace při připojení k HTTP serveru.
 http-proxy.name=HTTP proxy server
-http-proxy.description=<p>Použít proxy server pro HTTP. Ponechte prázdné (<code>""</code>) pro přepsání dříve definovaného globálního proxy.</p><p><b>Formát:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> Proxy SOCKS5/SOCKS5h vyžaduje DownHub Premium (<code>socks5h://</code> překládá domény na straně proxy).</div>
+http-proxy.description=<p>Použít proxy server pro HTTP. Ponechte prázdné (<code>""</code>) pro přepsání dříve definovaného globálního proxy.</p><p><b>Formát:</b> <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> Proxy SOCKS5/SOCKS5h vyžaduje DownHub Premium (<code>socks5h://</code> překládá domény na straně proxy).</div>
 http-proxy-user.name=Uživatelské jméno pro HTTP proxy
 http-proxy-user.description=Určuje uživatelské jméno pro autentifikace při připojení k HTTP proxy serveru.
 http-proxy-passwd.name=Heslo pro HTTP proxy
 http-proxy-passwd.description=Určuje heslo pro autentifikace při připojení k HTTP proxy serveru.
 https-proxy.name=HTTPS proxy server
-https-proxy.description=<p>Použít proxy server pro HTTPS. Ponechte prázdné (<code>""</code>) pro přepsání dříve definovaného globálního proxy.</p><p><b>Formát:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> Proxy SOCKS5/SOCKS5h vyžaduje DownHub Premium (<code>socks5h://</code> překládá domény na straně proxy).</div>
+https-proxy.description=<p>Použít proxy server pro HTTPS. Ponechte prázdné (<code>""</code>) pro přepsání dříve definovaného globálního proxy.</p><p><b>Formát:</b> <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> Proxy SOCKS5/SOCKS5h vyžaduje DownHub Premium (<code>socks5h://</code> překládá domény na straně proxy).</div>
 https-proxy-user.name=Uživatelské jméno pro HTTPS proxy
 https-proxy-user.description=Určuje uživatelské jméno pro autentifikace při připojení k HTTPS proxy serveru.
 https-proxy-passwd.name=Heslo pro HTTPS proxy
@@ -684,6 +686,8 @@ bt-stop-timeout.name=Časový limit zastavení
 bt-stop-timeout.description=Zastaví stahování BitTorrentu, pokud rychlost zůstane <code>0</code> po zadaný počet po sobě jdoucích sekund. Zadejte <code>0</code> pro deaktivaci.
 bt-tracker.name=BitTorrent trackery
 bt-tracker.description=<p>Čárkou oddělený seznam dodatečných URI trackerů BitTorrentu.</p><div class="desc-note">Přidávají se až po filtrování <code>--bt-exclude-tracker</code>, takže jím nejsou vyloučeny.</div>
+bt-tracker-proxy.name=Proxy server BT trackerů
+bt-tracker-proxy.description=<p>Určuje proxy server pro požadavky na HTTP/HTTPS trackery BitTorrent:</p><ul><li><b>Prázdné</b>: přímé připojení</li><li><code>auto</code>: automaticky využívá <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> a proměnné prostředí proxy</li><li><b>Vyhrazený proxy</b>: formát <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">Platí pouze pro HTTP/HTTPS trackery a vždy ignoruje <code>--no-proxy</code>.</div>
 bt-tracker-connect-timeout.name=Časový limit připojení trackeru
 bt-tracker-connect-timeout.description=<p>Nastaví časový limit připojení k trackeru (v sekundách).</p><div class="desc-note">Po navázání připojení tato možnost již neplatí a použije se <code>--bt-tracker-timeout</code>.</div>
 bt-tracker-interval.name=Interval připojení trackeru
@@ -760,10 +764,10 @@ always-resume.name=Vždy obnovit stahování
 always-resume.description=<p>Chování, pokud servery nepodporují obnovení stahování:</p><ul><li><b>Pravda</b>: vždy se pokusí obnovit a při neúspěchu stahování přeruší</li><li><b>Nepravda</b>: začne od začátku, jakmile všechna URI nebo <code>N</code> URI nepodporuje obnovení (<code>N</code> nastavuje <code>--max-resume-failure-tries</code>)</li></ul>
 async-dns.name=Asynchronní DNS
 async-dns.description=Umožňuje asynchronní překlad DNS, který může zlepšit výkon při překladu názvů hostitelů.
-doh.name=DNS over HTTPS (DoH)
-doh.description=<p>Určuje URL adresu DoH serveru pro šifrovaný překlad DNS; ponechte prázdné pro systémové/asynchronní DNS.</p><div class="desc-note"><b>Příklad:</b> <code>https://1.1.1.1/dns-query</code> nebo <code>https://8.8.8.8/dns-query</code><br><b>Poznámka:</b> striktně používá DoH bez návratu k nešifrovanému DNS; ujistěte se, že je server dostupný.</div>
+doh.name=DoH server
+doh.description=<p>Určuje URL adresu DNS over HTTPS (DoH) serveru pro šifrovaný překlad DNS; ponechte prázdné pro systémové/asynchronní DNS.</p><div class="desc-note"><b>Příklad:</b> <code>https://1.1.1.1/dns-query</code> nebo <code>https://8.8.8.8/dns-query</code><br><b>Poznámka:</b> striktně používá DoH bez návratu k nešifrovanému DNS; ujistěte se, že je server dostupný.</div>
 doh-proxy.name=DoH proxy server
-doh-proxy.description=<p>Určuje proxy server pro požadavky DNS over HTTPS (DoH):</p><ul><li><b>Prázdné</b>: přímé připojení</li><li><code>auto</code>: využije <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> a proměnné prostředí proxy</li><li><b>Vyhrazené proxy</b>: formát <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">Vždy ignoruje <code>--no-proxy</code>.</div>
+doh-proxy.description=<p>Určuje proxy server pro požadavky DNS over HTTPS (DoH):</p><ul><li><b>Prázdné</b>: přímé připojení</li><li><code>auto</code>: využije <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> a proměnné prostředí proxy</li><li><b>Vyhrazené proxy</b>: formát <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">Vždy ignoruje <code>--no-proxy</code>.</div>
 auto-file-renaming.name=Automatické přejmenování souboru
 auto-file-renaming.description=<p>Automaticky přejmenuje soubor, pokud již existuje, přidáním <code>.1</code> až <code>.9999</code> před příponu souboru.</p><div class="desc-note">Platí pouze pro stahování HTTP(S)/FTP.</div>
 auto-save-interval.name=Interval automatického ukládání
@@ -877,7 +881,7 @@ js-runtimes-path.description=Cesta k lokálně nainstalovanému spustitelnému s
 retry-wait-strategy.name=Strategie čekání na opakování
 retry-wait-strategy.description=<p>Určuje algoritmus odstupu používaný při opakování:</p><ul><li><b>Konstantní</b>: pevná prodleva mezi pokusy</li><li><b>Lineární</b>: prodleva se s každým pokusem lineárně zvyšuje</li><li><b>Inteligentní kolísání</b>: exponenciální prodleva s náhodným kolísáním proti přetížení serveru</li></ul>
 out.description=Název staženého souboru relativní k adresáři nastavenému v možnosti Adresář pro stahování. Ponechte prázdné pro použití výchozího názvu souboru.
-all-proxy.description=<p>Použít proxy server pro stahování.</p><p><b>Formát:</b> <code>[http|https|socks4|socks5]://[UŽIVATEL:HESLO@]HOST[:PORT]</code></p>
+all-proxy.description=<p>Použít proxy server pro stahování.</p><p><b>Formát:</b> <code>[http|https|socks4|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">Doporučuje se <code>socks5h://</code>, které překládá domény na straně proxy a brání úniku DNS.<br><b>Poznámka:</b> stahovač <b>FFmpeg</b> nepodporuje SOCKS proxy; při stahování přes FFmpeg (např. živé přenosy) použijte HTTP/HTTPS proxy.</div>
 referer.description=Nastaví hlavičku HTTP <code>Referer</code> pro požadavky stahování.
 retry-wait.description=Základní doba čekání mezi pokusy (v sekundách). Zadejte <code>0</code> pro okamžité opakování.
 allow-overwrite.description=Přepíše existující soubor, pokud již soubor se stejným názvem v adresáři pro stahování existuje.

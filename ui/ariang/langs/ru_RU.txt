@@ -173,8 +173,8 @@ Drop files or links here to add download=Перетащите файлы или 
 Unsupported file type=Неподдерживаемый тип файла
 Your browser does not support loading file!=Ваш браузер не поддерживает загрузку файла!
 The selected file type is invalid!=Выбранный тип файла недействителен!
-Current server mode only supports URLs.=Текущий режим сервера поддерживает только URL.
-Torrent or Metalink files are not supported in the current server mode.=Файлы Torrent или Metalink не поддерживаются в текущем режиме сервера.
+Current server mode only supports URLs.=Текущий движок загрузки поддерживает только URL.
+Torrent or Metalink files are not supported in the current server mode.=Файлы Torrent или Metalink не поддерживаются текущим движком загрузки.
 Failed to load file!=Не удалось загрузить файл!
 Download Completed=Загрузка завершена
 BT Download Completed=BT загрузка завершена
@@ -207,23 +207,24 @@ High (Up to 10 Notifications / 1 Minute)=Высокая (до 10 уведомл�
 Middle (Up to 1 Notification / 1 Minute)=Средняя (до 1 уведомления / 1 минута)
 Low (Up to 1 Notification / 5 Minutes)=Низкая (до 1 уведомления / 5 минут)
 WebSocket Auto Reconnect Interval=Интервал автоматического переподключения WebSocket
-Aria2 RPC Alias=Псевдоним Aria2 RPC
-Aria2 RPC Address=Адрес Aria2 RPC
-Aria2 RPC Protocol=Протокол Aria2 RPC
-Aria2 RPC Http Request Method=Метод HTTP-запроса Aria2 RPC
+Aria2 RPC Alias=Название движка
+Engine=Движок
+Aria2 RPC Address=Адрес подключения
+Aria2 RPC Protocol=Протокол подключения
+Aria2 RPC Http Request Method=Метод HTTP-запроса
 POST method only supports aria2 v1.15.2 and above.=Метод POST поддерживается только в Aria2 версии 1.15.2 и выше.
-Aria2 RPC Request Headers=Заголовки HTTP-запросов Aria2 RPC
+Aria2 RPC Request Headers=Пользовательские заголовки запросов
 Support multiple request headers, one header per line, each line containing "header name: header value".=Поддержка нескольких заголовков запроса, один заголовок на строку, каждая строка содержит "имя заголовка: значение".
-Aria2 RPC Secret Token=Секретный токен Aria2 RPC
+Aria2 RPC Secret Token=Секретный токен
 Activate=Активировать
 Reset Settings=Сбросить настройки
 Confirm Reset=Подтвердить сброс
 Are you sure you want to reset all settings?=Вы уверены, что хотите сбросить все настройки?
 Clear Settings History=Очистить историю настроек
 Are you sure you want to clear all settings history?=Вы уверены, что хотите очистить всю историю настроек?
-Delete RPC Setting=Удалить настройку RPC
-Add New RPC Setting=Добавить новую настройку RPC
-Are you sure you want to remove rpc setting "{rpcName}"?=Вы уверены, что хотите удалить настройку rpc "{{rpcName}}"?
+Delete RPC Setting=Удалить движок загрузки
+Add New RPC Setting=Добавить движок загрузки и настройки
+Are you sure you want to remove rpc setting "{rpcName}"?=Вы уверены, что хотите удалить движок загрузки "{{rpcName}}"?
 Updating Global Stat Interval=Интервал обновления глобальной статистики
 Updating Task Information Interval=Интервал обновления информации о задаче
 Keyboard Shortcuts=Горячие клавиши
@@ -243,10 +244,10 @@ Confirm Task Removal=Подтвердить удаление задачи
 Include Prefix When Copying From Task Details=Включить префикс при копировании из деталей задачи
 Show Pieces Info In Task Detail Page=Показать информацию о частях на странице деталей задачи
 Pieces Amount is Less than or Equal to {value}=Количество частей меньше или равно {{value}}
-RPC List Display Order=Порядок отображения списка RPC
+RPC List Display Order=Порядок отображения списка движков
 Each Task List Page Uses Independent Display Order=Каждая страница списка задач использует независимый порядок отображения
 Recently Used=Недавно использованные
-RPC Alias=Псевдоним RPC
+RPC Alias=Название движка
 Save Aria2 Settings to Local=Сохранить настройки Aria2 локально
 Save Aria2 settings to local and sync these settings every time when connecting to Aria2.=Сохранить настройки Aria2 локально и применять эти настройки каждый раз при подключении к Aria2. (Расширенная версия уже поддерживает прямое сохранение изменений в конфигурационный файл, поэтому включать эту опцию не рекомендуется)
 Import / Export AriaNg Settings=Импорт / Экспорт настроек клиента
@@ -259,7 +260,7 @@ Invalid settings data format!=Недопустимый формат данных
 Data has been copied to clipboard.=Данные были скопированы в буфер обмена.
 Supported Placeholder=Поддерживаемое заполнение
 AriaNg Title=Название клиента
-Current RPC Alias=Текущий псевдоним RPC
+Current RPC Alias=Текущее название движка
 Downloading Count=Количество загрузок
 Waiting Count=Количество ожиданий
 Stopped Count=Количество остановок
@@ -337,6 +338,7 @@ Cannot initialize WebSocket!=Не удается инициализироват�
 Cannot connect to aria2!=Не удается подключиться к движку загрузки!
 Download queue is full. Upgrade to premium or wait for current download to complete.=Очередь загрузок заполнена. Перейдите на версию Premium или дождитесь завершения текущей загрузки.
 Switch Download Engine=Переключить движок загрузки
+Switch to {rpcAlias}=Переключиться на {{rpcAlias}}
 Failed to switch download engine, cannot find {rpcAlias}.=Не удалось переключить движок загрузки, не удается найти {{rpcAlias}}.
 Access Denied!=Доступ запрещен!
 You cannot use AriaNg because this browser does not meet the minimum requirements for data storage.=Вы не можете использовать клиент, потому что этот браузер не соответствует минимальным требованиям для хранения данных.
@@ -457,7 +459,7 @@ task.new.urls-placeholder.streamd=Поддержка ввода URL видео �
 task.new.drop-hint.aria2=Поддержка BitTorrent, Metalink, текстовых файлов или URL
 task.new.drop-hint.streamd=Поддержка URL видео или потокового медиа
 task.new.drop-invalid-hint.aria2=Поддерживаются только BitTorrent, Metalink, текстовые файлы или URL
-task.new.drop-invalid-hint.streamd=В текущем режиме сервера поддерживаются только URL
+task.new.drop-invalid-hint.streamd=Текущий движок загрузки поддерживает только URL
 task.pieceinfo=Завершено: {{completed}}, Всего: {{total}} блоков
 task.error-occurred=Произошла ошибка ({{errorcode}})
 task.verifying-percent=Верификация в процессе ({{verifiedPercent}}%)
@@ -533,7 +535,7 @@ check-integrity.description=<p>Проверяет целостность фай�
 continue.name=Возобновить загрузку
 continue.description=<p>Возобновляет загрузку частично загруженного файла, начатую последовательно браузером или другой программой.</p><div class="desc-note">В настоящее время поддерживается только для загрузок HTTP(S)/FTP.</div>
 all-proxy.name=Прокси-сервер
-all-proxy.description=<p>Использовать прокси-сервер для всех протоколов; влияет на все загрузки.</p><p><b>Формат:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">Можно переопределить для отдельного протокола через <code>--http-proxy</code>, <code>--https-proxy</code> и <code>--ftp-proxy</code>.<br><b>Premium:</b> для прокси SOCKS5/SOCKS5h требуется DownHub Premium (<code>socks5h://</code> разрешает домены на стороне прокси, предотвращая утечку DNS).</div>
+all-proxy.description=<p>Использовать прокси-сервер для всех протоколов; влияет на все загрузки.</p><p><b>Формат:</b> <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">Можно переопределить для отдельного протокола через <code>--http-proxy</code>, <code>--https-proxy</code> и <code>--ftp-proxy</code>.<br><b>Premium:</b> для прокси SOCKS5/SOCKS5h требуется DownHub Premium (<code>socks5h://</code> разрешает домены на стороне прокси, предотвращая утечку DNS).</div>
 all-proxy-user.name=Имя пользователя прокси-сервера
 all-proxy-user.description=Устанавливает имя пользователя для аутентификации при подключении ко всем прокси-серверам.
 all-proxy-passwd.name=Пароль прокси-сервера
@@ -595,13 +597,13 @@ http-user.description=Устанавливает имя пользователя
 http-passwd.name=Пароль HTTP по умолчанию
 http-passwd.description=Устанавливает пароль для аутентификации при подключении к HTTP-серверам.
 http-proxy.name=Прокси-сервер HTTP
-http-proxy.description=<p>Использовать прокси-сервер для HTTP. Оставьте пустым (<code>""</code>), чтобы переопределить ранее заданный глобальный прокси.</p><p><b>Формат:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> для прокси SOCKS5/SOCKS5h требуется DownHub Premium (<code>socks5h://</code> разрешает домены на стороне прокси).</div>
+http-proxy.description=<p>Использовать прокси-сервер для HTTP. Оставьте пустым (<code>""</code>), чтобы переопределить ранее заданный глобальный прокси.</p><p><b>Формат:</b> <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> для прокси SOCKS5/SOCKS5h требуется DownHub Premium (<code>socks5h://</code> разрешает домены на стороне прокси).</div>
 http-proxy-user.name=Имя пользователя прокси-сервера HTTP
 http-proxy-user.description=Устанавливает имя пользователя для аутентификации при подключении к HTTP-прокси-серверу.
 http-proxy-passwd.name=Пароль прокси-сервера HTTP
 http-proxy-passwd.description=Устанавливает пароль для аутентификации при подключении к HTTP-прокси-серверу.
 https-proxy.name=Прокси-сервер HTTPS
-https-proxy.description=<p>Использовать прокси-сервер для HTTPS. Оставьте пустым (<code>""</code>), чтобы переопределить ранее заданный глобальный прокси.</p><p><b>Формат:</b> <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> для прокси SOCKS5/SOCKS5h требуется DownHub Premium (<code>socks5h://</code> разрешает домены на стороне прокси).</div>
+https-proxy.description=<p>Использовать прокси-сервер для HTTPS. Оставьте пустым (<code>""</code>), чтобы переопределить ранее заданный глобальный прокси.</p><p><b>Формат:</b> <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note"><b>Premium:</b> для прокси SOCKS5/SOCKS5h требуется DownHub Premium (<code>socks5h://</code> разрешает домены на стороне прокси).</div>
 https-proxy-user.name=Имя пользователя прокси-сервера HTTPS
 https-proxy-user.description=Устанавливает имя пользователя для аутентификации при подключении к HTTPS-прокси-серверу.
 https-proxy-passwd.name=Пароль прокси-сервера HTTPS
@@ -684,6 +686,8 @@ bt-stop-timeout.name=Автоматическое завершение без с
 bt-stop-timeout.description=Останавливает загрузку BitTorrent, если скорость остаётся <code>0</code> в течение указанного числа секунд подряд. Укажите <code>0</code> для отключения.
 bt-tracker.name=Адрес трекера BT
 bt-tracker.description=<p>Разделённый запятыми список дополнительных URI трекеров BitTorrent.</p><div class="desc-note">Добавляются после фильтрации <code>--bt-exclude-tracker</code>, поэтому не исключаются им.</div>
+bt-tracker-proxy.name=Прокси-сервер BT-трекеров
+bt-tracker-proxy.description=<p>Указывает прокси-сервер для запросов к HTTP/HTTPS-трекерам BitTorrent:</p><ul><li><b>Пусто</b>: прямое подключение</li><li><code>auto</code>: автоматически использует <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> и переменные окружения прокси</li><li><b>Отдельный прокси</b>: формат <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">Применяется только к HTTP/HTTPS-трекерам и всегда игнорирует <code>--no-proxy</code>.</div>
 bt-tracker-connect-timeout.name=Тайм-аут подключения к трекеру BT
 bt-tracker-connect-timeout.description=<p>Устанавливает тайм-аут подключения к трекерам (в секундах).</p><div class="desc-note">После установления соединения эта опция больше не действует и используется <code>--bt-tracker-timeout</code>.</div>
 bt-tracker-interval.name=Интервал подключения к трекеру BT
@@ -760,10 +764,10 @@ always-resume.name=Всегда возобновлять
 always-resume.description=<p>Поведение, когда серверы не поддерживают возобновление:</p><ul><li><b>Да</b>: всегда пытается возобновить и прерывает загрузку при неудаче</li><li><b>Нет</b>: начинает с начала, если все URI или <code>N</code> URI не поддерживают возобновление (<code>N</code> задаётся через <code>--max-resume-failure-tries</code>)</li></ul>
 async-dns.name=Асинхронный DNS
 async-dns.description=Включает асинхронное разрешение DNS, что позволяет улучшить производительность при разрешении имен хостов.
-doh.name=DNS over HTTPS (DoH)
-doh.description=<p>Указывает URL сервера DoH для шифрованного разрешения DNS; оставьте пустым для системного/асинхронного DNS.</p><div class="desc-note"><b>Пример:</b> <code>https://1.1.1.1/dns-query</code> или <code>https://8.8.8.8/dns-query</code><br><b>Примечание:</b> строго использует DoH без отката к открытому DNS; убедитесь, что выбранный сервер доступен.</div>
+doh.name=Сервер DoH
+doh.description=<p>Указывает URL сервера DNS over HTTPS (DoH) для шифрованного разрешения DNS; оставьте пустым для системного/асинхронного DNS.</p><div class="desc-note"><b>Пример:</b> <code>https://1.1.1.1/dns-query</code> или <code>https://8.8.8.8/dns-query</code><br><b>Примечание:</b> строго использует DoH без отката к открытому DNS; убедитесь, что выбранный сервер доступен.</div>
 doh-proxy.name=Прокси-сервер DoH
-doh-proxy.description=<p>Указывает прокси-сервер для запросов DNS over HTTPS (DoH):</p><ul><li><b>Пусто</b>: прямое подключение</li><li><code>auto</code>: использует <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> и переменные окружения прокси</li><li><b>Отдельный прокси</b>: формат <code>[http://|socks5://|socks5h://][USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">Всегда игнорирует <code>--no-proxy</code>.</div>
+doh-proxy.description=<p>Указывает прокси-сервер для запросов DNS over HTTPS (DoH):</p><ul><li><b>Пусто</b>: прямое подключение</li><li><code>auto</code>: использует <code>--all-proxy</code> / <code>--https-proxy</code> / <code>--http-proxy</code> и переменные окружения прокси</li><li><b>Отдельный прокси</b>: формат <code>[http|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></li></ul><div class="desc-note">Всегда игнорирует <code>--no-proxy</code>.</div>
 auto-file-renaming.name=Автоматическое переименование файлов
 auto-file-renaming.description=<p>Автоматически переименовывает существующий файл, добавляя <code>.1</code>…<code>.9999</code> перед расширением файла.</p><div class="desc-note">Действует только для загрузок HTTP(S)/FTP.</div>
 auto-save-interval.name=Интервал автоматического сохранения
@@ -879,7 +883,7 @@ js-runtimes-path.description=Путь к локально установленн
 retry-wait-strategy.name=Стратегия ожидания повтора
 retry-wait-strategy.description=<p>Определяет алгоритм задержки при повторных попытках:</p><ul><li><b>Постоянный</b>: фиксированная задержка между попытками</li><li><b>Линейный</b>: задержка увеличивается линейно с каждой попыткой</li><li><b>Интеллектуальный джиттер</b>: экспоненциальная задержка со случайным джиттером для предотвращения перегрузки сервера</li></ul>
 out.description=Имя загружаемого файла относительно заданной папки загрузки. Оставьте пустым для использования имени по умолчанию.
-all-proxy.description=<p>Использовать прокси-сервер для загрузок.</p><p><b>Формат:</b> <code>[http|https|socks4|socks5]://[USER:PASSWORD@]HOST[:PORT]</code></p>
+all-proxy.description=<p>Использовать прокси-сервер для загрузок.</p><p><b>Формат:</b> <code>[http|https|socks4|socks5|socks5h]://[USER:PASSWORD@]HOST[:PORT]</code></p><div class="desc-note">Рекомендуется <code>socks5h://</code> для разрешения доменов на стороне прокси и защиты от утечки DNS.<br><b>Примечание:</b> загрузчик <b>FFmpeg</b> не поддерживает SOCKS-прокси; при использовании FFmpeg (например, для прямых трансляций) укажите HTTP/HTTPS-прокси.</div>
 referer.description=Устанавливает заголовок HTTP <code>Referer</code> для запросов загрузки.
 retry-wait.description=Базовое время ожидания между повторными попытками (в секундах). Укажите <code>0</code> для немедленного повтора.
 allow-overwrite.description=Перезаписывает существующий файл, если файл с таким же именем уже находится в папке загрузки.
