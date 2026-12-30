@@ -36,25 +36,25 @@
       "message": "下载拦截"
    },
    "downloadCaptureDes": {
-      "message": "自动拦截下载任务到Aria2，当文件大小"
+      "message": "拦截下载任务到下载引擎，当文件大小"
    },
    "askBeforeDownloadDes": {
       "message": "自动下载前询问参数设置"
    },
    "allowExternalRequestDes": {
-      "message": "接受来自其他扩展的Aria2下载请求"
+      "message": "接受来自其他扩展的下载请求"
    },
    "monitorAria2Str": {
-      "message": "监测Aria2状态"
+      "message": "监测引擎状态"
    },
    "monitorAria2Des": {
-      "message": "监测Aria2下载状态"
+      "message": "监测下载引擎状态"
    },
    "monitorAllDes": {
-      "message": "监测所有Aria2"
+      "message": "监测所有下载引擎"
    },
    "monitorAllTip": {
-      "message": "当设置了多个Aria2时，监测所有下载引擎状态并订阅任务通知，聚合显示监测结果。"
+      "message": "当设置了多个下载引擎时，监测所有引擎状态并订阅任务通知，聚合显示监测结果。"
    },
    "keepAwakeDes": {
       "message": "下载时保持系统唤醒"
@@ -90,7 +90,7 @@
       "message": "网站过滤"
    },
    "selectDefaultRpcStr": {
-      "message": "默认Aria2"
+      "message": "默认下载引擎"
    },
    "fileExtStr": {
       "message": "扩展名"
@@ -213,7 +213,7 @@
       "message": "打开主界面"
    },
    "startAria2Str": {
-      "message": "启动Aria2"
+      "message": "启动 DownHub"
    },
    "toggleCapture": {
       "message": "开关下载自动拦截"
@@ -285,7 +285,7 @@
       "message": "在询问下载设置时，你需要决定是否删除相关网站的Cookies信息。"
    },
    "Aria2ManagerPromotionDes": {
-      "message": "好像没有安装Aria2 Manager，访问“Alex推荐”频道了解更多信息？"
+      "message": "好像没有安装 DownHub，访问“Alex推荐”频道了解更多信息？"
    },
    "ResetSettingsDes": {
       "message": "确定重置扩展的配置为默认值？"
@@ -366,22 +366,22 @@
       "message": "开始使用！"
    },
    "tourStep1Title": {
-      "message": "连接 Aria2"
+      "message": "连接下载引擎"
    },
    "tourStep1Body": {
-      "message": "填写 Aria2 的 RPC 地址，扩展通过它发送或导出拦截到的下载任务。"
+      "message": "填写下载引擎的 RPC 地址，扩展通过它发送或导出拦截到的下载任务。"
    },
    "tourStep2Title": {
       "message": "下载目录"
    },
    "tourStep2Body": {
-      "message": "设置拦截下载的默认保存位置。留空时，扩展将按顺序读取：<b>主界面：下载设置</b>（<code>dir</code>）→ <b>Aria2 配置文件</b>（<code>dir</code>）→ <b>Aria2 所在目录</b>。"
+      "message": "设置拦截下载的默认保存位置。留空时，扩展将按顺序读取：<b>主界面：下载设置</b>（<code>dir</code>）→ <b>引擎配置文件</b>（<code>dir</code>）→ <b>引擎所在目录</b>。"
    },
    "tourStep3Title": {
       "message": "智能下载路由"
    },
    "tourStep3Body": {
-      "message": "点击 <b>＋引擎配置</b> 添加更多服务器，并为每个设置 <b>URL Pattern</b>（如 <code>*github*</code>, <code>*.mp4, *.mkv</code>）。当下载链接匹配到对应 Pattern 时，扩展会自动选择该引擎配置并保存到对应目录——轻松实现按来源或文件类型自动分类保存。"
+      "message": "点击 <b>＋引擎配置</b> 添加更多下载引擎，并为每个设置 <b>URL Pattern</b>（如 <code>*github*</code>, <code>*.mp4, *.mkv</code>）。当下载链接匹配到对应 Pattern 时，扩展会自动选择该引擎配置并保存到对应目录——轻松实现按来源或文件类型自动分类保存。"
    },
    "mainUI": {
       "message": "主界面"
@@ -448,5 +448,23 @@
    },
    "reviewNeverAsk": {
       "message": "不再提醒"
+   },
+   "secretKeyIncorrect": {
+      "message": "访问密钥错误。"
+   },
+   "engineUnreachable": {
+      "message": "下载引擎无法访问。"
+   },
+   "noEngineReachable": {
+      "message": "没有可访问的下载引擎。"
+   },
+   "connectEngineFailed": {
+      "message": "连接 $rpcName$ 失败。",
+      "placeholders": {
+         "rpcName": {
+            "content": "$1",
+            "example": "Aria2"
+         }
+      }
    }
 }

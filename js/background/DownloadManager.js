@@ -180,9 +180,9 @@ export class DownloadManager {
 
         const msg = error.message.toLowerCase();
         if (msg.includes('unauthorized')) {
-            return "Secret key is incorrect.";
+            return chrome.i18n.getMessage("secretKeyIncorrect");
         } else if (msg.includes("failed to fetch")) {
-            return "Aria2 server is unreachable.";
+            return chrome.i18n.getMessage("engineUnreachable");
         }
         return "Error:" + error.message;
     }

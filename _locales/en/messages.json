@@ -36,25 +36,25 @@
       "message": "Download Capture"
    },
    "downloadCaptureDes": {
-      "message": "Enable auto capture when download file size"
+      "message": "Intercept downloads to engine when file size"
    },
    "askBeforeDownloadDes": {
       "message": "Ask detail settings before auto download"
    },
    "allowExternalRequestDes": {
-      "message": "Receive Aria2 download request from other extension"
+      "message": "Receive download requests from other extensions"
    },
    "monitorAria2Str": {
-      "message": "Monitor Aria2 Status"
+      "message": "Monitor Engine Status"
    },
    "monitorAria2Des": {
-      "message": "Monitor Aria2 download status"
+      "message": "Monitor download engine status"
    },
    "monitorAllDes": {
-      "message": "Monitor all Aria2 Servers"
+      "message": "Monitor all download engines"
    },
    "monitorAllTip": {
-      "message": "When multiple Aria2 servers are set, monitor the status of all download engines, subscribe to their task notifications, and display the aggregate results."
+      "message": "When multiple download engines are configured, monitor the status of all engines, subscribe to their task notifications, and display the aggregate results."
    },
    "keepAwakeDes": {
       "message": "Keep system awake when downloading"
@@ -90,7 +90,7 @@
       "message": "Website Filter"
    },
    "selectDefaultRpcStr": {
-      "message": "Default Aria2"
+      "message": "Default Download Engine"
    },
    "fileExtStr": {
       "message": "File Extension"
@@ -213,7 +213,7 @@
       "message": "Open Web UI"
    },
    "startAria2Str": {
-      "message": "Start Aria2"
+      "message": "Start DownHub"
    },
    "toggleCapture": {
       "message": "Toggle download capture"
@@ -285,7 +285,7 @@
       "message": "You should determine whether to delete the related website cookies when asking download settings."
    },
    "Aria2ManagerPromotionDes": {
-      "message": "It seems Aria2 Manager is not installed, access \"Alex Recommends\" channel for more information?"
+      "message": "It seems DownHub is not installed, access \"Alex Recommends\" channel for more information?"
    },
    "ResetSettingsDes": {
       "message": "Confirm to reset the extension configuration to default values?"
@@ -366,22 +366,22 @@
       "message": "Get Started!"
    },
    "tourStep1Title": {
-      "message": "Connect to Aria2"
+      "message": "Connect to Download Engine"
    },
    "tourStep1Body": {
-      "message": "Enter your Aria2 RPC address. The extension sends and exports intercepted download tasks through this connection."
+      "message": "Enter your download engine's RPC address. The extension sends and exports intercepted download tasks through this connection."
    },
    "tourStep2Title": {
       "message": "Download Directory"
    },
    "tourStep2Body": {
-      "message": "Set where intercepted files are saved. If left empty, the extension resolves the path in order: <b>Web UI settings</b> (<code>dir</code>) → <b>Aria2 config</b> (<code>dir</code>) → <b>Aria2 executable folder</b>."
+      "message": "Set where intercepted files are saved. If left empty, the extension resolves the path in order: <b>Web UI settings</b> (<code>dir</code>) → <b>Engine config</b> (<code>dir</code>) → <b>Engine executable folder</b>."
    },
    "tourStep3Title": {
       "message": "Smart Download Routing"
    },
    "tourStep3Body": {
-      "message": "Add more RPC servers and set a <b>URL Pattern</b> for each (e.g. <code>*github*</code>, <code>*.mp4, *.mkv</code>). When a download URL matches the pattern, the extension automatically routes it to that server and saves to its directory — effortless file auto-sorting by source or type."
+      "message": "Click <b>+ Engine Config</b> to add more download engines and set a <b>URL Pattern</b> for each (e.g. <code>*github*</code>, <code>*.mp4, *.mkv</code>). When a download URL matches the pattern, the extension automatically routes it to that engine and saves to its directory — effortless file auto-sorting by source or type."
    },
    "mainUI": {
       "message": "Web UI"
@@ -448,5 +448,23 @@
    },
    "reviewNeverAsk": {
       "message": "Don't ask again"
+   },
+   "secretKeyIncorrect": {
+      "message": "Secret key is incorrect."
+   },
+   "engineUnreachable": {
+      "message": "Download engine is unreachable."
+   },
+   "noEngineReachable": {
+      "message": "No download engine is reachable."
+   },
+   "connectEngineFailed": {
+      "message": "Failed to connect with $rpcName$.",
+      "placeholders": {
+         "rpcName": {
+            "content": "$1",
+            "example": "Aria2"
+         }
+      }
    }
 }

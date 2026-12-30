@@ -36,7 +36,7 @@
       "message": "다운로드 캡처"
    },
    "downloadCaptureDes": {
-      "message": "파일 크기로 Aria2에 다운로드 작업 자동 캡처"
+      "message": "다운로드 엔진으로 다운로드 가로채기, 파일 크기"
    },
    "askBeforeDownloadDes": {
       "message": "자동 다운로드 전 매개 변수 설정 문의"
@@ -45,16 +45,16 @@
       "message": "다른 확장으로부터 다운로드 요청 수락"
    },
    "monitorAria2Str": {
-      "message": "Aria2 상태 모니터링"
+      "message": "엔진 상태 모니터링"
    },
    "monitorAria2Des": {
-      "message": "Aria2 다운로드 상태 모니터링"
+      "message": "다운로드 엔진 상태 모니터링"
    },
    "monitorAllDes": {
-      "message": "모든 Aria2 모니터링"
+      "message": "모든 다운로드 엔진 모니터링"
    },
    "monitorAllTip": {
-      "message": "여러 Aria2가 설정된 경우 모든 다운로드 엔진의 상태를 모니터링하고 작업 알림을 구독하여 결과를 집계 표시합니다."
+      "message": "여러 다운로드 엔진이 설정된 경우 모든 엔진의 상태를 모니터링하고 작업 알림을 구독하여 결과를 집계 표시합니다."
    },
    "keepAwakeDes": {
       "message": "다운로드할 때 시스템 깨우기 유지"
@@ -90,7 +90,7 @@
       "message": "웹 사이트 필터링"
    },
    "selectDefaultRpcStr": {
-      "message": "기본 Aria2"
+      "message": "기본 다운로드 엔진"
    },
    "fileExtStr": {
       "message": "확장자"
@@ -213,7 +213,7 @@
       "message": "메인 UI 열기"
    },
    "startAria2Str": {
-      "message": "Aria2 시작"
+      "message": "DownHub 시작"
    },
    "toggleCapture": {
       "message": "다운로드 자동 캡처 스위치"
@@ -285,7 +285,7 @@
       "message": "다운로드 설정을 묻을 때 관련 웹 사이트 쿠키를 삭제할지 여부를 결정해야 합니다."
    },
    "Aria2ManagerPromotionDes": {
-      "message": "Aria2 Manager가 설치되어 있지 않은 것 같습니다.\"Alex 추천\"채널을 방문하여 자세한 내용을 확인하시겠습니까?"
+      "message": "DownHub가 설치되어 있지 않은 것 같습니다. \"Alex 추천\" 채널을 방문하여 자세한 내용을 확인하시겠습니까?"
    },
    "ResetSettingsDes": {
       "message": "확장 프로그램의 구성을 기본값으로 재설정하시겠습니까?"
@@ -366,22 +366,22 @@
       "message": "시작하기!"
    },
    "tourStep1Title": {
-      "message": "Aria2 연결"
+      "message": "다운로드 엔진 연결"
    },
    "tourStep1Body": {
-      "message": "Aria2 RPC 주소를 입력하세요. 확장 프로그램은 이 연결을 통해 가로챈 다운로드 작업을 전송하거나 내보냅니다."
+      "message": "다운로드 엔진의 RPC 주소를 입력하세요. 확장 프로그램은 이 연결을 통해 가로챈 다운로드 작업을 전송하거나 내보냅니다."
    },
    "tourStep2Title": {
       "message": "다운로드 위치"
    },
    "tourStep2Body": {
-      "message": "가로챈 파일이 저장될 위치를 설정합니다. 비워 두면 확장 프로그램은 <b>메인 UI 설정</b>（<code>dir</code>）→ <b>Aria2 설정</b>（<code>dir</code>）→ <b>Aria2 실행 파일 폴더</b> 순으로 경로를 확인합니다."
+      "message": "가로챈 파일이 저장될 위치를 설정합니다. 비워 두면 확장 프로그램은 <b>메인 UI 설정</b>（<code>dir</code>）→ <b>엔진 설정</b>（<code>dir</code>）→ <b>엔진 실행 파일 폴더</b> 순으로 경로를 확인합니다."
    },
    "tourStep3Title": {
       "message": "스마트 다운로드 라우팅"
    },
    "tourStep3Body": {
-      "message": "RPC 서버를 더 추가하고 각각에 대해 <b>URL Pattern</b>（예: <code>*github*</code>, <code>*.mp4, *.mkv</code>)을 설정할 수 있습니다. 다운로드 URL이 패턴과 일치하면 확장 프로그램이 자동으로 해당 서버로 라우팅하고 저장합니다. 출처나 파일 유형별로 파일을 쉽게 자동 분류할 수 있습니다."
+      "message": "<b>＋엔진 설정</b>을 클릭해 다운로드 엔진을 더 추가하고 각각에 대해 <b>URL Pattern</b>（예: <code>*github*</code>, <code>*.mp4, *.mkv</code>)을 설정할 수 있습니다. 다운로드 URL이 패턴과 일치하면 확장 프로그램이 자동으로 해당 엔진으로 라우팅하고 저장합니다. 출처나 파일 유형별로 파일을 쉽게 자동 분류할 수 있습니다."
    },
    "mainUI": {
       "message": "메인 UI"
@@ -448,5 +448,23 @@
    },
    "reviewNeverAsk": {
       "message": "다시 묻지 않기"
+   },
+   "secretKeyIncorrect": {
+      "message": "비밀 키가 올바르지 않습니다."
+   },
+   "engineUnreachable": {
+      "message": "다운로드 엔진에 연결할 수 없습니다."
+   },
+   "noEngineReachable": {
+      "message": "연결할 수 있는 다운로드 엔진이 없습니다."
+   },
+   "connectEngineFailed": {
+      "message": "$rpcName$에 연결하지 못했습니다.",
+      "placeholders": {
+         "rpcName": {
+            "content": "$1",
+            "example": "Aria2"
+         }
+      }
    }
 }

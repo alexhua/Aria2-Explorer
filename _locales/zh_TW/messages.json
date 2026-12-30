@@ -36,25 +36,25 @@
       "message": "下載攔截"
    },
    "downloadCaptureDes": {
-      "message": "自動攔截下載工作到Aria2，當檔案大小"
+      "message": "攔截下載工作到下載引擎，當檔案大小"
    },
    "askBeforeDownloadDes": {
       "message": "自動下載前詢問詳細設定"
    },
    "allowExternalRequestDes": {
-      "message": "接受來自其他擴充功能的Aria2下載請求"
+      "message": "接受來自其他擴充功能的下載請求"
    },
    "monitorAria2Str": {
-      "message": "監測Aria2狀態"
+      "message": "監測引擎狀態"
    },
    "monitorAria2Des": {
-      "message": "監測Aria2下載狀態"
+      "message": "監測下載引擎狀態"
    },
    "monitorAllDes": {
-      "message": "監測所有Aria2"
+      "message": "監測所有下載引擎"
    },
    "monitorAllTip": {
-      "message": "當設置了多個Aria2時，監測所有下載引擎狀態並訂閱工作通知，聚合顯示監測結果。"
+      "message": "當設定了多個下載引擎時，監測所有引擎狀態並訂閱工作通知，聚合顯示監測結果。"
    },
    "keepAwakeDes": {
       "message": "下載時保持系統喚醒"
@@ -90,7 +90,7 @@
       "message": "網站過濾"
    },
    "selectDefaultRpcStr": {
-      "message": "默認Aria2"
+      "message": "預設下載引擎"
    },
    "fileExtStr": {
       "message": "副檔名"
@@ -213,7 +213,7 @@
       "message": "打開主界面"
    },
    "startAria2Str": {
-      "message": "啓動Aria2"
+      "message": "啟動 DownHub"
    },
    "toggleCapture": {
       "message": "開關下載自動攔截"
@@ -285,7 +285,7 @@
       "message": "在詢問下載設定時，你需要决定是否删除相關網站的Cookies資訊。"
    },
    "Aria2ManagerPromotionDes": {
-      "message": "好像沒有安裝Aria2 Manager，訪問“Alex推薦”頻道瞭解更多資訊？"
+      "message": "好像沒有安裝 DownHub，訪問“Alex推薦”頻道瞭解更多資訊？"
    },
    "ResetSettingsDes": {
       "message": "確定重置擴充功能的配置為預設值？"
@@ -366,22 +366,22 @@
       "message": "開始使用！"
    },
    "tourStep1Title": {
-      "message": "連接 Aria2"
+      "message": "連接下載引擎"
    },
    "tourStep1Body": {
-      "message": "填寫 Aria2 的 RPC 地址，擴充功能透過它發送或匯出攔截到的下載任務。"
+      "message": "填寫下載引擎的 RPC 地址，擴充功能透過它發送或匯出攔截到的下載任務。"
    },
    "tourStep2Title": {
       "message": "下載目錄"
    },
    "tourStep2Body": {
-      "message": "設定攔截下載的默認保存位置。留空時，擴充功能將按順序讀取：<b>主界面：下載設定</b>（<code>dir</code>）→ <b>Aria2 設定檔</b>（<code>dir</code>）→ <b>Aria2 所在目錄</b>。"
+      "message": "設定攔截下載的預設保存位置。留空時，擴充功能將按順序讀取：<b>主界面：下載設定</b>（<code>dir</code>）→ <b>引擎設定檔</b>（<code>dir</code>）→ <b>引擎所在目錄</b>。"
    },
    "tourStep3Title": {
       "message": "智慧下載路由"
    },
    "tourStep3Body": {
-      "message": "點擊 <b>＋引擎配置</b> 新增更多伺服器，並為每個設定 <b>URL Pattern</b>（如 <code>*github*</code>, <code>*.mp4, *.mkv</code>）。當下載連結匹配到對應 Pattern 時，擴充功能會自動選擇該引擎配置並保存到對應目錄——輕鬆實現按來源或檔案類型自動分類保存。"
+      "message": "點擊 <b>＋引擎配置</b> 新增更多下載引擎，並為每個設定 <b>URL Pattern</b>（如 <code>*github*</code>, <code>*.mp4, *.mkv</code>）。當下載連結匹配到對應 Pattern 時，擴充功能會自動選擇該引擎配置並保存到對應目錄——輕鬆實現按來源或檔案類型自動分類保存。"
    },
    "mainUI": {
       "message": "主界面"
@@ -448,5 +448,23 @@
    },
    "reviewNeverAsk": {
       "message": "不再提醒"
+   },
+   "secretKeyIncorrect": {
+      "message": "訪問密碼錯誤。"
+   },
+   "engineUnreachable": {
+      "message": "下載引擎無法連接。"
+   },
+   "noEngineReachable": {
+      "message": "沒有可連接的下載引擎。"
+   },
+   "connectEngineFailed": {
+      "message": "連接 $rpcName$ 失敗。",
+      "placeholders": {
+         "rpcName": {
+            "content": "$1",
+            "example": "Aria2"
+         }
+      }
    }
 }

@@ -36,25 +36,25 @@
       "message": "Capture de téléchargement"
    },
    "downloadCaptureDes": {
-      "message": "Activer la capture automatique lors du téléchargement de la taille du fichier"
+      "message": "Intercepter les téléchargements vers le moteur si la taille du fichier"
    },
    "askBeforeDownloadDes": {
       "message": "Demander les paramètres détaillés avant le téléchargement automatique"
    },
    "allowExternalRequestDes": {
-      "message": "Recevoir les demandes de téléchargement Aria2 d'autres extensions"
+      "message": "Recevoir les demandes de téléchargement d'autres extensions"
    },
    "monitorAria2Str": {
-      "message": "Surveiller l'état d'Aria2"
+      "message": "Surveiller l'état du moteur"
    },
    "monitorAria2Des": {
-      "message": "Surveiller l'état du téléchargement Aria2"
+      "message": "Surveiller l'état du moteur de téléchargement"
    },
    "monitorAllDes": {
-      "message": "Surveiller tous les serveurs Aria2"
+      "message": "Surveiller tous les moteurs de téléchargement"
    },
    "monitorAllTip": {
-      "message": "Lorsque plusieurs serveurs Aria2 sont configurés, surveillez l'état de tous les moteurs de téléchargement, abonnez-vous aux notifications de tâches et affichez les résultats agrégés."
+      "message": "Lorsque plusieurs moteurs de téléchargement sont configurés, surveillez l'état de tous les moteurs, abonnez-vous aux notifications de tâches et affichez les résultats agrégés."
    },
    "keepAwakeDes": {
       "message": "Garder le système éveillé pendant le téléchargement"
@@ -90,7 +90,7 @@
       "message": "Filtre de site web"
    },
    "selectDefaultRpcStr": {
-      "message": "Aria2 par défaut"
+      "message": "Moteur de téléchargement par défaut"
    },
    "fileExtStr": {
       "message": "Extension de fichier"
@@ -213,7 +213,7 @@
       "message": "Ouvrir l'interface principale"
    },
    "startAria2Str": {
-      "message": "Démarrer Aria2"
+      "message": "Démarrer DownHub"
    },
    "toggleCapture": {
       "message": "Activer/désactiver la capture de téléchargement"
@@ -285,7 +285,7 @@
       "message": "Vous devez décider si vous souhaitez supprimer les cookies associés au site lors de la demande des paramètres de téléchargement."
    },
    "Aria2ManagerPromotionDes": {
-      "message": "Il semble qu'Aria2 Manager ne soit pas installé, souhaitez-vous accéder au canal \"Alex Recommends\" pour plus d'informations ?"
+      "message": "Il semble que DownHub ne soit pas installé, souhaitez-vous accéder au canal \"Alex Recommends\" pour plus d'informations ?"
    },
    "ResetSettingsDes": {
       "message": "Confirmer la réinitialisation de la configuration de l'extension aux valeurs par défaut ?"
@@ -366,22 +366,22 @@
       "message": "C'est parti !"
    },
    "tourStep1Title": {
-      "message": "Connexion à Aria2"
+      "message": "Connexion au moteur de téléchargement"
    },
    "tourStep1Body": {
-      "message": "Entrez votre adresse RPC Aria2. L'extension envoie et exporte les tâches de téléchargement interceptées via cette connexion."
+      "message": "Entrez l'adresse RPC de votre moteur de téléchargement. L'extension envoie et exporte les tâches de téléchargement interceptées via cette connexion."
    },
    "tourStep2Title": {
       "message": "Répertoire de téléchargement"
    },
    "tourStep2Body": {
-      "message": "Définissez l'emplacement de sauvegarde des fichiers interceptés. Si laissé vide, l'extension résout le chemin dans l'ordre suivant : <b>Paramètres de l'interface</b> (<code>dir</code>) → <b>Configuration Aria2</b> (<code>dir</code>) → <b>Dossier de l'exécutable Aria2</b>."
+      "message": "Définissez l'emplacement de sauvegarde des fichiers interceptés. Si laissé vide, l'extension résout le chemin dans l'ordre suivant : <b>Paramètres de l'interface</b> (<code>dir</code>) → <b>Configuration du moteur</b> (<code>dir</code>) → <b>Dossier de l'exécutable du moteur</b>."
    },
    "tourStep3Title": {
       "message": "Routage intelligent"
    },
    "tourStep3Body": {
-      "message": "Ajoutez d'autres serveurs RPC et définissez un <b>Modèle d'URL</b> pour chacun (ex: <code>*github*</code>, <code>*.mp4, *.mkv</code>). Lorsqu'une URL de téléchargement correspond au modèle, l'extension la dirige automatiquement vers ce serveur — tri automatique des fichiers par source ou par type sans effort."
+      "message": "Cliquez sur <b>+ Config. du moteur</b> pour ajouter d'autres moteurs de téléchargement et définissez un <b>Modèle d'URL</b> pour chacun (ex: <code>*github*</code>, <code>*.mp4, *.mkv</code>). Lorsqu'une URL de téléchargement correspond au modèle, l'extension la dirige automatiquement vers ce moteur — tri automatique des fichiers par source ou par type sans effort."
    },
    "mainUI": {
       "message": "l'interface principale"
@@ -448,5 +448,23 @@
    },
    "reviewNeverAsk": {
       "message": "Ne plus demander"
+   },
+   "secretKeyIncorrect": {
+      "message": "La clé secrète est incorrecte."
+   },
+   "engineUnreachable": {
+      "message": "Le moteur de téléchargement est inaccessible."
+   },
+   "noEngineReachable": {
+      "message": "Aucun moteur de téléchargement n'est accessible."
+   },
+   "connectEngineFailed": {
+      "message": "Échec de la connexion à $rpcName$.",
+      "placeholders": {
+         "rpcName": {
+            "content": "$1",
+            "example": "Aria2"
+         }
+      }
    }
 }

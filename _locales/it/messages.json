@@ -36,25 +36,25 @@
       "message": "Cattura download"
    },
    "downloadCaptureDes": {
-      "message": "Abilita cattura automatica quando si scarica la dimensione del file"
+      "message": "Intercetta i download verso il motore quando la dimensione del file"
    },
    "askBeforeDownloadDes": {
       "message": "Chiedi le impostazioni dettagliate prima del download automatico"
    },
    "allowExternalRequestDes": {
-      "message": "Ricevi richieste di download Aria2 da altri componenti aggiuntivi"
+      "message": "Ricevi richieste di download da altri componenti aggiuntivi"
    },
    "monitorAria2Str": {
-      "message": "Monitora lo stato di Aria2"
+      "message": "Monitora stato del motore"
    },
    "monitorAria2Des": {
-      "message": "Monitora lo stato del download di Aria2"
+      "message": "Monitora lo stato del motore di download"
    },
    "monitorAllDes": {
-      "message": "Monitora tutti i server Aria2"
+      "message": "Monitora tutti i motori di download"
    },
    "monitorAllTip": {
-      "message": "Quando sono configurati più server Aria2, monitora lo stato di tutti i motori di download, iscriviti alle notifiche delle attività e visualizza i risultati aggregati."
+      "message": "Quando sono configurati più motori di download, monitora lo stato di tutti i motori, iscriviti alle notifiche delle attività e visualizza i risultati aggregati."
    },
    "keepAwakeDes": {
       "message": "Mantieni il sistema attivo durante il download"
@@ -90,7 +90,7 @@
       "message": "Filtro sito web"
    },
    "selectDefaultRpcStr": {
-      "message": "Aria2 predefinito"
+      "message": "Motore di download predefinito"
    },
    "fileExtStr": {
       "message": "Estensione file"
@@ -213,7 +213,7 @@
       "message": "Apri interfaccia principale"
    },
    "startAria2Str": {
-      "message": "Avvia Aria2"
+      "message": "Avvia DownHub"
    },
    "toggleCapture": {
       "message": "Attiva/disattiva cattura download"
@@ -285,7 +285,7 @@
       "message": "Devi decidere se eliminare i cookie relativi al sito quando chiedi le impostazioni di download."
    },
    "Aria2ManagerPromotionDes": {
-      "message": "Sembra che Aria2 Manager non sia installato, vuoi accedere al canale 'Alex Recommends' per maggiori informazioni?"
+      "message": "Sembra che DownHub non sia installato, vuoi accedere al canale 'Alex Recommends' per maggiori informazioni?"
    },
    "ResetSettingsDes": {
       "message": "Confermare il ripristino della configurazione dell'estensione ai valori predefiniti?"
@@ -366,22 +366,22 @@
       "message": "Inizia!"
    },
    "tourStep1Title": {
-      "message": "Connettiti ad Aria2"
+      "message": "Connettiti al motore di download"
    },
    "tourStep1Body": {
-      "message": "Inserisci l'indirizzo RPC di Aria2. L'estensione invia ed esporta le attività di download intercettate tramite questa connessione."
+      "message": "Inserisci l'indirizzo RPC del motore di download. L'estensione invia ed esporta le attività di download intercettate tramite questa connessione."
    },
    "tourStep2Title": {
       "message": "Cartella di download"
    },
    "tourStep2Body": {
-      "message": "Imposta dove salvare i file intercettati. Se lasciato vuoto, l'estensione risolve il percorso in ordine: <b>Impostazioni interfaccia</b> (<code>dir</code>) → <b>Configurazione Aria2</b> (<code>dir</code>) → <b>Cartella dell'eseguibile di Aria2</b>."
+      "message": "Imposta dove salvare i file intercettati. Se lasciato vuoto, l'estensione risolve il percorso in ordine: <b>Impostazioni interfaccia</b> (<code>dir</code>) → <b>Configurazione del motore</b> (<code>dir</code>) → <b>Cartella dell'eseguibile del motore</b>."
    },
    "tourStep3Title": {
       "message": "Instradamento intelligente"
    },
    "tourStep3Body": {
-      "message": "Aggiungi altri server RPC e imposta un <b>Pattern URL</b> per ciascuno (es. <code>*github*</code>, <code>*.mp4, *.mkv</code>). Quando un URL di download corrisponde al pattern, l'estensione lo instrada automaticamente a quel server — smistamento automatico dei file senza sforzo."
+      "message": "Fai clic su <b>+ Config. motore</b> per aggiungere altri motori di download e imposta un <b>Pattern URL</b> per ciascuno (es. <code>*github*</code>, <code>*.mp4, *.mkv</code>). Quando un URL di download corrisponde al pattern, l'estensione lo instrada automaticamente a quel motore — smistamento automatico dei file senza sforzo."
    },
    "mainUI": {
       "message": "interfaccia principale"
@@ -448,5 +448,23 @@
    },
    "reviewNeverAsk": {
       "message": "Non chiedere più"
+   },
+   "secretKeyIncorrect": {
+      "message": "La chiave segreta non è corretta."
+   },
+   "engineUnreachable": {
+      "message": "Il motore di download non è raggiungibile."
+   },
+   "noEngineReachable": {
+      "message": "Nessun motore di download è raggiungibile."
+   },
+   "connectEngineFailed": {
+      "message": "Connessione a $rpcName$ non riuscita.",
+      "placeholders": {
+         "rpcName": {
+            "content": "$1",
+            "example": "Aria2"
+         }
+      }
    }
 }

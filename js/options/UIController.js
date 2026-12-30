@@ -21,7 +21,7 @@ const OptionDeps = {
     checkClick: 'integration',
     askBeforeDownload: 'integration',
 
-    // Section 3: Aria2 Status Monitor & Notifications
+    // Section 3: Download Engine Status Monitor & Notifications
     monitorAll: 'monitorAria2',
     keepAwake: 'monitorAria2',
     badgeText: 'monitorAria2',

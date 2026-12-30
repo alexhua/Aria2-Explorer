@@ -338,9 +338,9 @@ export class MonitorManager {
     #parseMonitorError(error) {
         const msg = error?.message?.toLowerCase() || '';
         if (msg.includes('unauthorized')) {
-            return "Secret key is incorrect";
+            return chrome.i18n.getMessage("secretKeyIncorrect");
         } else if (msg.includes("failed to fetch")) {
-            return "Aria2 server is unreachable";
+            return chrome.i18n.getMessage("engineUnreachable");
         }
         return '';
     }
@@ -418,8 +418,8 @@ export class MonitorManager {
             bgColor = "#A83030";
             text = 'E';
             title += config.monitorAll
-                ? 'No Aria2 server is reachable.'
-                : `Failed to connect with ${this.remoteAria2List[0]?.name || 'Aria2'}.${errorMessage ? ` ${errorMessage}.` : ''}`;
+                ? chrome.i18n.getMessage("noEngineReachable")
+                : `${chrome.i18n.getMessage("connectEngineFailed", this.remoteAria2List[0]?.name || 'Download Engine')}${errorMessage ? `\n${errorMessage}` : ''}`;
         }
 
         chrome.action.setBadgeTextColor({ color: textColor });

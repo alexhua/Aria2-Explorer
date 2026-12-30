@@ -36,25 +36,25 @@
       "message": "Zachytávání stahování"
    },
    "downloadCaptureDes": {
-      "message": "Povolit automatické zachytávání, když velikost souboru ke stažení"
+      "message": "Zachytávat stahování do stahovacího modulu, když velikost souboru"
    },
    "askBeforeDownloadDes": {
       "message": "Před automatickým stahováním se zeptat na podrobné nastavení"
    },
    "allowExternalRequestDes": {
-      "message": "Přijímat požadavky na stahování Aria2 z jiných rozšíření"
+      "message": "Přijímat požadavky na stahování z jiných rozšíření"
    },
    "monitorAria2Str": {
-      "message": "Monitorovat stav Aria2"
+      "message": "Monitorovat stav modulu"
    },
    "monitorAria2Des": {
-      "message": "Monitorovat stav stahování Aria2"
+      "message": "Monitorovat stav stahovacího modulu"
    },
    "monitorAllDes": {
-      "message": "Monitorovat všechny servery Aria2"
+      "message": "Monitorovat všechny stahovací moduly"
    },
    "monitorAllTip": {
-      "message": "Pokud je nastaveno více serverů Aria2, monitorujte stav všech stahovacích enginů, odebírejte oznámení o úlohách a zobrazte souhrnné výsledky."
+      "message": "Pokud je nastaveno více stahovacích modulů, monitorujte stav všech modulů, odebírejte oznámení o úlohách a zobrazte souhrnné výsledky."
    },
    "keepAwakeDes": {
       "message": "Během stahování udržovat systém aktivní"
@@ -90,7 +90,7 @@
       "message": "Filtr webových stránek"
    },
    "selectDefaultRpcStr": {
-      "message": "Výchozí Aria2"
+      "message": "Výchozí stahovací modul"
    },
    "fileExtStr": {
       "message": "Přípona souboru"
@@ -213,7 +213,7 @@
       "message": "Otevřít webové rozhraní"
    },
    "startAria2Str": {
-      "message": "Spustit Aria2"
+      "message": "Spustit DownHub"
    },
    "toggleCapture": {
       "message": "Přepnout zachytávání stahování"
@@ -285,7 +285,7 @@
       "message": "Při dotazování na nastavení stahování byste měli určit, zda smazat související cookies webových stránek."
    },
    "Aria2ManagerPromotionDes": {
-      "message": "Zdá se, že Aria2 Manager není nainstalován, přístup k kanálu \"Alex Recommends\" pro více informací?"
+      "message": "Zdá se, že DownHub není nainstalován, přejít na kanál \"Alex Recommends\" pro více informací?"
    },
    "ResetSettingsDes": {
       "message": "Potvrdit resetování konfigurace rozšíření na výchozí hodnoty?"
@@ -366,22 +366,22 @@
       "message": "Začít!"
    },
    "tourStep1Title": {
-      "message": "Připojení k Aria2"
+      "message": "Připojení ke stahovacímu modulu"
    },
    "tourStep1Body": {
-      "message": "Zadejte svou RPC adresu Aria2. Rozšíření odesílá a exportuje zachycené stahování prostřednictvím tohoto připojení."
+      "message": "Zadejte RPC adresu stahovacího modulu. Rozšíření odesílá a exportuje zachycené stahování prostřednictvím tohoto připojení."
    },
    "tourStep2Title": {
       "message": "Složka pro stahování"
    },
    "tourStep2Body": {
-      "message": "Nastavte, kam se mají zachycené soubory ukládat. Pokud zůstane prázdné, rozšíření určí cestu v tomto pořadí: <b>Nastavení webového rozhraní</b> (<code>dir</code>) → <b>Konfigurace Aria2</b> (<code>dir</code>) → <b>Složka se spustitelným souborem Aria2</b>."
+      "message": "Nastavte, kam se mají zachycené soubory ukládat. Pokud zůstane prázdné, rozšíření určí cestu v tomto pořadí: <b>Nastavení webového rozhraní</b> (<code>dir</code>) → <b>Konfigurace modulu</b> (<code>dir</code>) → <b>Složka se spustitelným souborem modulu</b>."
    },
    "tourStep3Title": {
       "message": "Chytré směrování"
    },
    "tourStep3Body": {
-      "message": "Přidejte další RPC servery a pro každý nastavte <b>Vzor URL</b> (např. <code>*github*</code>, <code>*.mp4, *.mkv</code>). Pokud URL stahování odpovídá vzoru, rozšíření jej automaticky přesměruje na daný server — snadné třídění souborů podle zdroje nebo typu."
+      "message": "Kliknutím na <b>+ Konfigurace stahovače</b> přidejte další stahovací moduly a pro každý nastavte <b>Vzor URL</b> (např. <code>*github*</code>, <code>*.mp4, *.mkv</code>). Pokud URL stahování odpovídá vzoru, rozšíření jej automaticky přesměruje na daný modul — snadné třídění souborů podle zdroje nebo typu."
    },
    "mainUI": {
       "message": "webové rozhraní"
@@ -448,5 +448,23 @@
    },
    "reviewNeverAsk": {
       "message": "Příště neupozorňovat"
+   },
+   "secretKeyIncorrect": {
+      "message": "Tajný klíč je nesprávný."
+   },
+   "engineUnreachable": {
+      "message": "Stahovací modul je nedostupný."
+   },
+   "noEngineReachable": {
+      "message": "Žádný stahovací modul není dostupný."
+   },
+   "connectEngineFailed": {
+      "message": "Připojení k $rpcName$ se nezdařilo.",
+      "placeholders": {
+         "rpcName": {
+            "content": "$1",
+            "example": "Aria2"
+         }
+      }
    }
 }

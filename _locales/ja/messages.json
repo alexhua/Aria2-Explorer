@@ -36,7 +36,7 @@
       "message": "ダウンロードキャプチャ"
    },
    "downloadCaptureDes": {
-      "message": "Aria2 はダウンロード タスクを自動的にキャプチャします，ファイルサイズが"
+      "message": "ダウンロードエンジンへタスクをインターセプト、ファイルサイズが"
    },
    "askBeforeDownloadDes": {
       "message": "自動ダウンロード前に詳細設定を確認する"
@@ -45,16 +45,16 @@
       "message": "他の拡張機能からのダウンロードリクエストを受信する"
    },
    "monitorAria2Str": {
-      "message": "Aria 2状態の監視"
+      "message": "エンジン状態の監視"
    },
    "monitorAria2Des": {
-      "message": "Aria 2ダウンロード状態の監視"
+      "message": "ダウンロードエンジンの状態を監視"
    },
    "monitorAllDes": {
-      "message": "すべてのAria2を監視する"
+      "message": "すべてのダウンロードエンジンを監視"
    },
    "monitorAllTip": {
-      "message": "複数のAria2が設定されている場合、すべてのダウンロードエンジンの状態を監視し、タスク通知を購読して結果を集約表示します。"
+      "message": "複数のダウンロードエンジンが設定されている場合、すべてのエンジン状態を監視し、タスク通知を購読して結果を集約表示します。"
    },
    "keepAwakeDes": {
       "message": "ダウンロード中にシステムを起動したままにする"
@@ -90,7 +90,7 @@
       "message": "Webサイトフィルタ"
    },
    "selectDefaultRpcStr": {
-      "message": "デフォルトAria2"
+      "message": "デフォルトのダウンロードエンジン"
    },
    "fileExtStr": {
       "message": "ファイル拡張子"
@@ -213,7 +213,7 @@
       "message": "メイン画面を開く"
    },
    "startAria2Str": {
-      "message": "スタートAria2"
+      "message": "DownHub を起動"
    },
    "toggleCapture": {
       "message": "ダウンロードキャプチャの切り替え"
@@ -285,7 +285,7 @@
       "message": "ダウンロード設定を尋ねる際に、関連するウェブサイトのクッキーを削除するかどうかを決定する必要があります。"
    },
    "Aria2ManagerPromotionDes": {
-      "message": "Aria2 Managerはインストールされていないようですが、詳細については、Alex推奨チャネルにアクセスしてください？"
+      "message": "DownHub はインストールされていないようですが、詳細については、Alex推奨チャネルにアクセスしますか？"
    },
    "ResetSettingsDes": {
       "message": "拡張機能の設定をデフォルト値にリセットしますか？"
@@ -366,22 +366,22 @@
       "message": "使ってみる！"
    },
    "tourStep1Title": {
-      "message": "Aria2 に接続"
+      "message": "ダウンロードエンジンに接続"
    },
    "tourStep1Body": {
-      "message": "Aria2 の RPC アドレスを入力してください。拡張機能はこの接続を介して、インターセプトしたダウンロードタスクを送信またはエクスポートします。"
+      "message": "ダウンロードエンジンの RPC アドレスを入力してください。拡張機能はこの接続を介して、インターセプトしたダウンロードタスクを送信またはエクスポートします。"
    },
    "tourStep2Title": {
       "message": "ダウンロードディレクトリ"
    },
    "tourStep2Body": {
-      "message": "インターセプトしたファイルの保存先を設定します。空のままにすると、拡張機能は次の順序でパスを解決します：<b>メイン画面の設定</b>（<code>dir</code>）→ <b>Aria2 設定</b>（<code>dir</code>）→ <b>Aria2 実行ファイルのあるフォルダ</b>。"
+      "message": "インターセプトしたファイルの保存先を設定します。空のままにすると、拡張機能は次の順序でパスを解決します：<b>メイン画面の設定</b>（<code>dir</code>）→ <b>エンジン設定</b>（<code>dir</code>）→ <b>エンジン実行ファイルのあるフォルダ</b>。"
    },
    "tourStep3Title": {
       "message": "スマート・ダウンロード・ルーティング"
    },
    "tourStep3Body": {
-      "message": "RPC サーバーをさらに追加し、それぞれに <b>URL Pattern</b>（例：<code>*github*</code>, <code>*.mp4, *.mkv</code>）を設定できます。ダウンロード URL がパターンに一致すると、拡張機能は自動的にそのサーバーを選択して保存します。ソースやファイルタイプ別に簡単に自動分類できます。"
+      "message": "<b>＋エンジン設定</b>をクリックしてダウンロードエンジンを追加し、それぞれに <b>URL Pattern</b>（例：<code>*github*</code>, <code>*.mp4, *.mkv</code>）を設定できます。ダウンロード URL がパターンに一致すると、拡張機能は自動的にそのエンジンを選択して保存します。ソースやファイルタイプ別に簡単に自動分類できます。"
    },
    "mainUI": {
       "message": "メイン画面"
@@ -448,5 +448,23 @@
    },
    "reviewNeverAsk": {
       "message": "今後表示しない"
+   },
+   "secretKeyIncorrect": {
+      "message": "秘密鍵が正しくありません。"
+   },
+   "engineUnreachable": {
+      "message": "ダウンロードエンジンに接続できません。"
+   },
+   "noEngineReachable": {
+      "message": "接続可能なダウンロードエンジンがありません。"
+   },
+   "connectEngineFailed": {
+      "message": "$rpcName$ への接続に失敗しました。",
+      "placeholders": {
+         "rpcName": {
+            "content": "$1",
+            "example": "Aria2"
+         }
+      }
    }
 }
