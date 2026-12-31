@@ -6,6 +6,13 @@ const EXTENSION_ID = {
     'Edge': 'ngojgbdekanmijaphecgpmfoegoanffi'
 }
 
+const DIR_SEGMENT = '[^\\\\/:*?"<>|\\x00-\\x1f]+';
+const FILE_PATH_PATTERN = new RegExp('^(?:' +
+    '/(?:' + DIR_SEGMENT + '(?:/' + DIR_SEGMENT + ')*/?)?' + '|' +
+    '[a-zA-Z]:[\\\\/](?:' + DIR_SEGMENT + '(?:[\\\\/]' + DIR_SEGMENT + ')*[\\\\/]?)?' + '|' +
+    '\\\\\\\\' + DIR_SEGMENT + '(?:\\\\' + DIR_SEGMENT + ')+\\\\?' +
+')$');
+
 class Utils {
     /**
     * export rpc list to ariaNG options
@@ -198,29 +205,28 @@ class Utils {
         const winDelimiter = '\\', unixDelimiter = '/';
         let eol = '';
 
-        if (location.startsWith(unixDelimiter)) { // unix-liked platform
+        if (location.startsWith(unixDelimiter)) { // unix-like platform
             eol = unixDelimiter;
-            location = location.replaceAll(winDelimiter, unixDelimiter).replaceAll('//', '/');
-        } else {                                // windows platform
+            location = location.replace(/[\\/]+/g, unixDelimiter);
+        } else if (location.startsWith('\\\\')) { // windows UNC path
             eol = winDelimiter;
-            location = location.replaceAll(unixDelimiter, winDelimiter).replaceAll('\\\\', '\\');
-            location = location[0].toUpperCase() + location.slice(1);
+            location = '\\\\' + location.slice(2).replace(/^[\\/]+/, '').replace(/[\\/]+/g, winDelimiter);
+        } else {                                  // windows drive path
+            eol = winDelimiter;
+            location = location.replace(/[\\/]+/g, winDelimiter);
+            if (/^[a-zA-Z]:/.test(location)) {
+                location = location[0].toUpperCase() + location.slice(1);
+            }
         }
         if (isDirectory && !location.endsWith(eol))
             location = location + eol;
 
-        return location
+        return location;
     }
 
     static validateFilePath(filePath) {
-        let regexp = ''
-        if (filePath.startsWith('/')) {
-            regexp = /^\/([^\s?*"'\\:;|<>/]+\/?)*$/;
-        }
-        else {
-            regexp = /^([a-zA-Z]:\\?)((?<=\\)[^<>/\\?*":|]+\\?)*$/;
-        }
-        return regexp.test(filePath);
+        if (!filePath || typeof filePath !== 'string') return false;
+        return FILE_PATH_PATTERN.test(filePath);
     }
 
     static validateRpcUrl(rpcUrl) {
